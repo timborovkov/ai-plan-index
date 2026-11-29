@@ -53,7 +53,7 @@ function allowanceGap(row,effort) {
   return effort+' quota unverified · '+coverage;
 }
 // Only named models from the plan's own listing may supply a score-only fallback.
-const listedBenchModels=[...new Set(data.benchmarkCosts.map(r=>r.model))].sort((a,b)=>b.length-a.length);
+const listedBenchModels=[...new Set([...data.benchmarkCosts,...data.ramp,...data.deepswe].map(r=>r.model))].sort((a,b)=>b.length-a.length);
 function listedScoreRows(plan) {
   const listing=plan.models.toLowerCase();
   return listedBenchModels.filter(model=>{
@@ -192,34 +192,40 @@ function planInk(name) {
 let scoreSelection = '';
 let scorePoints = [];
 const scoreFigure = $('scoreFigure');
+const repositoryRuns = Object.fromEntries(['ramp','deepswe'].map(name=>[
+  name, new Map(data[name].map(run=>[frontierKey(run.model,run.effort),run]))
+]));
 const plotEvaluations = {
+  ramp: {name:'Ramp SWE-Bench v2.1', axis:'Ramp task pass rate', unit:'resolved tasks', source:data.sources.ramp},
+  deepswe: {name:'DeepSWE v1.1', axis:'DeepSWE pass@1', unit:'resolved tasks', source:data.sources.deepswe},
   frontier: {name:'FrontierCode-AA 2.0', axis:'Repository coding score', unit:'full-credit task equivalents', source:data.sources.frontierBenchmark},
   terminal: {name:'Terminal-Bench 4.1', axis:'Trials resolved', unit:'resolved tasks', source:data.sources.terminalSource},
   intelligence: {name:'AA Intelligence Index', axis:'Intelligence Index points', unit:'weighted task attempts', source:data.sources.aa},
 };
 const plotNumber = new Intl.NumberFormat('en-US',{maximumSignificantDigits:3});
 function plotScore(item, evaluation) {
-  if(evaluation==='terminal') return {score:item.resolved,source:item.terminal?.source,context:item.terminal?.harness};
-  if(evaluation==='intelligence') return {score:item.intelligence,source:item.benchmark?.aaSource};
-  return {score:item.benchmark?.pass,source:item.benchmark?.fcSource};
+  if(repositoryRuns[evaluation]) {
+    const run=repositoryRuns[evaluation].get(frontierKey(item.model,item.effort));
+    return run ? {score:100*run.passed/run.attempts,source:plotEvaluations[evaluation].source,
+      context:run.harness,cost:run.costPerAttempt} : {};
+  }
+  if(evaluation==='terminal') return {score:item.resolved,source:item.terminal?.source,context:item.terminal?.harness,cost:item.terminal?.costPerTrial};
+  if(evaluation==='intelligence') return {score:item.intelligence,source:item.benchmark?.aaSource,cost:item.benchmark?.aaTask};
+  return {score:item.benchmark?.pass,source:item.benchmark?.fcSource,cost:item.benchmark?.fcTask};
 }
 function plotAmounts(item,evaluation,metric,price) {
   if(metric==='attemptCost') {
-    const cost=evaluation==='terminal'?item.terminal?.costPerTrial:evaluation==='frontier'?item.benchmark?.fcTask:item.benchmark?.aaTask;
+    const {cost}=plotScore(item,evaluation);
     return Number.isFinite(cost)&&cost>0?[cost,cost]:null;
   }
   if(metric==='value') return item.value;
   if(metric==='multiple') return item.value&&price>0?item.value.map(value=>value/price):null;
   if(metric==='fee') return Number.isFinite(price)?[price,price]:null;
   if(!allowanceMatches(item.row,item.effort)||!item.value||item.row.taskCostComparable===false) return null;
-  const b=item.benchmark;
-  let tasks=item.tasks;
-  if(evaluation!=='terminal') {
-    const cost=evaluation==='frontier'?b?.fcTask:b?.aaTask;
-    if(!(cost>0)||(evaluation==='frontier'&&!Number.isFinite(b?.pass))) return null;
-    const weight=evaluation==='frontier'?b.pass/100:1;
-    tasks=item.value.map(n=>n*weight/cost);
-  }
+  const {cost,score}=plotScore(item,evaluation);
+  if(!(cost>0)||!Number.isFinite(score)) return null;
+  const weight=evaluation==='intelligence'?1:score/100;
+  const tasks=item.value.map(value=>value*weight/cost);
   if(metric==='tasks') return tasks;
   return price>0&&tasks?tasks.map(n=>n/price):null;
 }
@@ -271,7 +277,7 @@ function selectScorePoint(name) {
     label.parentElement.classList.toggle('active',label.dataset.scorePlan===name);
   }
   $('scoreReadout').innerHTML = '<b>'+esc(point.plan.name)+'</b> · '+esc([point.model,point.effort+' benchmark',point.context].filter(Boolean).join(' · '))
-    +' · '+link(point.source,point.scoreText)+' · '+link(point.valueSource,point.amountText+(point.valueEffort?' · '+point.valueEffort:''))+(point.tierNote?' · '+esc(point.tierNote):'');
+    +' · '+link(point.source,point.scoreText)+' · '+link(point.valueSource,point.amountText+(point.valueEffort?' · '+point.valueEffort:''))+(point.tierNote?' · '+esc(point.tierNote):'')+' · '+point.turnCost;
 }
 scoreFigure.addEventListener('click',event=>{
   const mark=event.target.closest('[data-score-plan]');
@@ -289,22 +295,35 @@ scoreFigure.addEventListener('click',event=>{
   }
 });
 
-function renderScoreFigure(plans) {
+function t3TurnCost(coding,effort) {
+  const cost=Number.isFinite(coding?.turnCost)
+    ? link(coding.turnSource,'T3 '+measure(coding.turnCost)+'/turn')
+    : 'T3 cost/turn unavailable';
+  return cost+' · '+esc(effort);
+}
+
+function renderScoreFigure(plans, workloads=new Map()) {
   const evaluation=$('plotBenchmark').value, metric=$('plotValue').value;
   const definition=plotEvaluations[evaluation], axis=plotAxis(metric,definition.unit);
   const showsAllowance=metric==='multiple'||metric==='value';
   const suffix=evaluation==='intelligence'?' pts':'%';
   const titleValue=$('plotValue').selectedOptions[0].text;
-  $('scoreFigureTitle').textContent=(evaluation==='frontier'?'Coding score':evaluation==='terminal'?'Task resolution':'Intelligence')+' vs. '+(metric==='value'?'API value':metric==='multiple'?axis.label:metric==='attemptCost'?'API cost per attempt':titleValue.toLowerCase());
+  $('scoreFigureTitle').textContent=(evaluation==='intelligence'?'Intelligence':evaluation==='frontier'?'Coding score':definition.axis)+' vs. '+(metric==='value'?'API value':metric==='multiple'?axis.label:metric==='attemptCost'?'API cost per attempt':titleValue.toLowerCase());
   scorePoints = [];
   const incomplete=[];
+  // Keep the model displayed in the plan row when the selected repository benchmark has no run for it.
+  function candidatesFor(plan) {
+    const model=repositoryRuns[evaluation] && workloads.get(plan.name);
+    return comparisonCandidates(plan).filter(r=>!model || frontierKey(r.workloadModel,chartEffort)===frontierKey(model,chartEffort));
+  }
   for(const plan of plans) {
+    const candidates=candidatesFor(plan);
     const row=comparisonRow(plan,candidate=>{
       const scenario=budgetScenario(candidate,chartEffort);
       const score=Number.isFinite(plotScore(scenario,evaluation).score);
       const amount=plotAmounts(scenario,evaluation,metric,plan.metered?null:plan.price);
       return 2*Number(score)+Number(!!amount&&amount.every(Number.isFinite));
-    });
+    },false,chartEffort,candidates);
     const item=row?budgetScenario(row,chartEffort):null;
     const {score,source,context}=item?plotScore(item,evaluation):{};
     const amounts=metric==='fee'&&!plan.metered&&Number.isFinite(plan.price)?[plan.price,plan.price]
@@ -313,11 +332,11 @@ function renderScoreFigure(plans) {
     const scoreText=hasScore?score.toFixed(1)+suffix:'';
     const valueEffort=showsAllowance&&hasValue?allowanceEffortLabel(row):'';
     const amountText=hasValue?budgetRange(amounts,axis.format)+' '+axis.label.replace(/^Estimated/,'estimated').replace(/^Monthly/,'monthly'):'';
-    const valueSource=metric==='attemptCost'?(evaluation==='terminal'?item?.terminal?.source:item?.benchmark?.aaSource||item?.benchmark?.fcSource)
+    const valueSource=metric==='attemptCost'?source
       :metric==='fee'?plan.src:row?.source;
     if(hasScore&&hasValue) {
       const [low,high]=amounts;
-      scorePoints.push({plan,low,high,score,source,context,model:item.model,effort:item.effort,valueSource,scoreText,amountText,valueEffort,tierNote:row.listing||(['fee','attemptCost'].includes(metric)?null:row.tierNote||(row.fixedAllowance&&row.category==='modeled'?row.basis:null))});
+      scorePoints.push({plan,low,high,score,source,context,model:item.model,effort:item.effort,turnCost:t3TurnCost(item.benchmark,item.effort),valueSource,scoreText,amountText,valueEffort,tierNote:row.listing||(['fee','attemptCost'].includes(metric)?null:row.tierNote||(row.fixedAllowance&&row.category==='modeled'?row.basis:null))});
     } else {
       const workload=[item?.model,chartEffort,context].filter(Boolean).join(' · ');
       const scoreFact=hasScore?link(source,scoreText):'No '+esc(definition.name)+' score';
@@ -341,7 +360,7 @@ function renderScoreFigure(plans) {
     $('scoreFigureTitle').textContent=definition.name+' by plan';
     let bestCount=0, bestEffort='';
     if(metric!=='fee') {
-      const rows=plans.map(p=>comparisonCandidates(p));
+      const rows=plans.map(candidatesFor);
       for(const effort of chartEfforts.filter(e=>e!==chartEffort)) {
         const count=rows.filter(group=>group.some(r=>{
           const item=budgetScenario(r,effort);
@@ -391,6 +410,8 @@ function renderScoreFigure(plans) {
     +(metric==='attemptCost'?'<p class="score-note">Farther left means lower API cost. Higher means a better benchmark score.</p>':'')
     +(['tasks','perDollar'].includes(metric)?'<p class="score-note">'+({
       frontier:'Full-credit equivalents weight estimated attempts by the model’s mean rubric score.',
+      ramp:'Estimated resolutions use Ramp’s pass rate and cost per attempt in the listed native agent.',
+      deepswe:'Estimated resolutions use DeepSWE’s pass@1 and mean API cost across scored attempts.',
       terminal:'Estimated resolutions use the measured pass rate and average inference cost per attempt.',
       intelligence:'Estimated attempts use the weighted average cost per Intelligence Index task.',
     })[evaluation]+'</p>':'')+missing;
@@ -468,7 +489,7 @@ function renderChart(names = comparedPlans) {
   });
   $('chartInputs').innerHTML=stage.source&&stage.id!=='coding'?entries.filter(e=>e.available&&e.row).map(({plan,row})=>
     '<p><b>'+esc(plan.name)+'</b> · '+esc(row.method)+' '+link(row.source,'Allowance source')+'</p>').join(''):'';
-  renderScoreFigure(entries.map(entry=>entry.plan));
+  renderScoreFigure(entries.map(entry=>entry.plan),new Map(entries.map(e=>[e.plan.name,e.row?.workloadModel])));
   if (!entries.length) {
     $('chart').innerHTML = '<p class="empty">Choose plans to see them here.</p>';
     $('chartAnnounce').textContent = 'No plans selected.';
@@ -487,23 +508,28 @@ function renderChart(names = comparedPlans) {
     const evaluation=$('plotBenchmark').value;
     const sample=row?budgetScenario(row,level):null;
     const benchmarkScore=sample?plotScore(sample,evaluation):null;
-    const scoreLabel={frontier:'FrontierCode',terminal:'Terminal-Bench',intelligence:'AA Index'}[evaluation];
+    const scoreLabel={ramp:'Ramp',deepswe:'DeepSWE',frontier:'FrontierCode',terminal:'Terminal-Bench',intelligence:'AA Index'}[evaluation];
     const score=(!stage.source||stage.id==='coding')&&Number.isFinite(benchmarkScore?.score)&&(stage.id!=='coding'||evaluation!=='frontier')
       ? link(benchmarkScore.source,benchmarkScore.score.toFixed(1)+(evaluation==='intelligence'?' pts':'%')+' '+scoreLabel,'chart-coding-score')+' · '+esc(sample.effort)
       : '';
+    const turnLabel=t3TurnCost(coding,level);
+    const turnModel=stage.id==='price' && modelName ? esc(modelName)+' · ' : '';
     const projection=stage.source&&stage.id!=='coding'&&available;
     const resetAllowance=usageIncludesResets?(row?.reset||0):0;
     const allowance=projection?budgetRange([row.low,row.high].map(n=>(n+resetAllowance)*share),formats.money):'';
     const missingQuota=stage.source&&stage.id!=='coding'&&row?.low>0&&!allowanceMatches(row,level);
     const knownCost=missingQuota&&stage.id==='frontier'&&coding?.fcTask>0?link(coding.aaSource||coding.fcSource,measure(coding.fcTask)+' / attempt'):'';
     const tier=projection&&row.id==='sol'?' · 2× Pro 100 estimate':projection&&row.tierNote?' · '+esc(row.tierNote):projection&&row.fixedAllowance&&row.category==='modeled'?' · '+esc(row.basis):'';
-    const evidence=projection?link(row.source,allowance+' est. API value')+(['turns','frontier','aa'].includes(stage.id)?' ÷ ':' · ')+link(source,basis.replace(' · '+level,''))+tier
+    const attemptCost=stage.id==='solved'&&projection?link(coding.aaSource||coding.fcSource,measure(coding.fcTask)+' / attempt'):'';
+    const evidence=attemptCost?link(row.source,allowance+' est. API value')+' ÷ '+attemptCost+' × '+link(coding.fcSource,coding.pass.toFixed(1)+'% rubric score')+tier
+      :projection?link(row.source,allowance+' est. API value')+(['turns','frontier','aa'].includes(stage.id)?' ÷ ':' · ')+link(source,basis.replace(' · '+level,''))+tier
       :withLinks(knownCost,link(source,basis || sourceLabel) || esc(basis));
     const amount = '<span class="chart-series-value' + (available ? '' : ' is-unavailable') + '">' + esc(missingQuota?'No estimate':value) + '</span>';
     return '<div class="chart-series" role="listitem"><div class="chart-identity"><div class="chart-plan">'
       + providerMark(plan.name) + '<b class="record-primary">' + planNameLink(plan.name, row?.planSource) + '</b></div>'
       + (model ? '<small class="chart-series-model">' + esc(model+(stage.source?' · '+level+' effort':'')) + '</small>' : '')
-      + (score ? '<small class="chart-series-model chart-score-line">' + score + '</small>' : '') + '</div>'
+      + (score ? '<small class="chart-series-model chart-score-line">' + score + '</small>' : '')
+      + '<small class="chart-series-model chart-turn-cost">'+turnModel+turnLabel+'</small></div>'
       + usageChartMark(low, high, reset, maximum, planInk(plan.name))
       + '<div class="chart-result">' + amount + '<small class="chart-series-evidence">'
       + evidence + '</small></div></div>';

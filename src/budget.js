@@ -1,9 +1,6 @@
 const budgetBenchmarks = new Map(data.benchmarkCosts.map(b=>[frontierKey(b.model,b.effort),b]));
 const terminalByEffort = new Map(data.terminalTrials.map(([name,effort,harness,solved,trials,cost])=>{
-  // The benchmark records used in this guide identify these two dated DeepSeek builds.
-  const model=name.replace(/^DeepSeek V4\.1 Flash 1017$/,'DeepSeek V4.1 Flash')
-    .replace(/^DeepSeek V4 Pro 0813$/,'DeepSeek V4 Pro');
-  return [frontierKey(model,effort),{harness,solved,trials,cost,fraction:solved/trials,costPerTrial:cost/trials,source:data.sources.terminalSource}];
+  return [frontierKey(name,effort),{harness,solved,trials,cost,fraction:solved/trials,costPerTrial:cost/trials,source:data.sources.terminalSource}];
 }));
 // Prefer a common harness for comparisons. Retain leaderboard coverage for other efforts.
 for(const run of data.aaTerminalRuns) terminalByEffort.set(frontierKey(run.model,run.effort),run);

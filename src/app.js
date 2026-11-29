@@ -27,7 +27,7 @@ const stages = [
   {id:'reset', short:'With resets', name:'API value with observed resets', unit:'API USD / month', fmt:'money', desc:'Hatching marks extra usage from documented resets in a historical 30-day window.', calc:'(Base capacity + observed reset allowance) × allowance used'},
   {id:'aa', short:'AA tasks', name:'Artificial Analysis Index tasks', unit:'Benchmark tasks / month', fmt:'count', desc:'Estimated task count using API costs from the Artificial Analysis Intelligence Index.', calc:'API value with resets ÷ API cost per AA task', source:'aa'},
   {id:'frontier', short:'FrontierCode attempts', name:'FrontierCode 2.0 task attempts', unit:'Benchmark tasks / month', fmt:'count', desc:'Each estimate divides an allowance valued at API prices by the cost of one benchmark attempt. Usage samples must match the selected reasoning effort.', calc:'API value with resets ÷ API cost per FrontierCode task', source:'frontier'},
-  {id:'solved', short:'FrontierCode score', name:'FrontierCode 2.0 score-adjusted tasks', unit:'Full-credit task equivalents / month', fmt:'count', desc:'Estimated attempts multiplied by the mean rubric score. Partial credit contributes to this total.', calc:'FrontierCode attempts × benchmark score', source:'frontier'},
+  {id:'solved', short:'FrontierCode score', name:'FrontierCode 2.0 full-credit equivalents', unit:'Full-credit task equivalents / month', fmt:'count', desc:'Projected monthly rubric credit. Two half-credit attempts count as one equivalent. Actual completed tasks are unmeasured.', calc:'Estimated monthly API value ÷ API cost per attempt × mean rubric score', source:'frontier'},
   {id:'turns', short:'Coding turns', name:'Real T3 Code turns', unit:'Coding turns / month', fmt:'count', desc:'Estimated turns using observed T3 Code sessions repriced at API rates.', calc:'API value with resets ÷ measured API cost per turn', source:'t3'},
   {id:'ratio', short:'Cost per $1', name:'Subscription cost per $1 of API use', unit:'Subscription USD / API USD', fmt:'ratio', desc:'Lower is better. This uses the base allowance. Rows with zero or unpublished included API value have no cost-per-dollar estimate.', calc:'Monthly fee ÷ base API value used'},
   {id:'solveCost', short:'Cost per task', name:'Cost per score-adjusted task', unit:'Subscription USD / full-credit task equivalent', fmt:'ratio', desc:'Lower is better. Uses the same model effort and allowance as the score-adjusted FrontierCode view.', calc:'Monthly fee ÷ score-adjusted FrontierCode tasks', source:'frontier'},
@@ -252,6 +252,16 @@ updateThemeButtons();
 setupMobileTables();
 $('benchBody').innerHTML=data.benchRows.map(([name,harness,score,src])=>'<tr><td>'+modelNameLink(name,data.openRouterSlugs[modelKey(name.split(' · ')[0])])+'</td><td>'+esc(harness)+'</td><td class="num">'+score.toFixed(1)+'%</td><td>'+link(src,src.includes('/models/')?'Model card':'Leaderboard')+'</td></tr>').join('');
 refreshMobileTable('benchBody');
+function renderRepositoryRuns() {
+  const id=$('repositoryBenchmark').value;
+  const method=id==='ramp'?'500 tasks per model using the provider’s coding agent.':'113 tasks in mini-swe-agent. Pass@1 counts successful attempts across repeated runs.';
+  $('repositoryMethod').innerHTML=method+' '+link(data.sources[id],'Leaderboard')+(id==='ramp'?' · '+link(data.sources.rampResults,'Per-task results'):'');
+  $('repositoryBody').innerHTML=data[id].map(r=>'<tr><td>'+modelNameLink(r.model)+'</td><td>'+esc(r.effort)+'</td><td>'+esc(r.harness)+'</td><td>'
+    +(100*r.passed/r.attempts).toFixed(1)+'%<small>'+r.passed+' / '+r.attempts+' attempts</small></td><td>'+measure(r.costPerAttempt)+'</td></tr>').join('');
+  refreshMobileTable('repositoryBody');
+}
+$('repositoryBenchmark').addEventListener('change',renderRepositoryRuns);
+renderRepositoryRuns();
 $('planCategory').insertAdjacentHTML('beforeend',distinct(data.catalog.map(r=>r.cat)).sort(byAlpha).map(c=>'<option>'+esc(c)+'</option>').join(''));
 renderBudgetExplorer();
 renderCapacity();

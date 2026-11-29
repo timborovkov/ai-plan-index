@@ -465,7 +465,7 @@
     "aaScore": 28
   },
   {
-    "model": "DeepSeek V4.1 Flash",
+    "model": "DeepSeek V4.1 Flash 1017",
     "effort": "Max",
     "turnCost": null,
     "turnSource": null,
@@ -478,7 +478,7 @@
     "aaScore": 32
   },
   {
-    "model": "DeepSeek V4.1 Flash",
+    "model": "DeepSeek V4.1 Flash 1017",
     "effort": "Default",
     "turnCost": 0.07617,
     "turnSource": "https://mypriors.com/benchmarks/t3-cost-per-turn",
@@ -901,7 +901,7 @@
     "sampleNote": "Observed T3 turns only. No exact matching result in the two Artificial Analysis benchmarks."
   },
   {
-    "model": "DeepSeek V4.1 Flash",
+    "model": "DeepSeek V4.1 Flash 1017",
     "effort": "High",
     "turnCost": null,
     "turnSource": null,
@@ -914,7 +914,7 @@
     "sampleNote": "Exact 1017 release. T3’s generically labeled V4.1 Flash rows are distinct."
   },
   {
-    "model": "DeepSeek V4.1 Flash",
+    "model": "DeepSeek V4.1 Flash 1017",
     "effort": "Non-reasoning",
     "turnCost": null,
     "turnSource": null,
@@ -927,7 +927,7 @@
     "sampleNote": "Exact 1017 release. T3’s generically labeled V4.1 Flash rows are distinct."
   },
   {
-    "model": "DeepSeek V4 Pro",
+    "model": "DeepSeek V4 Pro 0813",
     "effort": "High",
     "turnCost": null,
     "turnSource": null,
@@ -940,7 +940,7 @@
     "sampleNote": "Exact 0813 release."
   },
   {
-    "model": "DeepSeek V4 Pro",
+    "model": "DeepSeek V4 Pro 0813",
     "effort": "Max",
     "turnCost": null,
     "turnSource": null,
@@ -953,7 +953,7 @@
     "sampleNote": "Exact 0813 release."
   },
   {
-    "model": "DeepSeek V4 Pro",
+    "model": "DeepSeek V4 Pro 0813",
     "effort": "Non-reasoning",
     "turnCost": null,
     "turnSource": null,

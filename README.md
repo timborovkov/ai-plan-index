@@ -23,6 +23,8 @@ For a plan price change, edit its `price` in `plans.json`. Current allowance and
 
 Allowance endpoints are monthly USD estimates under the row's cited assumptions. Keep the model, sample effort, basis, method, and source together. Revisit modeled endpoints if their underlying rates or quota terms change. Use `null` for missing measurements. The charts calculate value per dollar and turn estimates from these inputs. Benchmark scores in `coding.json` use a 0–100 scale; success fractions in `terminal-model-cards.json` use 0–1.
 
+Ramp v2.1 rows aggregate the [native-agent CSV](https://labs.ramp.com/swebench/v2/data/v21/results.csv.gz) by model and harness. DeepSWE v1.1 rows use the [official leaderboard](https://deepswe.datacurve.ai/) fields `n_passed`, `n_attempted` and `mean_cost_usd`. Both datasets store pass counts and average API cost across attempts. Preserve dated model variants and reported effort when updating either file.
+
 After reviewing a change, update `updated` in `data/index.json` and run `bun run check:data`. The date feeds the visible snapshot and page metadata.
 
 ## Build and verify

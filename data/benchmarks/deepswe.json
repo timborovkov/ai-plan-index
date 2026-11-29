@@ -1,0 +1,514 @@
+[
+  {
+    "model": "GPT-6 Astra",
+    "effort": "Xhigh",
+    "harness": "mini-swe-agent",
+    "passed": 335,
+    "attempts": 452,
+    "costPerAttempt": 4.4291172
+  },
+  {
+    "model": "Gemini 3.8 Flash",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 330,
+    "attempts": 447,
+    "costPerAttempt": 2.36234941
+  },
+  {
+    "model": "Claude Opus 5",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "passed": 327,
+    "attempts": 444,
+    "costPerAttempt": 11.83758327
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 331,
+    "attempts": 452,
+    "costPerAttempt": 3.92372379
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "passed": 331,
+    "attempts": 452,
+    "costPerAttempt": 7.497828
+  },
+  {
+    "model": "Claude Opus 5",
+    "effort": "Xhigh",
+    "harness": "mini-swe-agent",
+    "passed": 327,
+    "attempts": 447,
+    "costPerAttempt": 9.07220232
+  },
+  {
+    "model": "Claude Opus 5",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 327,
+    "attempts": 449,
+    "costPerAttempt": 6.07608449
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "Medium",
+    "harness": "mini-swe-agent",
+    "passed": 329,
+    "attempts": 452,
+    "costPerAttempt": 3.0754743
+  },
+  {
+    "model": "GPT-5.6 Sol",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "passed": 327,
+    "attempts": 450,
+    "costPerAttempt": 6.45595468
+  },
+  {
+    "model": "Gemini 3.8 Flash",
+    "effort": "Medium",
+    "harness": "mini-swe-agent",
+    "passed": 321,
+    "attempts": 452,
+    "costPerAttempt": 1.96710248
+  },
+  {
+    "model": "GPT-5.6 Sol",
+    "effort": "Xhigh",
+    "harness": "mini-swe-agent",
+    "passed": 319,
+    "attempts": 451,
+    "costPerAttempt": 3.59864166
+  },
+  {
+    "model": "Claude Fable 5",
+    "effort": "Xhigh",
+    "harness": "mini-swe-agent",
+    "passed": 316,
+    "attempts": 452,
+    "costPerAttempt": 13.4145215
+  },
+  {
+    "model": "Claude Fable 5",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "passed": 304,
+    "attempts": 436,
+    "costPerAttempt": 21.63470209
+  },
+  {
+    "model": "GPT-5.6 Terra",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "passed": 314,
+    "attempts": 451,
+    "costPerAttempt": 3.95667781
+  },
+  {
+    "model": "GPT-5.6 Sol",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 313,
+    "attempts": 451,
+    "costPerAttempt": 2.66183209
+  },
+  {
+    "model": "GLM-5.3",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "passed": 311,
+    "attempts": 451,
+    "costPerAttempt": 3.99335849
+  },
+  {
+    "model": "Claude Opus 5",
+    "effort": "Medium",
+    "harness": "mini-swe-agent",
+    "passed": 308,
+    "attempts": 447,
+    "costPerAttempt": 3.28978765
+  },
+  {
+    "model": "Claude Fable 5",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 295,
+    "attempts": 430,
+    "costPerAttempt": 9.17763821
+  },
+  {
+    "model": "Kimi K3",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "passed": 309,
+    "attempts": 451,
+    "costPerAttempt": 4.65468213
+  },
+  {
+    "model": "Grok 4.6",
+    "effort": "Medium",
+    "harness": "mini-swe-agent",
+    "passed": 305,
+    "attempts": 452,
+    "costPerAttempt": 3.44898375
+  },
+  {
+    "model": "GPT-5.6 Luna",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "passed": 301,
+    "attempts": 448,
+    "costPerAttempt": 0.60562336
+  },
+  {
+    "model": "GPT-5.5",
+    "effort": "Xhigh",
+    "harness": "mini-swe-agent",
+    "passed": 303,
+    "attempts": 452,
+    "costPerAttempt": 7.22623667
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "Low",
+    "harness": "mini-swe-agent",
+    "passed": 303,
+    "attempts": 452,
+    "costPerAttempt": 1.59522344
+  },
+  {
+    "model": "Grok 4.6",
+    "effort": "Xhigh",
+    "harness": "mini-swe-agent",
+    "passed": 301,
+    "attempts": 451,
+    "costPerAttempt": 5.49766875
+  },
+  {
+    "model": "Gemini 3.7 Flash",
+    "effort": "Medium",
+    "harness": "mini-swe-agent",
+    "passed": 296,
+    "attempts": 452,
+    "costPerAttempt": 2.02513518
+  },
+  {
+    "model": "Claude Fable 5",
+    "effort": "Medium",
+    "harness": "mini-swe-agent",
+    "passed": 285,
+    "attempts": 436,
+    "costPerAttempt": 6.08818653
+  },
+  {
+    "model": "Gemini 3.7 Flash",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 295,
+    "attempts": 452,
+    "costPerAttempt": 2.17628604
+  },
+  {
+    "model": "Grok 4.6",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 294,
+    "attempts": 451,
+    "costPerAttempt": 4.38487322
+  },
+  {
+    "model": "GPT-5.5",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 291,
+    "attempts": 452,
+    "costPerAttempt": 5.100437
+  },
+  {
+    "model": "GLM-5.3 Flash",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "passed": 284,
+    "attempts": 448,
+    "costPerAttempt": 0.24098186
+  },
+  {
+    "model": "DeepSeek V4 Pro",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "passed": 284,
+    "attempts": 452,
+    "costPerAttempt": 1.66602322
+  },
+  {
+    "model": "GPT-5.6 Sol",
+    "effort": "Medium",
+    "harness": "mini-swe-agent",
+    "passed": 276,
+    "attempts": 452,
+    "costPerAttempt": 1.41578027
+  },
+  {
+    "model": "GPT-5.6 Terra",
+    "effort": "Xhigh",
+    "harness": "mini-swe-agent",
+    "passed": 272,
+    "attempts": 452,
+    "costPerAttempt": 1.70175338
+  },
+  {
+    "model": "Claude Fable 5",
+    "effort": "Low",
+    "harness": "mini-swe-agent",
+    "passed": 258,
+    "attempts": 433,
+    "costPerAttempt": 3.75787313
+  },
+  {
+    "model": "Claude Opus 4.8",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "passed": 253,
+    "attempts": 429,
+    "costPerAttempt": 13.22258359
+  },
+  {
+    "model": "Claude Opus 5",
+    "effort": "Low",
+    "harness": "mini-swe-agent",
+    "passed": 261,
+    "attempts": 449,
+    "costPerAttempt": 1.66262239
+  },
+  {
+    "model": "Qwen 3.8 Max",
+    "effort": "Xhigh",
+    "harness": "mini-swe-agent",
+    "passed": 258,
+    "attempts": 449,
+    "costPerAttempt": 3.72906465
+  },
+  {
+    "model": "GPT-5.6 Luna",
+    "effort": "Xhigh",
+    "harness": "mini-swe-agent",
+    "passed": 257,
+    "attempts": 452,
+    "costPerAttempt": 0.30712385
+  },
+  {
+    "model": "Muse Spark 1.2",
+    "effort": "Xhigh",
+    "harness": "mini-swe-agent",
+    "passed": 248,
+    "attempts": 452,
+    "costPerAttempt": 3.69550482
+  },
+  {
+    "model": "Claude Opus 4.8",
+    "effort": "Xhigh",
+    "harness": "mini-swe-agent",
+    "passed": 243,
+    "attempts": 447,
+    "costPerAttempt": 8.0063557
+  },
+  {
+    "model": "GPT-5.5",
+    "effort": "Medium",
+    "harness": "mini-swe-agent",
+    "passed": 244,
+    "attempts": 452,
+    "costPerAttempt": 2.74934273
+  },
+  {
+    "model": "Gemini 3.7 Flash",
+    "effort": "Low",
+    "harness": "mini-swe-agent",
+    "passed": 243,
+    "attempts": 452,
+    "costPerAttempt": 1.83226456
+  },
+  {
+    "model": "GPT-5.6 Terra",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 243,
+    "attempts": 452,
+    "costPerAttempt": 0.90750102
+  },
+  {
+    "model": "Grok 4.5",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 243,
+    "attempts": 452,
+    "costPerAttempt": 2.41574817
+  },
+  {
+    "model": "DeepSeek V4 Flash",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "passed": 241,
+    "attempts": 452,
+    "costPerAttempt": 0.46407388
+  },
+  {
+    "model": "Muse Spark 1.1",
+    "effort": "Xhigh",
+    "harness": "mini-swe-agent",
+    "passed": 241,
+    "attempts": 452,
+    "costPerAttempt": 2.36114264
+  },
+  {
+    "model": "Claude Opus 4.8",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 234,
+    "attempts": 452,
+    "costPerAttempt": 4.28194002
+  },
+  {
+    "model": "GPT-5.4",
+    "effort": "Xhigh",
+    "harness": "mini-swe-agent",
+    "passed": 234,
+    "attempts": 452,
+    "costPerAttempt": 5.65245772
+  },
+  {
+    "model": "Claude Opus 4.8",
+    "effort": "Medium",
+    "harness": "mini-swe-agent",
+    "passed": 220,
+    "attempts": 452,
+    "costPerAttempt": 3.4438571
+  },
+  {
+    "model": "Gemini 3.6 Flash",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 211,
+    "attempts": 452,
+    "costPerAttempt": 2.20950664
+  },
+  {
+    "model": "GPT-5.6 Sol",
+    "effort": "Low",
+    "harness": "mini-swe-agent",
+    "passed": 205,
+    "attempts": 452,
+    "costPerAttempt": 0.81700527
+  },
+  {
+    "model": "GPT-5.6 Luna",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 200,
+    "attempts": 452,
+    "costPerAttempt": 0.15558015
+  },
+  {
+    "model": "GLM-5.2",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "passed": 197,
+    "attempts": 450,
+    "costPerAttempt": 3.91990757
+  },
+  {
+    "model": "Grok 4.6",
+    "effort": "Low",
+    "harness": "mini-swe-agent",
+    "passed": 187,
+    "attempts": 449,
+    "costPerAttempt": 1.04236042
+  },
+  {
+    "model": "Claude Opus 4.8",
+    "effort": "Low",
+    "harness": "mini-swe-agent",
+    "passed": 184,
+    "attempts": 451,
+    "costPerAttempt": 2.29336922
+  },
+  {
+    "model": "GLM-5.2",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 164,
+    "attempts": 452,
+    "costPerAttempt": 2.83551647
+  },
+  {
+    "model": "Gemini 3.5 Flash",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 163,
+    "attempts": 452,
+    "costPerAttempt": 3.44671146
+  },
+  {
+    "model": "GPT-5.6 Terra",
+    "effort": "Medium",
+    "harness": "mini-swe-agent",
+    "passed": 158,
+    "attempts": 450,
+    "costPerAttempt": 0.4665995
+  },
+  {
+    "model": "Kimi K2.7 Code",
+    "effort": "Default",
+    "harness": "mini-swe-agent",
+    "passed": 138,
+    "attempts": 452,
+    "costPerAttempt": 2.81553624
+  },
+  {
+    "model": "GPT-5.5",
+    "effort": "Low",
+    "harness": "mini-swe-agent",
+    "passed": 122,
+    "attempts": 452,
+    "costPerAttempt": 1.20020254
+  },
+  {
+    "model": "GPT-5.6 Terra",
+    "effort": "Low",
+    "harness": "mini-swe-agent",
+    "passed": 108,
+    "attempts": 449,
+    "costPerAttempt": 0.34219621
+  },
+  {
+    "model": "Gemini 3.1 Pro Preview",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 53,
+    "attempts": 452,
+    "costPerAttempt": 2.14340456
+  },
+  {
+    "model": "GPT-5.6 Luna",
+    "effort": "Medium",
+    "harness": "mini-swe-agent",
+    "passed": 51,
+    "attempts": 452,
+    "costPerAttempt": 0.04326196
+  },
+  {
+    "model": "GPT-5.6 Luna",
+    "effort": "Low",
+    "harness": "mini-swe-agent",
+    "passed": 7,
+    "attempts": 452,
+    "costPerAttempt": 0.01448125
+  }
+]

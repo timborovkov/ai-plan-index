@@ -5,7 +5,7 @@ const files = {
   models: 'model-rates', credits: 'credits', agents: 'cloud-agents', sources: 'sources',
   methodology: 'methodology', benchmarkCosts: 'benchmarks/coding',
   leaderboard: 'benchmarks/terminal-leaderboard', aaTerminalRuns: 'benchmarks/terminal-model-cards',
-  additionalRuns: 'benchmarks/terminal-additional',
+  additionalRuns: 'benchmarks/terminal-additional', ramp: 'benchmarks/ramp', deepswe: 'benchmarks/deepswe',
 };
 
 function requireData(condition, message) {
@@ -37,7 +37,7 @@ export async function loadIndex() {
     catch (error) { throw new Error(name + '.json: ' + error.message); }
   }));
   const { index, catalog, planInclusions, allowances, models, credits, agents, sources, methodology,
-    benchmarkCosts, leaderboard, aaTerminalRuns, additionalRuns } = Object.fromEntries(entries);
+    benchmarkCosts, leaderboard, aaTerminalRuns, additionalRuns, ramp, deepswe } = Object.fromEntries(entries);
   requireData(/^\d{4}-\d{2}-\d{2}$/.test(index.updated)
     && new Date(index.updated).toISOString().slice(0, 10) === index.updated, 'Invalid snapshot date');
   unique(catalog, r => r.name, 'plans');
@@ -46,6 +46,15 @@ export async function loadIndex() {
   const modelEffort = r => r.model.toLowerCase().replace(/^claude /, '').replace(/[^a-z0-9]/g, '') + '/' + r.effort.toLowerCase();
   unique(benchmarkCosts, modelEffort, 'benchmarks/coding');
   unique(aaTerminalRuns, modelEffort, 'benchmarks/terminal-model-cards');
+  for (const [name, rows] of Object.entries({ramp, deepswe})) {
+    unique(rows, modelEffort, name);
+    for (const row of rows) {
+      requireData(row.harness && row.effort && Number.isInteger(row.attempts) && row.attempts > 0 &&
+        Number.isInteger(row.passed) && row.passed >= 0 && row.passed <= row.attempts,
+        name + ': invalid trial counts for ' + row.model);
+      number(row.costPerAttempt, name + '/' + row.model);
+    }
+  }
   const plans = new Map(catalog.map(plan => [plan.name, plan]));
   const planFor = name => {
     const plan = plans.get(name) || plans.get(index.planAliases[name]);
@@ -115,7 +124,7 @@ export async function loadIndex() {
       source(row.source, row.plan);
       return { ...row, price: planFor(row.plan).price };
     }), cloud, sources, methodology, benchRows: benchRows.sort((a,b) => b[2]-a[2]),
-    benchmarkCosts, terminalTrials, aaTerminalRuns, presets: index.presets };
+    benchmarkCosts, terminalTrials, aaTerminalRuns, ramp, deepswe, presets: index.presets };
 }
 
 if (import.meta.main) {

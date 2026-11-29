@@ -10,6 +10,7 @@ const mobileTableStates = new Map();
 const mobileTableSortSelector = 'button[data-sort], button[data-model-sort], button[data-bench-sort], button[data-table-sort]';
 const plainGuideTables = {
   creditBody: { columns: [0, 1, 2, 3], numeric: [1, 2], initial: [0, 1], search: 'Search credit terms' },
+  repositoryBody: { columns: [0, 1, 2, 3, 4], numeric: [3, 4], initial: [3, -1], search: 'Search models, efforts or agents' },
   benchBody: { columns: [0, 1, 2], numeric: [2], initial: [2, -1], search: 'Search models or harnesses' },
   planBody: { columns: [0, 1, 2], numeric: [1], initial: [0, 1] },
 };

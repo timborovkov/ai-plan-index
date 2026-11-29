@@ -118,7 +118,7 @@ __STYLE_ENTRY__
         <h2 id="scoreFigureTitle">Coding score vs. API value per $1 paid</h2>
         <div class="plot-controls">
           <label>Benchmark effort<select class="control" id="plotEffort"></select></label>
-          <label>Benchmark<select class="control" id="plotBenchmark"><option value="frontier">FrontierCode-AA 2.0</option><option value="terminal">Terminal-Bench 4.1</option><option value="intelligence">AA Intelligence Index</option></select></label>
+          <label>Benchmark<select class="control" id="plotBenchmark"><option value="ramp" selected>Ramp SWE-Bench v2.1</option><option value="deepswe">DeepSWE v1.1</option><option value="frontier">FrontierCode-AA 2.0</option><option value="terminal">Terminal-Bench 4.1</option><option value="intelligence">AA Intelligence Index</option></select></label>
           <label>Horizontal axis<select class="control" id="plotValue"><option value="multiple" selected>API value per $1 paid</option><option value="value">Monthly API value</option><option value="attemptCost">API cost per attempt</option><option value="perDollar">Benchmark tasks per $1 paid</option><option value="tasks">Benchmark tasks per month</option><option value="fee">Monthly plan fee</option></select></label>
         </div>
         <div id="scoreFigure"></div>
@@ -191,7 +191,7 @@ __STYLE_ENTRY__
   </section>
   <section id="rates" class="workspace-pane" hidden>
     <div class="section-head"><div><h2>Models</h2><p>Token prices by provider and coding benchmark results.</p></div></div>
-    <div class="view-switch" id="modelViews" role="group" aria-label="Model data"><button type="button" class="stage" aria-controls="tokenPanel" aria-pressed="true">Token rates</button><button type="button" class="stage" aria-controls="benchmarkPanel" aria-pressed="false">Benchmark costs</button><button type="button" class="stage" aria-controls="terminalPanel" aria-pressed="false">Terminal-Bench</button></div>
+    <div class="view-switch" id="modelViews" role="group" aria-label="Model data"><button type="button" class="stage" aria-controls="tokenPanel" aria-pressed="true">Token rates</button><button type="button" class="stage" aria-controls="benchmarkPanel" aria-pressed="false">Benchmark costs</button><button type="button" class="stage" aria-controls="terminalPanel" aria-pressed="false">Terminal-Bench</button><button type="button" class="stage" aria-controls="repositoryPanel" aria-pressed="false">Ramp / DeepSWE</button></div>
     <div id="tokenPanel" class="subview">
     <p class="view-note">USD per million tokens. OpenRouter quotes apply to the named endpoint. <a href="https://openrouter.ai/docs/guides/routing/provider-selection" rel="noopener noreferrer" target="_blank">Routing rules</a> · <a href="https://openrouter.ai/pricing" rel="noopener noreferrer" target="_blank">Credit fees</a></p>
     <div class="filters"><input class="control search" id="modelSearch" type="search" placeholder="Search models, routes, or effort" aria-label="Search model prices"><select class="control" id="modelRoute" aria-label="Filter pricing route"><option value="">All pricing routes</option><option value="provider">Provider and plan rates</option><option value="openrouter">OpenRouter endpoints</option></select></div>
@@ -200,6 +200,11 @@ __STYLE_ENTRY__
     </div>
     <div id="benchmarkPanel" class="subview" hidden><p class="view-note">API cost per benchmark task and real coding turn <span id="benchmarkTotal"></span></p><div class="filters"><input class="control search" id="benchmarkSearch" type="search" placeholder="Search task cost by model or effort" aria-label="Search benchmark costs"></div><div class="tablebox" tabindex="0" role="region" aria-label="Benchmark costs by effort"><table class="benchmark-table"><thead><tr><th scope="col"><button data-bench-sort="model">Model / effort ↕</button></th><th scope="col"><button data-bench-sort="aaScore">AA Index score ↕</button></th><th scope="col"><button data-bench-sort="aaTask">AA Index · $/task ↕</button></th><th scope="col"><button data-bench-sort="fcTask">FrontierCode · $/task ↕</button></th><th scope="col"><button data-bench-sort="pass">FrontierCode score ↕</button></th><th scope="col"><button data-bench-sort="turnCost">T3 Code · $/turn ↕</button></th><th scope="col">Scope</th></tr></thead><tbody id="benchmarkBody"></tbody></table></div><p class="count-note" id="benchmarkCount" aria-live="polite"></p></div>
     <div id="terminalPanel" class="subview" hidden><p class="view-note">Terminal-Bench 4.1 results by harness.</p><div class="tablebox" tabindex="0" role="region" aria-label="Terminal-Bench results"><table><thead><tr><th scope="col">Model</th><th scope="col">Harness</th><th scope="col">Pass rate</th><th scope="col">Evidence</th></tr></thead><tbody id="benchBody"></tbody></table></div></div>
+    <div id="repositoryPanel" class="subview" hidden>
+      <label>Benchmark <select class="control" id="repositoryBenchmark"><option value="ramp">Ramp SWE-Bench v2.1</option><option value="deepswe">DeepSWE v1.1</option></select></label>
+      <p class="view-note" id="repositoryMethod"></p>
+      <div class="tablebox" tabindex="0" role="region" aria-label="Repository benchmark runs"><table><thead><tr><th scope="col">Model</th><th scope="col">Effort</th><th scope="col">Agent</th><th scope="col">Pass rate</th><th scope="col">API cost / attempt</th></tr></thead><tbody id="repositoryBody"></tbody></table></div>
+    </div>
   </section>
   <section id="workload" class="workspace-pane" hidden>
     <div class="section-head"><div><h2>Price your workload</h2><p>Change the model mix and effort to estimate the monthly API bill. Enter tokens from both local and hosted runs when available.</p></div></div>
