@@ -1,0 +1,73 @@
+{
+  "updated": "2026-11-29",
+  "planAliases": {
+    "Google AI Ultra": "Google AI Ultra 20×"
+  },
+  "openRouterSlugs": {
+    "gpt62sol": "openai/gpt-6.2-sol",
+    "gpt62astra": "openai/gpt-6.2-astra",
+    "gpt61sol": "openai/gpt-6.1-sol",
+    "gpt61terra": "openai/gpt-6.1-terra",
+    "gpt6luna": "openai/gpt-6-luna",
+    "gpt6astra": "openai/gpt-6-astra",
+    "grok47": "x-ai/grok-4.7",
+    "grok46": "x-ai/grok-4.6",
+    "grok45": "x-ai/grok-4.5",
+    "kimik31pro": "moonshotai/kimi-k3.1-pro",
+    "kimik3": "moonshotai/kimi-k3",
+    "kimik27code": "moonshotai/kimi-k2.7-code",
+    "claudeopus55": "anthropic/claude-opus-5.5",
+    "claudefable52": "anthropic/claude-fable-5.2",
+    "claudehaiku55": "anthropic/claude-haiku-5.5",
+    "gemini4carbon": "google/gemini-4-carbon",
+    "gemini4neon": "google/gemini-4-neon",
+    "gemini4hydrogen": "google/gemini-4-hydrogen",
+    "gemini4argon": "google/gemini-4-argon",
+    "deepseekv41flash": "deepseek/deepseek-v4.1-flash-1017",
+    "deepseekv4pro": "deepseek/deepseek-v4-pro-0813",
+    "minimaxm31flash": "minimax/minimax-m3.1-flash",
+    "minimaxm3": "minimax/minimax-m3",
+    "glm53": "z-ai/glm-5.3",
+    "glm53flash": "z-ai/glm-5.3-flash",
+    "glm53flashx": "z-ai/glm-5.3-flashx",
+    "qwen4max": "qwen/qwen4-max",
+    "mistrallarge4": "mistralai/mistral-large-4-0",
+    "mistralmedium35": "mistralai/mistral-medium-3-5",
+    "mistralsmall4": "mistralai/mistral-small-2603",
+    "mimov26pro": "xiaomi/mimo-v2.6-pro",
+    "mimov26flash": "xiaomi/mimo-v2.6-flash",
+    "qwen3827b": "qwen/qwen3.8-27b",
+    "deepseekv41flash1017": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  "presets": {
+    "wider": [
+      "opus",
+      "sol",
+      "neon",
+      "p3",
+      "p6",
+      "p12"
+    ],
+    "budget": [
+      "p59",
+      "p58",
+      "p60",
+      "p5",
+      "p76",
+      "p78"
+    ]
+  },
+  "comparisons": {
+    "starter": [
+      "Claude Pro",
+      "ChatGPT Plus",
+      "Google AI Pro"
+    ],
+    "premium": [
+      "ChatGPT Pro 200",
+      "X / Cursor Ultra",
+      "Google AI Ultra 20×",
+      "Claude Ultra"
+    ]
+  }
+}

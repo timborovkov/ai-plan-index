@@ -1,0 +1,120 @@
+[
+  {
+    "title": "Chart examples",
+    "text": "When data is available, each plan shows a sourced usage example with its model and evidence label. Open Allowances for more models and scenarios under that plan. The calculation starts at full utilization.",
+    "links": [
+      {
+        "label": "Priors plan measurements",
+        "source": "priors"
+      },
+      {
+        "label": "Measurement ledger",
+        "source": "ledger"
+      }
+    ]
+  },
+  {
+    "title": "Dollars and evidence",
+    "text": "API equivalent is the value of included inference at the source’s rate and workload. A published cap, one account’s usage, and a modeled extrapolation are labeled separately. The range shows the scenario endpoints given by its source. Separate API grants, cloud credits and platform balances have their own table.",
+    "links": [
+      {
+        "label": "Measurement ledger",
+        "source": "ledger"
+      },
+      {
+        "label": "BenchLeader",
+        "source": "benchleader"
+      },
+      {
+        "label": "Tokenusage methodology",
+        "source": "tokenusage"
+      }
+    ]
+  },
+  {
+    "title": "Historical resets",
+    "text": "Reset estimates come from a 30-day observation window. Future frequency and reclaimable usage are uncertain. The chart shows base value where no reset estimate is available.",
+    "links": [
+      {
+        "label": "Antigravity history",
+        "source": "resetGoogle"
+      },
+      {
+        "label": "Codex reset policy",
+        "source": "resetPolicy"
+      },
+      {
+        "label": "Upcoming OpenAI usage changes",
+        "source": "upcoming"
+      }
+    ]
+  },
+  {
+    "title": "Codex usage by reasoning effort",
+    "text": "VulcanBench ran 23 GPT-6.2 Sol High tasks on November 18. The $9.35 of API-equivalent usage in its receipts has no corresponding weekly quota reading. A November 26–27 Plus retest recorded quota use at Medium. Neither establishes the monthly High allowance for Pro 200.",
+    "links": [
+      {
+        "label": "High run receipts",
+        "url": "https://vulcanbench.com/benchmarks/swe-v4-gpt62-sol-v331.html"
+      },
+      {
+        "label": "Medium quota test",
+        "url": "https://www.reddit.com/r/codex/comments/1y753sp/gpt62_sols_usage_advantage_over_61_was_the/"
+      },
+      {
+        "label": "OpenAI plan terms",
+        "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+      }
+    ]
+  },
+  {
+    "title": "Benchmark effort and results",
+    "text": "Monthly task projections use an allowance measured at the selected effort or a published dollar pool. FrontierCode score weighting expresses the result in full-credit task equivalents. Actual capacity depends on effort and workload. The AA Index cost weights nine evaluations.",
+    "links": [
+      {
+        "label": "AA Index",
+        "source": "aa"
+      },
+      {
+        "label": "FrontierCode 2.0 data",
+        "source": "frontier"
+      },
+      {
+        "label": "FrontierCode methodology",
+        "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      {
+        "label": "WebDev Arena",
+        "url": "https://arena.ai/leaderboard/code/webdev"
+      }
+    ]
+  },
+  {
+    "title": "Real coding turns",
+    "text": "Samples include an observation of 6.6 million T3 Code turns across models from Nov 25–27 and the Nov 28 Priors data, covering seven days or 30 days for sparse samples. A turn measures one user interaction.",
+    "links": [
+      {
+        "label": "T3 Code cost per turn",
+        "source": "t3"
+      },
+      {
+        "label": "Priors methodology",
+        "source": "comparisonMethod"
+      }
+    ]
+  },
+  {
+    "title": "Cloud and local coverage",
+    "text": "The workload estimate reflects the totals you enter. Include cloud usage alongside local usage for a fuller estimate. Some plans also charge separately for cloud execution.",
+    "links": [
+      {
+        "label": "Cursor usage and billing",
+        "url": "https://cursor.com/docs/models-and-pricing"
+      },
+      {
+        "label": "Codex Cloud",
+        "url": "https://developers.openai.com/codex/cloud/"
+      }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "post": "https://mypriors.com/subsidies",
+  "budgetPost": "https://mypriors.com/subsidies",
+  "budgetLedger": "https://github.com/Fei-Craft/real-api-pricing/blob/main/DECISIONS.md",
+  "terminalSource": "https://www.tbench.ai/?efforts=all&version=4.1",
+  "priors": "https://mypriors.com/subsidies",
+  "t3": "https://mypriors.com/benchmarks/t3-cost-per-turn",
+  "frontier": "https://www.mypriors.com/benchmarks/aa-frontiercode-2-0",
+  "frontierBenchmark": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+  "archive": "https://www.mypriors.com/tools#export",
+  "aa": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+  "resetGoogle": "https://geminireset.com/history/",
+  "resetPolicy": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
+  "upcoming": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+  "benchleader": "https://www.benchleader.com/coding-plans",
+  "tokenusage": "https://tokenusage.dev/method",
+  "comparisonMethod": "https://www.mypriors.com/benchmarks/methodology",
+  "ledger": "https://github.com/Fei-Craft/real-api-pricing/blob/main/README.md"
+}

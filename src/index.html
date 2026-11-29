@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="themeColor" content="#faf9f6">
+<script>
+const guideTheme = (() => {
+  const key = 'ai-subscriptions-theme';
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  let preference = 'system';
+  try {
+    const stored = localStorage.getItem(key);
+    if (stored === 'light' || stored === 'dark') preference = stored;
+  } catch {}
+
+  function apply() {
+    const dark = preference === 'system' ? system.matches : preference === 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.getElementById('themeColor').content = dark ? '#191a1b' : '#faf9f6';
+  }
+
+  apply();
+  system.addEventListener('change', apply);
+  return {
+    get preference() { return preference; },
+    set(value) {
+      preference = value;
+      try {
+        if (value === 'system') localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch {}
+      apply();
+    },
+  };
+})();
+</script>
+<title>Tim's AI Plan Index</title>
+<meta name="description" content="Compare AI coding subscriptions by price, model allowances, API rates, benchmark costs, and hosted or external agent access.">
+<meta name="author" content="Tim Borovkov">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Tim's AI Plan Index">
+<meta property="og:title" content="Tim's AI Plan Index">
+<meta property="og:description" content="Compare AI coding plans by monthly fee, API-equivalent usage, coding benchmarks, and cloud-agent access.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tim's AI Plan Index">
+<meta name="twitter:description" content="Compare AI coding plans by monthly fee, API-equivalent usage, coding benchmarks, and cloud-agent access.">
+<meta name="twitter:creator" content="@timborovkov">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Tim's AI Plan Index",
+  "description": "Compare AI subscription prices, model allowances, API costs, coding benchmarks, and hosted agents.",
+  "inLanguage": "en",
+  "dateModified": "__SNAPSHOT_ISO__",
+  "author": {
+    "@type": "Person",
+    "name": "Tim Borovkov",
+    "url": "https://timb.dev/",
+    "sameAs": ["https://x.com/timborovkov", "https://github.com/timborovkov"]
+  }
+}
+</script>
+__STYLE_ENTRY__
+</head>
+<body>
+<header class="top" id="top">
+  <div class="shell masthead">
+    <a class="brand" href="#compare">Tim's AI Plan Index</a>
+    <nav class="section-tabs" aria-label="Primary views"><a href="#compare" aria-current="page">Compare</a><a href="#budget">Budget</a><a href="#plans">Plans</a><a href="#rates">Models</a></nav>
+    <details id="moreViews" class="section-menu">
+      <summary id="moreLabel">More</summary>
+      <nav aria-label="Other views"><a href="#allowances">Allowances</a><a href="#cloud">Cloud agents</a><a href="#workload">Workload</a><a href="#sources">Sources</a></nav>
+    </details>
+    <a class="snapshot-link" href="#sources"><time datetime="__SNAPSHOT_ISO__">__SNAPSHOT_DISPLAY__</time></a>
+    <div id="themeControl" class="theme-control" role="group" aria-label="Color theme">
+      <button type="button" data-theme-option="system" aria-label="System theme" title="System theme" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8m-4-3.5V20"/></svg></button>
+      <button type="button" data-theme-option="light" aria-label="Light theme" title="Light theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+      <button type="button" data-theme-option="dark" aria-label="Dark theme" title="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 15A8.9 8.9 0 0 1 9 3.4 9 9 0 1 0 20.6 15Z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="shell workspace">
+  <noscript><p class="noscript">Enable JavaScript to compare plans and explore the data.</p></noscript>
+  <section id="guideIntro" class="guide-intro" aria-labelledby="guideTitle">
+    <div class="intro-copy"><h1 id="guideTitle">Which AI subscription is best for coding?</h1>
+      <p>Compare ChatGPT, Claude, Gemini, Grok and other coding plans by monthly price, API-equivalent value, coding benchmarks and cloud agents.</p>
+    </div>
+    <div class="intro-tools">
+      <div class="featured-presets" role="group" aria-label="Compare popular coding plans by budget">
+        <button type="button" id="featuredStarter" aria-pressed="false">Around $20</button>
+        <button type="button" id="featuredPremium" aria-pressed="true">Around $200</button>
+      </div>
+      <button type="button" class="choose-plans" id="chooseFeatured" aria-haspopup="dialog">Choose plans <span aria-hidden="true">+</span></button>
+    </div>
+  </section>
+  <div class="selection-bar" aria-label="Plans in your comparison">
+    <div id="selectedPlans" class="selected-plans"></div>
+    <div class="selection-actions">
+      <a href="#usage-chart" class="selection-chart-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4m4 4V8m4 8V5"/></svg> Usage chart</a>
+    <button class="choose-plans" type="button" id="openPlanCompare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Choose plans</button>
+    </div>
+    <span class="sr" id="comparePlanCount" aria-live="polite"></span>
+  </div>
+  <div class="workspace-columns">
+  <div class="workspace-content">
+  <section id="compare" class="workspace-pane" aria-labelledby="planCompareTitle">
+    <div class="figure-switch" role="group" aria-label="Comparison chart view">
+      <button type="button" id="showValues" aria-controls="featuredChart" aria-pressed="true">Plan values</button>
+      <button type="button" id="showScorePlot" aria-controls="scorePanel" aria-pressed="false">Score vs. value</button>
+    </div>
+    <div class="comparison-spread" id="comparisonSpread" data-figure="values">
+      <div id="featuredChart"></div>
+      <section id="scorePanel" class="score-figure" aria-labelledby="scoreFigureTitle">
+        <h2 id="scoreFigureTitle">Coding score vs. API value per $1 paid</h2>
+        <div class="plot-controls">
+          <label>Benchmark effort<select class="control" id="plotEffort"></select></label>
+          <label>Benchmark<select class="control" id="plotBenchmark"><option value="frontier">FrontierCode-AA 2.0</option><option value="terminal">Terminal-Bench 4.1</option><option value="intelligence">AA Intelligence Index</option></select></label>
+          <label>Horizontal axis<select class="control" id="plotValue"><option value="multiple" selected>API value per $1 paid</option><option value="value">Monthly API value</option><option value="attemptCost">API cost per attempt</option><option value="perDollar">Benchmark tasks per $1 paid</option><option value="tasks">Benchmark tasks per month</option><option value="fee">Monthly plan fee</option></select></label>
+        </div>
+        <div id="scoreFigure"></div>
+      </section>
+    </div>
+    <div class="plan-comparison">
+      <div class="section-head tradeoff-head"><div><h2 id="planCompareTitle">Plan trade-offs</h2></div></div>
+      <div id="planCompareGrid" class="plan-compare-grid"></div>
+    </div>
+  </section>
+  <section id="budget" class="workspace-pane" hidden>
+    <div class="section-head"><div><h2>Budget</h2><p>Compare what each coding plan buys at your monthly budget.</p></div></div>
+    <div class="budget-view">
+      <div class="pane" id="budgetExplorerPane">
+        <div class="budget-tools">
+          <label class="budget-searchbox">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+            <input type="search" id="budgetQuery" placeholder="Find a plan or model" aria-label="Search budget routes">
+          </label>
+          <button type="button" class="budget-filter-toggle" id="budgetFiltersToggle" aria-expanded="false" aria-controls="budgetRefine">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h6m4 0h6M2 14h10m4 0h2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="14" r="2"/></svg>
+            Filters<span id="budgetFilterCount" hidden></span>
+          </button>
+        </div>
+        <div id="budgetRefine" class="budget-refine" hidden>
+          <div class="budget-fields">
+            <label>Plan provider<select class="control" id="budgetProvider"><option value="">All providers</option></select></label>
+            <label>Monthly limit<span class="budget-limit"><span aria-hidden="true">$</span><input type="number" id="budgetMax" min="0" step="any" value="999" placeholder="Any" aria-label="Maximum listed spend"></span></label>
+            <label>Model or workload<select class="control" id="budgetModel"><option value="">All models and workloads</option></select></label>
+          </div>
+          <div class="budget-options">
+            <label class="check"><input type="checkbox" id="budgetPublished"> Published caps only</label>
+            <label class="check"><input type="checkbox" id="budgetHosted"> Hosted repo agents</label>
+            <button type="button" class="budget-reset" id="budgetReset">Reset filters</button>
+          </div>
+        </div>
+        <div class="budget-results-bar">
+          <p id="budgetResultSummary" aria-live="polite"></p>
+          <div class="budget-ranking">
+            <label for="budgetMetric">Sort by</label>
+            <select id="budgetMetric" aria-label="Rank budget routes by"><option value="multiple">API value per $1</option><option value="value">Total API value</option><option value="tasks">Est. tasks resolved</option><option value="resolved">Measured resolution</option><option value="intelligence">Intelligence Index</option></select>
+            <button type="button" id="budgetDirection" value="desc" aria-label="Highest first. Switch to lowest first.">↓</button>
+          </div>
+        </div>
+        <table class="budget-comparison" aria-label="Budget comparison by model and plan">
+          <thead><tr><th scope="col">Plan / workload</th><th scope="col"><button type="button" data-budget-sort="multiple">Value / $1 paid</button></th><th scope="col"><button type="button" data-budget-sort="value">API value</button></th><th scope="col"><button type="button" data-budget-sort="tasks">Est. tasks resolved</button></th><th scope="col"><button type="button" data-budget-sort="resolved">Measured resolution</button></th><th scope="col"><button type="button" data-budget-sort="intelligence">Intelligence Index</button></th></tr></thead>
+          <tbody id="budgetExplorerRows"></tbody></table>
+        <div class="data-pager" id="budgetPager"><span class="data-pager-status" id="budgetCount" aria-live="polite"></span><div class="data-pager-actions"><button type="button" class="text-button" id="budgetPrev">Previous</button><button type="button" class="text-button" id="budgetNext">Next</button></div></div>
+        <details class="budget-method"><summary>How to read the numbers</summary>
+          <p id="budgetContext"></p>
+          <p>Ranges sort by their lower estimate. Ties go to the lower-priced plan, then the plan name. Missing values appear last in either direction.</p>
+          <p><b>API value</b> prices a workload at the cited API rates. Multiple rows for one plan are alternative uses of its allowance. <b>Measured resolution</b> shows how many Terminal-Bench 4.1 trials the named agent solved, including repeated runs of the same task.</p>
+          <p><b>Estimated tasks resolved</b> multiplies the measured pass rate by the number of benchmark attempts the usable API value could buy. It assumes the same task mix, harness and inference prices. External tools, hosting and time limits can change what you finish. <b>Intelligence Index</b> measures the model at the listed benchmark effort. A dash means comparable data is unavailable.</p>
+          <p><a href="https://www.tbench.ai/?efforts=all&amp;version=4.1" target="_blank" rel="noopener noreferrer">Terminal-Bench leaderboard</a> · <a href="https://artificialanalysis.ai/evaluations/terminalbench-4-1" target="_blank" rel="noopener noreferrer">Artificial Analysis runs</a> · <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener noreferrer">Intelligence Index methodology</a></p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="allowances" class="workspace-pane" hidden>
+    <div class="section-head"><div><h2>Usage allowances</h2><p>Published limits and estimated equivalents at API prices. Rows for the same plan can describe one shared pool.</p></div></div>
+    <div class="filters">
+      <input class="control search" id="capSearch" type="search" placeholder="Search plans or models" aria-label="Search allowances">
+      <select class="control" id="capType" aria-label="Evidence filter"><option value="">All evidence</option><option value="published">Published by provider</option><option value="observed">Observed / measured</option><option value="modeled">Modeled</option><option value="unknown">Unpriced pools</option></select>
+      <label class="check"><input type="checkbox" id="capCloud"> Hosted repo agents</label>
+      <label class="check"><input type="checkbox" id="capCurrent" checked> Hide historical estimates</label>
+    </div>
+    <div class="tablebox" tabindex="0" role="region" aria-label="Included usage table"><table class="cap-table"><thead><tr><th scope="col"><button data-sort="plan">Plan / model ↕</button></th><th scope="col"><button data-sort="price">Fee/mo ↕</button></th><th scope="col"><button data-sort="high">API equivalent/mo ↕</button></th><th scope="col"><button data-sort="ratio">Cost per $1 ↕</button></th><th scope="col">Cloud</th><th scope="col">Evidence</th></tr></thead><tbody id="capacityBody"></tbody></table></div>
+    <p class="count-note" id="capacityCount" aria-live="polite"></p>
+    <details class="panel"><summary>App credits, separate API grants and cloud credits</summary><div class="inner"><div class="tablebox" tabindex="0" role="region" aria-label="Credit table"><table><thead><tr><th scope="col">Plan</th><th scope="col">Fee/mo</th><th scope="col">Monthly credits</th><th scope="col">What it buys</th><th scope="col">Evidence</th></tr></thead><tbody id="creditBody"></tbody></table></div></div></details>
+  </section>
+  <section id="rates" class="workspace-pane" hidden>
+    <div class="section-head"><div><h2>Models</h2><p>Token prices by provider and coding benchmark results.</p></div></div>
+    <div class="view-switch" id="modelViews" role="group" aria-label="Model data"><button type="button" class="stage" aria-controls="tokenPanel" aria-pressed="true">Token rates</button><button type="button" class="stage" aria-controls="benchmarkPanel" aria-pressed="false">Benchmark costs</button><button type="button" class="stage" aria-controls="terminalPanel" aria-pressed="false">Terminal-Bench</button></div>
+    <div id="tokenPanel" class="subview">
+    <p class="view-note">USD per million tokens. OpenRouter quotes apply to the named endpoint. <a href="https://openrouter.ai/docs/guides/routing/provider-selection" rel="noopener noreferrer" target="_blank">Routing rules</a> · <a href="https://openrouter.ai/pricing" rel="noopener noreferrer" target="_blank">Credit fees</a></p>
+    <div class="filters"><input class="control search" id="modelSearch" type="search" placeholder="Search models, routes, or effort" aria-label="Search model prices"><select class="control" id="modelRoute" aria-label="Filter pricing route"><option value="">All pricing routes</option><option value="provider">Provider and plan rates</option><option value="openrouter">OpenRouter endpoints</option></select></div>
+    <div class="tablebox" tabindex="0" role="region" aria-label="Model prices table"><table class="model-table"><thead><tr><th scope="col"><button data-model-sort="name">Model / effort ↕</button></th><th scope="col"><button data-model-sort="input">Input ↕</button></th><th scope="col"><button data-model-sort="cache">Cached read ↕</button></th><th scope="col"><button data-model-sort="output">Output ↕</button></th><th scope="col"><button data-model-sort="aa">AA Index ↕</button></th><th scope="col"><button data-model-sort="arena">WebDev Arena ↕</button></th><th scope="col">Rates and conditions</th></tr></thead><tbody id="modelBody"></tbody></table></div>
+    <p class="count-note" id="modelCount" aria-live="polite"></p>
+    </div>
+    <div id="benchmarkPanel" class="subview" hidden><p class="view-note">API cost per benchmark task and real coding turn <span id="benchmarkTotal"></span></p><div class="filters"><input class="control search" id="benchmarkSearch" type="search" placeholder="Search task cost by model or effort" aria-label="Search benchmark costs"></div><div class="tablebox" tabindex="0" role="region" aria-label="Benchmark costs by effort"><table class="benchmark-table"><thead><tr><th scope="col"><button data-bench-sort="model">Model / effort ↕</button></th><th scope="col"><button data-bench-sort="aaScore">AA Index score ↕</button></th><th scope="col"><button data-bench-sort="aaTask">AA Index · $/task ↕</button></th><th scope="col"><button data-bench-sort="fcTask">FrontierCode · $/task ↕</button></th><th scope="col"><button data-bench-sort="pass">FrontierCode score ↕</button></th><th scope="col"><button data-bench-sort="turnCost">T3 Code · $/turn ↕</button></th><th scope="col">Scope</th></tr></thead><tbody id="benchmarkBody"></tbody></table></div><p class="count-note" id="benchmarkCount" aria-live="polite"></p></div>
+    <div id="terminalPanel" class="subview" hidden><p class="view-note">Terminal-Bench 4.1 results by harness.</p><div class="tablebox" tabindex="0" role="region" aria-label="Terminal-Bench results"><table><thead><tr><th scope="col">Model</th><th scope="col">Harness</th><th scope="col">Pass rate</th><th scope="col">Evidence</th></tr></thead><tbody id="benchBody"></tbody></table></div></div>
+  </section>
+  <section id="workload" class="workspace-pane" hidden>
+    <div class="section-head"><div><h2>Price your workload</h2><p>Change the model mix and effort to estimate the monthly API bill. Enter tokens from both local and hosted runs when available.</p></div></div>
+    <div class="mix">
+      <div class="left">
+        <div class="tablebox" tabindex="0" role="region" aria-label="Workload inputs"><table>
+          <thead><tr><th scope="col">Model and effort</th><th scope="col">Share</th><th scope="col">Input · M</th><th scope="col">Output · M</th></tr></thead><tbody id="mixBody"></tbody>
+        </table></div>
+        <div class="bottom-controls">
+          <label class="group">Cached input % <input class="control" type="number" id="cacheMix" min="0" max="100" value="96"></label>
+          <label class="group">Monthly budget $ <input class="control" type="number" id="budgetMix" min="0" placeholder="Optional"></label>
+          <button type="button" class="text-button" id="generalMix">Mixed-model example</button><button type="button" class="text-button" id="kimiMix">Lower-cost example</button>
+        </div>
+      </div>
+      <div class="right">
+        <p>Estimated API bill</p><div class="mix-output" id="mixTotal" aria-live="polite"></div><p id="mixBudget"></p>
+        <p id="mixDetail"></p><div id="mixNotes" class="rates"></div>
+      </div>
+    </div>
+  </section>
+  <section id="cloud" class="workspace-pane" hidden>
+    <div class="section-head"><div><h2>Cloud agents</h2><p>See where repository tasks run, how to review the results, and what gets billed. <a id="findHostedBudget" href="#budget">Compare priced hosted plans.</a></p></div></div>
+    <div class="filters"><input class="control search" id="cloudSearch" type="search" placeholder="Search cloud agents" aria-label="Search cloud agents"></div>
+    <div class="cloud-grid" id="cloudGrid"></div>
+  </section>
+  <section id="plans" class="workspace-pane" hidden>
+    <div class="section-head"><div><h2>Plan catalog</h2><p>See <a href="#allowances">Allowances</a> for platform credits and grants that lack a direct API conversion.</p></div></div>
+    <div class="filters"><input class="control search" id="planSearch" type="search" placeholder="Search plans, models or extras" aria-label="Search plans"><select id="planCategory" class="control" aria-label="Plan category"><option value="">All coding options</option></select><label class="check"><input type="checkbox" id="planCloud"> Hosted coding</label><label class="check"><input type="checkbox" id="planValued"> Has API estimate</label></div>
+    <div class="tablebox" tabindex="0" role="region" aria-label="Full plan catalog"><table class="catalog-table"><thead><tr><th scope="col">Plan</th><th scope="col">Fee/mo</th><th scope="col">Hosted agents</th><th scope="col">Plan details</th><th scope="col"><span class="sr">Compare</span></th></tr></thead><tbody id="planBody"></tbody></table></div>
+    <p class="count-note" id="planCount" aria-live="polite"></p>
+  </section>
+  <section id="sources" class="workspace-pane" hidden>
+    <div class="section-head"><div><h2>Sources and assumptions</h2></div></div>
+    <div class="guide-note"><p><b>Data snapshot</b> · <time datetime="__SNAPSHOT_ISO__">__SNAPSHOT_DISPLAY__</time> · USD before tax</p><p>My Grok Bot reviews this guide weekly. Confirm prices, limits, and availability with the provider before subscribing.</p></div>
+    <div class="method-grid" id="methods"></div>
+  </section>
+  <footer>
+    <address class="footer-author"><a href="https://timb.dev/" rel="author noopener noreferrer" target="_blank">By Tim Borovkov</a><a href="https://x.com/timborovkov" aria-label="Tim Borovkov on X" rel="noopener noreferrer" target="_blank">X</a><a href="https://github.com/timborovkov" aria-label="Tim Borovkov on GitHub" rel="noopener noreferrer" target="_blank">GitHub</a></address>
+    <a href="#sources">Sources and update policy</a>
+  </footer>
+  </div>
+  <aside id="chartRail" class="chart-rail" aria-label="Usage chart">
+    <section id="usage-chart" class="chart-panel" aria-labelledby="chartHeading">
+      <div class="rail-heading"><h2 id="chartHeading" tabindex="-1">Estimated monthly API value</h2><p class="rail-description" id="chartDesc"></p></div>
+      <div class="rail-controls">
+        <select id="metricSelect" class="control" aria-label="Chart metric"></select>
+        <label class="chart-effort">Benchmark effort<select id="usageEffort" class="control"></select></label>
+        <button type="button" id="openScenario" class="text-button" aria-label="Change allowance usage assumption">100% used</button>
+      </div>
+      <div class="chart-viewport" role="region" aria-label="Usage values"><div id="chart"></div></div>
+      <div class="chart-meta">
+        <details class="formula"><summary>Calculation</summary><code id="formula"></code><span id="scale"></span><div id="chartInputs"></div></details>
+        <div class="chart-footer" id="chartFoot"></div>
+      </div>
+      <p class="sr" aria-live="polite" id="chartAnnounce"></p>
+    </section>
+  </aside>
+  </div>
+</main>
+<div class="comparison-dock" aria-label="Comparison shortcuts">
+  <a href="#usage-chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4m4 4V8m4 8V5"/></svg> Usage chart</a>
+  <button type="button" id="openDockPicker" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Choose plans <span id="dockCount" aria-hidden="true"></span></button>
+</div>
+
+<dialog id="planCompareDialog" aria-labelledby="comparePickerTitle">
+  <div class="dialog-top">
+    <h2 id="comparePickerTitle">Choose plans to compare</h2>
+    <p>Select up to four. Search the full catalog or start from a preset.</p>
+    <div id="compareSelectedList" class="compare-selected-list" aria-label="Selected plans"></div>
+    <div class="filters compare-picker-filters"><input class="control search" type="search" id="compareSearch" placeholder="Search plans or tools" aria-label="Search comparison plans"><select id="compareSort" class="control" aria-label="Sort available plans"><option value="name">Name</option><option value="low">Fee, low to high</option><option value="high">Fee, high to low</option></select><label class="check"><input type="checkbox" id="compareHosted"> Hosted coding</label></div>
+    <div class="dialog-presets compare-presets"><button type="button" class="text-button" id="compareStarter" aria-label="Compare plans around $20">Around $20</button><button type="button" class="text-button" id="comparePremium" aria-label="Compare plans around $200">Around $200</button><button type="button" class="text-button" id="compareClear" aria-label="Clear selection">Clear</button></div>
+  </div>
+  <div class="dialog-list" id="comparePickerRows"></div>
+  <form method="dialog" class="dialog-bottom"><span id="comparePickerStatus" class="count-note" aria-live="polite"></span><button class="text-button" autofocus>Done</button></form>
+</dialog>
+<dialog id="scenarioDialog" aria-labelledby="scenarioTitle"><div class="dialog-top"><h2 id="scenarioTitle">How much of the allowance do you expect to use?</h2><p>Set one assumption for all plans. The monthly fee stays fixed as you use less of the included allowance.</p><input type="range" min="1" max="100" value="100" id="useShare" aria-label="Allowance used"><output for="useShare" id="shareValue">100%</output><br><label class="check"><input id="useTaskResets" type="checkbox"> Include historical resets in task and turn estimates</label></div><form method="dialog" class="dialog-bottom"><span></span><button class="text-button">Done</button></form></dialog>
+__APP_ENTRY__
+</body>
+</html>

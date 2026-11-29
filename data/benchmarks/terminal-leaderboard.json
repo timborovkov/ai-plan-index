@@ -1,0 +1,546 @@
+[
+  {
+    "model": "Copilot Fusion",
+    "effort": "max",
+    "harness": "GitHub Copilot",
+    "solved": 235,
+    "trials": 330,
+    "cost": 1987.33
+  },
+  {
+    "model": "Opus 5.5",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 217,
+    "trials": 330,
+    "cost": 4718.65,
+    "displayModel": "Claude Opus 5.5 · Max",
+    "displayHarness": "Claude Code harness"
+  },
+  {
+    "model": "Fable 5.2",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 217,
+    "trials": 330,
+    "cost": 16492.76,
+    "displayModel": "Claude Fable 5.2 · Max",
+    "displayHarness": "Claude Code harness"
+  },
+  {
+    "model": "Gemini 4 Carbon",
+    "effort": "high",
+    "harness": "Antigravity CLI",
+    "solved": 213,
+    "trials": 330,
+    "cost": 1358.25,
+    "displayModel": "Gemini 4 Carbon · High",
+    "displayHarness": "Antigravity harness"
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "effort": "max",
+    "harness": "Codex",
+    "solved": 205,
+    "trials": 330,
+    "cost": 1409.14,
+    "displayModel": "GPT-6.2 Astra · Max",
+    "displayHarness": "Codex harness"
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "effort": "max",
+    "harness": "Codex",
+    "solved": 203,
+    "trials": 330,
+    "cost": 349.16,
+    "displayModel": "GPT-6.2 Sol · Max",
+    "displayHarness": "Codex harness"
+  },
+  {
+    "model": "Gemini 4 Neon",
+    "effort": "xhigh",
+    "harness": "Antigravity CLI",
+    "solved": 202,
+    "trials": 330,
+    "cost": 1922.24,
+    "displayModel": "Gemini 4 Neon · Xhigh",
+    "displayHarness": "Antigravity harness"
+  },
+  {
+    "model": "GPT-6.1 Sol",
+    "effort": "max",
+    "harness": "Codex",
+    "solved": 201,
+    "trials": 330,
+    "cost": 634.24
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "max",
+    "harness": "Codex",
+    "solved": 199,
+    "trials": 330,
+    "cost": 3267.18
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "high",
+    "harness": "Codex",
+    "solved": 198,
+    "trials": 330,
+    "cost": 2269.42
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "xhigh",
+    "harness": "Codex",
+    "solved": 197,
+    "trials": 330,
+    "cost": 2350.51
+  },
+  {
+    "model": "Kimi K3.1 Pro",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 197,
+    "trials": 330,
+    "cost": 1086.66,
+    "displayModel": "Kimi K3.1 Pro · Max",
+    "displayHarness": "Claude Code harness"
+  },
+  {
+    "model": "Fable 5.1",
+    "effort": "xhigh",
+    "harness": "Claude Code",
+    "solved": 190,
+    "trials": 330,
+    "cost": 4872.04
+  },
+  {
+    "model": "Fable 5.1",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 189,
+    "trials": 330,
+    "cost": 6243.5
+  },
+  {
+    "model": "Gemini 4 Hydrogen",
+    "effort": "high",
+    "harness": "Antigravity CLI",
+    "solved": 186,
+    "trials": 330,
+    "cost": 784.24,
+    "displayModel": "Gemini 4 Hydrogen · High",
+    "displayHarness": "Antigravity harness"
+  },
+  {
+    "model": "Gemini 4 Argon",
+    "effort": "high",
+    "harness": "Antigravity CLI",
+    "solved": 183,
+    "trials": 330,
+    "cost": 1108.98
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "medium",
+    "harness": "Codex",
+    "solved": 182,
+    "trials": 330,
+    "cost": 1914.8
+  },
+  {
+    "model": "Fable 5.1",
+    "effort": "high",
+    "harness": "Claude Code",
+    "solved": 181,
+    "trials": 330,
+    "cost": 3985.38
+  },
+  {
+    "model": "Fable 5.1",
+    "effort": "medium",
+    "harness": "Claude Code",
+    "solved": 178,
+    "trials": 330,
+    "cost": 2832.9
+  },
+  {
+    "model": "Opus 5",
+    "effort": "xhigh",
+    "harness": "Claude Code",
+    "solved": 176,
+    "trials": 330,
+    "cost": 6086.22
+  },
+  {
+    "model": "GPT-6.1 Terra",
+    "effort": "max",
+    "harness": "Codex",
+    "solved": 176,
+    "trials": 330,
+    "cost": 874.44
+  },
+  {
+    "model": "Opus 5",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 172,
+    "trials": 330,
+    "cost": 5969.11
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "low",
+    "harness": "Codex",
+    "solved": 168,
+    "trials": 330,
+    "cost": 1557.3
+  },
+  {
+    "model": "GPT-6 Sol",
+    "effort": "max",
+    "harness": "Codex",
+    "solved": 166,
+    "trials": 330,
+    "cost": 1451.32
+  },
+  {
+    "model": "Opus 5",
+    "effort": "high",
+    "harness": "Claude Code",
+    "solved": 164,
+    "trials": 330,
+    "cost": 4662.27
+  },
+  {
+    "model": "Muse Wonder",
+    "effort": "xhigh",
+    "harness": "Muse Code",
+    "solved": 155,
+    "trials": 330,
+    "cost": 2452.31
+  },
+  {
+    "model": "Opus 5",
+    "effort": "medium",
+    "harness": "Claude Code",
+    "solved": 149,
+    "trials": 330,
+    "cost": 3191.59
+  },
+  {
+    "model": "Fable 5",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 148,
+    "trials": 330,
+    "cost": 7265.01
+  },
+  {
+    "model": "Fable 5.1",
+    "effort": "low",
+    "harness": "Claude Code",
+    "solved": 143,
+    "trials": 330,
+    "cost": 2358.72
+  },
+  {
+    "model": "GLM-5.3",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 136,
+    "trials": 330,
+    "cost": 2727.63,
+    "displayModel": "GLM-5.3 · Max",
+    "displayHarness": "Claude Code harness"
+  },
+  {
+    "model": "Haiku 5.5",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 132,
+    "trials": 330,
+    "cost": 952.47
+  },
+  {
+    "model": "Grok 4.7",
+    "effort": "xhigh",
+    "harness": "Grok Build",
+    "solved": 128,
+    "trials": 330,
+    "cost": 3683.287146,
+    "displayModel": "Grok 4.7 · Xhigh",
+    "displayHarness": "Grok Build harness"
+  },
+  {
+    "model": "GPT-5.6 Sol",
+    "effort": "max",
+    "harness": "Codex",
+    "solved": 127,
+    "trials": 330,
+    "cost": 2541.7
+  },
+  {
+    "model": "DeepSeek V4.1 Flash 1017",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 127,
+    "trials": 330,
+    "cost": 184.89,
+    "displayModel": "DeepSeek V4.1 Flash 1017 · Max",
+    "displayHarness": "Claude Code harness"
+  },
+  {
+    "model": "Hy4",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 125,
+    "trials": 330,
+    "cost": 347.6
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 122,
+    "trials": 330,
+    "cost": 374.72,
+    "displayModel": "GLM-5.3 Flash · Max",
+    "displayHarness": "Claude Code harness"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "none",
+    "harness": "Claude Code",
+    "solved": 117,
+    "trials": 330,
+    "cost": 118.73752448
+  },
+  {
+    "model": "Opus 5",
+    "effort": "low",
+    "harness": "Claude Code",
+    "solved": 115,
+    "trials": 330,
+    "cost": 2393.88
+  },
+  {
+    "model": "Muse Ember",
+    "effort": "xhigh",
+    "harness": "Muse Code",
+    "solved": 101,
+    "trials": 330,
+    "cost": 157.18
+  },
+  {
+    "model": "Mistral Large 4",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 91,
+    "trials": 330,
+    "cost": 718.4
+  },
+  {
+    "model": "Qwen3.8-Max-0902",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 89,
+    "trials": 330,
+    "cost": 4635.67
+  },
+  {
+    "model": "MiMo V2.6 Pro",
+    "effort": "none",
+    "harness": "mini-swe-agent",
+    "solved": 89,
+    "trials": 330,
+    "cost": 282.32
+  },
+  {
+    "model": "Opus 4.8",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 78,
+    "trials": 330,
+    "cost": 6481.26
+  },
+  {
+    "model": "Kimi K3",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 76,
+    "trials": 330,
+    "cost": 1919.83
+  },
+  {
+    "model": "Ember-1",
+    "effort": "none",
+    "harness": "mini-swe-agent",
+    "solved": 72,
+    "trials": 330,
+    "cost": 4718.49
+  },
+  {
+    "model": "GPT-5.6 Terra",
+    "effort": "max",
+    "harness": "Codex",
+    "solved": 71,
+    "trials": 330,
+    "cost": 1733.52
+  },
+  {
+    "model": "Grok 4.6",
+    "effort": "high",
+    "harness": "Grok Build",
+    "solved": 65,
+    "trials": 330,
+    "cost": 3591.58
+  },
+  {
+    "model": "Hy4 Preview",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 63,
+    "trials": 330,
+    "cost": 658.09
+  },
+  {
+    "model": "Gemini 3.8 Flash",
+    "effort": "high",
+    "harness": "mini-SWE-agent",
+    "solved": 60,
+    "trials": 330,
+    "cost": 1828.77
+  },
+  {
+    "model": "GPT-5.6 Luna",
+    "effort": "max",
+    "harness": "Codex",
+    "solved": 58,
+    "trials": 330,
+    "cost": 346.67
+  },
+  {
+    "model": "MiMo V2.6 Flash",
+    "effort": "none",
+    "harness": "mini-swe-agent",
+    "solved": 53,
+    "trials": 330,
+    "cost": 194.6
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "max",
+    "harness": "Codex",
+    "solved": 50,
+    "trials": 330,
+    "cost": 72.14
+  },
+  {
+    "model": "Muse Spark 1.3",
+    "effort": "xhigh",
+    "harness": "Muse Code",
+    "solved": 49,
+    "trials": 330,
+    "cost": 0
+  },
+  {
+    "model": "Inkling Small 2",
+    "effort": "xhigh",
+    "harness": "mini-swe-agent",
+    "solved": 43,
+    "trials": 330,
+    "cost": 963.65
+  },
+  {
+    "model": "Gemini 3.7 Flash",
+    "effort": "high",
+    "harness": "mini-SWE-agent",
+    "solved": 41,
+    "trials": 330,
+    "cost": 1261.87
+  },
+  {
+    "model": "Grok 4.5",
+    "effort": "high",
+    "harness": "Grok Build",
+    "solved": 41,
+    "trials": 330,
+    "cost": 2094.11
+  },
+  {
+    "model": "Hy4 Flash",
+    "effort": "none",
+    "harness": "mini-swe-agent",
+    "solved": 39,
+    "trials": 330,
+    "cost": 15.47
+  },
+  {
+    "model": "MiniMax M3",
+    "effort": "none",
+    "harness": "mini-swe-agent",
+    "solved": 25,
+    "trials": 330,
+    "cost": 1149.33
+  },
+  {
+    "model": "DeepSeek V4 Pro 0813",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 22,
+    "trials": 330,
+    "cost": 727.02
+  },
+  {
+    "model": "Beam 1.0",
+    "effort": "none",
+    "harness": "mini-swe-agent",
+    "solved": 21,
+    "trials": 330,
+    "cost": 220.96
+  },
+  {
+    "model": "Gemini 3.1 Pro",
+    "effort": "high",
+    "harness": "Antigravity CLI",
+    "solved": 9,
+    "trials": 330,
+    "cost": 3651.15
+  },
+  {
+    "model": "GPT-5.4 Mini",
+    "effort": "xhigh",
+    "harness": "Codex",
+    "solved": 6,
+    "trials": 330,
+    "cost": 671.57
+  },
+  {
+    "model": "Inkling Small",
+    "effort": "none",
+    "harness": "mini-swe-agent",
+    "solved": 3,
+    "trials": 330,
+    "cost": 49.55
+  },
+  {
+    "model": "Nemotron 3.5 Super VL",
+    "effort": "none",
+    "harness": "mini-swe-agent",
+    "solved": 1,
+    "trials": 330,
+    "cost": 167.29
+  },
+  {
+    "model": "Inkling",
+    "effort": "none",
+    "harness": "mini-swe-agent",
+    "solved": 0,
+    "trials": 330,
+    "cost": 1011.52
+  }
+]

@@ -1,0 +1,205 @@
+[
+  {
+    "plan": "ChatGPT Pro 100",
+    "value": 100,
+    "kind": "Direct API",
+    "method": "OpenAI API grant. Claim for an eligible linked organization.",
+    "source": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions"
+  },
+  {
+    "plan": "ChatGPT Pro 200",
+    "value": 200,
+    "kind": "Direct API",
+    "method": "OpenAI API grant. Claim for an eligible linked organization.",
+    "source": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions"
+  },
+  {
+    "plan": "ChatGPT Pro 500",
+    "value": 500,
+    "kind": "Direct API",
+    "method": "OpenAI API grant. Claim for an eligible linked organization.",
+    "source": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions"
+  },
+  {
+    "plan": "Claude Max",
+    "value": 100,
+    "kind": "Direct API",
+    "method": "Claude Platform credits. Separate Claude billing and claim.",
+    "source": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans"
+  },
+  {
+    "plan": "Claude Ultra",
+    "value": 200,
+    "kind": "Direct API",
+    "method": "Claude Platform credits. Separate Claude billing and claim.",
+    "source": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans"
+  },
+  {
+    "plan": "Google AI Pro",
+    "value": 10,
+    "kind": "Cloud credit",
+    "method": "Google Cloud credit via Google Developer Program.",
+    "source": "https://one.google.com/about/google-ai-plans/"
+  },
+  {
+    "plan": "Google AI Ultra 5×",
+    "value": 40,
+    "kind": "Cloud credit",
+    "method": "Google Cloud credit via Google Developer Program.",
+    "source": "https://one.google.com/about/google-ai-plans/"
+  },
+  {
+    "plan": "Google AI Ultra 20×",
+    "value": 100,
+    "kind": "Cloud credit",
+    "method": "Google Cloud credit via Google Developer Program.",
+    "source": "https://one.google.com/about/google-ai-plans/"
+  },
+  {
+    "plan": "GitHub Copilot Pro",
+    "value": 15,
+    "kind": "App credits",
+    "method": "1,500 credits × $0.01, including variable Flex credits.",
+    "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+  },
+  {
+    "plan": "GitHub Copilot Pro+",
+    "value": 70,
+    "kind": "App credits",
+    "method": "7,000 credits × $0.01, including variable Flex credits.",
+    "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+  },
+  {
+    "plan": "GitHub Copilot Max",
+    "value": 200,
+    "kind": "App credits",
+    "method": "20,000 credits × $0.01, including variable Flex credits.",
+    "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+  },
+  {
+    "plan": "Zed Pro",
+    "value": 5,
+    "kind": "App credits",
+    "method": "Zed-hosted tokens. Usage draws down at provider list plus 10%.",
+    "source": "https://zed.dev/docs/account/plans-and-pricing"
+  },
+  {
+    "plan": "Kiro Pro",
+    "value": 40,
+    "kind": "Kiro top-up replacement cost",
+    "source": "https://kiro.dev/docs/billing/add-on-credits/",
+    "method": "The plan includes 1,000 credits per month. Buying the same number of Kiro credits costs $40 at Kiro’s $0.04 prepaid add-on rate. This dollar amount values Kiro top-ups only. The published terms do not yield API-equivalent dollars or benchmark task counts. Cloud Sessions use the same credits and include compute.",
+    "display": "1,000 credits",
+    "units": 1000,
+    "unitRate": 0.04,
+    "methodSource": "https://kiro.dev/docs/models/available-models/"
+  },
+  {
+    "plan": "Kiro Pro+",
+    "value": 80,
+    "kind": "Kiro top-up replacement cost",
+    "source": "https://kiro.dev/docs/billing/add-on-credits/",
+    "method": "The plan includes 2,000 credits per month. Buying the same number of Kiro credits costs $80 at Kiro’s $0.04 prepaid add-on rate. This dollar amount values Kiro top-ups only. The published terms do not yield API-equivalent dollars or benchmark task counts. Cloud Sessions use the same credits and include compute.",
+    "display": "2,000 credits",
+    "units": 2000,
+    "unitRate": 0.04,
+    "methodSource": "https://kiro.dev/docs/models/available-models/"
+  },
+  {
+    "plan": "Kiro Pro Max",
+    "value": 200,
+    "kind": "Kiro top-up replacement cost",
+    "source": "https://kiro.dev/docs/billing/add-on-credits/",
+    "method": "The plan includes 5,000 credits per month. Buying the same number of Kiro credits costs $200 at Kiro’s $0.04 prepaid add-on rate. This dollar amount values Kiro top-ups only. The published terms do not yield API-equivalent dollars or benchmark task counts. Cloud Sessions use the same credits and include compute.",
+    "display": "5,000 credits",
+    "units": 5000,
+    "unitRate": 0.04,
+    "methodSource": "https://kiro.dev/docs/models/available-models/"
+  },
+  {
+    "plan": "Kiro Power",
+    "value": 400,
+    "kind": "Kiro top-up replacement cost",
+    "source": "https://kiro.dev/docs/billing/add-on-credits/",
+    "method": "The plan includes 10,000 credits per month. Buying the same number of Kiro credits costs $400 at Kiro’s $0.04 prepaid add-on rate. This dollar amount values Kiro top-ups only. The published terms do not yield API-equivalent dollars or benchmark task counts. Cloud Sessions use the same credits and include compute.",
+    "display": "10,000 credits",
+    "units": 10000,
+    "unitRate": 0.04,
+    "methodSource": "https://kiro.dev/docs/models/available-models/"
+  },
+  {
+    "plan": "Warp Build",
+    "value": 20,
+    "kind": "Shared agent and cloud charges",
+    "source": "https://www.warp.dev/pricing?product=warp",
+    "method": "Monthly per-seat balance. Warp-provided inference is priced at public API rates. Eligible cloud runs also incur hosted compute and billable agent time. An inference-only scenario requires local usage and omits separately metered tools.",
+    "methodSource": "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+  },
+  {
+    "plan": "Warp Max",
+    "value": 200,
+    "kind": "Shared agent and cloud charges",
+    "source": "https://www.warp.dev/pricing?product=warp",
+    "method": "Monthly per-seat balance. Warp-provided inference is priced at public API rates. Eligible cloud runs also incur hosted compute and billable agent time. An inference-only scenario requires local usage and omits separately metered tools.",
+    "methodSource": "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+  },
+  {
+    "plan": "Warp Business",
+    "value": 20,
+    "kind": "Shared agent and cloud charges",
+    "source": "https://www.warp.dev/pricing?product=warp",
+    "method": "Monthly per-seat balance. Warp-provided inference is priced at public API rates. Eligible cloud runs also incur hosted compute and billable agent time. An inference-only scenario requires local usage and omits separately metered tools.",
+    "methodSource": "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+  },
+  {
+    "plan": "Warp Factories Scale",
+    "value": 150,
+    "kind": "Shared agent and cloud charges",
+    "source": "https://www.warp.dev/pricing?product=factories",
+    "method": "Monthly team balance for eligible Factory usage. Warp-provided inference is priced at public API rates. Hosted compute and billable agent time draw from the same allowance.",
+    "methodSource": "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+  },
+  {
+    "plan": "Amp Megawatt",
+    "value": 20,
+    "kind": "Minimum agent usage balance",
+    "source": "https://ampcode.com/docs/pricing",
+    "method": "Amp publishes at least $20 of monthly agent usage. Its agent meter uses provider prices for model tokens and can also charge for tools such as web search. The separate hosted compute allowance is equivalent to 750 small Orb hours.",
+    "display": "At least $20",
+    "methodSource": "https://ampcode.com/docs/orbs/sizes-and-costs"
+  },
+  {
+    "plan": "Amp Megawatt 50",
+    "value": 50,
+    "kind": "Minimum agent usage balance",
+    "source": "https://ampcode.com/docs/pricing",
+    "method": "Megawatt 50 has 2.5× Megawatt’s published minimum of $20. Its agent meter uses provider prices for model tokens and can also charge for tools such as web search. The separate hosted compute allowance is equivalent to 1,875 small Orb hours.",
+    "display": "At least $50",
+    "methodSource": "https://ampcode.com/docs/orbs/sizes-and-costs"
+  },
+  {
+    "plan": "Amp Gigawatt",
+    "value": 200,
+    "kind": "Minimum agent usage balance",
+    "source": "https://ampcode.com/docs/pricing",
+    "method": "Amp publishes at least $200 of monthly agent usage. Its agent meter uses provider prices for model tokens and can also charge for tools such as web search. The separate hosted compute allowance is equivalent to 1,000 xxlarge Orb hours.",
+    "display": "At least $200",
+    "methodSource": "https://ampcode.com/docs/orbs/sizes-and-costs"
+  },
+  {
+    "plan": "Augment Code Standard",
+    "value": 20,
+    "kind": "Shared team platform usage",
+    "source": "https://www.augmentcode.com/pricing",
+    "method": "The balance pays for model usage, Context Engine and Cosmos compute. At the published 40% LLM service fee, spending the entire balance on inference could cover at most $14.29 at direct API list prices. Other charges reduce that ceiling.",
+    "methodSource": "https://www.augmentcode.com/pricing#faq"
+  },
+  {
+    "plan": "Augment Code Business",
+    "value": 100,
+    "kind": "Shared team platform usage",
+    "source": "https://www.augmentcode.com/pricing",
+    "method": "The balance pays for model usage, Context Engine and Cosmos compute. At the published 40% LLM service fee, spending the entire balance on inference could cover at most $71.43 at direct API list prices. Other charges reduce that ceiling.",
+    "methodSource": "https://www.augmentcode.com/pricing#faq"
+  }
+]

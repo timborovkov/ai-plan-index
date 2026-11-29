@@ -1,0 +1,306 @@
+[
+  {
+    "model": "Claude Fable 5.2",
+    "effort": "High",
+    "fraction": 0.601010101010101,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/claude-fable-5-2-high",
+    "costPerTrial": 13.468788577499401
+  },
+  {
+    "model": "Claude Fable 5.2",
+    "effort": "Low",
+    "fraction": 0.545454545454545,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/claude-fable-5-2-low",
+    "costPerTrial": 4.339918517524422
+  },
+  {
+    "model": "Claude Fable 5.2",
+    "effort": "Max",
+    "fraction": 0.616161616161616,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/claude-fable-5-2",
+    "costPerTrial": 31.589769302212897
+  },
+  {
+    "model": "Claude Fable 5.2",
+    "effort": "Medium",
+    "fraction": 0.545454545454545,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/claude-fable-5-2-medium",
+    "costPerTrial": 5.251012275091595
+  },
+  {
+    "model": "Claude Fable 5.2",
+    "effort": "Xhigh",
+    "fraction": 0.616161616161616,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
+    "costPerTrial": 20.8121385936618
+  },
+  {
+    "model": "Claude Opus 5.5",
+    "effort": "High",
+    "fraction": 0.560606060606061,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/claude-opus-5-5-high",
+    "costPerTrial": 5.118905183990514
+  },
+  {
+    "model": "Claude Opus 5.5",
+    "effort": "Low",
+    "fraction": 0.313131313131313,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/claude-opus-5-5-low",
+    "costPerTrial": 2.077650464264361
+  },
+  {
+    "model": "Claude Opus 5.5",
+    "effort": "Max",
+    "fraction": 0.590909090909091,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/claude-opus-5-5",
+    "costPerTrial": 13.109276120148785
+  },
+  {
+    "model": "Claude Opus 5.5",
+    "effort": "Medium",
+    "fraction": 0.53030303030303,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/claude-opus-5-5-medium",
+    "costPerTrial": 4.042978672513101
+  },
+  {
+    "model": "Claude Opus 5.5",
+    "effort": "Xhigh",
+    "fraction": 0.595959595959596,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/claude-opus-5-5-xhigh",
+    "costPerTrial": 8.77835633170967
+  },
+  {
+    "model": "GPT-6.1 Sol",
+    "effort": "High",
+    "fraction": 0.51010101010101,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-1-sol-high",
+    "costPerTrial": 0.8281767981765116
+  },
+  {
+    "model": "GPT-6.1 Sol",
+    "effort": "Low",
+    "fraction": 0.308080808080808,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-1-sol-low",
+    "costPerTrial": 0.3829418451399688
+  },
+  {
+    "model": "GPT-6.1 Sol",
+    "effort": "Max",
+    "fraction": 0.565656565656566,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-1-sol",
+    "costPerTrial": 1.822763461832574
+  },
+  {
+    "model": "GPT-6.1 Sol",
+    "effort": "Medium",
+    "fraction": 0.47979797979798,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-1-sol-medium",
+    "costPerTrial": 0.61375547054595
+  },
+  {
+    "model": "GPT-6.1 Sol",
+    "effort": "Xhigh",
+    "fraction": 0.535353535353535,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-1-sol-xhigh",
+    "costPerTrial": 1.0259491542428136
+  },
+  {
+    "model": "GPT-6.1 Terra",
+    "effort": "Max",
+    "fraction": 0.565656565656566,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+    "costPerTrial": 1.4853125323157164
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "effort": "High",
+    "fraction": 0.621212121212121,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-high",
+    "costPerTrial": 2.499368722692741
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "effort": "Max",
+    "fraction": 0.646464646464647,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+    "costPerTrial": 4.657998705285524
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "effort": "Medium",
+    "fraction": 0.590909090909091,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-medium",
+    "costPerTrial": 1.754899184127889
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "effort": "Xhigh",
+    "fraction": 0.661616161616162,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh",
+    "costPerTrial": 2.8807905202048794
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "effort": "High",
+    "fraction": 0.580808080808081,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-high",
+    "costPerTrial": 0.7705673118269248
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "effort": "Low",
+    "fraction": 0.378787878787879,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-low",
+    "costPerTrial": 0.35003877441014775
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "effort": "Max",
+    "fraction": 0.601010101010101,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+    "costPerTrial": 1.2935358360529963
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "effort": "Medium",
+    "fraction": 0.535353535353535,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-medium",
+    "costPerTrial": 0.6774887038171429
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "effort": "Xhigh",
+    "fraction": 0.55050505050505,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-xhigh",
+    "costPerTrial": 0.9338873442079093
+  },
+  {
+    "model": "Gemini 4 Argon",
+    "effort": "High",
+    "fraction": 0.580808080808081,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gemini-4-argon",
+    "costPerTrial": 9.633698334718082
+  },
+  {
+    "model": "Gemini 4 Carbon",
+    "effort": "High",
+    "fraction": 0.661616161616162,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gemini-4-carbon",
+    "costPerTrial": 10.05298420599429
+  },
+  {
+    "model": "Gemini 4 Carbon",
+    "effort": "Low",
+    "fraction": 0.621212121212121,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gemini-4-carbon-low",
+    "costPerTrial": 8.566278422240039
+  },
+  {
+    "model": "Gemini 4 Carbon",
+    "effort": "Medium",
+    "fraction": 0.616161616161616,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gemini-4-carbon-medium",
+    "costPerTrial": 8.820361115926918
+  },
+  {
+    "model": "Gemini 4 Hydrogen",
+    "effort": "High",
+    "fraction": 0.560606060606061,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen-high",
+    "costPerTrial": 2.798664985886364
+  },
+  {
+    "model": "Gemini 4 Hydrogen",
+    "effort": "Xhigh",
+    "fraction": 0.55050505050505,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
+    "costPerTrial": 3.657172764611365
+  },
+  {
+    "model": "Gemini 4 Neon",
+    "effort": "High",
+    "fraction": 0.636363636363636,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gemini-4-neon-high",
+    "costPerTrial": 4.919710166220768
+  },
+  {
+    "model": "Gemini 4 Neon",
+    "effort": "Low",
+    "fraction": 0.328282828282828,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gemini-4-neon-low",
+    "costPerTrial": 1.5813122012991276
+  },
+  {
+    "model": "Gemini 4 Neon",
+    "effort": "Medium",
+    "fraction": 0.55050505050505,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gemini-4-neon-medium",
+    "costPerTrial": 2.9241534220103165
+  },
+  {
+    "model": "Gemini 4 Neon",
+    "effort": "Xhigh",
+    "fraction": 0.651515151515151,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gemini-4-neon",
+    "costPerTrial": 6.696523326075094
+  },
+  {
+    "model": "Grok 4.7",
+    "effort": "High",
+    "fraction": 0.247474747474747,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/grok-4-7-high",
+    "costPerTrial": 7.625757578218971
+  },
+  {
+    "model": "Grok 4.7",
+    "effort": "Low",
+    "fraction": 0.161616161616162,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/grok-4-7-low",
+    "costPerTrial": 5.0333342163887895
+  },
+  {
+    "model": "Grok 4.7",
+    "effort": "Xhigh",
+    "fraction": 0.242424242424242,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/grok-4-7",
+    "costPerTrial": 12.426062537369733
+  }
+]

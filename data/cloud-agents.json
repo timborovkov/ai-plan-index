@@ -1,0 +1,119 @@
+[
+  {
+    "title": "Linear cloud coding agent",
+    "plans": "Free, Basic, Business and Enterprise with purchased AI credits",
+    "host": "Linear-managed sandbox with connected GitHub repository",
+    "workflow": "Delegate an issue to Linear to implement and test it with Claude Code or Codex, then open a draft pull request.",
+    "billing": "Workspace credits cover tokens at provider list rates and sandbox runtime. With BYOK, Linear still bills runtime in five-minute increments.",
+    "terms": "https://linear.app/pricing",
+    "docs": "https://linear.app/docs/linear-cloud-coding-agent"
+  },
+  {
+    "title": "Codex Cloud",
+    "plans": "Eligible ChatGPT Plus and all Pro tiers",
+    "host": "OpenAI-managed repo environment",
+    "workflow": "Start from Codex; review diffs and open a GitHub PR.",
+    "billing": "Shares Work/Codex allowance. Some desktop automation or voice activity follows separate rules.",
+    "terms": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+    "docs": "https://developers.openai.com/codex/cloud/"
+  },
+  {
+    "title": "Cursor Cloud Agents",
+    "plans": "X Subscription Premium, Super and Ultra, Teams and Enterprise",
+    "host": "Cursor-managed VM; supports repo and environment setup",
+    "workflow": "PR workflow; event- and schedule-triggered Automations, including integrations.",
+    "billing": "Eligible first-party models use the shared weekly pool. Third-party calls draw from prepaid credit at the applicable rates.",
+    "terms": "https://x.ai/pricing",
+    "docs": "https://cursor.com/docs/cloud-agent"
+  },
+  {
+    "title": "Claude Code in the cloud",
+    "plans": "Claude Pro, Max and Ultra",
+    "host": "Anthropic-hosted GitHub repo sessions",
+    "workflow": "Start from browser, desktop, mobile or terminal. Work in the background and open a PR.",
+    "billing": "Shares Claude plan usage. Separate Claude API credits cannot extend Code limits.",
+    "terms": "https://code.claude.com/docs/en/claude-code-on-the-web",
+    "docs": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans"
+  },
+  {
+    "title": "GitHub Copilot cloud agent",
+    "plans": "Paid individual plans; confirm signup access",
+    "host": "Hosted GitHub repo workflow",
+    "workflow": "Assign repo tasks from GitHub or start with the GitHub CLI; opens a PR.",
+    "billing": "Uses GitHub AI Credits and may consume GitHub Actions minutes. Paid signups are rolling out.",
+    "terms": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+    "docs": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github"
+  },
+  {
+    "title": "Devin Cloud",
+    "plans": "Devin Pro and Max",
+    "host": "Vendor-hosted agent for supported git providers",
+    "workflow": "Repository tasks and PRs; Devin Bots are listed on Max.",
+    "billing": "Pro lists full model access, SWE-2, and additional usage priced at API rates.",
+    "terms": "https://devin.ai/pricing",
+    "docs": "https://docs.devin.ai/"
+  },
+  {
+    "title": "Factory Cloud Droids",
+    "plans": "Factory Pro, Plus and Max",
+    "host": "Hosted sandbox and background Droids",
+    "workflow": "Workstreams and PRs. Automations can use schedules, Slack, GitHub, or webhooks.",
+    "billing": "Rolling plan limits. Check the automation trigger, environment, and inference billing for your account.",
+    "terms": "https://docs.factory.com/pricing/individuals",
+    "docs": "https://docs.factory.com/automations/overview"
+  },
+  {
+    "title": "Antigravity Remote Agents",
+    "plans": "Google AI Pro and Ultra, gradual rollout",
+    "host": "Google-managed remote environment",
+    "workflow": "Attach repos to a remote project; sessions run while your machine is offline.",
+    "billing": "Personal Google Account required; confirm the feature is enabled before switching.",
+    "terms": "https://one.google.com/about/google-ai-plans/",
+    "docs": "https://antigravity.google/docs/remote-agents"
+  },
+  {
+    "title": "Kimi Code / Kimi Claw",
+    "plans": "Kimi Plus and above for current Kimi Code tiers",
+    "host": "Kimi Code CLI/web; Kimi Claw is a separate hosted feature",
+    "workflow": "Check the intended Git workflow and execution location before relying on it as your hosted repo runner.",
+    "billing": "Shared monthly pool and rolling five-hour limit for current Kimi Code tiers.",
+    "terms": "https://www.kimi.ai/help/membership/membership-pricing",
+    "docs": "https://www.kimi.com/code/docs/en/kimi-code/membership"
+  },
+  {
+    "title": "Kiro Cloud Sessions",
+    "plans": "Kiro Pro and above",
+    "host": "AWS-managed development sandbox",
+    "workflow": "Run background sessions against a repository. View progress and review changes remotely.",
+    "billing": "Cloud sessions use the same plan credits.",
+    "terms": "https://kiro.dev/pricing/",
+    "docs": "https://kiro.dev/docs/cloud-sessions/"
+  },
+  {
+    "title": "Amp Orbs",
+    "plans": "Hobby and paid tiers",
+    "host": "Amp-hosted environments",
+    "workflow": "Start remote sessions with editable sandbox sizes.",
+    "billing": "Model usage and hosted hours have separate terms. Linked subscriptions can supply inference.",
+    "terms": "https://ampcode.com/docs/pricing",
+    "docs": "https://ampcode.com/docs/orbs/sizes-and-costs"
+  },
+  {
+    "title": "Mistral Vibe Code Web",
+    "plans": "Vibe Pro and higher",
+    "host": "Mistral-managed repo sandbox",
+    "workflow": "Work from connected GitHub repositories and open PRs.",
+    "billing": "Vibe Code Web uses Mistral Medium 3.5. CLI model availability has separate terms.",
+    "terms": "https://mistral.ai/pricing/",
+    "docs": "https://docs.mistral.ai/vibe/code/web/limits-and-lifecycle"
+  },
+  {
+    "title": "Command Code cloud",
+    "plans": "GOAT and Pro, among other eligible tiers",
+    "host": "Command Code cloud workspaces",
+    "workflow": "Run remote agent sessions on a repository.",
+    "billing": "Plan has model allowances. The published cloud compute rate is $0.10 per hour.",
+    "terms": "https://commandcode.ai/pricing",
+    "docs": "https://commandcode.ai/docs/resources/pricing-limits"
+  }
+]

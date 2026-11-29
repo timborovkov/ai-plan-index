@@ -1,0 +1,4315 @@
+{
+  "Kimi Plus": {
+    "portable": {
+      "label": "Supported coding tools",
+      "detail": "Kimi Code, Claude Code, Codex, and OpenCode can draw on the same Kimi membership allowance through the supported Kimi Code connection.",
+      "sources": [
+        [
+          "Kimi Code benefits",
+          "https://www.kimi.com/en/help/kimi-code/benefits"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Separate direct API",
+      "detail": "Use the Kimi Code endpoint for supported subscription-backed coding tools. Moonshot’s general API has separate metered billing.",
+      "sources": [
+        [
+          "Kimi Code benefits",
+          "https://www.kimi.com/en/help/kimi-code/benefits"
+        ],
+        [
+          "Kimi direct API rates",
+          "https://platform.kimi.ai/docs/pricing/chat"
+        ]
+      ]
+    },
+    "hosted": {
+      "label": "Kimi Code · tool execution",
+      "detail": "Plus includes Kimi Code. Dedicated Kimi Claw hosting starts at Pro. A supported external client can supply its own execution environment.",
+      "sources": [
+        [
+          "Kimi membership tiers",
+          "https://www.kimi.com/en/help/membership/membership-overview"
+        ],
+        [
+          "Kimi Code benefits",
+          "https://www.kimi.com/en/help/kimi-code/benefits"
+        ]
+      ]
+    }
+  },
+  "Kimi Pro": {
+    "portable": {
+      "label": "Supported coding tools",
+      "detail": "Kimi Code, Claude Code, Codex, and OpenCode can draw on the same Kimi membership allowance through the supported Kimi Code connection.",
+      "sources": [
+        [
+          "Kimi Code benefits",
+          "https://www.kimi.com/en/help/kimi-code/benefits"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Separate direct API",
+      "detail": "Use the Kimi Code endpoint for supported subscription-backed coding tools. Moonshot’s general API has separate metered billing.",
+      "sources": [
+        [
+          "Kimi Code benefits",
+          "https://www.kimi.com/en/help/kimi-code/benefits"
+        ],
+        [
+          "Kimi direct API rates",
+          "https://platform.kimi.ai/docs/pricing/chat"
+        ]
+      ]
+    },
+    "hosted": {
+      "label": "Kimi Claw · shared credits",
+      "detail": "A dedicated always-on Kimi Claw host is included from Pro. Runtime and task use draw from the shared membership credits. Kimi Claw is a separate assistant from Kimi Code.",
+      "sources": [
+        [
+          "Kimi membership tiers",
+          "https://www.kimi.com/en/help/membership/membership-overview"
+        ],
+        [
+          "Kimi Claw runtime charges",
+          "https://www.kimi.com/en/help/membership/membership-pricing"
+        ]
+      ]
+    }
+  },
+  "Kimi Max": {
+    "portable": {
+      "label": "Supported coding tools",
+      "detail": "Kimi Code, Claude Code, Codex, and OpenCode can draw on the same Kimi membership allowance through the supported Kimi Code connection.",
+      "sources": [
+        [
+          "Kimi Code benefits",
+          "https://www.kimi.com/en/help/kimi-code/benefits"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Separate direct API",
+      "detail": "Use the Kimi Code endpoint for supported subscription-backed coding tools. Moonshot’s general API has separate metered billing.",
+      "sources": [
+        [
+          "Kimi Code benefits",
+          "https://www.kimi.com/en/help/kimi-code/benefits"
+        ],
+        [
+          "Kimi direct API rates",
+          "https://platform.kimi.ai/docs/pricing/chat"
+        ]
+      ]
+    },
+    "hosted": {
+      "label": "Kimi Claw · shared credits",
+      "detail": "A dedicated always-on Kimi Claw host is included from Pro. Runtime and task use draw from the shared membership credits. Kimi Claw is a separate assistant from Kimi Code.",
+      "sources": [
+        [
+          "Kimi membership tiers",
+          "https://www.kimi.com/en/help/membership/membership-overview"
+        ],
+        [
+          "Kimi Claw runtime charges",
+          "https://www.kimi.com/en/help/membership/membership-pricing"
+        ]
+      ]
+    }
+  },
+  "Kimi Ultra": {
+    "portable": {
+      "label": "Supported coding tools",
+      "detail": "Kimi Code, Claude Code, Codex, and OpenCode can draw on the same Kimi membership allowance through the supported Kimi Code connection.",
+      "sources": [
+        [
+          "Kimi Code benefits",
+          "https://www.kimi.com/en/help/kimi-code/benefits"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Separate direct API",
+      "detail": "Use the Kimi Code endpoint for supported subscription-backed coding tools. Moonshot’s general API has separate metered billing.",
+      "sources": [
+        [
+          "Kimi Code benefits",
+          "https://www.kimi.com/en/help/kimi-code/benefits"
+        ],
+        [
+          "Kimi direct API rates",
+          "https://platform.kimi.ai/docs/pricing/chat"
+        ]
+      ]
+    },
+    "hosted": {
+      "label": "Kimi Claw · shared credits",
+      "detail": "A dedicated always-on Kimi Claw host is included from Pro. Runtime and task use draw from the shared membership credits. Kimi Claw is a separate assistant from Kimi Code.",
+      "sources": [
+        [
+          "Kimi membership tiers",
+          "https://www.kimi.com/en/help/membership/membership-overview"
+        ],
+        [
+          "Kimi Claw runtime charges",
+          "https://www.kimi.com/en/help/membership/membership-pricing"
+        ]
+      ]
+    }
+  },
+  "OpenCode Go": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "Go provides model access. OpenCode’s web UI connects to an OpenCode server you run. The execution environment is supplied by your chosen client or host.",
+      "sources": [
+        [
+          "OpenCode Go usage",
+          "https://opencode.ai/docs/console/go/"
+        ],
+        [
+          "OpenCode web server",
+          "https://opencode.ai/docs/cli/web/"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported coding tools",
+      "detail": "Use an OpenCode API key in validated clients including Claude Code, Codex, Hermes, OpenClaw, Pi, and Raycast. Eligible workspace API keys use the same Go limits.",
+      "sources": [
+        [
+          "OpenCode Go usage",
+          "https://opencode.ai/docs/console/go/"
+        ],
+        [
+          "OpenCode supported harnesses",
+          "https://opencode.ai/docs/console/harnesses/"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Go inference endpoint",
+      "detail": "The Go endpoint serves eligible models from the shared subscription allowance. Optional Extra Usage consumes the separate Console balance after a limit is reached.",
+      "sources": [
+        [
+          "OpenCode Go usage",
+          "https://opencode.ai/docs/console/go/"
+        ]
+      ]
+    }
+  },
+  "OpenCode Go Plus": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "Go provides model access. OpenCode’s web UI connects to an OpenCode server you run. The execution environment is supplied by your chosen client or host.",
+      "sources": [
+        [
+          "OpenCode Go usage",
+          "https://opencode.ai/docs/console/go/"
+        ],
+        [
+          "OpenCode web server",
+          "https://opencode.ai/docs/cli/web/"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported coding tools",
+      "detail": "Use an OpenCode API key in validated clients including Claude Code, Codex, Hermes, OpenClaw, Pi, and Raycast. Eligible workspace API keys use the same Go limits.",
+      "sources": [
+        [
+          "OpenCode Go usage",
+          "https://opencode.ai/docs/console/go/"
+        ],
+        [
+          "OpenCode supported harnesses",
+          "https://opencode.ai/docs/console/harnesses/"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Go inference endpoint",
+      "detail": "The Go endpoint serves eligible models from the shared subscription allowance. Optional Extra Usage consumes the separate Console balance after a limit is reached.",
+      "sources": [
+        [
+          "OpenCode Go usage",
+          "https://opencode.ai/docs/console/go/"
+        ]
+      ]
+    }
+  },
+  "GitHub Copilot Free": {
+    "hosted": {
+      "label": "IDE access",
+      "detail": "GitHub lists hosted Copilot on Pro and higher. Free includes limited editor assistance.",
+      "sources": [
+        [
+          "Copilot plans",
+          "https://github.com/features/copilot/plans"
+        ]
+      ]
+    }
+  },
+  "GitHub Copilot Pro": {
+    "hosted": {
+      "label": "AI credits + GitHub compute",
+      "detail": "Paid Copilot plans can run cloud sessions. Inference uses Copilot AI credits. Cloud sandbox and Actions compute draw from the GitHub account’s separate compute allowance, with charges after it runs out.",
+      "sources": [
+        [
+          "Copilot in the cloud",
+          "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github"
+        ],
+        [
+          "Copilot AI credit billing",
+          "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+        ],
+        [
+          "GitHub compute billing",
+          "https://docs.github.com/en/billing/concepts/product-billing/cloud-and-local-sandboxes"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Copilot and GitHub agents",
+      "detail": "The shared credits work across supported IDEs, GitHub, Copilot CLI, and eligible hosted third-party agents. OpenAI Codex extension sign-in needs Copilot Pro+ or Max.",
+      "sources": [
+        [
+          "Copilot AI credit billing",
+          "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+        ],
+        [
+          "Supported third-party agents",
+          "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-third-party-coding-agents"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Copilot integrations",
+      "detail": "Copilot credits cover supported clients and integrated agents. GitHub Models was a separate service and its public inference API has retired.",
+      "sources": [
+        [
+          "Copilot AI credit billing",
+          "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+        ],
+        [
+          "GitHub Models retirement",
+          "https://docs.github.com/en/github-models"
+        ]
+      ]
+    }
+  },
+  "GitHub Copilot Pro+": {
+    "hosted": {
+      "label": "AI credits + GitHub compute",
+      "detail": "Paid Copilot plans can run cloud sessions. Inference uses Copilot AI credits. Cloud sandbox and Actions compute draw from the GitHub account’s separate compute allowance, with charges after it runs out.",
+      "sources": [
+        [
+          "Copilot in the cloud",
+          "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github"
+        ],
+        [
+          "Copilot AI credit billing",
+          "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+        ],
+        [
+          "GitHub compute billing",
+          "https://docs.github.com/en/billing/concepts/product-billing/cloud-and-local-sandboxes"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Copilot + supported agents",
+      "detail": "Use eligible Copilot AI credits in supported IDEs and CLI, hosted third-party agents on GitHub, or by selecting Sign in with Copilot in the OpenAI Codex VS Code extension. Integrated cloud agents also consume GitHub compute.",
+      "sources": [
+        [
+          "Supported third-party agents",
+          "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-third-party-coding-agents"
+        ],
+        [
+          "Copilot AI credit billing",
+          "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Copilot integrations",
+      "detail": "Copilot credits cover supported clients and integrated agents. GitHub Models was a separate service and its public inference API has retired.",
+      "sources": [
+        [
+          "Copilot AI credit billing",
+          "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+        ],
+        [
+          "GitHub Models retirement",
+          "https://docs.github.com/en/github-models"
+        ]
+      ]
+    }
+  },
+  "GitHub Copilot Max": {
+    "hosted": {
+      "label": "AI credits + GitHub compute",
+      "detail": "Paid Copilot plans can run cloud sessions. Inference uses Copilot AI credits. Cloud sandbox and Actions compute draw from the GitHub account’s separate compute allowance, with charges after it runs out.",
+      "sources": [
+        [
+          "Copilot in the cloud",
+          "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github"
+        ],
+        [
+          "Copilot AI credit billing",
+          "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+        ],
+        [
+          "GitHub compute billing",
+          "https://docs.github.com/en/billing/concepts/product-billing/cloud-and-local-sandboxes"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Copilot + supported agents",
+      "detail": "Use eligible Copilot AI credits in supported IDEs and CLI, hosted third-party agents on GitHub, or by selecting Sign in with Copilot in the OpenAI Codex VS Code extension. Integrated cloud agents also consume GitHub compute.",
+      "sources": [
+        [
+          "Supported third-party agents",
+          "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-third-party-coding-agents"
+        ],
+        [
+          "Copilot AI credit billing",
+          "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Copilot integrations",
+      "detail": "Copilot credits cover supported clients and integrated agents. GitHub Models was a separate service and its public inference API has retired.",
+      "sources": [
+        [
+          "Copilot AI credit billing",
+          "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+        ],
+        [
+          "GitHub Models retirement",
+          "https://docs.github.com/en/github-models"
+        ]
+      ]
+    }
+  },
+  "Factory Free": {
+    "portable": {
+      "label": "Bring your own inference",
+      "detail": "Factory Free can connect ChatGPT, GitHub Copilot, OpenRouter, Vercel AI Gateway or a supported API key. Inference draws on the connected account.",
+      "sources": [
+        [
+          "Factory individual plans",
+          "https://docs.factory.com/pricing/individuals"
+        ]
+      ]
+    },
+    "hosted": {
+      "label": "Cloud access depends on account",
+      "detail": "Factory documents cloud environments with separate availability and compute policy. The free Individual plan supplies no Factory-managed inference allowance.",
+      "sources": [
+        [
+          "Factory cloud execution",
+          "https://docs.factory.com/environments/run-droids"
+        ],
+        [
+          "Factory individual plans",
+          "https://docs.factory.com/pricing/individuals"
+        ]
+      ]
+    }
+  },
+  "Factory Pro": {
+    "hosted": {
+      "label": "Factory cloud · shared inference",
+      "detail": "Run on a Factory cloud environment where available. Paid managed inference has rolling limits. Missions also require enabling Extra Usage and pause if they hit a rate limit.",
+      "sources": [
+        [
+          "Factory cloud execution",
+          "https://docs.factory.com/environments/run-droids"
+        ],
+        [
+          "Factory individual plans",
+          "https://docs.factory.com/pricing/individuals"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Droid surfaces and SDK",
+      "detail": "Use Droid through Factory’s app, CLI and SDK. Factory documents sign-in for incoming supported subscriptions and gateways. Its paid managed inference is a Droid entitlement.",
+      "sources": [
+        [
+          "Factory individual plans",
+          "https://docs.factory.com/pricing/individuals"
+        ],
+        [
+          "Droid SDK",
+          "https://docs.factory.com/sdk/typescript"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Droid SDK",
+      "detail": "Factory exposes Droid agent execution through its SDK. The documented OpenAI-compatible proxy is a wrapper around Droid that you run.",
+      "sources": [
+        [
+          "Droid SDK",
+          "https://docs.factory.com/sdk/typescript"
+        ],
+        [
+          "Droid proxy guide",
+          "https://docs.factory.com/sdk/openai-compatible-proxy"
+        ]
+      ]
+    }
+  },
+  "Factory Plus": {
+    "hosted": {
+      "label": "Factory cloud · shared inference",
+      "detail": "Run on a Factory cloud environment where available. Paid managed inference has rolling limits. Missions also require enabling Extra Usage and pause if they hit a rate limit.",
+      "sources": [
+        [
+          "Factory cloud execution",
+          "https://docs.factory.com/environments/run-droids"
+        ],
+        [
+          "Factory individual plans",
+          "https://docs.factory.com/pricing/individuals"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Droid surfaces and SDK",
+      "detail": "Use Droid through Factory’s app, CLI and SDK. Factory documents sign-in for incoming supported subscriptions and gateways. Its paid managed inference is a Droid entitlement.",
+      "sources": [
+        [
+          "Factory individual plans",
+          "https://docs.factory.com/pricing/individuals"
+        ],
+        [
+          "Droid SDK",
+          "https://docs.factory.com/sdk/typescript"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Droid SDK",
+      "detail": "Factory exposes Droid agent execution through its SDK. The documented OpenAI-compatible proxy is a wrapper around Droid that you run.",
+      "sources": [
+        [
+          "Droid SDK",
+          "https://docs.factory.com/sdk/typescript"
+        ],
+        [
+          "Droid proxy guide",
+          "https://docs.factory.com/sdk/openai-compatible-proxy"
+        ]
+      ]
+    }
+  },
+  "Factory Max": {
+    "hosted": {
+      "label": "Factory cloud · shared inference",
+      "detail": "Run on a Factory cloud environment where available. Paid managed inference has rolling limits. Missions also require enabling Extra Usage and pause if they hit a rate limit.",
+      "sources": [
+        [
+          "Factory cloud execution",
+          "https://docs.factory.com/environments/run-droids"
+        ],
+        [
+          "Factory individual plans",
+          "https://docs.factory.com/pricing/individuals"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Droid surfaces and SDK",
+      "detail": "Use Droid through Factory’s app, CLI and SDK. Factory documents sign-in for incoming supported subscriptions and gateways. Its paid managed inference is a Droid entitlement.",
+      "sources": [
+        [
+          "Factory individual plans",
+          "https://docs.factory.com/pricing/individuals"
+        ],
+        [
+          "Droid SDK",
+          "https://docs.factory.com/sdk/typescript"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Droid SDK",
+      "detail": "Factory exposes Droid agent execution through its SDK. The documented OpenAI-compatible proxy is a wrapper around Droid that you run.",
+      "sources": [
+        [
+          "Droid SDK",
+          "https://docs.factory.com/sdk/typescript"
+        ],
+        [
+          "Droid proxy guide",
+          "https://docs.factory.com/sdk/openai-compatible-proxy"
+        ]
+      ]
+    }
+  },
+  "Devin Free": {
+    "hosted": {
+      "label": "Devin Cloud starts at Pro",
+      "detail": "Free includes light Devin agent usage, limited model choice, and inline edits. Pro includes hosted Devin Cloud.",
+      "sources": [
+        [
+          "Devin plan comparison",
+          "https://devin.ai/pricing"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Devin clients",
+      "detail": "Free Devin agent usage applies within Devin. The official ChatGPT plan connection is listed on paid Devin plans.",
+      "sources": [
+        [
+          "Devin plan comparison",
+          "https://devin.ai/pricing"
+        ],
+        [
+          "OpenAI plan usage in Devin",
+          "https://openai.com/index/devday-2026-recap/"
+        ]
+      ]
+    }
+  },
+  "Devin Pro": {
+    "hosted": {
+      "label": "Devin Cloud · shared quota",
+      "detail": "Run hosted Devin sessions, including handoffs from the terminal. Paid self-serve plans include model usage quota. Additional usage is billed in dollars based on underlying model cost.",
+      "sources": [
+        [
+          "Devin cloud and terminal",
+          "https://docs.devin.ai/get-started/devin-intro"
+        ],
+        [
+          "Cognition self-serve plans",
+          "https://cognition.com/blog/new-self-serve-plans-for-devin"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Devin app and terminal",
+      "detail": "Devin’s allowance applies within Devin. Eligible ChatGPT Plus or Pro subscribers can connect their plan to Devin for eligible OpenAI usage, which then counts against that ChatGPT allowance.",
+      "sources": [
+        [
+          "Cognition self-serve plans",
+          "https://cognition.com/blog/new-self-serve-plans-for-devin"
+        ],
+        [
+          "OpenAI plan usage in Devin",
+          "https://openai.com/index/devday-2026-recap/"
+        ],
+        [
+          "Devin cloud and terminal",
+          "https://docs.devin.ai/get-started/devin-intro"
+        ]
+      ]
+    }
+  },
+  "Devin Max": {
+    "hosted": {
+      "label": "Devin Cloud · shared quota",
+      "detail": "Run hosted Devin sessions, including handoffs from the terminal. Paid self-serve plans include model usage quota. Additional usage is billed in dollars based on underlying model cost.",
+      "sources": [
+        [
+          "Devin cloud and terminal",
+          "https://docs.devin.ai/get-started/devin-intro"
+        ],
+        [
+          "Cognition self-serve plans",
+          "https://cognition.com/blog/new-self-serve-plans-for-devin"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Devin app and terminal",
+      "detail": "Devin’s allowance applies within Devin. Eligible ChatGPT Plus or Pro subscribers can connect their plan to Devin for eligible OpenAI usage, which then counts against that ChatGPT allowance.",
+      "sources": [
+        [
+          "Cognition self-serve plans",
+          "https://cognition.com/blog/new-self-serve-plans-for-devin"
+        ],
+        [
+          "OpenAI plan usage in Devin",
+          "https://openai.com/index/devday-2026-recap/"
+        ],
+        [
+          "Devin cloud and terminal",
+          "https://docs.devin.ai/get-started/devin-intro"
+        ]
+      ]
+    }
+  },
+  "Kiro Pro": {
+    "hosted": {
+      "label": "Cloud compute included",
+      "detail": "Run up to 10 concurrent managed Cloud Sessions. Agent activity draws from the same Kiro credit pool as IDE and CLI. Kiro has no separate cloud compute charge.",
+      "sources": [
+        [
+          "Cloud Sessions",
+          "https://kiro.dev/docs/cloud-sessions/"
+        ],
+        [
+          "Kiro pricing",
+          "https://kiro.dev/pricing/"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Kiro clients and supported ACP",
+      "detail": "Use the Kiro allowance through the native clients, ACP-compatible IDEs, and supported development automation such as CI code reviews.",
+      "sources": [
+        [
+          "Kiro usage terms",
+          "https://kiro.dev/pricing/"
+        ],
+        [
+          "Cloud Sessions",
+          "https://kiro.dev/docs/cloud-sessions/"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Kiro agent credits",
+      "detail": "Kiro publishes relative multipliers for its model picker. The public billing documentation does not expose a conversion to general-purpose model API token or dollar capacity.",
+      "sources": [
+        [
+          "Model multipliers",
+          "https://kiro.dev/docs/models/available-models/"
+        ],
+        [
+          "Kiro pricing",
+          "https://kiro.dev/pricing/"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "1,000 credits per month",
+      "detail": "Prepaid Kiro add-ons cost $0.04 per credit. Task complexity, model selection, and context affect agent usage.",
+      "sources": [
+        [
+          "Credit packs",
+          "https://kiro.dev/docs/billing/add-on-credits/"
+        ],
+        [
+          "Model multipliers",
+          "https://kiro.dev/docs/models/available-models/"
+        ]
+      ]
+    }
+  },
+  "Kiro Pro+": {
+    "hosted": {
+      "label": "Cloud compute included",
+      "detail": "Run up to 10 concurrent managed Cloud Sessions. Agent activity draws from the same Kiro credit pool as IDE and CLI. Kiro has no separate cloud compute charge.",
+      "sources": [
+        [
+          "Cloud Sessions",
+          "https://kiro.dev/docs/cloud-sessions/"
+        ],
+        [
+          "Kiro pricing",
+          "https://kiro.dev/pricing/"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Kiro clients and supported ACP",
+      "detail": "Use the Kiro allowance through the native clients, ACP-compatible IDEs, and supported development automation such as CI code reviews.",
+      "sources": [
+        [
+          "Kiro usage terms",
+          "https://kiro.dev/pricing/"
+        ],
+        [
+          "Cloud Sessions",
+          "https://kiro.dev/docs/cloud-sessions/"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Kiro agent credits",
+      "detail": "Kiro publishes relative multipliers for its model picker. The public billing documentation does not expose a conversion to general-purpose model API token or dollar capacity.",
+      "sources": [
+        [
+          "Model multipliers",
+          "https://kiro.dev/docs/models/available-models/"
+        ],
+        [
+          "Kiro pricing",
+          "https://kiro.dev/pricing/"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "2,000 credits per month",
+      "detail": "Prepaid Kiro add-ons cost $0.04 per credit. Task complexity, model selection, and context affect agent usage.",
+      "sources": [
+        [
+          "Credit packs",
+          "https://kiro.dev/docs/billing/add-on-credits/"
+        ],
+        [
+          "Model multipliers",
+          "https://kiro.dev/docs/models/available-models/"
+        ]
+      ]
+    }
+  },
+  "Kiro Pro Max": {
+    "hosted": {
+      "label": "Cloud compute included",
+      "detail": "Run up to 10 concurrent managed Cloud Sessions. Agent activity draws from the same Kiro credit pool as IDE and CLI. Kiro has no separate cloud compute charge.",
+      "sources": [
+        [
+          "Cloud Sessions",
+          "https://kiro.dev/docs/cloud-sessions/"
+        ],
+        [
+          "Kiro pricing",
+          "https://kiro.dev/pricing/"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Kiro clients and supported ACP",
+      "detail": "Use the Kiro allowance through the native clients, ACP-compatible IDEs, and supported development automation such as CI code reviews.",
+      "sources": [
+        [
+          "Kiro usage terms",
+          "https://kiro.dev/pricing/"
+        ],
+        [
+          "Cloud Sessions",
+          "https://kiro.dev/docs/cloud-sessions/"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Kiro agent credits",
+      "detail": "Kiro publishes relative multipliers for its model picker. The public billing documentation does not expose a conversion to general-purpose model API token or dollar capacity.",
+      "sources": [
+        [
+          "Model multipliers",
+          "https://kiro.dev/docs/models/available-models/"
+        ],
+        [
+          "Kiro pricing",
+          "https://kiro.dev/pricing/"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "5,000 credits per month",
+      "detail": "Prepaid Kiro add-ons cost $0.04 per credit. Task complexity, model selection, and context affect agent usage.",
+      "sources": [
+        [
+          "Credit packs",
+          "https://kiro.dev/docs/billing/add-on-credits/"
+        ],
+        [
+          "Model multipliers",
+          "https://kiro.dev/docs/models/available-models/"
+        ]
+      ]
+    }
+  },
+  "Kiro Power": {
+    "hosted": {
+      "label": "Cloud compute included",
+      "detail": "Run up to 10 concurrent managed Cloud Sessions. Agent activity draws from the same Kiro credit pool as IDE and CLI. Kiro has no separate cloud compute charge.",
+      "sources": [
+        [
+          "Cloud Sessions",
+          "https://kiro.dev/docs/cloud-sessions/"
+        ],
+        [
+          "Kiro pricing",
+          "https://kiro.dev/pricing/"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Kiro clients and supported ACP",
+      "detail": "Use the Kiro allowance through the native clients, ACP-compatible IDEs, and supported development automation such as CI code reviews.",
+      "sources": [
+        [
+          "Kiro usage terms",
+          "https://kiro.dev/pricing/"
+        ],
+        [
+          "Cloud Sessions",
+          "https://kiro.dev/docs/cloud-sessions/"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Kiro agent credits",
+      "detail": "Kiro publishes relative multipliers for its model picker. The public billing documentation does not expose a conversion to general-purpose model API token or dollar capacity.",
+      "sources": [
+        [
+          "Model multipliers",
+          "https://kiro.dev/docs/models/available-models/"
+        ],
+        [
+          "Kiro pricing",
+          "https://kiro.dev/pricing/"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "10,000 credits per month",
+      "detail": "Prepaid Kiro add-ons cost $0.04 per credit. Task complexity, model selection, and context affect agent usage.",
+      "sources": [
+        [
+          "Credit packs",
+          "https://kiro.dev/docs/billing/add-on-credits/"
+        ],
+        [
+          "Model multipliers",
+          "https://kiro.dev/docs/models/available-models/"
+        ]
+      ]
+    }
+  },
+  "Command Code Go": {
+    "hosted": {
+      "label": "Local CLI",
+      "detail": "Hosted Command Code sessions start at GOAT. Use the Go plan allowance in the local Command Code CLI.",
+      "sources": [
+        [
+          "Command Code Cloud",
+          "https://commandcode.ai/docs/cloud"
+        ],
+        [
+          "Command Code Provider API",
+          "https://commandcode.ai/docs/provider"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "External API uses separate credits",
+      "detail": "You can authenticate to the Provider API with a Go account, but free or purchased credits cover requests. The included Go allowance covers CLI usage.",
+      "sources": [
+        [
+          "Command Code Provider API",
+          "https://commandcode.ai/docs/provider"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Credit-funded API",
+      "detail": "For included model allowance on Provider API requests, use GOAT or above.",
+      "sources": [
+        [
+          "Command Code Provider API",
+          "https://commandcode.ai/docs/provider"
+        ]
+      ]
+    }
+  },
+  "Command Code GOAT": {
+    "hosted": {
+      "label": "Cloud beta · metered compute",
+      "detail": "GOAT and above can run Command Code in the cloud. Running time costs $0.10/hour from usual credits, in addition to model usage. Stopped sessions incur no runtime charge.",
+      "sources": [
+        [
+          "Command Code Cloud",
+          "https://commandcode.ai/docs/cloud"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Compatible clients via plan key",
+      "detail": "GOAT and above can use plan model allowances through the Provider API in OpenAI- or Anthropic-compatible clients. Per-model access and usage windows apply.",
+      "sources": [
+        [
+          "Command Code Provider API",
+          "https://commandcode.ai/docs/provider"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Allowance on Provider API",
+      "detail": "Eligible Provider API requests use the plan allowance at list rates. Additional usage can use purchased credits.",
+      "sources": [
+        [
+          "Command Code Provider API",
+          "https://commandcode.ai/docs/provider"
+        ]
+      ]
+    }
+  },
+  "Command Code Pro": {
+    "hosted": {
+      "label": "Cloud beta · metered compute",
+      "detail": "GOAT and above can run Command Code in the cloud. Running time costs $0.10/hour from usual credits, in addition to model usage. Stopped sessions incur no runtime charge.",
+      "sources": [
+        [
+          "Command Code Cloud",
+          "https://commandcode.ai/docs/cloud"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Compatible clients via plan key",
+      "detail": "GOAT and above can use plan model allowances through the Provider API in OpenAI- or Anthropic-compatible clients. Per-model access and usage windows apply.",
+      "sources": [
+        [
+          "Command Code Provider API",
+          "https://commandcode.ai/docs/provider"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Allowance on Provider API",
+      "detail": "Eligible Provider API requests use the plan allowance at list rates. Additional usage can use purchased credits.",
+      "sources": [
+        [
+          "Command Code Provider API",
+          "https://commandcode.ai/docs/provider"
+        ]
+      ]
+    }
+  },
+  "MiniMax M Plan Go": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "The M Plan includes MiniMax Code and model access. Its plan usage terms document inference quotas across coding tools. Repo execution depends on the chosen tool or host.",
+      "sources": [
+        [
+          "MiniMax M Plan tools",
+          "https://platform.minimax.io/subscribe/coding-plan"
+        ],
+        [
+          "MiniMax M Plan usage",
+          "https://platform.minimax.io/docs/m-plan/usage-rules"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported tools via M Plan key",
+      "detail": "MiniMax documents use in Claude Code, Codex, Cursor and OpenCode. MiniMax Code and external tools draw from the same plan quota when using the M Plan key.",
+      "sources": [
+        [
+          "MiniMax M Plan tools",
+          "https://platform.minimax.io/subscribe/coding-plan"
+        ],
+        [
+          "MiniMax M Plan usage",
+          "https://platform.minimax.io/docs/m-plan/usage-rules"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Separate production key",
+      "detail": "Use a regular pay-as-you-go MiniMax key for production or resources outside the plan. Purchased Credits may cover eligible overages after the included quota.",
+      "sources": [
+        [
+          "MiniMax M Plan usage",
+          "https://platform.minimax.io/docs/m-plan/usage-rules"
+        ]
+      ]
+    }
+  },
+  "MiniMax M Plan Explore": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "The M Plan includes MiniMax Code and model access. Its plan usage terms document inference quotas across coding tools. Repo execution depends on the chosen tool or host.",
+      "sources": [
+        [
+          "MiniMax M Plan tools",
+          "https://platform.minimax.io/subscribe/coding-plan"
+        ],
+        [
+          "MiniMax M Plan usage",
+          "https://platform.minimax.io/docs/m-plan/usage-rules"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported tools via M Plan key",
+      "detail": "MiniMax documents use in Claude Code, Codex, Cursor and OpenCode. MiniMax Code and external tools draw from the same plan quota when using the M Plan key.",
+      "sources": [
+        [
+          "MiniMax M Plan tools",
+          "https://platform.minimax.io/subscribe/coding-plan"
+        ],
+        [
+          "MiniMax M Plan usage",
+          "https://platform.minimax.io/docs/m-plan/usage-rules"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Separate production key",
+      "detail": "Use a regular pay-as-you-go MiniMax key for production or resources outside the plan. Purchased Credits may cover eligible overages after the included quota.",
+      "sources": [
+        [
+          "MiniMax M Plan usage",
+          "https://platform.minimax.io/docs/m-plan/usage-rules"
+        ]
+      ]
+    }
+  },
+  "MiniMax M Plan Build": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "The M Plan includes MiniMax Code and model access. Its plan usage terms document inference quotas across coding tools. Repo execution depends on the chosen tool or host.",
+      "sources": [
+        [
+          "MiniMax M Plan tools",
+          "https://platform.minimax.io/subscribe/coding-plan"
+        ],
+        [
+          "MiniMax M Plan usage",
+          "https://platform.minimax.io/docs/m-plan/usage-rules"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported tools via M Plan key",
+      "detail": "MiniMax documents use in Claude Code, Codex, Cursor and OpenCode. MiniMax Code and external tools draw from the same plan quota when using the M Plan key.",
+      "sources": [
+        [
+          "MiniMax M Plan tools",
+          "https://platform.minimax.io/subscribe/coding-plan"
+        ],
+        [
+          "MiniMax M Plan usage",
+          "https://platform.minimax.io/docs/m-plan/usage-rules"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Separate production key",
+      "detail": "Use a regular pay-as-you-go MiniMax key for production or resources outside the plan. Purchased Credits may cover eligible overages after the included quota.",
+      "sources": [
+        [
+          "MiniMax M Plan usage",
+          "https://platform.minimax.io/docs/m-plan/usage-rules"
+        ]
+      ]
+    }
+  },
+  "Z.ai Coding Lite": {
+    "hosted": {
+      "label": "Tool-dependent execution",
+      "detail": "The Coding Plan supplies model usage for ZCode and supported agent tools. Any hosted runtime depends on the selected tool and its terms.",
+      "sources": [
+        [
+          "Z.ai Coding Plan and supported tools",
+          "https://docs.z.ai/devpack/overview"
+        ],
+        [
+          "ZCode subscription setup",
+          "https://zcode.z.ai/en/docs/qa"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported agent tools",
+      "detail": "Use GLM Coding Plan usage in ZCode, Claude Code, Codex, OpenCode and other supported tools. Z.ai documents GLM-5.4 access on current Lite, Pro and Max plans.",
+      "sources": [
+        [
+          "Z.ai Coding Plan and supported tools",
+          "https://docs.z.ai/devpack/overview"
+        ],
+        [
+          "ZCode subscription setup",
+          "https://zcode.z.ai/en/docs/qa"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Coding Plan endpoint",
+      "detail": "Supported coding requests use the Coding Plan subscription. General-purpose direct API rates and model availability are published separately.",
+      "sources": [
+        [
+          "Z.ai Coding Plan and supported tools",
+          "https://docs.z.ai/devpack/overview"
+        ],
+        [
+          "Z.ai direct API rates",
+          "https://docs.z.ai/guides/overview/pricing"
+        ]
+      ]
+    }
+  },
+  "Z.ai Coding Pro": {
+    "hosted": {
+      "label": "Tool-dependent execution",
+      "detail": "The Coding Plan supplies model usage for ZCode and supported agent tools. Any hosted runtime depends on the selected tool and its terms.",
+      "sources": [
+        [
+          "Z.ai Coding Plan and supported tools",
+          "https://docs.z.ai/devpack/overview"
+        ],
+        [
+          "ZCode subscription setup",
+          "https://zcode.z.ai/en/docs/qa"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported agent tools",
+      "detail": "Use GLM Coding Plan usage in ZCode, Claude Code, Codex, OpenCode and other supported tools. Z.ai documents GLM-5.4 access on current Lite, Pro and Max plans.",
+      "sources": [
+        [
+          "Z.ai Coding Plan and supported tools",
+          "https://docs.z.ai/devpack/overview"
+        ],
+        [
+          "ZCode subscription setup",
+          "https://zcode.z.ai/en/docs/qa"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Coding Plan endpoint",
+      "detail": "Supported coding requests use the Coding Plan subscription. General-purpose direct API rates and model availability are published separately.",
+      "sources": [
+        [
+          "Z.ai Coding Plan and supported tools",
+          "https://docs.z.ai/devpack/overview"
+        ],
+        [
+          "Z.ai direct API rates",
+          "https://docs.z.ai/guides/overview/pricing"
+        ]
+      ]
+    }
+  },
+  "Z.ai Coding Max": {
+    "hosted": {
+      "label": "Tool-dependent execution",
+      "detail": "The Coding Plan supplies model usage for ZCode and supported agent tools. Any hosted runtime depends on the selected tool and its terms.",
+      "sources": [
+        [
+          "Z.ai Coding Plan and supported tools",
+          "https://docs.z.ai/devpack/overview"
+        ],
+        [
+          "ZCode subscription setup",
+          "https://zcode.z.ai/en/docs/qa"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported agent tools",
+      "detail": "Use GLM Coding Plan usage in ZCode, Claude Code, Codex, OpenCode and other supported tools. Z.ai documents GLM-5.4 access on current Lite, Pro and Max plans.",
+      "sources": [
+        [
+          "Z.ai Coding Plan and supported tools",
+          "https://docs.z.ai/devpack/overview"
+        ],
+        [
+          "ZCode subscription setup",
+          "https://zcode.z.ai/en/docs/qa"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Coding Plan endpoint",
+      "detail": "Supported coding requests use the Coding Plan subscription. General-purpose direct API rates and model availability are published separately.",
+      "sources": [
+        [
+          "Z.ai Coding Plan and supported tools",
+          "https://docs.z.ai/devpack/overview"
+        ],
+        [
+          "Z.ai direct API rates",
+          "https://docs.z.ai/guides/overview/pricing"
+        ]
+      ]
+    }
+  },
+  "Amp Hobby": {
+    "hosted": {
+      "label": "Metered hosted Orbs",
+      "detail": "Amp-hosted Orbs are pay-as-you-go on Hobby. Paid tiers include a separate compute allowance that varies with Orb size. Agent inference and hosted runtime are accounted for separately.",
+      "sources": [
+        [
+          "Amp pricing",
+          "https://ampcode.com/docs/pricing"
+        ],
+        [
+          "Amp Orb sizing and charges",
+          "https://ampcode.com/docs/orbs/sizes-and-costs"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Amp clients · linked subscriptions",
+      "detail": "Amp documents connecting eligible ChatGPT and Claude plans or model-provider keys for incoming inference. Amp credits cover usage within Amp.",
+      "sources": [
+        [
+          "Amp pricing",
+          "https://ampcode.com/docs/pricing"
+        ],
+        [
+          "Amp subscription and gateway connections",
+          "https://ampcode.com/news/free-agent"
+        ]
+      ]
+    }
+  },
+  "Amp Megawatt": {
+    "hosted": {
+      "label": "Separate Orb allowance",
+      "detail": "Paid Amp tiers include hosted Orb compute separately from inference. The Orb allowance is metered by runtime and size.",
+      "sources": [
+        [
+          "Amp pricing",
+          "https://ampcode.com/docs/pricing"
+        ],
+        [
+          "Amp Orb sizing and charges",
+          "https://ampcode.com/docs/orbs/sizes-and-costs"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Amp clients · linked subscriptions",
+      "detail": "Amp documents connecting eligible ChatGPT and Claude plans or model-provider keys for incoming inference. Amp credits cover usage within Amp.",
+      "sources": [
+        [
+          "Amp pricing",
+          "https://ampcode.com/docs/pricing"
+        ],
+        [
+          "Amp subscription and gateway connections",
+          "https://ampcode.com/news/free-agent"
+        ]
+      ]
+    }
+  },
+  "Amp Megawatt 50": {
+    "hosted": {
+      "label": "Separate Orb allowance",
+      "detail": "Paid Amp tiers include hosted Orb compute separately from inference. The Orb allowance is metered by runtime and size.",
+      "sources": [
+        [
+          "Amp pricing",
+          "https://ampcode.com/docs/pricing"
+        ],
+        [
+          "Amp Orb sizing and charges",
+          "https://ampcode.com/docs/orbs/sizes-and-costs"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Amp clients · linked subscriptions",
+      "detail": "Amp documents connecting eligible ChatGPT and Claude plans or model-provider keys for incoming inference. Amp credits cover usage within Amp.",
+      "sources": [
+        [
+          "Amp pricing",
+          "https://ampcode.com/docs/pricing"
+        ],
+        [
+          "Amp subscription and gateway connections",
+          "https://ampcode.com/news/free-agent"
+        ]
+      ]
+    }
+  },
+  "Amp Gigawatt": {
+    "hosted": {
+      "label": "Separate Orb allowance",
+      "detail": "Paid Amp tiers include hosted Orb compute separately from inference. The Orb allowance is metered by runtime and size.",
+      "sources": [
+        [
+          "Amp pricing",
+          "https://ampcode.com/docs/pricing"
+        ],
+        [
+          "Amp Orb sizing and charges",
+          "https://ampcode.com/docs/orbs/sizes-and-costs"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Amp clients · linked subscriptions",
+      "detail": "Amp documents connecting eligible ChatGPT and Claude plans or model-provider keys for incoming inference. Amp credits cover usage within Amp.",
+      "sources": [
+        [
+          "Amp pricing",
+          "https://ampcode.com/docs/pricing"
+        ],
+        [
+          "Amp subscription and gateway connections",
+          "https://ampcode.com/news/free-agent"
+        ]
+      ]
+    }
+  },
+  "Mistral Vibe Pro": {
+    "hosted": {
+      "label": "Vibe Code Web · managed sandbox",
+      "detail": "Run Vibe Code Web sessions against connected GitHub repositories. Session limits depend on plan and availability.",
+      "sources": [
+        [
+          "Vibe Code Web session limits",
+          "https://docs.mistral.ai/vibe/code/web/limits-and-lifecycle"
+        ],
+        [
+          "Mistral API and Vibe allowances",
+          "https://docs.mistral.ai/admin/billing-usage/subscriptions"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Third-party API allowance",
+      "detail": "Mistral API keys work in compatible third-party harnesses. Their usage draws from the plan’s API allowance. Vibe and Studio share a different allowance.",
+      "sources": [
+        [
+          "Mistral API and Vibe allowances",
+          "https://docs.mistral.ai/admin/billing-usage/subscriptions"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Included API allowance",
+      "detail": "Mistral documents monthly API usage alongside Vibe and Studio usage. Optional pay-as-you-go draws from prepaid credits after the included allowance.",
+      "sources": [
+        [
+          "Mistral API and Vibe allowances",
+          "https://docs.mistral.ai/admin/billing-usage/subscriptions"
+        ]
+      ]
+    }
+  },
+  "Zed Pro": {
+    "hosted": {
+      "label": "Hosted inference · your execution",
+      "detail": "Zed Pro has monthly Zed-hosted model credit. Remote projects run over SSH on a host you supply.",
+      "sources": [
+        [
+          "Zed plan terms",
+          "https://zed.dev/docs/account/plans-and-pricing"
+        ],
+        [
+          "Zed remote development",
+          "https://zed.dev/docs/remote-development"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "External subscriptions into Zed",
+      "detail": "Zed supports ChatGPT sign-in, approved external Claude and Codex agent paths, and an OpenCode key. Zed-hosted credits cover model use inside Zed.",
+      "sources": [
+        [
+          "External subscriptions in Zed",
+          "https://zed.dev/docs/ai/use-an-existing-subscription"
+        ],
+        [
+          "Zed plan terms",
+          "https://zed.dev/docs/account/plans-and-pricing"
+        ]
+      ]
+    }
+  },
+  "DeepRelay Base": {
+    "hosted": {
+      "label": "API only",
+      "detail": "DeepRelay supplies model inference. Use your own client or cloud host for repository execution.",
+      "sources": [
+        [
+          "DeepRelay pricing and allowances",
+          "https://deeprelay.ai/pricing"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Compatible clients via key",
+      "detail": "Use DeepRelay in supported coding clients including Claude Code and Codex. Eligible models use the shared subscription token allowances and weekly limits.",
+      "sources": [
+        [
+          "DeepRelay pricing and allowances",
+          "https://deeprelay.ai/pricing"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Included token allowance",
+      "detail": "Plan models use the included pools. Models outside those pools use pay-as-you-go billing.",
+      "sources": [
+        [
+          "DeepRelay pricing and allowances",
+          "https://deeprelay.ai/pricing"
+        ]
+      ]
+    }
+  },
+  "DeepRelay Plus": {
+    "hosted": {
+      "label": "API only",
+      "detail": "DeepRelay supplies model inference. Use your own client or cloud host for repository execution.",
+      "sources": [
+        [
+          "DeepRelay pricing and allowances",
+          "https://deeprelay.ai/pricing"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Compatible clients via key",
+      "detail": "Use DeepRelay in supported coding clients including Claude Code and Codex. Eligible models use the shared subscription token allowances and weekly limits.",
+      "sources": [
+        [
+          "DeepRelay pricing and allowances",
+          "https://deeprelay.ai/pricing"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Included token allowance",
+      "detail": "Plan models use the included pools. Models outside those pools use pay-as-you-go billing.",
+      "sources": [
+        [
+          "DeepRelay pricing and allowances",
+          "https://deeprelay.ai/pricing"
+        ]
+      ]
+    }
+  },
+  "MiMo Token Plan Lite": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "Xiaomi’s Token Plan provides a model allowance through the supported endpoint. The selected coding tool supplies execution.",
+      "sources": [
+        [
+          "MiMo Token Plan",
+          "https://mimo.mi.com/docs/en-US/price/token-plan"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported coding clients",
+      "detail": "Use the Token Plan key with eligible coding clients. Subscription credits are deducted according to model and current usage rules.",
+      "sources": [
+        [
+          "MiMo Token Plan",
+          "https://mimo.mi.com/docs/en-US/price/token-plan"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Token Plan key",
+      "detail": "Eligible requests use the plan’s credits. Consult Xiaomi’s model-specific rates and current discounts.",
+      "sources": [
+        [
+          "MiMo Token Plan",
+          "https://mimo.mi.com/docs/en-US/price/token-plan"
+        ]
+      ]
+    }
+  },
+  "MiMo Token Plan Standard": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "Xiaomi’s Token Plan provides a model allowance through the supported endpoint. The selected coding tool supplies execution.",
+      "sources": [
+        [
+          "MiMo Token Plan",
+          "https://mimo.mi.com/docs/en-US/price/token-plan"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported coding clients",
+      "detail": "Use the Token Plan key with eligible coding clients. Subscription credits are deducted according to model and current usage rules.",
+      "sources": [
+        [
+          "MiMo Token Plan",
+          "https://mimo.mi.com/docs/en-US/price/token-plan"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Token Plan key",
+      "detail": "Eligible requests use the plan’s credits. Consult Xiaomi’s model-specific rates and current discounts.",
+      "sources": [
+        [
+          "MiMo Token Plan",
+          "https://mimo.mi.com/docs/en-US/price/token-plan"
+        ]
+      ]
+    }
+  },
+  "MiMo Token Plan Pro": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "Xiaomi’s Token Plan provides a model allowance through the supported endpoint. The selected coding tool supplies execution.",
+      "sources": [
+        [
+          "MiMo Token Plan",
+          "https://mimo.mi.com/docs/en-US/price/token-plan"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported coding clients",
+      "detail": "Use the Token Plan key with eligible coding clients. Subscription credits are deducted according to model and current usage rules.",
+      "sources": [
+        [
+          "MiMo Token Plan",
+          "https://mimo.mi.com/docs/en-US/price/token-plan"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Token Plan key",
+      "detail": "Eligible requests use the plan’s credits. Consult Xiaomi’s model-specific rates and current discounts.",
+      "sources": [
+        [
+          "MiMo Token Plan",
+          "https://mimo.mi.com/docs/en-US/price/token-plan"
+        ]
+      ]
+    }
+  },
+  "MiMo Token Plan Max": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "Xiaomi’s Token Plan provides a model allowance through the supported endpoint. The selected coding tool supplies execution.",
+      "sources": [
+        [
+          "MiMo Token Plan",
+          "https://mimo.mi.com/docs/en-US/price/token-plan"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported coding clients",
+      "detail": "Use the Token Plan key with eligible coding clients. Subscription credits are deducted according to model and current usage rules.",
+      "sources": [
+        [
+          "MiMo Token Plan",
+          "https://mimo.mi.com/docs/en-US/price/token-plan"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Token Plan key",
+      "detail": "Eligible requests use the plan’s credits. Consult Xiaomi’s model-specific rates and current discounts.",
+      "sources": [
+        [
+          "MiMo Token Plan",
+          "https://mimo.mi.com/docs/en-US/price/token-plan"
+        ]
+      ]
+    }
+  },
+  "OpenRouter Standard PAYG": {
+    "hosted": {
+      "label": "API only",
+      "detail": "OpenRouter provides model routing. Repository execution runs in the client or host you use.",
+      "sources": [
+        [
+          "OpenRouter credits and rates",
+          "https://openrouter.ai/pricing"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Compatible clients via key",
+      "detail": "Connect an OpenRouter key in supported clients. Usage draws from the OpenRouter balance at applicable model rates.",
+      "sources": [
+        [
+          "OpenRouter credits and rates",
+          "https://openrouter.ai/pricing"
+        ]
+      ]
+    }
+  },
+  "DeepSeek direct API": {
+    "hosted": {
+      "label": "API only",
+      "detail": "DeepSeek publishes metered inference. Repository work runs in the client or host you choose.",
+      "sources": [
+        [
+          "DeepSeek API pricing",
+          "https://api-docs.deepseek.com/quick_start/pricing/"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Compatible clients via key",
+      "detail": "Use a DeepSeek API key with the documented OpenAI- or Anthropic-compatible endpoint. Requests consume metered API balance.",
+      "sources": [
+        [
+          "DeepSeek API pricing",
+          "https://api-docs.deepseek.com/quick_start/pricing/"
+        ]
+      ]
+    }
+  },
+  "Kimi direct API": {
+    "hosted": {
+      "label": "API only",
+      "detail": "The Moonshot API is an inference service. Repository execution depends on your chosen tool or host.",
+      "sources": [
+        [
+          "Kimi direct API rates",
+          "https://platform.kimi.ai/docs/pricing/chat"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Direct API key",
+      "detail": "Use a Kimi Platform key in a compatible client. This route is separate from the Kimi Code membership endpoint and allowance.",
+      "sources": [
+        [
+          "Kimi direct API rates",
+          "https://platform.kimi.ai/docs/pricing/chat"
+        ],
+        [
+          "Kimi Code benefits",
+          "https://www.kimi.com/en/help/kimi-code/benefits"
+        ]
+      ]
+    }
+  },
+  "ChatGPT Free": {
+    "hosted": {
+      "label": "No published Codex Cloud entitlement",
+      "detail": "Free lists limited Codex desktop access, subject to rollout. Plus and above list Codex web and cloud features.",
+      "sources": [
+        [
+          "Codex pricing and usage",
+          "https://learn.chatgpt.com/docs/pricing"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Limited Codex desktop access",
+      "detail": "OpenAI lists desktop Codex on Free subject to rollout. Use your plan in supported external apps is published for eligible Go, Plus, Pro and Business accounts.",
+      "sources": [
+        [
+          "Codex pricing and usage",
+          "https://learn.chatgpt.com/docs/pricing"
+        ],
+        [
+          "Sign in with ChatGPT",
+          "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
+        ]
+      ]
+    },
+    "api": {
+      "label": "API billed separately",
+      "detail": "Direct OpenAI model calls with a platform key bill to the API organization. This plan has no linked monthly platform credit benefit.",
+      "sources": [
+        [
+          "ChatGPT and API billing",
+          "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform"
+        ],
+        [
+          "ChatGPT API credit benefit",
+          "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions"
+        ]
+      ]
+    }
+  },
+  "ChatGPT Go": {
+    "hosted": {
+      "label": "No published Codex Cloud entitlement",
+      "detail": "Go lists lightweight Codex desktop access subject to rollout. Plus and above list Codex web and cloud features.",
+      "sources": [
+        [
+          "Codex pricing and usage",
+          "https://learn.chatgpt.com/docs/pricing"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Partner plan sign-in eligible",
+      "detail": "Go can use its plan in supported external apps where Use your plan is offered. The Codex plan comparison lists desktop access for Go, subject to rollout.",
+      "sources": [
+        [
+          "Sign in with ChatGPT",
+          "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
+        ],
+        [
+          "Codex pricing and usage",
+          "https://learn.chatgpt.com/docs/pricing"
+        ]
+      ]
+    },
+    "api": {
+      "label": "API billed separately",
+      "detail": "Direct OpenAI model calls with a platform key bill to the API organization. This plan has no linked monthly platform credit benefit.",
+      "sources": [
+        [
+          "ChatGPT and API billing",
+          "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform"
+        ],
+        [
+          "ChatGPT API credit benefit",
+          "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions"
+        ]
+      ]
+    }
+  },
+  "ChatGPT Plus": {
+    "hosted": {
+      "label": "Codex Cloud · shared quota",
+      "detail": "Codex cloud requires ChatGPT sign-in. Cloud tasks and local Codex draw from the same plan allowance. Default VM per task is 2 vCPUs, 8 GiB RAM and 8 GiB disk. Task complexity, model, and context affect how much each run consumes. Eligible accounts can buy ChatGPT credits for extra usage.",
+      "sources": [
+        [
+          "Codex pricing and usage",
+          "https://learn.chatgpt.com/docs/pricing"
+        ],
+        [
+          "Codex authentication",
+          "https://learn.chatgpt.com/docs/auth"
+        ],
+        [
+          "Codex cloud environments",
+          "https://learn.chatgpt.com/docs/environments/cloud-environments"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Uses your plan in supported apps",
+      "detail": "Codex CLI, IDE and SDK support ChatGPT sign-in. In a participating app, enable “Use your ChatGPT plan” to share the existing Work and Codex allowance for eligible requests. Each app can have a weekly percentage cap. Personal ChatGPT usage credits can cover extra use if you allow it, and the app can charge separately for hosting. OpenClaw also offers separate native Codex OAuth, which uses Codex quota. Hermes documents native Codex sign-in, and OpenAI lists Hermes through Nous Portal as a plan-sharing partner.",
+      "sources": [
+        [
+          "Codex authentication",
+          "https://learn.chatgpt.com/docs/auth"
+        ],
+        [
+          "Codex SDK",
+          "https://learn.chatgpt.com/docs/codex-sdk"
+        ],
+        [
+          "Plan sharing and weekly app limits",
+          "https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites"
+        ],
+        [
+          "Sign in with ChatGPT",
+          "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
+        ],
+        [
+          "OpenClaw’s OpenAI authentication routes",
+          "https://docs.openclaw.ai/providers/openai/authentication"
+        ],
+        [
+          "Hermes Agent’s provider routes",
+          "https://hermes-agent.nousresearch.com/docs/integrations/providers"
+        ]
+      ],
+      "summary": "Hermes, OpenClaw, OpenCode and more"
+    },
+    "api": {
+      "label": "API billed separately",
+      "detail": "Direct OpenAI model calls with a platform key bill to the API organization. This plan has no linked monthly platform credit benefit.",
+      "sources": [
+        [
+          "ChatGPT and API billing",
+          "https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform"
+        ],
+        [
+          "ChatGPT API credit benefit",
+          "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "5h · weekly limits may apply",
+      "detail": "OpenAI estimates 17–180 local GPT-6.2 Sol messages or 6–50 local GPT-6.2 Astra messages per five hours. These estimates describe local messages. Cloud tasks share the allowance and vary in consumption by task and model.",
+      "sources": [
+        [
+          "Codex pricing and usage",
+          "https://learn.chatgpt.com/docs/pricing"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "ChatGPT credits or paid reset",
+      "detail": "Wait for the included allowance to refresh or buy ChatGPT usage credits where available. Eligible accounts can buy an immediate reset that starts a new weekly window with the next request. API Platform grants fund eligible direct API usage only.",
+      "sources": [
+        [
+          "Purchased ChatGPT usage credits",
+          "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans"
+        ],
+        [
+          "Optional paid Codex weekly resets",
+          "https://help.openai.com/en/articles/20001507-paid-weekly-work-and-codex-rate-limit-resets"
+        ],
+        [
+          "Eligible routes for OpenAI API grants",
+          "https://developers.openai.com/api/docs/guides/chatgpt-api-credits"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "ChatGPT Work and deep research",
+      "detail": "ChatGPT Plus and Pro include Work on desktop, web and mobile, deep research, and image tools. Pro adds Dot and longer Work sessions. These features have their own limits or draw from the account’s shared allowance where applicable.",
+      "sources": [
+        [
+          "ChatGPT plan comparison",
+          "https://chatgpt.com/pricing/"
+        ],
+        [
+          "ChatGPT Pro tiers",
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ]
+      ]
+    }
+  },
+  "ChatGPT Pro 100": {
+    "hosted": {
+      "label": "Codex Cloud · shared quota",
+      "detail": "Codex cloud requires ChatGPT sign-in. Cloud tasks and local Codex draw from the same plan allowance. Default VM per task is 4 vCPUs, 16 GiB RAM and 32 GiB disk. Task complexity, model, and context affect how much each run consumes. Eligible accounts can buy ChatGPT credits for extra usage.",
+      "sources": [
+        [
+          "Codex pricing and usage",
+          "https://learn.chatgpt.com/docs/pricing"
+        ],
+        [
+          "Codex authentication",
+          "https://learn.chatgpt.com/docs/auth"
+        ],
+        [
+          "Codex cloud environments",
+          "https://learn.chatgpt.com/docs/environments/cloud-environments"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Uses your plan in supported apps",
+      "detail": "Codex CLI, IDE and SDK support ChatGPT sign-in. In a participating app, enable “Use your ChatGPT plan” to share the existing Work and Codex allowance for eligible requests. Each app can have a weekly percentage cap. Personal ChatGPT usage credits can cover extra use if you allow it, and the app can charge separately for hosting. OpenClaw also offers separate native Codex OAuth, which uses Codex quota. Hermes documents native Codex sign-in, and OpenAI lists Hermes through Nous Portal as a plan-sharing partner.",
+      "sources": [
+        [
+          "Codex authentication",
+          "https://learn.chatgpt.com/docs/auth"
+        ],
+        [
+          "Codex SDK",
+          "https://learn.chatgpt.com/docs/codex-sdk"
+        ],
+        [
+          "Plan sharing and weekly app limits",
+          "https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites"
+        ],
+        [
+          "Sign in with ChatGPT",
+          "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
+        ],
+        [
+          "OpenClaw’s OpenAI authentication routes",
+          "https://docs.openclaw.ai/providers/openai/authentication"
+        ],
+        [
+          "Hermes Agent’s provider routes",
+          "https://hermes-agent.nousresearch.com/docs/integrations/providers"
+        ]
+      ],
+      "summary": "Hermes, OpenClaw, OpenCode and more"
+    },
+    "api": {
+      "label": "Up to $100/mo API credit",
+      "detail": "Eligible subscribers can claim up to $100 per monthly benefit period in a linked API organization after seven days on an eligible plan. The grant covers eligible direct API charges and excludes Codex API-key runs. Codex cloud and partner plan sharing use ChatGPT allowance or eligible ChatGPT usage credits.",
+      "sources": [
+        [
+          "ChatGPT API credit benefit",
+          "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions"
+        ],
+        [
+          "Eligible routes for OpenAI API grants",
+          "https://developers.openai.com/api/docs/guides/chatgpt-api-credits"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "Weekly limits · no 5h cap",
+      "detail": "OpenAI currently lists no five-hour Codex cap for Pro. Weekly limits may apply. Local and cloud tasks share the Work and Codex allowance, and consumption varies by model, context, speed and task. Account limits and reset times appear in Usage.",
+      "sources": [
+        [
+          "Codex pricing and usage",
+          "https://learn.chatgpt.com/docs/pricing"
+        ],
+        [
+          "ChatGPT Pro tier details",
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "ChatGPT credits or paid reset",
+      "detail": "Wait for the included allowance to refresh or buy ChatGPT usage credits where available. Eligible accounts can buy an immediate reset that starts a new weekly window with the next request. API Platform grants fund eligible direct API usage only.",
+      "sources": [
+        [
+          "Purchased ChatGPT usage credits",
+          "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans"
+        ],
+        [
+          "Optional paid Codex weekly resets",
+          "https://help.openai.com/en/articles/20001507-paid-weekly-work-and-codex-rate-limit-resets"
+        ],
+        [
+          "Eligible routes for OpenAI API grants",
+          "https://developers.openai.com/api/docs/guides/chatgpt-api-credits"
+        ]
+      ]
+    },
+    "notes": {
+      "label": "Codex model access",
+      "detail": "Model availability varies by surface.",
+      "sources": [
+        [
+          "ChatGPT Pro tier details",
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ],
+        [
+          "Codex speed and tier eligibility",
+          "https://learn.chatgpt.com/docs/agent-configuration/speed"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "ChatGPT Work and deep research",
+      "detail": "ChatGPT Plus and Pro include Work on desktop, web and mobile, deep research, and image tools. Pro adds Dot and longer Work sessions. These features have their own limits or draw from the account’s shared allowance where applicable.",
+      "sources": [
+        [
+          "ChatGPT plan comparison",
+          "https://chatgpt.com/pricing/"
+        ],
+        [
+          "ChatGPT Pro tiers",
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ]
+      ]
+    }
+  },
+  "ChatGPT Pro 200": {
+    "hosted": {
+      "label": "Codex Cloud · shared quota",
+      "detail": "Codex cloud requires ChatGPT sign-in. Cloud tasks and local Codex draw from the same plan allowance. Default VM per task is 4 vCPUs, 16 GiB RAM and 32 GiB disk. Task complexity, model, and context affect how much each run consumes. Eligible accounts can buy ChatGPT credits for extra usage.",
+      "sources": [
+        [
+          "Codex pricing and usage",
+          "https://learn.chatgpt.com/docs/pricing"
+        ],
+        [
+          "Codex authentication",
+          "https://learn.chatgpt.com/docs/auth"
+        ],
+        [
+          "Codex cloud environments",
+          "https://learn.chatgpt.com/docs/environments/cloud-environments"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Uses your plan in supported apps",
+      "detail": "Codex CLI, IDE and SDK support ChatGPT sign-in. In a participating app, enable “Use your ChatGPT plan” to share the existing Work and Codex allowance for eligible requests. Each app can have a weekly percentage cap. Personal ChatGPT usage credits can cover extra use if you allow it, and the app can charge separately for hosting. OpenClaw also offers separate native Codex OAuth, which uses Codex quota. Hermes documents native Codex sign-in, and OpenAI lists Hermes through Nous Portal as a plan-sharing partner.",
+      "sources": [
+        [
+          "Codex authentication",
+          "https://learn.chatgpt.com/docs/auth"
+        ],
+        [
+          "Codex SDK",
+          "https://learn.chatgpt.com/docs/codex-sdk"
+        ],
+        [
+          "Plan sharing and weekly app limits",
+          "https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites"
+        ],
+        [
+          "Sign in with ChatGPT",
+          "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
+        ],
+        [
+          "OpenClaw’s OpenAI authentication routes",
+          "https://docs.openclaw.ai/providers/openai/authentication"
+        ],
+        [
+          "Hermes Agent’s provider routes",
+          "https://hermes-agent.nousresearch.com/docs/integrations/providers"
+        ]
+      ],
+      "summary": "Hermes, OpenClaw, OpenCode and more"
+    },
+    "api": {
+      "label": "Up to $200/mo API credit",
+      "detail": "Eligible subscribers can claim up to $200 per monthly benefit period in a linked API organization after seven days on an eligible plan. The grant covers eligible direct API charges and excludes Codex API-key runs. Codex cloud and partner plan sharing use ChatGPT allowance or eligible ChatGPT usage credits.",
+      "sources": [
+        [
+          "ChatGPT API credit benefit",
+          "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions"
+        ],
+        [
+          "Eligible routes for OpenAI API grants",
+          "https://developers.openai.com/api/docs/guides/chatgpt-api-credits"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "Weekly limits · no 5h cap",
+      "detail": "OpenAI currently lists no five-hour Codex cap for Pro. Weekly limits may apply. Local and cloud tasks share the Work and Codex allowance, and consumption varies by model, context, speed and task. Account limits and reset times appear in Usage.",
+      "sources": [
+        [
+          "Codex pricing and usage",
+          "https://learn.chatgpt.com/docs/pricing"
+        ],
+        [
+          "ChatGPT Pro tier details",
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "ChatGPT credits or paid reset",
+      "detail": "Wait for the included allowance to refresh or buy ChatGPT usage credits where available. Eligible accounts can buy an immediate reset that starts a new weekly window with the next request. API Platform grants fund eligible direct API usage only.",
+      "sources": [
+        [
+          "Purchased ChatGPT usage credits",
+          "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans"
+        ],
+        [
+          "Optional paid Codex weekly resets",
+          "https://help.openai.com/en/articles/20001507-paid-weekly-work-and-codex-rate-limit-resets"
+        ],
+        [
+          "Eligible routes for OpenAI API grants",
+          "https://developers.openai.com/api/docs/guides/chatgpt-api-credits"
+        ]
+      ]
+    },
+    "notes": {
+      "label": "Codex model access",
+      "detail": "GPT-6.2 Sol Ultrafast is included in Codex on this tier.",
+      "sources": [
+        [
+          "ChatGPT Pro tier details",
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ],
+        [
+          "Codex speed and tier eligibility",
+          "https://learn.chatgpt.com/docs/agent-configuration/speed"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "ChatGPT Work and deep research",
+      "detail": "ChatGPT Plus and Pro include Work on desktop, web and mobile, deep research, and image tools. Pro adds Dot and longer Work sessions. These features have their own limits or draw from the account’s shared allowance where applicable.",
+      "sources": [
+        [
+          "ChatGPT plan comparison",
+          "https://chatgpt.com/pricing/"
+        ],
+        [
+          "ChatGPT Pro tiers",
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ]
+      ]
+    }
+  },
+  "ChatGPT Pro 500": {
+    "hosted": {
+      "label": "Codex Cloud · shared quota",
+      "detail": "Codex cloud requires ChatGPT sign-in. Cloud tasks and local Codex draw from the same plan allowance. Default VM per task is 4 vCPUs, 16 GiB RAM and 32 GiB disk. Task complexity, model, and context affect how much each run consumes. Eligible accounts can buy ChatGPT credits for extra usage.",
+      "sources": [
+        [
+          "Codex pricing and usage",
+          "https://learn.chatgpt.com/docs/pricing"
+        ],
+        [
+          "Codex authentication",
+          "https://learn.chatgpt.com/docs/auth"
+        ],
+        [
+          "Codex cloud environments",
+          "https://learn.chatgpt.com/docs/environments/cloud-environments"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Uses your plan in supported apps",
+      "detail": "Codex CLI, IDE and SDK support ChatGPT sign-in. In a participating app, enable “Use your ChatGPT plan” to share the existing Work and Codex allowance for eligible requests. Each app can have a weekly percentage cap. Personal ChatGPT usage credits can cover extra use if you allow it, and the app can charge separately for hosting. OpenClaw also offers separate native Codex OAuth, which uses Codex quota. Hermes documents native Codex sign-in, and OpenAI lists Hermes through Nous Portal as a plan-sharing partner.",
+      "sources": [
+        [
+          "Codex authentication",
+          "https://learn.chatgpt.com/docs/auth"
+        ],
+        [
+          "Codex SDK",
+          "https://learn.chatgpt.com/docs/codex-sdk"
+        ],
+        [
+          "Plan sharing and weekly app limits",
+          "https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites"
+        ],
+        [
+          "Sign in with ChatGPT",
+          "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
+        ],
+        [
+          "OpenClaw’s OpenAI authentication routes",
+          "https://docs.openclaw.ai/providers/openai/authentication"
+        ],
+        [
+          "Hermes Agent’s provider routes",
+          "https://hermes-agent.nousresearch.com/docs/integrations/providers"
+        ]
+      ],
+      "summary": "Hermes, OpenClaw, OpenCode and more"
+    },
+    "api": {
+      "label": "Up to $500/mo API credit",
+      "detail": "Eligible subscribers can claim up to $500 per monthly benefit period in a linked API organization after seven days on an eligible plan. The grant covers eligible direct API charges and excludes Codex API-key runs. Codex cloud and partner plan sharing use ChatGPT allowance or eligible ChatGPT usage credits.",
+      "sources": [
+        [
+          "ChatGPT API credit benefit",
+          "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions"
+        ],
+        [
+          "Eligible routes for OpenAI API grants",
+          "https://developers.openai.com/api/docs/guides/chatgpt-api-credits"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "Weekly limits · no 5h cap",
+      "detail": "OpenAI currently lists no five-hour Codex cap for Pro. Weekly limits may apply. Local and cloud tasks share the Work and Codex allowance, and consumption varies by model, context, speed and task. Account limits and reset times appear in Usage.",
+      "sources": [
+        [
+          "Codex pricing and usage",
+          "https://learn.chatgpt.com/docs/pricing"
+        ],
+        [
+          "ChatGPT Pro tier details",
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "ChatGPT credits or paid reset",
+      "detail": "Wait for the included allowance to refresh or buy ChatGPT usage credits where available. Eligible accounts can buy an immediate reset that starts a new weekly window with the next request. API Platform grants fund eligible direct API usage only.",
+      "sources": [
+        [
+          "Purchased ChatGPT usage credits",
+          "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans"
+        ],
+        [
+          "Optional paid Codex weekly resets",
+          "https://help.openai.com/en/articles/20001507-paid-weekly-work-and-codex-rate-limit-resets"
+        ],
+        [
+          "Eligible routes for OpenAI API grants",
+          "https://developers.openai.com/api/docs/guides/chatgpt-api-credits"
+        ]
+      ]
+    },
+    "notes": {
+      "label": "Codex model access",
+      "detail": "GPT-6.2 Sol and Astra can both use Ultrafast.",
+      "sources": [
+        [
+          "ChatGPT Pro tier details",
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ],
+        [
+          "Codex speed and tier eligibility",
+          "https://learn.chatgpt.com/docs/agent-configuration/speed"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "ChatGPT Work and deep research",
+      "detail": "ChatGPT Plus and Pro include Work on desktop, web and mobile, deep research, and image tools. Pro adds Dot and longer Work sessions. These features have their own limits or draw from the account’s shared allowance where applicable.",
+      "sources": [
+        [
+          "ChatGPT plan comparison",
+          "https://chatgpt.com/pricing/"
+        ],
+        [
+          "ChatGPT Pro tiers",
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ]
+      ]
+    }
+  },
+  "X / Cursor Free": {
+    "hosted": {
+      "label": "Cursor Cloud Agents unavailable",
+      "detail": "On The X Subscription, Cursor Cloud Agents are available from Premium upward and on Teams and Enterprise plans.",
+      "sources": [
+        [
+          "Cursor Cloud Agents billing",
+          "https://cursor.com/docs/cloud-agent"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Limited Cursor agent access",
+      "detail": "Cursor lists limited Agent and Chat usage. Its paid-plan weekly pool and hosted Cloud Agents start on paid tiers.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Cursor Cloud Agents billing",
+          "https://cursor.com/docs/cloud-agent"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Developer API billed separately",
+      "detail": "Developer API-key calls bill to the API organization. Cursor lists Grok API access on Plus and above.",
+      "sources": [
+        [
+          "Grok developer API billing",
+          "https://docs.x.ai/developers/faq/billing"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ]
+      ]
+    },
+    "notes": {
+      "label": "Grok Bot starts at Premium",
+      "detail": "Free and Plus have no standard Grok Bot allowance. Eligible accounts may see a usage-credit trial that ends when its credit runs out or after seven days. The trial does not convert to a paid plan.",
+      "sources": [
+        [
+          "Grok Bot on The X Subscription",
+          "https://docs.x.ai/x-subscription/grok-bot"
+        ],
+        [
+          "Grok Bot FAQ",
+          "https://docs.x.ai/grok-bot/faq"
+        ]
+      ]
+    }
+  },
+  "X / Cursor Plus": {
+    "hosted": {
+      "label": "Cursor Cloud Agents unavailable",
+      "detail": "On The X Subscription, Cursor Cloud Agents are available from Premium upward and on Teams and Enterprise plans.",
+      "sources": [
+        [
+          "Cursor Cloud Agents billing",
+          "https://cursor.com/docs/cloud-agent"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Official CLI and Grok Build",
+      "detail": "Grok Build offers account sign-in, headless use and Agent Client Protocol for compatible clients. Cursor Agent and CLI use the base first-party pool with medium effort and Fast off. Cursor Cloud Agents and third-party model routing are unavailable on Plus.",
+      "sources": [
+        [
+          "Grok Build CLI and ACP",
+          "https://docs.x.ai/build/overview"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X subscription usage and limits",
+          "https://docs.x.ai/x-subscription/usage-limits"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Grok API billed separately",
+      "detail": "X Plus and up include access to the Grok API. Raw API requests cost standard model rates through API organization credits or invoicing. External provider keys follow that provider’s API billing.",
+      "sources": [
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ],
+        [
+          "Grok developer API billing",
+          "https://docs.x.ai/developers/faq/billing"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "Base first-party pool · weekly",
+      "detail": "Eligible first-party Grok and Cursor use shares one weekly pool. Cursor uses Medium effort and Standard speed. The included Grok 4.7 route uses a 256k context window.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X subscription usage and limits",
+          "https://docs.x.ai/x-subscription/usage-limits"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "First-party prepaid top-ups",
+      "detail": "Eligible first-party use beyond the shared weekly pool can draw from prepaid X credits. Cursor Plus has no access to third-party models. A monthly spending cap can stop extra usage.",
+      "sources": [
+        [
+          "X prepaid usage and top-ups",
+          "https://docs.x.ai/x-subscription/extra-usage"
+        ],
+        [
+          "X subscription usage and limits",
+          "https://docs.x.ai/x-subscription/usage-limits"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ]
+      ]
+    },
+    "notes": {
+      "label": "Grok Bot starts at Premium",
+      "detail": "Free and Plus have no standard Grok Bot allowance. Eligible accounts may see a usage-credit trial that ends when its credit runs out or after seven days. The trial does not convert to a paid plan.",
+      "sources": [
+        [
+          "Grok Bot on The X Subscription",
+          "https://docs.x.ai/x-subscription/grok-bot"
+        ],
+        [
+          "Grok Bot FAQ",
+          "https://docs.x.ai/grok-bot/faq"
+        ]
+      ]
+    }
+  },
+  "X / Cursor Premium": {
+    "hosted": {
+      "label": "Cursor Cloud Agents",
+      "detail": "Cursor Cloud Agents run repository work with the selected model billed against the eligible plan pool or prepaid balance. Cursor confirms no separate Cloud Agent VM charge.",
+      "sources": [
+        [
+          "Cursor Cloud Agents billing",
+          "https://cursor.com/docs/cloud-agent"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Cursor staff on VM charges",
+          "https://forum.cursor.com/t/what-is-the-pricing-structure-for-using-cloud-agents/156843/14"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Official CLI, ACP and Cursor SDK",
+      "detail": "Cursor CLI uses the shared plan pool for included models. Grok Build supports account sign-in, headless mode and Agent Client Protocol for compatible clients. Cursor SDK supports Cursor credentials and can launch account-billed agents. An API key for the Grok developer endpoint follows API billing.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Grok Build CLI and ACP",
+          "https://docs.x.ai/build/overview"
+        ],
+        [
+          "Cursor TypeScript SDK",
+          "https://cursor.com/docs/sdk/typescript"
+        ],
+        [
+          "Cursor Agent SDK cloud extension",
+          "https://cursor.com/docs/agent-sdk/guides/cloud-agents"
+        ],
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Grok API billed separately",
+      "detail": "X Plus and up include access to the Grok API. Raw API requests cost standard model rates through API organization credits or invoicing. External provider keys follow that provider’s API billing.",
+      "sources": [
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ],
+        [
+          "Grok developer API billing",
+          "https://docs.x.ai/developers/faq/billing"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "4× Plus · weekly",
+      "detail": "Grok Bot, eligible Grok apps and first-party Cursor usage draw from one weekly pool. The usage dashboard shows the remaining allowance and next reset. Product and model usage rates vary.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X subscription usage and limits",
+          "https://docs.x.ai/x-subscription/usage-limits"
+        ],
+        [
+          "Grok Bot on The X Subscription",
+          "https://docs.x.ai/x-subscription/grok-bot"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "Prepaid top-ups",
+      "detail": "After the shared weekly limit, eligible Grok Bot and other first-party work can continue on prepaid X credits. Third-party Cursor models use prepaid credit from the first call at API list price. Monthly spending caps are separate from credit balances. Auto Top-up is optional.",
+      "sources": [
+        [
+          "X prepaid usage and top-ups",
+          "https://docs.x.ai/x-subscription/extra-usage"
+        ],
+        [
+          "X spending caps",
+          "https://docs.x.ai/x-subscription/spending-caps"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Grok Bot on The X Subscription",
+          "https://docs.x.ai/x-subscription/grok-bot"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Grok Bot · shared weekly pool",
+      "detail": "Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
+      "sources": [
+        [
+          "Grok Bot on The X Subscription",
+          "https://docs.x.ai/x-subscription/grok-bot"
+        ],
+        [
+          "Grok Bot FAQ",
+          "https://docs.x.ai/grok-bot/faq"
+        ],
+        [
+          "Grok Bot usage meter",
+          "https://docs.x.ai/grok-bot/settings-and-notifications"
+        ],
+        [
+          "Grok Bot routine limits",
+          "https://docs.x.ai/grok-bot/skills-routines-and-automations"
+        ],
+        [
+          "Grok Bot approvals",
+          "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+        ]
+      ]
+    }
+  },
+  "X / Cursor Super": {
+    "hosted": {
+      "label": "Cursor Cloud Agents",
+      "detail": "Cursor Cloud Agents run repository work with the selected model billed against the eligible plan pool or prepaid balance. Cursor confirms no separate Cloud Agent VM charge.",
+      "sources": [
+        [
+          "Cursor Cloud Agents billing",
+          "https://cursor.com/docs/cloud-agent"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Cursor staff on VM charges",
+          "https://forum.cursor.com/t/what-is-the-pricing-structure-for-using-cloud-agents/156843/14"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Official CLI, ACP and Cursor SDK",
+      "detail": "Cursor CLI uses the shared plan pool for included models. Grok Build supports account sign-in, headless mode and Agent Client Protocol for compatible clients. Cursor SDK supports Cursor credentials and can launch account-billed agents. An API key for the Grok developer endpoint follows API billing.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Grok Build CLI and ACP",
+          "https://docs.x.ai/build/overview"
+        ],
+        [
+          "Cursor TypeScript SDK",
+          "https://cursor.com/docs/sdk/typescript"
+        ],
+        [
+          "Cursor Agent SDK cloud extension",
+          "https://cursor.com/docs/agent-sdk/guides/cloud-agents"
+        ],
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Grok API billed separately",
+      "detail": "X Plus and up include access to the Grok API. Raw API requests cost standard model rates through API organization credits or invoicing. External provider keys follow that provider’s API billing.",
+      "sources": [
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ],
+        [
+          "Grok developer API billing",
+          "https://docs.x.ai/developers/faq/billing"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "15× Plus · weekly",
+      "detail": "Grok Bot, eligible Grok apps and first-party Cursor usage draw from one weekly pool. The usage dashboard shows the remaining allowance and next reset. Product and model usage rates vary.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X subscription usage and limits",
+          "https://docs.x.ai/x-subscription/usage-limits"
+        ],
+        [
+          "Grok Bot on The X Subscription",
+          "https://docs.x.ai/x-subscription/grok-bot"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "Prepaid top-ups",
+      "detail": "After the shared weekly limit, eligible Grok Bot and other first-party work can continue on prepaid X credits. Third-party Cursor models use prepaid credit from the first call at API list price. Monthly spending caps are separate from credit balances. Auto Top-up is optional.",
+      "sources": [
+        [
+          "X prepaid usage and top-ups",
+          "https://docs.x.ai/x-subscription/extra-usage"
+        ],
+        [
+          "X spending caps",
+          "https://docs.x.ai/x-subscription/spending-caps"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Grok Bot on The X Subscription",
+          "https://docs.x.ai/x-subscription/grok-bot"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Grok Bot · shared weekly pool",
+      "detail": "Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
+      "sources": [
+        [
+          "Grok Bot on The X Subscription",
+          "https://docs.x.ai/x-subscription/grok-bot"
+        ],
+        [
+          "Grok Bot FAQ",
+          "https://docs.x.ai/grok-bot/faq"
+        ],
+        [
+          "Grok Bot usage meter",
+          "https://docs.x.ai/grok-bot/settings-and-notifications"
+        ],
+        [
+          "Grok Bot routine limits",
+          "https://docs.x.ai/grok-bot/skills-routines-and-automations"
+        ],
+        [
+          "Grok Bot approvals",
+          "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+        ]
+      ]
+    }
+  },
+  "X / Cursor Ultra": {
+    "hosted": {
+      "label": "Cursor Cloud Agents",
+      "detail": "Cursor Cloud Agents run repository work with the selected model billed against the eligible plan pool or prepaid balance. Cursor confirms no separate Cloud Agent VM charge.",
+      "sources": [
+        [
+          "Cursor Cloud Agents billing",
+          "https://cursor.com/docs/cloud-agent"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Cursor staff on VM charges",
+          "https://forum.cursor.com/t/what-is-the-pricing-structure-for-using-cloud-agents/156843/14"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Official CLI, ACP and Cursor SDK",
+      "detail": "Cursor CLI uses the shared plan pool for included models. Grok Build supports account sign-in, headless mode and Agent Client Protocol for compatible clients. Cursor SDK supports Cursor credentials and can launch account-billed agents. An API key for the Grok developer endpoint follows API billing.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Grok Build CLI and ACP",
+          "https://docs.x.ai/build/overview"
+        ],
+        [
+          "Cursor TypeScript SDK",
+          "https://cursor.com/docs/sdk/typescript"
+        ],
+        [
+          "Cursor Agent SDK cloud extension",
+          "https://cursor.com/docs/agent-sdk/guides/cloud-agents"
+        ],
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Grok API billed separately",
+      "detail": "X Plus and up include access to the Grok API. Raw API requests cost standard model rates through API organization credits or invoicing. External provider keys follow that provider’s API billing.",
+      "sources": [
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ],
+        [
+          "Grok developer API billing",
+          "https://docs.x.ai/developers/faq/billing"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "50× Plus · weekly",
+      "detail": "Grok Bot, eligible Grok apps and first-party Cursor usage draw from one weekly pool. The usage dashboard shows the remaining allowance and next reset. Product and model usage rates vary.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X subscription usage and limits",
+          "https://docs.x.ai/x-subscription/usage-limits"
+        ],
+        [
+          "Grok Bot on The X Subscription",
+          "https://docs.x.ai/x-subscription/grok-bot"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "Prepaid top-ups",
+      "detail": "After the shared weekly limit, eligible Grok Bot and other first-party work can continue on prepaid X credits. Third-party Cursor models use prepaid credit from the first call at API list price. Monthly spending caps are separate from credit balances. Auto Top-up is optional.",
+      "sources": [
+        [
+          "X prepaid usage and top-ups",
+          "https://docs.x.ai/x-subscription/extra-usage"
+        ],
+        [
+          "X spending caps",
+          "https://docs.x.ai/x-subscription/spending-caps"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Grok Bot on The X Subscription",
+          "https://docs.x.ai/x-subscription/grok-bot"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Grok Bot · shared weekly pool",
+      "detail": "Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
+      "sources": [
+        [
+          "Grok Bot on The X Subscription",
+          "https://docs.x.ai/x-subscription/grok-bot"
+        ],
+        [
+          "Grok Bot FAQ",
+          "https://docs.x.ai/grok-bot/faq"
+        ],
+        [
+          "Grok Bot usage meter",
+          "https://docs.x.ai/grok-bot/settings-and-notifications"
+        ],
+        [
+          "Grok Bot routine limits",
+          "https://docs.x.ai/grok-bot/skills-routines-and-automations"
+        ],
+        [
+          "Grok Bot approvals",
+          "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+        ]
+      ]
+    }
+  },
+  "X / Cursor Teams Premium": {
+    "hosted": {
+      "label": "Cursor Cloud Agents",
+      "detail": "Each eligible seat can run repository jobs in Cursor Cloud Agents. Eligible model use shares that seat’s allowance with other Grok and Cursor usage.",
+      "sources": [
+        [
+          "Cursor Cloud Agents billing",
+          "https://cursor.com/docs/cloud-agent"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X Subscription team seats",
+          "https://docs.x.ai/x-subscription/team-plans"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Official CLI, ACP and Cursor SDK",
+      "detail": "Cursor CLI uses the shared plan pool for included models. Grok Build supports account sign-in, headless mode and Agent Client Protocol for compatible clients. Cursor SDK supports Cursor credentials and can launch account-billed agents. An API key for the Grok developer endpoint follows API billing.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Grok Build CLI and ACP",
+          "https://docs.x.ai/build/overview"
+        ],
+        [
+          "Cursor TypeScript SDK",
+          "https://cursor.com/docs/sdk/typescript"
+        ],
+        [
+          "Cursor Agent SDK cloud extension",
+          "https://cursor.com/docs/agent-sdk/guides/cloud-agents"
+        ],
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Grok API billed separately",
+      "detail": "X Plus and up include access to the Grok API. Raw API requests cost standard model rates through API organization credits or invoicing. External provider keys follow that provider’s API billing.",
+      "sources": [
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ],
+        [
+          "Grok developer API billing",
+          "https://docs.x.ai/developers/faq/billing"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "4× Plus per seat · weekly",
+      "detail": "Each paid seat has the same eligible weekly allowance as its matching individual tier. Grok Bot draws from the seat’s allowance. Usage and reset dates are tracked per seat.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X subscription usage and limits",
+          "https://docs.x.ai/x-subscription/usage-limits"
+        ],
+        [
+          "X Subscription team seats",
+          "https://docs.x.ai/x-subscription/team-plans"
+        ],
+        [
+          "Grok Bot FAQ",
+          "https://docs.x.ai/grok-bot/faq"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "Shared prepaid balance",
+      "detail": "Paid extra usage draws from the shared workspace prepaid balance. Admins can cap extra use for the workspace and each member. Third-party Cursor models cost API list price from the first call, plus the Cursor Token Rate on eligible models.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X prepaid usage and top-ups",
+          "https://docs.x.ai/x-subscription/extra-usage"
+        ],
+        [
+          "X spending caps",
+          "https://docs.x.ai/x-subscription/spending-caps"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Grok Bot · shared weekly pool",
+      "detail": "Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
+      "sources": [
+        [
+          "Grok Bot on The X Subscription",
+          "https://docs.x.ai/x-subscription/grok-bot"
+        ],
+        [
+          "Grok Bot FAQ",
+          "https://docs.x.ai/grok-bot/faq"
+        ],
+        [
+          "Grok Bot usage meter",
+          "https://docs.x.ai/grok-bot/settings-and-notifications"
+        ],
+        [
+          "Grok Bot routine limits",
+          "https://docs.x.ai/grok-bot/skills-routines-and-automations"
+        ],
+        [
+          "Grok Bot approvals",
+          "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+        ]
+      ]
+    }
+  },
+  "X / Cursor Teams Super": {
+    "hosted": {
+      "label": "Cursor Cloud Agents",
+      "detail": "Each eligible seat can run repository jobs in Cursor Cloud Agents. Eligible model use shares that seat’s allowance with other Grok and Cursor usage.",
+      "sources": [
+        [
+          "Cursor Cloud Agents billing",
+          "https://cursor.com/docs/cloud-agent"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X Subscription team seats",
+          "https://docs.x.ai/x-subscription/team-plans"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Official CLI, ACP and Cursor SDK",
+      "detail": "Cursor CLI uses the shared plan pool for included models. Grok Build supports account sign-in, headless mode and Agent Client Protocol for compatible clients. Cursor SDK supports Cursor credentials and can launch account-billed agents. An API key for the Grok developer endpoint follows API billing.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Grok Build CLI and ACP",
+          "https://docs.x.ai/build/overview"
+        ],
+        [
+          "Cursor TypeScript SDK",
+          "https://cursor.com/docs/sdk/typescript"
+        ],
+        [
+          "Cursor Agent SDK cloud extension",
+          "https://cursor.com/docs/agent-sdk/guides/cloud-agents"
+        ],
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Grok API billed separately",
+      "detail": "X Plus and up include access to the Grok API. Raw API requests cost standard model rates through API organization credits or invoicing. External provider keys follow that provider’s API billing.",
+      "sources": [
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ],
+        [
+          "Grok developer API billing",
+          "https://docs.x.ai/developers/faq/billing"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "15× Plus per seat · weekly",
+      "detail": "Each paid seat has the same eligible weekly allowance as its matching individual tier. Grok Bot draws from the seat’s allowance. Usage and reset dates are tracked per seat.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X subscription usage and limits",
+          "https://docs.x.ai/x-subscription/usage-limits"
+        ],
+        [
+          "X Subscription team seats",
+          "https://docs.x.ai/x-subscription/team-plans"
+        ],
+        [
+          "Grok Bot FAQ",
+          "https://docs.x.ai/grok-bot/faq"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "Shared prepaid balance",
+      "detail": "Paid extra usage draws from the shared workspace prepaid balance. Admins can cap extra use for the workspace and each member. Third-party Cursor models cost API list price from the first call, plus the Cursor Token Rate on eligible models.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X prepaid usage and top-ups",
+          "https://docs.x.ai/x-subscription/extra-usage"
+        ],
+        [
+          "X spending caps",
+          "https://docs.x.ai/x-subscription/spending-caps"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Grok Bot · shared weekly pool",
+      "detail": "Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
+      "sources": [
+        [
+          "Grok Bot on The X Subscription",
+          "https://docs.x.ai/x-subscription/grok-bot"
+        ],
+        [
+          "Grok Bot FAQ",
+          "https://docs.x.ai/grok-bot/faq"
+        ],
+        [
+          "Grok Bot usage meter",
+          "https://docs.x.ai/grok-bot/settings-and-notifications"
+        ],
+        [
+          "Grok Bot routine limits",
+          "https://docs.x.ai/grok-bot/skills-routines-and-automations"
+        ],
+        [
+          "Grok Bot approvals",
+          "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+        ]
+      ]
+    }
+  },
+  "X / Cursor Teams Ultra": {
+    "hosted": {
+      "label": "Cursor Cloud Agents",
+      "detail": "Each eligible seat can run repository jobs in Cursor Cloud Agents. Eligible model use shares that seat’s allowance with other Grok and Cursor usage.",
+      "sources": [
+        [
+          "Cursor Cloud Agents billing",
+          "https://cursor.com/docs/cloud-agent"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X Subscription team seats",
+          "https://docs.x.ai/x-subscription/team-plans"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Official CLI, ACP and Cursor SDK",
+      "detail": "Cursor CLI uses the shared plan pool for included models. Grok Build supports account sign-in, headless mode and Agent Client Protocol for compatible clients. Cursor SDK supports Cursor credentials and can launch account-billed agents. An API key for the Grok developer endpoint follows API billing.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Grok Build CLI and ACP",
+          "https://docs.x.ai/build/overview"
+        ],
+        [
+          "Cursor TypeScript SDK",
+          "https://cursor.com/docs/sdk/typescript"
+        ],
+        [
+          "Cursor Agent SDK cloud extension",
+          "https://cursor.com/docs/agent-sdk/guides/cloud-agents"
+        ],
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Grok API billed separately",
+      "detail": "X Plus and up include access to the Grok API. Raw API requests cost standard model rates through API organization credits or invoicing. External provider keys follow that provider’s API billing.",
+      "sources": [
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ],
+        [
+          "Grok developer API billing",
+          "https://docs.x.ai/developers/faq/billing"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "50× Plus per seat · weekly",
+      "detail": "Each paid seat has the same eligible weekly allowance as its matching individual tier. Grok Bot draws from the seat’s allowance. Usage and reset dates are tracked per seat.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X subscription usage and limits",
+          "https://docs.x.ai/x-subscription/usage-limits"
+        ],
+        [
+          "X Subscription team seats",
+          "https://docs.x.ai/x-subscription/team-plans"
+        ],
+        [
+          "Grok Bot FAQ",
+          "https://docs.x.ai/grok-bot/faq"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "Shared prepaid balance",
+      "detail": "Paid extra usage draws from the shared workspace prepaid balance. Admins can cap extra use for the workspace and each member. Third-party Cursor models cost API list price from the first call, plus the Cursor Token Rate on eligible models.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X prepaid usage and top-ups",
+          "https://docs.x.ai/x-subscription/extra-usage"
+        ],
+        [
+          "X spending caps",
+          "https://docs.x.ai/x-subscription/spending-caps"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Grok Bot · shared weekly pool",
+      "detail": "Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
+      "sources": [
+        [
+          "Grok Bot on The X Subscription",
+          "https://docs.x.ai/x-subscription/grok-bot"
+        ],
+        [
+          "Grok Bot FAQ",
+          "https://docs.x.ai/grok-bot/faq"
+        ],
+        [
+          "Grok Bot usage meter",
+          "https://docs.x.ai/grok-bot/settings-and-notifications"
+        ],
+        [
+          "Grok Bot routine limits",
+          "https://docs.x.ai/grok-bot/skills-routines-and-automations"
+        ],
+        [
+          "Grok Bot approvals",
+          "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+        ]
+      ]
+    }
+  },
+  "X / Cursor Enterprise": {
+    "hosted": {
+      "label": "Cursor Cloud Agents · contract",
+      "detail": "Cursor Cloud Agents are available on Enterprise and run at the chosen model rate. The contract controls pooled limits, settings and usage charges.",
+      "sources": [
+        [
+          "Cursor Cloud Agents billing",
+          "https://cursor.com/docs/cloud-agent"
+        ],
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Official CLI, ACP and Cursor SDK",
+      "detail": "Cursor CLI uses the shared plan pool for included models. Grok Build supports account sign-in, headless mode and Agent Client Protocol for compatible clients. Cursor SDK supports Cursor credentials and can launch account-billed agents. An API key for the Grok developer endpoint follows API billing.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "Grok Build CLI and ACP",
+          "https://docs.x.ai/build/overview"
+        ],
+        [
+          "Cursor TypeScript SDK",
+          "https://cursor.com/docs/sdk/typescript"
+        ],
+        [
+          "Cursor Agent SDK cloud extension",
+          "https://cursor.com/docs/agent-sdk/guides/cloud-agents"
+        ],
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Grok API billed separately",
+      "detail": "X Plus and up include access to the Grok API. Raw API requests cost standard model rates through API organization credits or invoicing. External provider keys follow that provider’s API billing.",
+      "sources": [
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ],
+        [
+          "Grok developer API billing",
+          "https://docs.x.ai/developers/faq/billing"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "Pooled contract limits",
+      "detail": "The organization’s contract and current admin settings determine limits and usage controls.",
+      "sources": [
+        [
+          "X subscription usage and limits",
+          "https://docs.x.ai/x-subscription/usage-limits"
+        ],
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "Contract terms",
+      "detail": "Consult the contract for extra-usage billing and spend controls. Cursor lists API pricing plus its Token Rate on eligible third-party models.",
+      "sources": [
+        [
+          "Cursor models and pricing",
+          "https://cursor.com/docs/models-and-pricing"
+        ],
+        [
+          "X subscription usage and limits",
+          "https://docs.x.ai/x-subscription/usage-limits"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Grok Bot by contract",
+      "detail": "Enterprise Grok Bot access and spend limits depend on account terms and administrator configuration. Admins can require Auto Review. The provider directs Enterprise customers to their account team for plan details.",
+      "sources": [
+        [
+          "Grok Bot FAQ",
+          "https://docs.x.ai/grok-bot/faq"
+        ],
+        [
+          "Grok Bot usage meter",
+          "https://docs.x.ai/grok-bot/settings-and-notifications"
+        ],
+        [
+          "Grok Bot approvals",
+          "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+        ],
+        [
+          "X pricing and Grok API FAQ",
+          "https://x.ai/pricing"
+        ]
+      ]
+    }
+  },
+  "Claude Pro": {
+    "hosted": {
+      "label": "Claude Code web · shared quota",
+      "detail": "Anthropic-hosted Claude Code runs launched on web, desktop, mobile or terminal count toward the same allowance as other Claude and Claude Code use. The hosted VM has no separate charge. Optional in-app usage credits cover eligible overage at API rates.",
+      "sources": [
+        [
+          "Claude Code cloud billing",
+          "https://code.claude.com/docs/en/claude-code-on-the-web"
+        ],
+        [
+          "Claude Code subscription sign-in",
+          "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+        ],
+        [
+          "Claude subscription usage credits",
+          "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Personal Agent SDK shares Claude limits",
+      "detail": "Claude Code, personal Agent SDK and claude -p draw from your plan with Anthropic sign-in. Anthropic paused its proposed separate SDK allowance on June 15, 2026, and confirmed on October 7 that signed-in usage keeps the same limits. A product can launch unmodified Claude Code with direct end-user sign-in and billing. Products routing their own requests use API keys or supported cloud providers. Hermes says its Claude Max OAuth route requires purchased app usage credits and spends those credits from the first request. That route is unavailable on Claude Pro.",
+      "sources": [
+        [
+          "Claude Agent SDK billing and changes",
+          "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan"
+        ],
+        [
+          "Claude Code authentication terms",
+          "https://code.claude.com/docs/en/legal-and-compliance"
+        ],
+        [
+          "Claude Code subscription sign-in",
+          "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+        ],
+        [
+          "Hermes Agent’s provider routes",
+          "https://hermes-agent.nousresearch.com/docs/integrations/providers"
+        ]
+      ],
+      "summary": "Official sign-in · API-key billing separate"
+    },
+    "api": {
+      "label": "API billed separately",
+      "detail": "API-key calls bill to Claude Platform. The monthly Claude Platform credit benefit starts on Max for individual subscribers.",
+      "sources": [
+        [
+          "Claude Platform API credit benefit",
+          "https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers"
+        ],
+        [
+          "Claude Agent SDK billing and changes",
+          "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "5h + weekly window",
+      "detail": "Claude and Claude Code share the five-hour session and weekly allowance. Personal Agent SDK runs signed in to Claude Pro draw from the subscription. The amount of usable work depends on the model, context and features used.",
+      "sources": [
+        [
+          "Claude pricing and included models",
+          "https://claude.com/pricing"
+        ],
+        [
+          "Claude subscription usage credits",
+          "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans"
+        ],
+        [
+          "Claude Agent SDK billing and changes",
+          "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "App usage credits at API rates",
+      "detail": "Wait for the allowance to refresh or enable paid Claude usage credits to continue at standard API rates. A spend limit is available. Monthly Claude Platform credits are reserved for eligible API usage and cannot pay for Claude, Claude Code or Cowork overage.",
+      "sources": [
+        [
+          "Claude subscription usage credits",
+          "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans"
+        ],
+        [
+          "Claude Platform API credit benefit",
+          "https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers"
+        ]
+      ]
+    },
+    "notes": {
+      "label": "Fable uses paid app credits",
+      "detail": "Fable uses Claude app usage credits on Pro after the November 16, 2026 launch offer ended.",
+      "sources": [
+        [
+          "Claude pricing and included models",
+          "https://claude.com/pricing"
+        ],
+        [
+          "Fable 5.2 launch offer dates",
+          "https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Claude Design, Slides and Docs",
+      "detail": "Claude’s paid plans include Design, Slides, Docs and other productivity features listed in Claude pricing. Product usage can draw from your shared Claude allowance.",
+      "sources": [
+        [
+          "Claude plan comparison",
+          "https://claude.com/pricing"
+        ],
+        [
+          "Shared Claude usage",
+          "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+        ]
+      ]
+    }
+  },
+  "Claude Max": {
+    "hosted": {
+      "label": "Claude Code web · shared quota",
+      "detail": "Anthropic-hosted Claude Code runs launched on web, desktop, mobile or terminal count toward the same allowance as other Claude and Claude Code use. The hosted VM has no separate charge. Optional in-app usage credits cover eligible overage at API rates.",
+      "sources": [
+        [
+          "Claude Code cloud billing",
+          "https://code.claude.com/docs/en/claude-code-on-the-web"
+        ],
+        [
+          "Claude Code subscription sign-in",
+          "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+        ],
+        [
+          "Claude subscription usage credits",
+          "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Personal Agent SDK shares Claude limits",
+      "detail": "Claude Code, personal Agent SDK and claude -p draw from your plan with Anthropic sign-in. Anthropic paused its proposed separate SDK allowance on June 15, 2026, and confirmed on October 7 that signed-in usage keeps the same limits. A product can launch unmodified Claude Code with direct end-user sign-in and billing. Products routing their own requests use API keys or supported cloud providers. Hermes says its Claude Max OAuth route requires purchased app usage credits and spends those credits from the first request. That route is unavailable on Claude Pro.",
+      "sources": [
+        [
+          "Claude Agent SDK billing and changes",
+          "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan"
+        ],
+        [
+          "Claude Code authentication terms",
+          "https://code.claude.com/docs/en/legal-and-compliance"
+        ],
+        [
+          "Claude Code subscription sign-in",
+          "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+        ],
+        [
+          "Hermes Agent’s provider routes",
+          "https://hermes-agent.nousresearch.com/docs/integrations/providers"
+        ]
+      ],
+      "summary": "Official sign-in · API-key billing separate"
+    },
+    "api": {
+      "label": "$100/mo platform credit",
+      "detail": "Eligible subscribers can claim $100 per month in a linked Claude Platform organization after seven days. The grant covers eligible direct API calls and Managed Agents. Agent SDK and claude -p runs can use it with an API key from the linked organization. Unused credits expire each cycle. Interactive Claude Code, Claude app and Cowork usage have separate limits and billing.",
+      "sources": [
+        [
+          "Claude Platform API credit benefit",
+          "https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers"
+        ],
+        [
+          "Claude Agent SDK billing and changes",
+          "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "5× Pro · 5h + weekly",
+      "detail": "Max includes five times Pro’s usage in both the five-hour and weekly windows. The included Fable allowance has its own weekly ceiling of up to half the overall weekly limit.",
+      "sources": [
+        [
+          "Claude Max limits",
+          "https://support.claude.com/en/articles/11049741-what-is-the-max-plan"
+        ],
+        [
+          "Claude pricing and included models",
+          "https://claude.com/pricing"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "App usage credits at API rates",
+      "detail": "Wait for the allowance to refresh or enable paid Claude usage credits to continue at standard API rates. A spend limit is available. Monthly Claude Platform credits are reserved for eligible API usage and cannot pay for Claude, Claude Code or Cowork overage.",
+      "sources": [
+        [
+          "Claude subscription usage credits",
+          "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans"
+        ],
+        [
+          "Claude Platform API credit benefit",
+          "https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Claude Design, Slides and Docs",
+      "detail": "Claude’s paid plans include Design, Slides, Docs and other productivity features listed in Claude pricing. Product usage can draw from your shared Claude allowance.",
+      "sources": [
+        [
+          "Claude plan comparison",
+          "https://claude.com/pricing"
+        ],
+        [
+          "Shared Claude usage",
+          "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+        ]
+      ]
+    }
+  },
+  "Claude Ultra": {
+    "hosted": {
+      "label": "Claude Code web · shared quota",
+      "detail": "Anthropic-hosted Claude Code runs launched on web, desktop, mobile or terminal count toward the same allowance as other Claude and Claude Code use. The hosted VM has no separate charge. Optional in-app usage credits cover eligible overage at API rates.",
+      "sources": [
+        [
+          "Claude Code cloud billing",
+          "https://code.claude.com/docs/en/claude-code-on-the-web"
+        ],
+        [
+          "Claude Code subscription sign-in",
+          "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+        ],
+        [
+          "Claude subscription usage credits",
+          "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Personal Agent SDK shares Claude limits",
+      "detail": "Claude Code, personal Agent SDK and claude -p draw from your plan with Anthropic sign-in. Anthropic paused its proposed separate SDK allowance on June 15, 2026, and confirmed on October 7 that signed-in usage keeps the same limits. A product can launch unmodified Claude Code with direct end-user sign-in and billing. Products routing their own requests use API keys or supported cloud providers. Hermes says its Claude Max OAuth route requires purchased app usage credits and spends those credits from the first request. That route is unavailable on Claude Pro.",
+      "sources": [
+        [
+          "Claude Agent SDK billing and changes",
+          "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan"
+        ],
+        [
+          "Claude Code authentication terms",
+          "https://code.claude.com/docs/en/legal-and-compliance"
+        ],
+        [
+          "Claude Code subscription sign-in",
+          "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+        ],
+        [
+          "Hermes Agent’s provider routes",
+          "https://hermes-agent.nousresearch.com/docs/integrations/providers"
+        ]
+      ],
+      "summary": "Official sign-in · API-key billing separate"
+    },
+    "api": {
+      "label": "$200/mo platform credit",
+      "detail": "Eligible subscribers can claim $200 per month in a linked Claude Platform organization after seven days. The grant covers eligible direct API calls and Managed Agents. Agent SDK and claude -p runs can use it with an API key from the linked organization. Unused credits expire each cycle. Interactive Claude Code, Claude app and Cowork usage have separate limits and billing.",
+      "sources": [
+        [
+          "Claude Platform API credit benefit",
+          "https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers"
+        ],
+        [
+          "Claude Agent SDK billing and changes",
+          "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "Weekly · no 5h cap if verified",
+      "detail": "Ultra includes ten times Pro’s weekly usage. Verified accounts have no five-hour cap. Unverified accounts can have a temporary shorter cap. Fable has a separate weekly ceiling.",
+      "sources": [
+        [
+          "Claude Ultra limits",
+          "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
+        ],
+        [
+          "Claude pricing and included models",
+          "https://claude.com/pricing"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "App usage credits at API rates",
+      "detail": "Wait for the allowance to refresh or enable paid Claude usage credits to continue at standard API rates. A spend limit is available. Monthly Claude Platform credits are reserved for eligible API usage and cannot pay for Claude, Claude Code or Cowork overage.",
+      "sources": [
+        [
+          "Claude subscription usage credits",
+          "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans"
+        ],
+        [
+          "Claude Platform API credit benefit",
+          "https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Claude Design, Slides and Docs",
+      "detail": "Claude’s paid plans include Design, Slides, Docs and other productivity features listed in Claude pricing. Product usage can draw from your shared Claude allowance.",
+      "sources": [
+        [
+          "Claude plan comparison",
+          "https://claude.com/pricing"
+        ],
+        [
+          "Shared Claude usage",
+          "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+        ]
+      ]
+    }
+  },
+  "Google AI Pro": {
+    "hosted": {
+      "label": "Antigravity Remote · rollout",
+      "detail": "Remote Agents run in Google-hosted workspaces and roll out to personal Pro and Ultra accounts. Public Remote Agents documentation gives no separate VM rate.",
+      "sources": [
+        [
+          "Antigravity Remote Agents",
+          "https://antigravity.google/docs/remote-agents"
+        ],
+        [
+          "Antigravity baseline quotas and overage",
+          "https://antigravity.google/docs/plans"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Official CLI and compatible editors",
+      "detail": "The Antigravity CLI and supported editor and ACP integrations can sign in to the official agent with a personal Google account. The Python Antigravity SDK documents Gemini API-key and Gemini Enterprise or Vertex project authentication for programmatic calls. Those routes use project billing.",
+      "sources": [
+        [
+          "Antigravity sign-in and SDK authentication",
+          "https://antigravity.google/docs/install"
+        ],
+        [
+          "Gemini API billing",
+          "https://ai.google.dev/gemini-api/docs/billing"
+        ],
+        [
+          "Antigravity project billing",
+          "https://antigravity.google/docs/pay-as-you-go"
+        ]
+      ]
+    },
+    "api": {
+      "label": "$10/mo Google Cloud credit",
+      "detail": "The eligible Google Developer Program benefit is $10 per month in Cloud credits, claimed and linked to a project billing account. Gemini API usage is metered to the project. Credit application depends on its billing setup.",
+      "sources": [
+        [
+          "Google Developer Program credit benefits",
+          "https://developers.google.com/profile/help/benefits?hl=en"
+        ],
+        [
+          "Gemini API billing",
+          "https://ai.google.dev/gemini-api/docs/billing"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "5h + weekly window",
+      "detail": "The paid Pro Antigravity allowance refreshes every five hours until the weekly ceiling. Models and agent work consume different amounts. Free and promotional trials can have lower quotas.",
+      "sources": [
+        [
+          "Antigravity baseline quotas and overage",
+          "https://antigravity.google/docs/plans"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "Optional Google AI credits",
+      "detail": "After a model’s baseline quota runs out, users can wait for the refresh or enable overage using purchased or eligible promotional Google AI credits. Antigravity deducts those credits at standard Gemini Enterprise consumption rates. This credit balance is separate from the Google Cloud developer grant.",
+      "sources": [
+        [
+          "Antigravity baseline quotas and overage",
+          "https://antigravity.google/docs/plans"
+        ],
+        [
+          "Google Developer Program credit benefits",
+          "https://developers.google.com/profile/help/benefits?hl=en"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "YouTube Premium Lite · 5 TB storage",
+      "detail": "YouTube Premium Lite individual is included in eligible markets ($8.99/mo standalone in the U.S.). Its included membership won’t activate if the account already has an equivalent or full YouTube Premium membership. Includes 5 TB across Drive, Gmail and Photos, Google Home Premium Standard and Google Health Premium where eligible. Monthly allowances include 1,000 Flow credits, 200 Colab compute units and a separate $10 Google Cloud and GenAI credit after activation in the Google Developer Program.",
+      "sources": [
+        [
+          "Google One plan comparison and standalone prices",
+          "https://one.google.com/intl/en/about/google-ai-plans/?gl=US&hl=en"
+        ],
+        [
+          "Developer Program credit terms",
+          "https://developers.google.com/profile/help/benefits?hl=en"
+        ]
+      ]
+    }
+  },
+  "Google AI Ultra 5×": {
+    "hosted": {
+      "label": "Antigravity Remote · rollout",
+      "detail": "Remote Agents run in Google-hosted workspaces and roll out to personal Pro and Ultra accounts. Public Remote Agents documentation gives no separate VM rate.",
+      "sources": [
+        [
+          "Antigravity Remote Agents",
+          "https://antigravity.google/docs/remote-agents"
+        ],
+        [
+          "Antigravity baseline quotas and overage",
+          "https://antigravity.google/docs/plans"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Official CLI and compatible editors",
+      "detail": "The Antigravity CLI and supported editor and ACP integrations can sign in to the official agent with a personal Google account. The Python Antigravity SDK documents Gemini API-key and Gemini Enterprise or Vertex project authentication for programmatic calls. Those routes use project billing.",
+      "sources": [
+        [
+          "Antigravity sign-in and SDK authentication",
+          "https://antigravity.google/docs/install"
+        ],
+        [
+          "Gemini API billing",
+          "https://ai.google.dev/gemini-api/docs/billing"
+        ],
+        [
+          "Antigravity project billing",
+          "https://antigravity.google/docs/pay-as-you-go"
+        ]
+      ]
+    },
+    "api": {
+      "label": "$40/mo Google Cloud credit",
+      "detail": "The eligible Google Developer Program benefit is $40 per month in Cloud credits, claimed and linked to a project billing account. Gemini API usage is metered to the project. Credit application depends on its billing setup.",
+      "sources": [
+        [
+          "Google Developer Program credit benefits",
+          "https://developers.google.com/profile/help/benefits?hl=en"
+        ],
+        [
+          "Gemini API billing",
+          "https://ai.google.dev/gemini-api/docs/billing"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "5h + weekly window",
+      "detail": "Google lists a five-hour Antigravity refresh and a weekly ceiling for Ultra. Usage varies by model and agent work. Google does not publish a fixed message count for the tier.",
+      "sources": [
+        [
+          "Antigravity baseline quotas and overage",
+          "https://antigravity.google/docs/plans"
+        ],
+        [
+          "Google AI Ultra benefits and tiers",
+          "https://support.google.com/googleone/answer/16286513?hl=en"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "Optional Google AI credits",
+      "detail": "After a model’s baseline quota runs out, users can wait for the refresh or enable overage using purchased or eligible promotional Google AI credits. Antigravity deducts those credits at standard Gemini Enterprise consumption rates. This credit balance is separate from the Google Cloud developer grant.",
+      "sources": [
+        [
+          "Antigravity baseline quotas and overage",
+          "https://antigravity.google/docs/plans"
+        ],
+        [
+          "Google Developer Program credit benefits",
+          "https://developers.google.com/profile/help/benefits?hl=en"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "YouTube Premium Family · 20 TB storage",
+      "detail": "YouTube Premium Family is included in eligible markets. Google lists a $26.99/mo standalone U.S. price. Sharing requires a family manager to subscribe and covers up to five people in the same household. Includes Google Home Premium Advanced ($20/mo standalone in the U.S. where available), Google Health Premium on eligible devices and 20 TB across Drive, Gmail and Photos. Monthly allowances include 10,000 Flow credits, 1,000 Colab compute units and a separate $40 Google Cloud and GenAI credit for eligible services after activation in the Google Developer Program.",
+      "sources": [
+        [
+          "Google One plan comparison and standalone prices",
+          "https://one.google.com/intl/en/about/google-ai-plans/?gl=US&hl=en"
+        ],
+        [
+          "Ultra features and eligible countries",
+          "https://support.google.com/googleone/answer/16286513?hl=en"
+        ],
+        [
+          "Developer Program credit terms",
+          "https://developers.google.com/profile/help/benefits?hl=en"
+        ]
+      ]
+    }
+  },
+  "Google AI Ultra 20×": {
+    "hosted": {
+      "label": "Antigravity Remote · rollout",
+      "detail": "Remote Agents run in Google-hosted workspaces and roll out to personal Pro and Ultra accounts. Public Remote Agents documentation gives no separate VM rate.",
+      "sources": [
+        [
+          "Antigravity Remote Agents",
+          "https://antigravity.google/docs/remote-agents"
+        ],
+        [
+          "Antigravity baseline quotas and overage",
+          "https://antigravity.google/docs/plans"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Official CLI and compatible editors",
+      "detail": "The Antigravity CLI and supported editor and ACP integrations can sign in to the official agent with a personal Google account. The Python Antigravity SDK documents Gemini API-key and Gemini Enterprise or Vertex project authentication for programmatic calls. Those routes use project billing.",
+      "sources": [
+        [
+          "Antigravity sign-in and SDK authentication",
+          "https://antigravity.google/docs/install"
+        ],
+        [
+          "Gemini API billing",
+          "https://ai.google.dev/gemini-api/docs/billing"
+        ],
+        [
+          "Antigravity project billing",
+          "https://antigravity.google/docs/pay-as-you-go"
+        ]
+      ]
+    },
+    "api": {
+      "label": "$100/mo Google Cloud credit",
+      "detail": "The eligible Google Developer Program benefit is $100 per month in Cloud credits, claimed and linked to a project billing account. Gemini API usage is metered to the project. Credit application depends on its billing setup.",
+      "sources": [
+        [
+          "Google Developer Program credit benefits",
+          "https://developers.google.com/profile/help/benefits?hl=en"
+        ],
+        [
+          "Gemini API billing",
+          "https://ai.google.dev/gemini-api/docs/billing"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "5h + weekly window",
+      "detail": "Google lists a five-hour Antigravity refresh and a weekly ceiling for Ultra. Usage varies by model and agent work. Google does not publish a fixed message count for the tier.",
+      "sources": [
+        [
+          "Antigravity baseline quotas and overage",
+          "https://antigravity.google/docs/plans"
+        ],
+        [
+          "Google AI Ultra benefits and tiers",
+          "https://support.google.com/googleone/answer/16286513?hl=en"
+        ]
+      ]
+    },
+    "overage": {
+      "label": "Optional Google AI credits",
+      "detail": "After a model’s baseline quota runs out, users can wait for the refresh or enable overage using purchased or eligible promotional Google AI credits. Antigravity deducts those credits at standard Gemini Enterprise consumption rates. This credit balance is separate from the Google Cloud developer grant.",
+      "sources": [
+        [
+          "Antigravity baseline quotas and overage",
+          "https://antigravity.google/docs/plans"
+        ],
+        [
+          "Google Developer Program credit benefits",
+          "https://developers.google.com/profile/help/benefits?hl=en"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "YouTube Premium Family · 30 TB storage",
+      "detail": "YouTube Premium Family is included in eligible markets. Google lists a $26.99/mo standalone U.S. price. Sharing requires a family manager to subscribe and covers up to five people in the same household. Includes Google Home Premium Advanced ($20/mo standalone in the U.S. where available), Google Health Premium on eligible devices and 30 TB across Drive, Gmail and Photos. Monthly allowances include 25,000 Flow credits, 2,000 Colab compute units and a separate $100 Google Cloud and GenAI credit for eligible services after activation in the Google Developer Program.",
+      "sources": [
+        [
+          "Google One plan comparison and standalone prices",
+          "https://one.google.com/intl/en/about/google-ai-plans/?gl=US&hl=en"
+        ],
+        [
+          "Ultra features and eligible countries",
+          "https://support.google.com/googleone/answer/16286513?hl=en"
+        ],
+        [
+          "Developer Program credit terms",
+          "https://developers.google.com/profile/help/benefits?hl=en"
+        ]
+      ]
+    }
+  },
+  "Linear Cloud Coding": {
+    "hosted": {
+      "label": "Hosted coding · metered",
+      "detail": "Delegate a Linear issue to its first-party Claude Code or Codex agent. It can edit, test, and open a draft PR in a Linear sandbox. A GitHub connection with repository access and prepaid workspace AI credits are required.",
+      "sources": [
+        [
+          "Cloud coding agent",
+          "https://linear.app/docs/linear-cloud-coding-agent"
+        ],
+        [
+          "Workspace AI credits",
+          "https://linear.app/docs/ai-credits"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "External agents and BYOK",
+      "detail": "Linear can delegate issues to connected agents such as Codex, Cursor or Devin through their integrations. For Linear’s own agent, a workspace can bring a supported API key or link a Claude organization. The provider bills inference and Linear bills sandbox runtime.",
+      "sources": [
+        [
+          "Agent integrations",
+          "https://linear.app/integrations/agents"
+        ],
+        [
+          "Bring your own key",
+          "https://linear.app/changelog/2026-11-12-bring-your-own-key"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Prepaid workspace credits",
+      "detail": "Coding sessions charge model tokens at provider list rates plus sandbox runtime. Runtime costs $0.03125, $0.0625, $0.125, or $0.25 per five minutes for Small, Medium, Large, or XL. The minimum manual top-up is $10. Coding credits are purchased separately on every tier.",
+      "sources": [
+        [
+          "AI credits and sandbox rates",
+          "https://linear.app/docs/ai-credits"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "Workspace balance and spend caps",
+      "detail": "The AI-credit balance is shared across the workspace. Administrators can set spend limits and see model and runtime costs per session.",
+      "sources": [
+        [
+          "Workspace AI credits",
+          "https://linear.app/docs/ai-credits"
+        ]
+      ]
+    },
+    "notes": {
+      "label": "Workspace fees are separate",
+      "detail": "A free workspace is eligible. Basic is $12 per seat monthly or $10 with annual billing. Business is $18 monthly or $16 with annual billing. Enterprise is quoted annually. Coding usage is metered on every tier.",
+      "sources": [
+        [
+          "Workspace plans",
+          "https://linear.app/pricing"
+        ],
+        [
+          "Coding session pricing",
+          "https://linear.app/docs/ai-credits"
+        ]
+      ]
+    }
+  },
+  "Qwen Token Plan Standard": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "The Token Plan covers model usage. The chosen agent tool or host supplies repository execution.",
+      "sources": [
+        [
+          "Alibaba Token Plan overview",
+          "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+        ],
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Shared Token Plan credits",
+      "detail": "Use the Token Plan key with officially supported tools including Claude Code, Codex, OpenCode and Qwen Code. Eligible calls draw from one credit pool.",
+      "sources": [
+        [
+          "Alibaba Token Plan overview",
+          "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+        ],
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Token Plan API",
+      "detail": "Use the subscription-specific key and documented endpoints. Text and media routes use different protocols. Client support depends on the chosen tool.",
+      "sources": [
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    }
+  },
+  "OpenCode Go Teams": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "Go provides model access. OpenCode’s web UI connects to an OpenCode server you run. The execution environment is supplied by your chosen client or host.",
+      "sources": [
+        [
+          "OpenCode Go usage",
+          "https://opencode.ai/docs/console/go/"
+        ],
+        [
+          "OpenCode web server",
+          "https://opencode.ai/docs/cli/web/"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported coding tools",
+      "detail": "Use an OpenCode API key in validated clients including Claude Code, Codex, Hermes, OpenClaw, Pi, and Raycast. Eligible workspace API keys use the same Go limits.",
+      "sources": [
+        [
+          "OpenCode Go usage",
+          "https://opencode.ai/docs/console/go/"
+        ],
+        [
+          "OpenCode supported harnesses",
+          "https://opencode.ai/docs/console/harnesses/"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Go inference endpoint",
+      "detail": "The Go endpoint serves eligible models from the shared subscription allowance. Optional Extra Usage consumes the separate Console balance after a limit is reached.",
+      "sources": [
+        [
+          "OpenCode Go usage",
+          "https://opencode.ai/docs/console/go/"
+        ]
+      ]
+    }
+  },
+  "Command Code Max 10×": {
+    "hosted": {
+      "label": "Cloud beta · metered compute",
+      "detail": "GOAT and above can run Command Code in the cloud. Running time costs $0.10/hour from usual credits, in addition to model usage. Stopped sessions incur no runtime charge.",
+      "sources": [
+        [
+          "Command Code Cloud",
+          "https://commandcode.ai/docs/cloud"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Compatible clients via plan key",
+      "detail": "GOAT and above can use plan model allowances through the Provider API in OpenAI- or Anthropic-compatible clients. Per-model access and usage windows apply.",
+      "sources": [
+        [
+          "Command Code Provider API",
+          "https://commandcode.ai/docs/provider"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Allowance on Provider API",
+      "detail": "Eligible Provider API requests use the plan allowance at list rates. Additional usage can use purchased credits.",
+      "sources": [
+        [
+          "Command Code Provider API",
+          "https://commandcode.ai/docs/provider"
+        ]
+      ]
+    }
+  },
+  "Command Code Max 20×": {
+    "hosted": {
+      "label": "Cloud beta · metered compute",
+      "detail": "GOAT and above can run Command Code in the cloud. Running time costs $0.10/hour from usual credits, in addition to model usage. Stopped sessions incur no runtime charge.",
+      "sources": [
+        [
+          "Command Code Cloud",
+          "https://commandcode.ai/docs/cloud"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Compatible clients via plan key",
+      "detail": "GOAT and above can use plan model allowances through the Provider API in OpenAI- or Anthropic-compatible clients. Per-model access and usage windows apply.",
+      "sources": [
+        [
+          "Command Code Provider API",
+          "https://commandcode.ai/docs/provider"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Allowance on Provider API",
+      "detail": "Eligible Provider API requests use the plan allowance at list rates. Additional usage can use purchased credits.",
+      "sources": [
+        [
+          "Command Code Provider API",
+          "https://commandcode.ai/docs/provider"
+        ]
+      ]
+    }
+  },
+  "ChatGPT Business": {
+    "hosted": {
+      "label": "Included · workspace allowance",
+      "detail": "ChatGPT sign-in runs hosted Codex agents on the Business workspace. Admin controls and workspace credit settings can affect access and billing.",
+      "sources": [
+        [
+          "Business pricing and use",
+          "https://learn.chatgpt.com/docs/pricing"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported apps · admin controls",
+      "detail": "Eligible apps can use ChatGPT Business plan access if the workspace allows the connection. App caps and workspace controls still apply. A platform API key uses a different billing account.",
+      "sources": [
+        [
+          "Plan sign-in support",
+          "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
+        ],
+        [
+          "Business pricing and use",
+          "https://learn.chatgpt.com/docs/pricing"
+        ]
+      ]
+    },
+    "notes": {
+      "label": "Two-seat minimum",
+      "detail": "Compare the full workspace cost. The listed fee is per seat with monthly billing.",
+      "sources": [
+        [
+          "Business pricing and use",
+          "https://learn.chatgpt.com/docs/pricing"
+        ]
+      ]
+    }
+  },
+  "Google Antigravity Free": {
+    "portable": {
+      "label": "Antigravity clients and SDK",
+      "detail": "Use the free weekly agent quota across the Antigravity app, CLI, extensions and SDK. Gemini API inference uses separate billing.",
+      "sources": [
+        [
+          "Antigravity plan terms",
+          "https://antigravity.google/pricing"
+        ],
+        [
+          "Gemini API rates",
+          "https://aistudio.google.com/docs/pricing"
+        ]
+      ]
+    }
+  },
+  "Poe entry subscription": {
+    "hosted": {
+      "label": "Model inference",
+      "detail": "Poe supplies inference through its API. Your coding client or host supplies repository execution.",
+      "sources": [
+        [
+          "Poe API documentation",
+          "https://creator.poe.com/docs/external-applications/claude-code"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Claude Code and compatible clients",
+      "detail": "Eligible external API requests draw from the existing Poe point balance.",
+      "sources": [
+        [
+          "Claude Code connection",
+          "https://creator.poe.com/docs/external-applications/claude-code"
+        ],
+        [
+          "OpenAI-compatible API",
+          "https://creator.poe.com/docs/external-applications/openai-compatible-api"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Subscription points",
+      "detail": "A Poe API key uses your existing point balance, with charges varying by bot and model.",
+      "sources": [
+        [
+          "API terms",
+          "https://creator.poe.com/api-reference/overview"
+        ]
+      ]
+    }
+  },
+  "Claude Team Standard": {
+    "hosted": {
+      "label": "Included · workspace usage",
+      "detail": "Eligible Team seats include Claude Code. Cloud access depends on workspace controls and draws from Claude usage.",
+      "sources": [
+        [
+          "Claude Team pricing",
+          "https://claude.com/pricing?currency=USD"
+        ],
+        [
+          "Cloud billing",
+          "https://code.claude.com/docs/en/claude-code-on-the-web"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Claude Code and Agent SDK",
+      "detail": "Use an eligible Claude account for supported Claude Code and Agent SDK sessions. Custom application inference uses Claude Platform or another supported provider route.",
+      "sources": [
+        [
+          "Agent SDK usage",
+          "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan"
+        ],
+        [
+          "Authentication terms",
+          "https://code.claude.com/docs/en/legal-and-compliance"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Separate pooled API credits",
+      "detail": "Eligible Team workspaces can claim up to $500 per month in pooled Claude Platform credits. This is a workspace benefit.",
+      "sources": [
+        [
+          "Claude API credit terms",
+          "https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers"
+        ],
+        [
+          "Claude Team pricing",
+          "https://claude.com/pricing?currency=USD"
+        ]
+      ]
+    },
+    "notes": {
+      "label": "Two-seat minimum",
+      "detail": "The listed price is per seat with monthly billing. A team can mix Standard and Premium seats.",
+      "sources": [
+        [
+          "Claude Team pricing",
+          "https://claude.com/pricing?currency=USD"
+        ]
+      ]
+    }
+  },
+  "Claude Team Premium": {
+    "hosted": {
+      "label": "Included · workspace usage",
+      "detail": "Eligible Team seats include Claude Code. Cloud access depends on workspace controls and draws from Claude usage.",
+      "sources": [
+        [
+          "Claude Team pricing",
+          "https://claude.com/pricing?currency=USD"
+        ],
+        [
+          "Cloud billing",
+          "https://code.claude.com/docs/en/claude-code-on-the-web"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Claude Code and Agent SDK",
+      "detail": "Use an eligible Claude account for supported Claude Code and Agent SDK sessions. Custom application inference uses Claude Platform or another supported provider route.",
+      "sources": [
+        [
+          "Agent SDK usage",
+          "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan"
+        ],
+        [
+          "Authentication terms",
+          "https://code.claude.com/docs/en/legal-and-compliance"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Separate pooled API credits",
+      "detail": "Eligible Team workspaces can claim up to $500 per month in pooled Claude Platform credits. This is a workspace benefit.",
+      "sources": [
+        [
+          "Claude API credit terms",
+          "https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers"
+        ],
+        [
+          "Claude Team pricing",
+          "https://claude.com/pricing?currency=USD"
+        ]
+      ]
+    },
+    "notes": {
+      "label": "Two-seat minimum",
+      "detail": "The listed price is per seat with monthly billing. A team can mix Standard and Premium seats.",
+      "sources": [
+        [
+          "Claude Team pricing",
+          "https://claude.com/pricing?currency=USD"
+        ]
+      ]
+    }
+  },
+  "Perplexity Pro": {
+    "hosted": {
+      "label": "Perplexity Computer",
+      "detail": "Run coding tasks and supporting agents in Computer. GitHub-connected workflows can implement changes and open pull requests. Computer limits depend on the plan.",
+      "sources": [
+        [
+          "Computer coding workflows",
+          "https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace"
+        ],
+        [
+          "Plan limits",
+          "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Perplexity Computer",
+      "detail": "The plan includes Computer usage in Perplexity. Perplexity documents GitHub and deployment integrations for that workflow.",
+      "sources": [
+        [
+          "GitHub connector",
+          "https://www.perplexity.ai/en-GB/connectors/github"
+        ],
+        [
+          "Computer workflows",
+          "https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace"
+        ]
+      ]
+    }
+  },
+  "Perplexity Max": {
+    "hosted": {
+      "label": "Perplexity Computer",
+      "detail": "Run coding tasks and supporting agents in Computer. GitHub-connected workflows can implement changes and open pull requests. Computer limits depend on the plan.",
+      "sources": [
+        [
+          "Computer coding workflows",
+          "https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace"
+        ],
+        [
+          "Plan limits",
+          "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Perplexity Computer",
+      "detail": "The plan includes Computer usage in Perplexity. Perplexity documents GitHub and deployment integrations for that workflow.",
+      "sources": [
+        [
+          "GitHub connector",
+          "https://www.perplexity.ai/en-GB/connectors/github"
+        ],
+        [
+          "Computer workflows",
+          "https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace"
+        ]
+      ]
+    }
+  }
+}
