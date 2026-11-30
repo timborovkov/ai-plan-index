@@ -1,0 +1,9 @@
+{
+  "compare": ["Compare AI coding plans", "Compare monthly usage, coding benchmarks and cloud agents across AI subscriptions."],
+  "plans": ["Coding plan directory", "Filter subscriptions by monthly budget and rank the workloads their allowances cover."],
+  "models": ["Model rates and benchmarks", "Explore the token prices and coding evaluations behind the plan comparisons."],
+  "allowances": ["Usage allowances", "Trace each plan’s included usage to published limits and measured workloads."],
+  "cloud": ["Cloud coding agents", "Compare hosted execution, review workflows and billing across coding plans."],
+  "workload": ["Price your workload", "Estimate an API bill from your model mix, token counts and cached input."],
+  "sources": ["Sources and assumptions", "See where the figures come from and how the index estimates monthly usage."]
+}

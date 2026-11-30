@@ -6,6 +6,9 @@ A static comparison of coding subscriptions. The published figures and their cit
 
 With Bun installed, run `bun run dev` and open the printed localhost address. Edit a JSON file and reload the page to rebuild. The dev server reports invalid records during the build. Use `PORT=3001 bun run dev` to choose another port.
 
+Each section has a static directory route, such as `/compare/`, `/plans/` or `/models/`. Plans shares a monthly budget filter between the subscription catalog and workload rankings (`/plans/?view=workloads`). Existing `/budget/` links open the rankings. Copy the address bar to share the selected plans, chart settings, filters, table sorts and workload inputs. Historical hash links still open the corresponding view.
+
+
 ## Update the index
 
 | To update | Edit |
@@ -21,16 +24,19 @@ With Bun installed, run `bun run dev` and open the printed localhost address. Ed
 
 For a plan price change, edit its `price` in `plans.json`. Current allowance and credit records inherit that fee. Allowance rows with an explicit price preserve a historical fee or a metered comparison budget. A plan name links its records across files. If you rename it, update those references too.
 
-Allowance endpoints are monthly USD estimates under the row's cited assumptions. Keep the model, sample effort, basis, method, and source together. Revisit modeled endpoints if their underlying rates or quota terms change. Use `null` for missing measurements. The charts calculate value per dollar and turn estimates from these inputs. Benchmark scores in `coding.json` use a 0–100 scale; success fractions in `terminal-model-cards.json` use 0–1.
+The build publishes subscriptions with a known monthly fee and at least one current, sourced, positive API-equivalent estimate for included inference. Metered budgets and app-credit top-up prices do not qualify. Keep incomplete research in the source JSON so a plan can appear once its evidence supports a value.
 
-Ramp v2.1 rows aggregate the [native-agent CSV](https://labs.ramp.com/swebench/v2/data/v21/results.csv.gz) by model and harness. DeepSWE v1.1 rows use the [official leaderboard](https://deepswe.datacurve.ai/) fields `n_passed`, `n_attempted` and `mean_cost_usd`. Both datasets store pass counts and average API cost across attempts. Preserve dated model variants and reported effort when updating either file.
+Allowance endpoints are monthly USD estimates under the row's cited assumptions. Keep the model, sample effort, basis, method, and source together. Revisit modeled endpoints if their underlying rates or quota terms change. Use `null` for missing measurements. The charts use these inputs to estimate monthly API value and coding turns. Benchmark scores in `coding.json` use a 0–100 scale; success fractions in `terminal-model-cards.json` use 0–1.
+
+Ramp v2.1 rows aggregate the [native-agent CSV](https://labs.ramp.com/swebench/v2/data/v21/results.csv.gz) by model and harness. DeepSWE v1.1 rows use the [official leaderboard](https://deepswe.datacurve.ai/) fields `n_passed`, `n_attempted` and `mean_cost_usd`. Supplemental DeepSWE rows cite the publisher and record its reported percentage at the named effort. Missing cost stays null. Preserve dated model variants and reported effort when updating either file.
 
 After reviewing a change, update `updated` in `data/index.json` and run `bun run check:data`. The date feeds the visible snapshot and page metadata.
 
 ## Build and verify
 
 - `bun run build` generates the publishable website in `dist/` and the standalone file in `outputs/AI subscription value.html`. The website loads JSON, JS, CSS and fonts as separate assets. The standalone file works offline.
-- `bun run preview` serves the last build. Publish the contents of `dist/` to a static host.
+- `bun run preview` serves the last build. Publish the contents of `dist/` to a static host that serves directory indexes. Set `SITE_URL` to the full public base URL (including any subdirectory) when running `bun run build` to emit absolute social image and canonical URLs. The preview server resolves image URLs against the incoming request.
+- Section titles and social descriptions live in [routes.json](src/routes.json). Run `bun scripts/social-cards.mjs` with Chrome installed to regenerate the 1200 × 630 PNGs after editing the card copy or design. Shared links use the card for their section.
 - `bun install --frozen-lockfile` installs the browser test dependency. With Chrome installed, `bun run test` builds and exercises both versions. Set `CHROME_CHANNEL=chromium` to use Playwright's Chromium after running `bunx playwright install chromium`.
 
 The earlier research and spreadsheet scripts remain under `work/`. Weekly edits belong in `data/`. Only the files under `dist/` belong on the public website.

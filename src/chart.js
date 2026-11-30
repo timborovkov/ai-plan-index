@@ -13,25 +13,14 @@ function frontierKey(model, effort) {
 
 const estimateCount = new Intl.NumberFormat('en-US',{maximumSignificantDigits:2});
 const chartEfforts=['Low','Medium','High','Xhigh','Max','Default','Non-reasoning','None','Max + fallback'];
-let chartEffort = 'High';
-let requestedUsageEffort='auto';
-$('usageEffort').add(new Option('Auto','auto'));
-for(const select of [$('usageEffort'), $('plotEffort')]) {
-  for(const effort of chartEfforts) select.add(new Option(effort,effort));
-  select.value=chartEffort;
-  select.addEventListener('change',()=>{
-    if(select===$('usageEffort') && stages[usageMetric].source) requestedUsageEffort=select.value;
-    if(select.value!=='auto') {
-      chartEffort=select.value;
-      $('plotEffort').value=chartEffort;
-    }
-    renderChart();
-  });
+// High breaks ties when equally many plans have usable evidence.
+const preferredEfforts=['High','Medium','Xhigh','Low','Max','Default','Non-reasoning','None','Max + fallback'];
+function closestEfforts(target) {
+  const ordered=['Low','Medium','High','Xhigh','Max'];
+  const distance=effort=>effort===target?0:ordered.includes(target)&&ordered.includes(effort)
+    ? Math.abs(ordered.indexOf(effort)-ordered.indexOf(target)) : Infinity;
+  return [...preferredEfforts].sort((a,b)=>distance(a)-distance(b));
 }
-function ratioOf(row) {
-  return row.price != null && row.high > 0 ? row.price / row.high / share : null;
-}
-
 function shownRange(low, high, format) {
   if (!Number.isFinite(low) || !Number.isFinite(high)) return '—';
   const start = formats[format](low);
@@ -43,8 +32,7 @@ function allowanceMatches(row, effort) {
   return Boolean(row && (row.fixedAllowance || (effort && row.sampleEffort===effort)));
 }
 function planAllowanceRows(name) {
-  const alias = name==='Google AI Ultra 20×'?'Google AI Ultra':null;
-  return data.capacity.filter(row=>(row.plan===name || row.plan===alias)&&!row.metered);
+  return data.capacity.filter(row=>row.plan===name);
 }
 function allowanceGap(row,effort) {
   const samples=planAllowanceRows(row.plan).filter(r=>r.low>0&&(!r.historicalSnapshot||r.id==='sol'));
@@ -54,14 +42,19 @@ function allowanceGap(row,effort) {
 }
 // Only named models from the plan's own listing may supply a score-only fallback.
 const listedBenchModels=[...new Set([...data.benchmarkCosts,...data.ramp,...data.deepswe].map(r=>r.model))].sort((a,b)=>b.length-a.length);
+function planListsModel(plan, model) {
+  const normalize=text=>text.toLowerCase().replace(/[- ]+/g,' ');
+  const name=normalize(model.replace(/^Claude /i,''));
+  const listing=normalize(plan.models);
+  for (let start=listing.indexOf(name); start>=0; start=listing.indexOf(name,start+name.length)) {
+    const before=listing.slice(0,start);
+    const after=listing.slice(start+name.length);
+    if (!/[a-z0-9.]$/.test(before) && /^(?:$|[,;/]| and | in | on | with | under | via | \/ )/.test(after)) return true;
+  }
+  return false;
+}
 function listedScoreRows(plan) {
-  const listing=plan.models.toLowerCase();
-  return listedBenchModels.filter(model=>{
-    const name=model.toLowerCase().replace(/^claude /,'');
-    const index=listing.indexOf(name);
-    if(index<0 || (index>0 && /[a-z0-9.-]/.test(listing[index-1]))) return false;
-    return /^(?:$|[,;/]| and | in | on | with | under | via | \/ )/.test(listing.slice(index+name.length));
-  }).map(model=>({plan:plan.name,workloadModel:model,model,source:plan.feature||plan.src,
+  return listedBenchModels.filter(model=>planListsModel(plan,model)).map(model=>({plan:plan.name,workloadModel:model,model,source:plan.feature||plan.src,
     basis:'Plan listing · allowance unverified',category:'unknown',listing:plan.models}));
 }
 
@@ -71,7 +64,7 @@ function comparisonCandidates(plan, includeResets=false) {
     .map(r=>({plan:r.plan,model:r.model,workloadModel:r.workloadModel,source:r.planSource,basis:'Pay as you go'})):[];
   return [...allowance,...meteredModels,...listedScoreRows(plan)];
 }
-function comparisonRow(plan, coverage, includeResets=false, effort=chartEffort, candidates=comparisonCandidates(plan,includeResets)) {
+function comparisonRow(plan, coverage, includeResets=false, effort='High', candidates=comparisonCandidates(plan,includeResets)) {
   // Coverage is based on the selected metric, never on the size of a score or quota.
   const ranked=candidates.map(row=>({row,coverage:coverage(row)}));
   ranked.sort((a,b)=>b.coverage-a.coverage
@@ -82,8 +75,16 @@ function comparisonRow(plan, coverage, includeResets=false, effort=chartEffort, 
   return ranked[0]?.row;
 }
 
+function monthlyTurnEstimate(row, coding, effort) {
+  if(!row || (!allowanceMatches(row,effort) && row.turnProjectionBasis!=='token-mix') || row.metered || row.taskCostComparable===false ||
+    !Number.isFinite(row.low) || !Number.isFinite(row.high) || row.high<=0 || !(coding?.turnCost>0)) return null;
+  const reset=usageIncludesResets ? row.reset||0 : 0;
+  return [(row.low+reset)*share/coding.turnCost,(row.high+reset)*share/coding.turnCost,reset*share/coding.turnCost];
+}
+
 function usageChartValues(plan, row, metric, coding, effort) {
   const missing = [null, null, 0];
+  if (metric === 'turns') return monthlyTurnEstimate(row,coding,effort) || missing;
   if (metric === 'price') return plan.metered ? missing : [plan.price, plan.price, 0];
   if (metric === 'coding') return Number.isFinite(coding?.pass) ? [coding.pass, coding.pass, 0] : missing;
   if (row?.low == null || row.high == null) return missing;
@@ -95,13 +96,12 @@ function usageChartValues(plan, row, metric, coding, effort) {
   if (metric === 'reset') return [low + reset, high + reset, reset];
 
   const priced = !plan.metered && plan.price != null;
-  if (metric === 'ratio') return priced && low > 0 ? [plan.price / high, plan.price / low, 0] : missing;
   if (metric === 'solveCost' && !priced) return missing;
 
   if(!allowanceMatches(row,effort)||!coding||row.taskCostComparable===false) return missing;
   if(metric==='solved'&&coding.pass===0&&coding.fcTask>0) return [0,0,0];
   const scoreAdjusted = coding.pass>0 ? coding.fcTask/(coding.pass/100) : null;
-  const divisor = { aa: coding.aaTask, frontier: coding.fcTask, solved: scoreAdjusted, solveCost: scoreAdjusted, turns: coding.turnCost }[metric];
+  const divisor = { aa: coding.aaTask, frontier: coding.fcTask, solved: scoreAdjusted, solveCost: scoreAdjusted }[metric];
   if (!Number.isFinite(divisor) || divisor <= 0 || high <= 0) return missing;
   const extra = usageIncludesResets ? reset : 0;
   if (metric === 'solveCost') {
@@ -132,7 +132,7 @@ function usageChartEvidence(plan, row, metric, available, coding, level) {
   if (!available) {
     const credits=metric==='base'&&row?.display&&data.credits.find(item=>item.plan===plan.name&&item.unitRate);
     if(credits) return [money(credits.value)+' at add-on rates · API conversion unpublished',credits.source,'Credit terms'];
-    if(row?.low>0&&!allowanceMatches(row,level)&&!['price','base','ratio','reset'].includes(metric))
+    if(row?.low>0&&!allowanceMatches(row,level)&&!['price','base','reset'].includes(metric))
       return [allowanceGap(row,level),row.source,'Allowance evidence'];
     const label = plan.metered ? 'Metered API' : metric === 'price' ? 'Check provider price'
       : !row ? 'No verified allowance' : row.low == null || row.high == null ? row.basis || 'Allowance unpublished' : row.taskCostComparable===false?'Allowance uses different API rates':'No matching cost at '+level+' effort';
@@ -203,23 +203,26 @@ const plotEvaluations = {
   intelligence: {name:'AA Intelligence Index', axis:'Intelligence Index points', unit:'weighted task attempts', source:data.sources.aa},
 };
 const plotNumber = new Intl.NumberFormat('en-US',{maximumSignificantDigits:3});
+function repositoryPercent(run) {
+  return run.reportedPercent ?? 100*run.passed/run.attempts;
+}
 function plotScore(item, evaluation) {
   if(repositoryRuns[evaluation]) {
     const run=repositoryRuns[evaluation].get(frontierKey(item.model,item.effort));
-    return run ? {score:100*run.passed/run.attempts,source:plotEvaluations[evaluation].source,
-      context:run.harness,cost:run.costPerAttempt} : {};
+    return run ? {score:repositoryPercent(run),source:run.source||plotEvaluations[evaluation].source,
+      context:[run.publisher,run.harness].filter(Boolean).join(' · '),cost:run.costPerAttempt} : {};
   }
   if(evaluation==='terminal') return {score:item.resolved,source:item.terminal?.source,context:item.terminal?.harness,cost:item.terminal?.costPerTrial};
   if(evaluation==='intelligence') return {score:item.intelligence,source:item.benchmark?.aaSource,cost:item.benchmark?.aaTask};
   return {score:item.benchmark?.pass,source:item.benchmark?.fcSource,cost:item.benchmark?.fcTask};
 }
 function plotAmounts(item,evaluation,metric,price) {
+  if(metric==='turns') return monthlyTurnEstimate(item.row,item.benchmark,item.effort)?.slice(0,2) ?? null;
   if(metric==='attemptCost') {
     const {cost}=plotScore(item,evaluation);
     return Number.isFinite(cost)&&cost>0?[cost,cost]:null;
   }
   if(metric==='value') return item.value;
-  if(metric==='multiple') return item.value&&price>0?item.value.map(value=>value/price):null;
   if(metric==='fee') return Number.isFinite(price)?[price,price]:null;
   if(!allowanceMatches(item.row,item.effort)||!item.value||item.row.taskCostComparable===false) return null;
   const {cost,score}=plotScore(item,evaluation);
@@ -235,10 +238,10 @@ function allowanceEffortLabel(row) {
   return row.valueEffortDescription||'Effort unreported';
 }
 function plotAxis(metric,unit) {
+  if(metric==='turns') return {label:'Estimated T3 turns per month',format:estimateCount.format};
   if(metric==='attemptCost') return {label:'API cost per benchmark attempt',format:n=>n===0?'$0':measure(n)};
   if(metric==='value') return {label:'Estimated monthly API value',format:money};
   if(metric==='fee') return {label:'Monthly plan fee',format:money};
-  if(metric==='multiple') return {label:'API value per $1 paid',format:n=>plotNumber.format(n)+'×'};
   return {label:'Estimated '+unit+(metric==='perDollar'?' per $1 paid':' per month'),format:n=>plotNumber.format(n)};
 }
 for(const select of [$('plotBenchmark'),$('plotValue')]) select.addEventListener('change',()=>renderChart());
@@ -247,22 +250,38 @@ for(const select of [$('plotBenchmark'),$('plotValue')]) select.addEventListener
 function positionScoreLabels() {
   const area = scoreFigure.querySelector('.score-area');
   if (!area?.clientWidth) return;
-  const occupied = [];
-  for (const label of area.querySelectorAll('.score-label')) {
+  const labels = [...area.querySelectorAll('.score-label')];
+  const occupied = labels.map(({parentElement: dot}) => ({
+    left:dot.offsetLeft-7, right:dot.offsetLeft+7, top:dot.offsetTop-7, bottom:dot.offsetTop+7,
+  }));
+  for (const label of labels) {
     const dot = label.parentElement;
     const x = dot.offsetLeft, y = dot.offsetTop;
     const w = label.offsetWidth, h = label.offsetHeight;
     const preferRight = x+w+12 < area.clientWidth;
     const offsets = preferRight ? [10,-w-10] : [-w-10,10];
-    const candidates = [0,-1,1,-2,2,-3,3,-4,4].flatMap(step=>offsets.map(dx=>({
-      left: Math.max(0, Math.min(area.clientWidth-w, x+dx)),
-      top: Math.max(-6, Math.min(area.clientHeight-h+6, y-h/2+step*(h+2))),
-    })));
-    const {left,top} = candidates.find(({left,top})=>occupied.every(b=>
-      left+w<=b.left || left>=b.right || top+h+1<=b.top || top>=b.bottom+1)) || candidates[0];
+    // A free label can sit beside its point, a chart edge or another label.
+    const clamp=(value,max)=>Math.max(0,Math.min(max,value));
+    const xs=offsets.map(dx=>x+dx).concat(0,area.clientWidth-w,occupied.flatMap(box=>[box.left-w-3,box.right+3]));
+    const ys=[y-h/2,0,area.clientHeight-h,...occupied.flatMap(box=>[box.top-h-3,box.bottom+3])];
+    let best, nearest=Infinity;
+    for(const rawX of xs) for(const rawY of ys) {
+      const left=clamp(rawX,area.clientWidth-w), top=clamp(rawY,area.clientHeight-h);
+      const distance=Math.hypot(left+w/2-x,top+h/2-y);
+      if(distance>=nearest || occupied.some(box=>left+w+2>box.left && left<box.right+2
+        && top+h+2>box.top && top<box.bottom+2)) continue;
+      best={left,top};
+      nearest=distance;
+    }
+    const {left,top}=best || {left:clamp(x+offsets[0],area.clientWidth-w),top:clamp(y-h/2,area.clientHeight-h)};
     occupied.push({left,right:left+w,top,bottom:top+h});
     label.style.left = (left-x)+'px';
     label.style.top = (top-y)+'px';
+    const dx = Math.max(left, Math.min(x, left+w)) - x;
+    const dy = Math.max(top, Math.min(y, top+h)) - y;
+    const distance = Math.hypot(dx, dy);
+    dot.style.setProperty('--leader-length', distance > 14 ? distance+'px' : '0px');
+    dot.style.setProperty('--leader-angle', Math.atan2(dy, dx)+'rad');
   }
 }
 new ResizeObserver(positionScoreLabels).observe(scoreFigure);
@@ -276,23 +295,15 @@ function selectScorePoint(name) {
     label.setAttribute('aria-pressed',String(label.dataset.scorePlan===name));
     label.parentElement.classList.toggle('active',label.dataset.scorePlan===name);
   }
-  $('scoreReadout').innerHTML = '<b>'+esc(point.plan.name)+'</b> · '+esc([point.model,point.effort+' benchmark',point.context].filter(Boolean).join(' · '))
-    +' · '+link(point.source,point.scoreText)+' · '+link(point.valueSource,point.amountText+(point.valueEffort?' · '+point.valueEffort:''))+(point.tierNote?' · '+esc(point.tierNote):'')+' · '+point.turnCost;
+  const benchmark = [point.model, point.effort+' effort', point.context].filter(Boolean).map(esc).join(' · ');
+  $('scoreReadout').innerHTML = '<strong>'+esc(point.plan.name)+'</strong>'
+    +'<span>'+benchmark+' · '+link(point.source,point.scoreText)+'</span>'
+    +'<span>'+link(point.valueSource,point.amountText)+(point.valueEffort?' · '+esc(point.valueEffort):'')+(point.tierNote?' · '+esc(point.tierNote):'')+'</span>'
+    +'<span>'+point.turnCost+'</span>';
 }
 scoreFigure.addEventListener('click',event=>{
   const mark=event.target.closest('[data-score-plan]');
   if (mark) selectScorePoint(mark.dataset.scorePlan);
-  const effortButton=event.target.closest('[data-compare-effort]');
-  if(effortButton) {
-    $('plotEffort').value=effortButton.dataset.compareEffort;
-    $('plotEffort').dispatchEvent(new Event('change'));
-    $('plotEffort').focus();
-  }
-  if(event.target.closest('[data-compare-fees]')) {
-    $('plotValue').value='fee';
-    renderChart();
-    $('plotValue').focus();
-  }
 });
 
 function t3TurnCost(coding,effort) {
@@ -303,135 +314,182 @@ function t3TurnCost(coding,effort) {
 }
 
 function renderScoreFigure(plans, workloads=new Map()) {
-  const evaluation=$('plotBenchmark').value, metric=$('plotValue').value;
-  const definition=plotEvaluations[evaluation], axis=plotAxis(metric,definition.unit);
-  const showsAllowance=metric==='multiple'||metric==='value';
+  const evaluation=$('plotBenchmark').value;
+  const definition=plotEvaluations[evaluation];
+  const valuePicker=$('plotValue');
+  const options=[...valuePicker.options];
+  const enabled=new Set();
+  const byPlan=new Map();
+  for (const plan of plans) {
+    const rows=comparisonCandidates(plan);
+    const price=plan.metered?null:plan.price;
+    const runs=preferredEfforts.flatMap(effort=>rows.map(row=>{
+      const item=budgetScenario(row,effort);
+      const result=plotScore(item,evaluation);
+      const amounts=new Map();
+      for (const {value} of options) {
+        const pair=plotAmounts(item,evaluation,value,price);
+        if (pair?.every(Number.isFinite)) {
+          amounts.set(value,pair);
+          enabled.add(value);
+        }
+      }
+      return {item,result,amounts};
+    }));
+    byPlan.set(plan,runs);
+  }
+  for(const option of options) option.disabled=!enabled.has(option.value);
+  if(enabled.size && !enabled.has(valuePicker.value)) valuePicker.value=options.find(o=>!o.disabled).value;
+  valuePicker.disabled=!enabled.size;
+  const metric=valuePicker.value;
+  function paired(run) {
+    if(!Number.isFinite(run.result.score)||!run.amounts.has(metric)) return false;
+    const {row,effort}=run.item;
+    return metric!=='value' || allowanceMatches(row,effort) || row.turnProjectionBasis==='token-mix';
+  }
+  const counts=new Map(preferredEfforts.map(e=>[e,0]));
+  for(const runs of byPlan.values()) {
+    const levels=new Set(runs.filter(paired).map(run=>run.item.effort));
+    for(const level of levels) counts.set(level,counts.get(level)+1);
+  }
+  const common=[...preferredEfforts].sort((a,b)=>counts.get(b)-counts.get(a))[0];
+  const nearest=closestEfforts(common);
+  const axis=plotAxis(metric,definition.unit);
+  const showsAllowance=metric==='value';
   const suffix=evaluation==='intelligence'?' pts':'%';
-  const titleValue=$('plotValue').selectedOptions[0].text;
-  $('scoreFigureTitle').textContent=(evaluation==='intelligence'?'Intelligence':evaluation==='frontier'?'Coding score':definition.axis)+' vs. '+(metric==='value'?'API value':metric==='multiple'?axis.label:metric==='attemptCost'?'API cost per attempt':titleValue.toLowerCase());
   scorePoints = [];
   const incomplete=[];
-  // Keep the model displayed in the plan row when the selected repository benchmark has no run for it.
-  function candidatesFor(plan) {
-    const model=repositoryRuns[evaluation] && workloads.get(plan.name);
-    return comparisonCandidates(plan).filter(r=>!model || frontierKey(r.workloadModel,chartEffort)===frontierKey(model,chartEffort));
-  }
   for(const plan of plans) {
-    const candidates=candidatesFor(plan);
-    const row=comparisonRow(plan,candidate=>{
-      const scenario=budgetScenario(candidate,chartEffort);
-      const score=Number.isFinite(plotScore(scenario,evaluation).score);
-      const amount=plotAmounts(scenario,evaluation,metric,plan.metered?null:plan.price);
-      return 2*Number(score)+Number(!!amount&&amount.every(Number.isFinite));
-    },false,chartEffort,candidates);
-    const item=row?budgetScenario(row,chartEffort):null;
-    const {score,source,context}=item?plotScore(item,evaluation):{};
-    const amounts=metric==='fee'&&!plan.metered&&Number.isFinite(plan.price)?[plan.price,plan.price]
-      :item?plotAmounts(item,evaluation,metric,plan.metered?null:plan.price):null;
-    const hasScore=Number.isFinite(score), hasValue=amounts?.length===2&&amounts.every(Number.isFinite);
+    const runs=byPlan.get(plan);
+    const preferredModel=workloads.get(plan.name);
+    // Usage metrics have independent sources. Benchmark-derived task and cost
+    // metrics still belong to the scoring run that produced them.
+    const independent=metric==='turns'||showsAllowance;
+    const scoreByModel=new Map();
+    for(const run of runs.filter(r=>Number.isFinite(r.result.score))
+      .sort((a,b)=>nearest.indexOf(a.item.effort)-nearest.indexOf(b.item.effort))) {
+      if(!scoreByModel.has(run.item.model)) scoreByModel.set(run.item.model,run);
+    }
+    const quality=run=>{
+      if(paired(run)) return 4;
+      if(run.amounts.has(metric)) return independent&&scoreByModel.has(run.item.model)?3:2;
+      return Number(Number.isFinite(run.result.score));
+    };
+    const [chosen]=runs.sort((a,b)=>quality(b)-quality(a)
+      || nearest.indexOf(a.item.effort)-nearest.indexOf(b.item.effort)
+      || Number(b.item.model===preferredModel)-Number(a.item.model===preferredModel)
+      || comparisonEvidencePriority(a.item.row)-comparisonEvidencePriority(b.item.row));
+    const item=chosen?.item, row=item?.row, level=item?.effort;
+    const scored=Number.isFinite(chosen?.result.score)?chosen:scoreByModel.get(item?.model);
+    const {score,source,context}=scored?.result||{};
+    const scoreEffort=scored?.item.effort;
+    const amounts=chosen?.amounts.get(metric);
+    const hasScore=Number.isFinite(score), hasValue=!!amounts;
     const scoreText=hasScore?score.toFixed(1)+suffix:'';
-    const valueEffort=showsAllowance&&hasValue?allowanceEffortLabel(row):'';
+    const turns=metric==='turns' && hasValue ? {effort:level,coding:item.benchmark} : null;
+    const valueEffort=turns ? turns.effort+' effort'+(row.turnProjectionBasis==='token-mix'?' · modeled token mix':'') : showsAllowance&&hasValue ? allowanceEffortLabel(row) : '';
     const amountText=hasValue?budgetRange(amounts,axis.format)+' '+axis.label.replace(/^Estimated/,'estimated').replace(/^Monthly/,'monthly'):'';
     const valueSource=metric==='attemptCost'?source
       :metric==='fee'?plan.src:row?.source;
-    if(hasScore&&hasValue) {
+    if(hasValue && hasScore && (independent||paired(chosen))) {
       const [low,high]=amounts;
-      scorePoints.push({plan,low,high,score,source,context,model:item.model,effort:item.effort,turnCost:t3TurnCost(item.benchmark,item.effort),valueSource,scoreText,amountText,valueEffort,tierNote:row.listing||(['fee','attemptCost'].includes(metric)?null:row.tierNote||(row.fixedAllowance&&row.category==='modeled'?row.basis:null))});
+      scorePoints.push({plan,low,high,score,source,context,model:item.model,effort:scoreEffort,xEffort:level,turnCost:t3TurnCost(item.benchmark,item.effort),valueSource,scoreText,amountText,valueEffort,tierNote:row.listing||(['fee','attemptCost'].includes(metric)?null:row.tierNote||(row.fixedAllowance&&row.category==='modeled'?row.basis:null))});
     } else {
-      const workload=[item?.model,chartEffort,context].filter(Boolean).join(' · ');
-      const scoreFact=hasScore?link(source,scoreText):'No '+esc(definition.name)+' score';
-      const valueFact=hasValue?link(valueSource,amountText+(valueEffort?' · '+valueEffort:'')):['tasks','perDollar'].includes(metric)&&row?.low>0&&!allowanceMatches(row,chartEffort)
-        ?link(row.source,allowanceGap(row,chartEffort)):esc(axis.label)+' unavailable';
-      incomplete.push({plan,workload,score,amounts,scoreFact,valueFact});
+      const scoreFact=hasScore
+        ? link(source,scoreText)+' <small>at '+esc(scoreEffort)+'</small>'
+        :'No verified '+link(definition.source,definition.name)+' score for this model';
+      const shortAmount=hasValue?budgetRange(amounts,axis.format):'';
+      const valueFact=hasValue?link(valueSource,shortAmount)+'<span class="sr">'+esc(amountText.slice(shortAmount.length))+'</span> <small>'+esc(valueEffort)+'</small>'
+        :['tasks','perDollar'].includes(metric)&&row?.low>0&&!allowanceMatches(row,level)
+          ?link(row.source,allowanceGap(row,level)):esc(axis.label)+' unavailable';
+      incomplete.push({plan,workload:item?.model||'',scoreFact,valueFact,score,
+        amounts:hasValue?amounts:null,turnCost:turns?t3TurnCost(turns.coding,turns.effort):null});
     }
   }
-  const scored=incomplete.filter(p=>Number.isFinite(p.score));
-  const details=incomplete.map(p=>'<li><strong>'+esc(p.plan.name)+'</strong> · '+p.scoreFact
-    +'<small>'+esc(p.workload)+' · '+p.valueFact+'</small></li>').join('');
-  const missing=incomplete.length?'<div class="score-gaps">'
-    +(scorePoints.length?'<p>Missing a coordinate</p>':'')+'<ul>'+details+'</ul>'
-    +(metric!=='fee'&&scored.some(p=>!p.plan.metered&&Number.isFinite(p.plan.price))
-      ?'<button type="button" class="text-button" data-compare-fees>Compare scores by monthly fee</button>':'')+'</div>':'';
+  const highest=Math.max(0,...scorePoints.map(p=>p.high),...incomplete.map(p=>p.amounts?.[1]||0));
+  const xMax=highest>0?usageAxisMaximum(highest):1;
+  const scoreScale=evaluation==='intelligence'?Math.max(100,...incomplete.map(p=>p.score||0)):100;
+  const details=incomplete.map(p=>{
+    const color=planInk(p.plan.name);
+    const track=p.amounts ? '<div class="unscored-axis" aria-hidden="true"><i style="width:'+p.amounts[1]/xMax*100+'%"></i><b style="width:'+p.amounts[0]/xMax*100+'%"></b></div>' : '';
+    const scoreBar=Number.isFinite(p.score)?'<div class="measure-track" aria-hidden="true"><b style="width:'+p.score/scoreScale*100+'%"></b></div>':'';
+    return '<li style="--ink-series:'+color+'"><strong>'+providerMark(p.plan.name)+esc(p.plan.name)+'</strong><small>'+esc(p.workload)+'</small>'
+      +'<div class="separate-measures"><div><span>'+p.scoreFact+'</span>'+scoreBar+'</div><div><span>'+p.valueFact+'</span>'+track+'</div></div>'
+      +(p.turnCost?'<small>'+p.turnCost+'</small>':'')+'</li>';
+  }).join('');
+  const hasScoreBars=incomplete.some(p=>Number.isFinite(p.score));
+  const hasValueBars=incomplete.some(p=>p.amounts);
+  const headers='<div class="measure-head"><span>'+esc(definition.axis)
+    +(hasScoreBars?'<small>0–'+scoreScale+suffix+'</small>':'')+'</span><span class="score-x-title">'+esc(axis.label)
+    +(hasValueBars?'<small>0–'+esc(axis.format(xMax))+'</small>':'')+'</span></div>';
+  const missing=incomplete.length?headers+'<div class="score-gaps"><ul>'+details+'</ul></div>':'';
   if (!scorePoints.length) {
-    if(!plans.length) {
-      scoreFigure.innerHTML='<p class="score-empty">Choose plans to plot their scores and value.</p>';
-      return;
-    }
-    $('scoreFigureTitle').textContent=definition.name+' by plan';
-    let bestCount=0, bestEffort='';
-    if(metric!=='fee') {
-      const rows=plans.map(candidatesFor);
-      for(const effort of chartEfforts.filter(e=>e!==chartEffort)) {
-        const count=rows.filter(group=>group.some(r=>{
-          const item=budgetScenario(r,effort);
-          return Number.isFinite(plotScore(item,evaluation).score)&&plotAmounts(item,evaluation,metric,r.price)?.every(Number.isFinite);
-        })).length;
-        if(count>bestCount) { bestCount=count; bestEffort=effort; }
-      }
-    }
-    const shortcut=bestCount?'<button type="button" class="text-button" data-compare-effort="'+esc(bestEffort)+'">Plot '+bestCount+' of '+plans.length+' at '+esc(bestEffort)+'</button>':'';
-    const yMax=evaluation==='intelligence'?usageAxisMaximum(Math.max(1,...scored.map(p=>p.score))):100;
-    const ticks=[0,20,40,60,80,100].map(i=>'<span class="score-y-tick" style="bottom:'+i+'%">'
-      +plotNumber.format(yMax*i/100)+(evaluation==='intelligence'?'':'%')+'</span>').join('');
-    // Use categorical positions when the selected value has no measured coordinates.
-    // A missing task estimate must never place a plan at numeric zero.
-    const points=incomplete.map((p,i)=>{
-      const x=(i+.5)/incomplete.length*100;
-      const mark=Number.isFinite(p.score)?'<div class="score-dot" style="left:'+x+'%;bottom:'+100*p.score/yMax+'%;--point-color:'+planInk(p.plan.name)+'">'
-        +'<span class="score-pin"></span><span class="score-only-value">'+p.scoreFact+'</span></div>':'';
-      return mark+'<span class="score-category" style="left:'+x+'%;width:'+100/incomplete.length+'%">'+esc(p.plan.name)+'</span>';
-    }).join('');
-    const caption=scored.length?titleValue+(incomplete.some(p=>p.amounts)?' and scores have no matched pairs at ':' unavailable at ')+chartEffort+' effort. Horizontal positions identify plans.':
-      'No '+definition.name+' scores at '+chartEffort+' for these plans.';
-    scoreFigure.innerHTML='<p class="score-note">'+esc(caption)+'</p><div class="score-y-title">'+link(definition.source,definition.axis+' · '+chartEffort)
-      +'</div><div class="score-area score-categorical">'+ticks+points+'</div>'+shortcut+missing;
+    scoreFigure.innerHTML=(plans.length ? '<p class="score-note">No selected model has both coordinates for this comparison. Available measurements are listed below.</p>' : '<p class="score-empty">Choose plans to compare their scores and value.</p>')+missing;
     return;
   }
-  const highest=Math.max(...scorePoints.map(p=>p.high));
-  const xMax=highest>0?usageAxisMaximum(highest):1;
   const yMax=Math.max(10,Math.ceil(Math.max(...scorePoints.map(p=>p.score))/10)*10);
   const ticks=usageTickPositions.map(i=>'<span class="score-x-tick" style="left:'+i+'%">'
     +esc(['value','fee'].includes(metric)?usageAxisLabel(xMax*i/100,'money'):axis.format(xMax*i/100))+'</span>').join('');
   const yTicks=[0,20,40,60,80,100].map(i=>'<span class="score-y-tick" style="bottom:'+i+'%">'
     +Number((yMax*i/100).toFixed(1))+(evaluation==='intelligence'?'':'%')+'</span>').join('');
-  const marks=scorePoints.map(({plan,score,scoreText,amountText,valueEffort,low,high})=>{
+  const xEffortName=metric==='turns'?'Turns':'Value';
+  const marks=scorePoints.map(({plan,score,scoreText,amountText,valueEffort,effort,low,high})=>{
+    const effortLabel=valueEffort && valueEffort!==effort+' effort'
+      ? 'Score '+effort+' · '+xEffortName+' '+valueEffort.replace(' effort','')
+      : effort+' effort';
     const x=(low+high)/2/xMax*100, y=score/yMax*100;
     const whisker=high>low ? '<span class="score-range" style="left:'+low/xMax*100+'%;bottom:'+y+'%;width:'+(high-low)/xMax*100+'%"></span>':'';
     return '<div style="--point-color:'+planInk(plan.name)+'">'+whisker+'<div class="score-dot" style="left:'+x+'%;bottom:'+y+'%">'
-      +'<span class="score-pin" data-score-plan="'+esc(plan.name)+'" aria-hidden="true"></span><button type="button" class="score-label" data-score-plan="'+esc(plan.name)+'" aria-label="'+esc(plan.name+', '+scoreText+' at '+chartEffort+', '+amountText+(valueEffort?', value estimate: '+valueEffort:''))+'">'+esc(plan.name)+(valueEffort?'<small class="point-effort">Value · '+esc(valueEffort)+'</small>':'')+'</button></div></div>';
+      +'<span class="score-pin" data-score-plan="'+esc(plan.name)+'" aria-hidden="true"></span><button type="button" class="score-label" data-score-plan="'+esc(plan.name)+'" aria-label="'+esc(plan.name+', '+scoreText+' at '+effort+', '+amountText+(valueEffort?', value estimate: '+valueEffort:''))+'">'+esc(plan.name)+'<small class="point-effort">'+esc(effortLabel)+'</small></button></div></div>';
   }).join('');
-  scoreFigure.innerHTML='<div class="score-y-title">'+link(definition.source,definition.axis+' · '+chartEffort)+'</div><div class="score-area">'+yTicks+ticks+marks+'</div>'
-    +'<div class="score-x-title">'+esc(axis.label)+'</div><p id="scoreReadout" aria-live="polite"></p>'
-    +(evaluation==='terminal'?'<p class="score-note">'+(scorePoints.every(p=>p.context==='mini-swe-agent')
+  const notes=(evaluation==='terminal'?'<p class="score-note">'+(scorePoints.every(p=>p.context==='mini-swe-agent')
       ?'All plotted models ran in '+link('https://artificialanalysis.ai/evaluations/terminalbench-4-1','mini-swe-agent')+' at the displayed reasoning effort.'
       :new Set(scorePoints.map(p=>p.context)).size>1?'These runs used different agents. Select a plan to see its agent and source.':'Agent: '+esc(scorePoints[0].context))+ '</p>':'')
     +(scorePoints.some(p=>p.low!==p.high)?'<p class="score-note">Horizontal lines span the estimated range. Dots mark its midpoint.</p>':'')
-    +(showsAllowance?'<p class="score-note">Point labels show the effort behind each allowance estimate. Scores use the selected benchmark effort.</p>':'')
-    +(metric==='attemptCost'?'<p class="score-note">Farther left means lower API cost. Higher means a better benchmark score.</p>':'')
+    +(metric==='turns'?'<p class="score-note">Monthly turns divide the plan’s usable API value by the average cost of a T3 Code turn at the labeled effort. A task can take several turns.</p>':'')
+    +(showsAllowance?'<p class="score-note">Select a point to see its allowance basis and benchmark source.</p>':'')
     +(['tasks','perDollar'].includes(metric)?'<p class="score-note">'+({
       frontier:'Full-credit equivalents weight estimated attempts by the model’s mean rubric score.',
       ramp:'Estimated resolutions use Ramp’s pass rate and cost per attempt in the listed native agent.',
       deepswe:'Estimated resolutions use DeepSWE’s pass@1 and mean API cost across scored attempts.',
       terminal:'Estimated resolutions use the measured pass rate and average inference cost per attempt.',
       intelligence:'Estimated attempts use the weighted average cost per Intelligence Index task.',
-    })[evaluation]+'</p>':'')+missing;
+    })[evaluation]+'</p>':'');
+  const plottedCounts=new Map(preferredEfforts.map(e=>[e,scorePoints.filter(p=>p.effort===e).length]));
+  const mostFrequent=[...preferredEfforts].sort((a,b)=>plottedCounts.get(b)-plottedCounts.get(a))[0];
+  const effortSummary=plottedCounts.get(mostFrequent)===scorePoints.length ? mostFrequent+' effort'
+    : plottedCounts.get(mostFrequent)+' of '+scorePoints.length+' plotted plans at '+mostFrequent+' effort';
+  scoreFigure.innerHTML='<div class="score-y-title">'+link(definition.source,definition.axis+' · '+effortSummary)+'</div><div class="score-area'+(scorePoints.length>4?' many-points':'')+'">'+yTicks+ticks+marks+'</div>'
+    +'<div class="score-x-title">'+esc(axis.label)+'</div>'+missing+'<div id="scoreReadout" aria-live="polite"></div>'
+    +(notes?'<details class="plot-method"><summary>How to read this chart</summary>'+notes+'</details>':'');
   selectScorePoint(scorePoints.some(p=>p.plan.name===scoreSelection)?scoreSelection:scorePoints[0].plan.name);
   positionScoreLabels();
+}
+
+function renderValueOverview(plans) {
+  const rows=plans.map(plan=>({plan,row:catalogAllowance(plan)}));
+  const maximum=Math.max(1,...rows.map(({row})=>row?.high||0));
+  $('overviewBars').innerHTML=rows.map(({plan,row})=>{
+    const amount=shownRange(row?.low,row?.high,'money');
+    const low=(row?.low||0)/maximum*100, high=(row?.high||0)/maximum*100;
+    return '<div class="overview-row" style="--ink-series:'+planInk(plan.name)+'"><span>'+esc(plan.name)+'</span>'
+      +'<span class="overview-track" aria-hidden="true"><i style="width:'+high+'%"></i><b style="width:'+low+'%"></b></span>'
+      +'<span>'+ (row?.source?link(row.source,amount):amount)+'</span></div>';
+  }).join('') || '<p>Choose plans to compare their API value.</p>';
 }
 
 function renderChart(names = comparedPlans) {
   const stage = stages[usageMetric];
   const usePercent = Math.round(share * 100) + '%';
   const benchmarkWithoutResets = stage.source && stage.id!=='coding' && !usageIncludesResets;
-  $('chartHeading').textContent = stage.id === 'base' ? 'Estimated monthly API value' : stage.name;
   $('chartDesc').textContent = stage.desc;
   $('formula').textContent = benchmarkWithoutResets
     ? stage.calc.replace('API value with resets', 'Base API value') : stage.calc;
   $('scale').textContent = stage.unit;
-  $('openScenario').textContent = usePercent + ' used';
+  $('openScenario').textContent = usePercent;
   $('shareValue').textContent = usePercent;
   $('metricSelect').value = String(usageMetric);
-  $('openScenario').hidden = ['price','coding'].includes(stage.id);
+  $('usageControl').hidden = ['price','coding'].includes(stage.id);
   const foot = [
     stage.source && link(stage.id==='coding'?data.sources.frontierBenchmark:data.sources[stage.source], usageEvidenceLabels[stage.source]),
     (stage.id === 'reset' || (stage.source && stage.id!=='coding' && usageIncludesResets)) && link(data.sources.resetGoogle, 'Reset history'),
@@ -440,11 +498,15 @@ function renderChart(names = comparedPlans) {
   $('chartFoot').innerHTML = withLinks(...foot);
 
   const plans=distinct(names).map(name=>planByName.get(name)).filter(Boolean);
+  renderValueOverview(plans);
   const includeResets=stage.id==='reset'||(stage.source&&stage.id!=='coding'&&usageIncludesResets);
-  const efforts=stage.source?[chartEffort,...chartEfforts.filter(level=>level!==chartEffort)]:[chartEffort];
+  const efforts=stage.source?[...preferredEfforts]:['High'];
   const coverage=new Map(efforts.map(level=>[level,0]));
+  const primaryTurnModels=new Map();
   const scenarios=plans.map(plan=>{
     const candidates=comparisonCandidates(plan,includeResets);
+    if(stage.id==='turns' && candidates[0]?.turnProjectionBasis==='token-mix')
+      primaryTurnModels.set(plan.name,candidates[0].workloadModel);
     return new Map(efforts.map(effort=>{
       const benchmarkFor=row=>budgetBenchmarks.get(frontierKey(row.workloadModel,effort));
       const row=comparisonRow(plan,candidate=>{
@@ -463,23 +525,16 @@ function renderChart(names = comparedPlans) {
   const ranked=efforts.sort((a,b)=>coverage.get(b)-coverage.get(a));
   const best=ranked[0];
   const anyAvailable=coverage.get(best)>0;
-  const coveredPlans=scenarios.filter(group=>ranked.some(level=>group.get(level).available)).length;
-  const shared=anyAvailable&&coverage.get(best)===coveredPlans;
-  const picker=$('usageEffort');
-  if(stage.source && !coverage.get(requestedUsageEffort)) requestedUsageEffort='auto';
-  for(const option of picker.options) {
-    if(option.value==='auto') {
-      option.hidden=!stage.source;
-      option.text=anyAvailable?'Auto · '+(shared?best:'per plan'):'Auto';
-    } else {
-      const count=coverage.get(option.value)||0;
-      option.disabled=Boolean(stage.source)&&count===0;
-      option.text=stage.source?option.value+' ('+count+'/'+plans.length+')':option.value;
-    }
-  }
-  picker.value=stage.source?requestedUsageEffort:chartEffort;
-  const entries=scenarios.map(group=>{
-    const level=picker.value==='auto'?(ranked.find(e=>group.get(e).available)||best):picker.value;
+  const nearest=closestEfforts(best).filter(e=>coverage.has(e));
+  const autoLevels=scenarios.map(group=>{
+    const primary=primaryTurnModels.get(group.get(best).plan.name);
+    if(group.get(best).available && coverage.get(best)===plans.length) return best;
+    return (primary && nearest.find(e=>group.get(e).available && group.get(e).row.workloadModel===primary))
+      || nearest.find(e=>group.get(e).available);
+  });
+  const shared=new Set(autoLevels.filter(Boolean)).size===1;
+  const entries=scenarios.map((group,index)=>{
+    const level=autoLevels[index]||best;
     const {plan,row,coding,low,high,reset,available}=group.get(level);
     const [basis, source, sourceLabel] = usageChartEvidence(plan, row, stage.id, available, coding, level);
     const projection=stage.fmt==='count'&&available;
@@ -517,9 +572,9 @@ function renderChart(names = comparedPlans) {
     const projection=stage.source&&stage.id!=='coding'&&available;
     const resetAllowance=usageIncludesResets?(row?.reset||0):0;
     const allowance=projection?budgetRange([row.low,row.high].map(n=>(n+resetAllowance)*share),formats.money):'';
-    const missingQuota=stage.source&&stage.id!=='coding'&&row?.low>0&&!allowanceMatches(row,level);
+    const missingQuota=!available&&stage.source&&stage.id!=='coding'&&row?.low>0&&!allowanceMatches(row,level);
     const knownCost=missingQuota&&stage.id==='frontier'&&coding?.fcTask>0?link(coding.aaSource||coding.fcSource,measure(coding.fcTask)+' / attempt'):'';
-    const tier=projection&&row.id==='sol'?' · 2× Pro 100 estimate':projection&&row.tierNote?' · '+esc(row.tierNote):projection&&row.fixedAllowance&&row.category==='modeled'?' · '+esc(row.basis):'';
+    const tier=projection&&stage.id==='turns'&&row.turnProjectionBasis==='token-mix'?' · modeled token mix':projection&&row.id==='sol'?' · 2× Pro 100 estimate':projection&&row.tierNote?' · '+esc(row.tierNote):projection&&row.fixedAllowance&&row.category==='modeled'?' · '+esc(row.basis):'';
     const attemptCost=stage.id==='solved'&&projection?link(coding.aaSource||coding.fcSource,measure(coding.fcTask)+' / attempt'):'';
     const evidence=attemptCost?link(row.source,allowance+' est. API value')+' ÷ '+attemptCost+' × '+link(coding.fcSource,coding.pass.toFixed(1)+'% rubric score')+tier
       :projection?link(row.source,allowance+' est. API value')+(['turns','frontier','aa'].includes(stage.id)?' ÷ ':' · ')+link(source,basis.replace(' · '+level,''))+tier
@@ -538,8 +593,8 @@ function renderChart(names = comparedPlans) {
     + '<div class="chart-rows" role="list" aria-label="' + esc(stage.name) + '">' + lines + '</div></div>';
 
   const keys = [];
-  if(stage.source&&picker.value==='auto'&&anyAvailable&&!shared)
-    keys.push('Effort varies by plan. Each row shows the setting used for its estimate.');
+  if(stage.source&&anyAvailable&&!shared)
+    keys.push('Effort varies by plan.');
   if(stage.source&&!anyAvailable&&plans.length)
     keys.push('No selected plan has the data needed for this metric at any effort.');
   if (entries.some(entry => entry.available && entry.high > entry.low)) keys.push('Hatching marks estimated ranges.');

@@ -1,7 +1,7 @@
 [
   {
     "title": "Chart examples",
-    "text": "When data is available, each plan shows a sourced usage example with its model and evidence label. Open Allowances for more models and scenarios under that plan. The calculation starts at full utilization.",
+    "text": "The index includes subscriptions with a known monthly fee and a sourced, positive API-equivalent estimate for included inference. Each estimate names its workload and evidence. Open Allowances for more models and scenarios under that plan. The calculation starts at full utilization.",
     "links": [
       {
         "label": "Priors plan measurements",

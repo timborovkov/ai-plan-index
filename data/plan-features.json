@@ -3950,6 +3950,20 @@
           "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
         ]
       ]
+    },
+    "limits": {
+      "label": "80,000 credits per month",
+      "detail": "80,000 monthly credits on the Singapore plan.",
+      "sources": [
+        [
+          "QwenCloud plan terms",
+          "https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview"
+        ],
+        [
+          "Credit calculation",
+          "https://docs.qwencloud.com/token-plan/token-plan-usage-quota"
+        ]
+      ]
     }
   },
   "OpenCode Go Teams": {
@@ -4308,6 +4322,662 @@
         [
           "Computer workflows",
           "https://www.perplexity.ai/changelog/effort-mode-gpt-6-astra-and-skills-marketplace"
+        ]
+      ]
+    }
+  },
+  "Muse Code Everyday": {
+    "hosted": {
+      "label": "Local CLI",
+      "detail": "Muse Code runs in your terminal.",
+      "sources": [
+        [
+          "Muse Code",
+          "https://dev.meta.ai/products/muse-code"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Muse Code CLI",
+      "detail": "Sign in to Muse Code with your Meta Model API account.",
+      "sources": [
+        [
+          "Meta subscription terms",
+          "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Metered separately",
+      "detail": "API keys use per-token billing.",
+      "sources": [
+        [
+          "Meta Model API prices",
+          "https://dev.meta.ai/docs/pricing-rate-limits"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "5-hour and weekly windows",
+      "detail": "Meta estimates 10–50 prompts per five-hour window.",
+      "sources": [
+        [
+          "Meta subscription terms",
+          "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
+        ],
+        [
+          "Weekly usage sample",
+          "https://www.reddit.com/r/opencode/comments/1w7o67y/muse_spark_13_contributor_muse_code_headless/"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Voice mode and web search",
+      "detail": "Contributor mode lets Meta train on submitted content in exchange for more usage.",
+      "sources": [
+        [
+          "Meta subscription terms",
+          "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
+        ]
+      ]
+    }
+  },
+  "Muse Code High": {
+    "hosted": {
+      "label": "Local CLI",
+      "detail": "Muse Code runs in your terminal.",
+      "sources": [
+        [
+          "Muse Code",
+          "https://dev.meta.ai/products/muse-code"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Muse Code CLI",
+      "detail": "Sign in to Muse Code with your Meta Model API account.",
+      "sources": [
+        [
+          "Meta subscription terms",
+          "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Metered separately",
+      "detail": "API keys use per-token billing.",
+      "sources": [
+        [
+          "Meta Model API prices",
+          "https://dev.meta.ai/docs/pricing-rate-limits"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "5-hour and weekly windows",
+      "detail": "5× the Everyday usage allowance.",
+      "sources": [
+        [
+          "Meta subscription terms",
+          "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
+        ],
+        [
+          "Weekly usage sample",
+          "https://www.reddit.com/r/opencode/comments/1w7o67y/muse_spark_13_contributor_muse_code_headless/"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Voice mode and web search",
+      "detail": "Contributor mode lets Meta train on submitted content in exchange for more usage.",
+      "sources": [
+        [
+          "Meta subscription terms",
+          "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
+        ]
+      ]
+    }
+  },
+  "Muse Code Power": {
+    "hosted": {
+      "label": "Local CLI",
+      "detail": "Muse Code runs in your terminal.",
+      "sources": [
+        [
+          "Muse Code",
+          "https://dev.meta.ai/products/muse-code"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Muse Code CLI",
+      "detail": "Sign in to Muse Code with your Meta Model API account.",
+      "sources": [
+        [
+          "Meta subscription terms",
+          "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Metered separately",
+      "detail": "API keys use per-token billing.",
+      "sources": [
+        [
+          "Meta Model API prices",
+          "https://dev.meta.ai/docs/pricing-rate-limits"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "5-hour and weekly windows",
+      "detail": "20× the Everyday usage allowance.",
+      "sources": [
+        [
+          "Meta subscription terms",
+          "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
+        ],
+        [
+          "Weekly usage sample",
+          "https://www.reddit.com/r/opencode/comments/1w7o67y/muse_spark_13_contributor_muse_code_headless/"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Voice mode and web search",
+      "detail": "Contributor mode lets Meta train on submitted content in exchange for more usage.",
+      "sources": [
+        [
+          "Meta subscription terms",
+          "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
+        ]
+      ]
+    }
+  },
+  "Muse Code Maximum": {
+    "hosted": {
+      "label": "Local CLI",
+      "detail": "Muse Code runs in your terminal.",
+      "sources": [
+        [
+          "Muse Code",
+          "https://dev.meta.ai/products/muse-code"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Muse Code CLI",
+      "detail": "Sign in to Muse Code with your Meta Model API account.",
+      "sources": [
+        [
+          "Meta subscription terms",
+          "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Metered separately",
+      "detail": "API keys use per-token billing.",
+      "sources": [
+        [
+          "Meta Model API prices",
+          "https://dev.meta.ai/docs/pricing-rate-limits"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "5-hour and weekly windows",
+      "detail": "80× the Everyday usage allowance.",
+      "sources": [
+        [
+          "Meta subscription terms",
+          "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
+        ],
+        [
+          "Weekly usage sample",
+          "https://www.reddit.com/r/opencode/comments/1w7o67y/muse_spark_13_contributor_muse_code_headless/"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Voice mode and web search",
+      "detail": "Contributor mode lets Meta train on submitted content in exchange for more usage.",
+      "sources": [
+        [
+          "Meta subscription terms",
+          "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription"
+        ]
+      ]
+    }
+  },
+  "Qwen Token Plan Lite": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "The Token Plan covers model usage. The chosen agent tool or host supplies repository execution.",
+      "sources": [
+        [
+          "Alibaba Token Plan overview",
+          "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+        ],
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Shared Token Plan credits",
+      "detail": "Use the Token Plan key with officially supported tools including Claude Code, Codex, OpenCode and Qwen Code. Eligible calls draw from one credit pool.",
+      "sources": [
+        [
+          "Alibaba Token Plan overview",
+          "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+        ],
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Token Plan API",
+      "detail": "Use the subscription-specific key and documented endpoints. Text and media routes use different protocols. Client support depends on the chosen tool.",
+      "sources": [
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "20,000 credits per month",
+      "detail": "20,000 monthly credits on the Singapore plan.",
+      "sources": [
+        [
+          "QwenCloud plan terms",
+          "https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview"
+        ],
+        [
+          "Credit calculation",
+          "https://docs.qwencloud.com/token-plan/token-plan-usage-quota"
+        ]
+      ]
+    }
+  },
+  "Qwen Token Plan Essential": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "The Token Plan covers model usage. The chosen agent tool or host supplies repository execution.",
+      "sources": [
+        [
+          "Alibaba Token Plan overview",
+          "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+        ],
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Shared Token Plan credits",
+      "detail": "Use the Token Plan key with officially supported tools including Claude Code, Codex, OpenCode and Qwen Code. Eligible calls draw from one credit pool.",
+      "sources": [
+        [
+          "Alibaba Token Plan overview",
+          "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+        ],
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Token Plan API",
+      "detail": "Use the subscription-specific key and documented endpoints. Text and media routes use different protocols. Client support depends on the chosen tool.",
+      "sources": [
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "45,000 credits per month",
+      "detail": "45,000 monthly credits on the Singapore plan.",
+      "sources": [
+        [
+          "QwenCloud plan terms",
+          "https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview"
+        ],
+        [
+          "Credit calculation",
+          "https://docs.qwencloud.com/token-plan/token-plan-usage-quota"
+        ]
+      ]
+    }
+  },
+  "Qwen Token Plan Pro": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "The Token Plan covers model usage. The chosen agent tool or host supplies repository execution.",
+      "sources": [
+        [
+          "Alibaba Token Plan overview",
+          "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+        ],
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Shared Token Plan credits",
+      "detail": "Use the Token Plan key with officially supported tools including Claude Code, Codex, OpenCode and Qwen Code. Eligible calls draw from one credit pool.",
+      "sources": [
+        [
+          "Alibaba Token Plan overview",
+          "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+        ],
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Token Plan API",
+      "detail": "Use the subscription-specific key and documented endpoints. Text and media routes use different protocols. Client support depends on the chosen tool.",
+      "sources": [
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "200,000 credits per month",
+      "detail": "200,000 monthly credits on the Singapore plan.",
+      "sources": [
+        [
+          "QwenCloud plan terms",
+          "https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview"
+        ],
+        [
+          "Credit calculation",
+          "https://docs.qwencloud.com/token-plan/token-plan-usage-quota"
+        ]
+      ]
+    }
+  },
+  "Qwen Token Plan Team Standard": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "The Token Plan covers model usage. The chosen agent tool or host supplies repository execution.",
+      "sources": [
+        [
+          "Alibaba Token Plan overview",
+          "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+        ],
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Shared Token Plan credits",
+      "detail": "Use the Token Plan key with officially supported tools including Claude Code, Codex, OpenCode and Qwen Code. Eligible calls draw from one credit pool.",
+      "sources": [
+        [
+          "Alibaba Token Plan overview",
+          "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+        ],
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Token Plan API",
+      "detail": "Use the subscription-specific key and documented endpoints. Text and media routes use different protocols. Client support depends on the chosen tool.",
+      "sources": [
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "25,000 credits per month",
+      "detail": "25,000 monthly credits per seat.",
+      "sources": [
+        [
+          "QwenCloud plan terms",
+          "https://docs.qwencloud.com/token-plan/team/token-plan-team-overview"
+        ],
+        [
+          "Credit calculation",
+          "https://docs.qwencloud.com/token-plan/token-plan-usage-quota"
+        ]
+      ]
+    }
+  },
+  "Qwen Token Plan Team Pro": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "The Token Plan covers model usage. The chosen agent tool or host supplies repository execution.",
+      "sources": [
+        [
+          "Alibaba Token Plan overview",
+          "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+        ],
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Shared Token Plan credits",
+      "detail": "Use the Token Plan key with officially supported tools including Claude Code, Codex, OpenCode and Qwen Code. Eligible calls draw from one credit pool.",
+      "sources": [
+        [
+          "Alibaba Token Plan overview",
+          "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+        ],
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Token Plan API",
+      "detail": "Use the subscription-specific key and documented endpoints. Text and media routes use different protocols. Client support depends on the chosen tool.",
+      "sources": [
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "100,000 credits per month",
+      "detail": "100,000 monthly credits per seat.",
+      "sources": [
+        [
+          "QwenCloud plan terms",
+          "https://docs.qwencloud.com/token-plan/team/token-plan-team-overview"
+        ],
+        [
+          "Credit calculation",
+          "https://docs.qwencloud.com/token-plan/token-plan-usage-quota"
+        ]
+      ]
+    }
+  },
+  "Qwen Token Plan Team Max": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "The Token Plan covers model usage. The chosen agent tool or host supplies repository execution.",
+      "sources": [
+        [
+          "Alibaba Token Plan overview",
+          "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+        ],
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Shared Token Plan credits",
+      "detail": "Use the Token Plan key with officially supported tools including Claude Code, Codex, OpenCode and Qwen Code. Eligible calls draw from one credit pool.",
+      "sources": [
+        [
+          "Alibaba Token Plan overview",
+          "https://www.alibabacloud.com/help/en/model-studio/token-plan-overview"
+        ],
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Token Plan API",
+      "detail": "Use the subscription-specific key and documented endpoints. Text and media routes use different protocols. Client support depends on the chosen tool.",
+      "sources": [
+        [
+          "Alibaba Token Plan integrations",
+          "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/token-plan-integration-overview"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "250,000 credits per month",
+      "detail": "250,000 monthly credits per seat.",
+      "sources": [
+        [
+          "QwenCloud plan terms",
+          "https://docs.qwencloud.com/token-plan/team/token-plan-team-overview"
+        ],
+        [
+          "Credit calculation",
+          "https://docs.qwencloud.com/token-plan/token-plan-usage-quota"
+        ]
+      ]
+    }
+  },
+  "Z.ai Coding Team Standard": {
+    "hosted": {
+      "label": "Tool-dependent execution",
+      "detail": "The Coding Plan supplies model usage for ZCode and supported agent tools. Any hosted runtime depends on the selected tool and its terms.",
+      "sources": [
+        [
+          "Z.ai Coding Plan and supported tools",
+          "https://docs.z.ai/devpack/overview"
+        ],
+        [
+          "ZCode subscription setup",
+          "https://zcode.z.ai/en/docs/qa"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported coding tools",
+      "detail": "The team key uses the subscription in supported coding tools.",
+      "sources": [
+        [
+          "Team plan",
+          "https://docs.z.ai/devpack/teamplan.md"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Coding Plan endpoint",
+      "detail": "Supported coding requests use the Coding Plan subscription. General-purpose direct API rates and model availability are published separately.",
+      "sources": [
+        [
+          "Z.ai Coding Plan and supported tools",
+          "https://docs.z.ai/devpack/overview"
+        ],
+        [
+          "Z.ai direct API rates",
+          "https://docs.z.ai/guides/overview/pricing"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "Two-seat minimum",
+      "detail": "15,000 credits per five hours and 66,000 per week per seat. Two-seat minimum. Admins can enable paid overage and member spending limits.",
+      "sources": [
+        [
+          "Team terms",
+          "https://docs.z.ai/devpack/teamplan.md"
+        ],
+        [
+          "Monthly seat price check",
+          "https://limithit.com/teams/glm"
+        ]
+      ]
+    }
+  },
+  "Z.ai Coding Team Premium": {
+    "hosted": {
+      "label": "Tool-dependent execution",
+      "detail": "The Coding Plan supplies model usage for ZCode and supported agent tools. Any hosted runtime depends on the selected tool and its terms.",
+      "sources": [
+        [
+          "Z.ai Coding Plan and supported tools",
+          "https://docs.z.ai/devpack/overview"
+        ],
+        [
+          "ZCode subscription setup",
+          "https://zcode.z.ai/en/docs/qa"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported coding tools",
+      "detail": "The team key uses the subscription in supported coding tools.",
+      "sources": [
+        [
+          "Team plan",
+          "https://docs.z.ai/devpack/teamplan.md"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Coding Plan endpoint",
+      "detail": "Supported coding requests use the Coding Plan subscription. General-purpose direct API rates and model availability are published separately.",
+      "sources": [
+        [
+          "Z.ai Coding Plan and supported tools",
+          "https://docs.z.ai/devpack/overview"
+        ],
+        [
+          "Z.ai direct API rates",
+          "https://docs.z.ai/guides/overview/pricing"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "Two-seat minimum",
+      "detail": "35,000 credits per five hours and 155,000 per week per seat. Two-seat minimum. Admins can enable paid overage and member spending limits.",
+      "sources": [
+        [
+          "Team terms",
+          "https://docs.z.ai/devpack/teamplan.md"
+        ],
+        [
+          "Monthly seat price check",
+          "https://limithit.com/teams/glm"
         ]
       ]
     }

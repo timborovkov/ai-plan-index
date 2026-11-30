@@ -1,6 +1,6 @@
 const planByName = new Map(data.catalog.map(plan=>[plan.name,plan]));
 const {starter:starterComparison, premium:premiumComparison} = data.comparisons;
-const selectionLimit = 4;
+const selectionLimit = 6;
 let comparedPlans = premiumComparison.filter(name=>planByName.has(name));
 let comparePickerOrigin;
 const compareFields = [
@@ -73,8 +73,7 @@ function comparisonFeatures(plan) {
 }
 
 function allowanceExamples(plan) {
-  const alternateName=plan.name==='Google AI Ultra 20×'?'Google AI Ultra':null;
-  const matches=data.capacity.filter(row=>(row.plan===plan.name||row.plan===alternateName) && row.low>0 && !row.metered);
+  const matches=planAllowanceRows(plan.name).filter(row=>row.high>0);
   if(!matches.length) return '';
   const rank=row=>row.category==='published'?0:row.historicalSnapshot?3:row.category==='observed'?1:2;
   const unique=new Map();
@@ -117,6 +116,7 @@ function renderPlanComparison() {
   $('comparePlanCount').textContent=plans.length+' of '+selectionLimit+' selected';
   sheet.style.setProperty('--plans',Math.max(1,plans.length));
   sheet.dataset.count=String(plans.length);
+  sheet.classList.toggle('many-plans', plans.length > 4);
   if(!plans.length) {
     sheet.innerHTML='<p class="plan-compare-empty">Choose plans to compare their prices, billing, and access.</p>';
     return;
@@ -155,15 +155,23 @@ function renderPickerPlan(plan, atLimit) {
     +'<span>'+esc(planPrice(plan))+'</span></label>';
 }
 
+function matchesPlanSearch(plan, query) {
+  if (!query.trim()) return true;
+  const tools=data.planInclusions[plan.name]?.portable;
+  const workloads=planAllowanceRows(plan.name).filter(row=>!row.historicalSnapshot);
+  const fields=[plan.name,plan.cat,plan.models,plan.usage,plan.extras,tools?.label,tools?.detail,
+    ...workloads.flatMap(row=>[row.provider,row.model,row.workloadModel])];
+  const normalize=text=>text.toLowerCase().replace(/[.\-]/g,'');
+  return includes(normalize(query),normalize(fields.filter(Boolean).join(' ')));
+}
+
 function renderComparePicker() {
   const query=$('compareSearch').value;
   const hostedOnly=$('compareHosted').checked;
   const order=$('compareSort').value;
   const available=data.catalog.filter(plan=>{
     if(isComparedPlan(plan.name)) return false;
-    const details=data.planInclusions[plan.name];
-    const broadQuery=includes(query,plan.name,plan.cat,plan.models,details?.portable?.label,details?.portable?.detail);
-    return broadQuery&&(!hostedOnly||plan.cloud==='Hosted'||plan.cloud==='Verify');
+    return matchesPlanSearch(plan,query)&&(!hostedOnly||plan.cloud==='Hosted'||plan.cloud==='Verify');
   });
   const sort=order==='name'?['name',1]:['price',order==='low'?1:-1];
   const plans=sortRows(available,sort,(plan,key)=>key==='price'&&plan.metered?null:plan[key]);
@@ -253,7 +261,7 @@ $('planCompareGrid').addEventListener('click',event=>{
   if(!action) return;
   const plan=action.dataset.planAllowances;
   $('capSearch').value=plan;
-  capacityPlanFilter=plan==='Google AI Ultra 20×'?[plan,'Google AI Ultra']:[plan];
+  capacityPlanFilter=[plan];
   $('capCurrent').checked=false;
   $('capCloud').checked=false;
   $('capType').value='';

@@ -510,5 +510,40 @@
     "passed": 7,
     "attempts": 452,
     "costPerAttempt": 0.01448125
+  },
+  {
+    "model": "Grok 4.7",
+    "effort": "High",
+    "publisher": "xAI",
+    "source": "https://x.ai/news/grok-4-7",
+    "reportedPercent": 71.0,
+    "costPerAttempt": null
+  },
+  {
+    "model": "Grok 4.7",
+    "effort": "Xhigh",
+    "publisher": "Mercor",
+    "source": "https://www.mercor.com/apex/oss-benchmarks/oss-deep-swe-leaderboard/",
+    "reportedPercent": 33.3,
+    "samples": 337,
+    "costPerAttempt": null
+  },
+  {
+    "model": "Claude Opus 5.5",
+    "effort": "Max",
+    "publisher": "Mercor",
+    "source": "https://www.mercor.com/apex/oss-benchmarks/oss-deep-swe-leaderboard/",
+    "reportedPercent": 72.3,
+    "samples": 336,
+    "costPerAttempt": null
+  },
+  {
+    "model": "GPT-6.1 Sol",
+    "effort": "Max",
+    "publisher": "Mercor",
+    "source": "https://www.mercor.com/apex/oss-benchmarks/oss-deep-swe-leaderboard/",
+    "reportedPercent": 72.3,
+    "samples": 339,
+    "costPerAttempt": null
   }
 ]

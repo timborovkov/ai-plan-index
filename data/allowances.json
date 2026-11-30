@@ -939,7 +939,8 @@
     "workloadModel": "GLM-5.3",
     "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": null
+    "scenarioEffort": null,
+    "turnProjectionBasis": "token-mix"
   },
   {
     "plan": "Z.ai Coding Lite",
@@ -957,7 +958,8 @@
     "workloadModel": "GLM-5.3 Flash",
     "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": null
+    "scenarioEffort": null,
+    "turnProjectionBasis": "token-mix"
   },
   {
     "plan": "Z.ai Coding Lite",
@@ -975,7 +977,8 @@
     "workloadModel": "GLM-5.3 Flash",
     "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": null
+    "scenarioEffort": null,
+    "turnProjectionBasis": "token-mix"
   },
   {
     "plan": "Z.ai Coding Pro",
@@ -993,7 +996,8 @@
     "workloadModel": "GLM-5.3",
     "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": null
+    "scenarioEffort": null,
+    "turnProjectionBasis": "token-mix"
   },
   {
     "plan": "Z.ai Coding Pro",
@@ -1011,7 +1015,8 @@
     "workloadModel": "GLM-5.3 Flash",
     "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": null
+    "scenarioEffort": null,
+    "turnProjectionBasis": "token-mix"
   },
   {
     "plan": "Z.ai Coding Pro",
@@ -1029,7 +1034,8 @@
     "workloadModel": "GLM-5.3 Flash",
     "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": null
+    "scenarioEffort": null,
+    "turnProjectionBasis": "token-mix"
   },
   {
     "plan": "Z.ai Coding Max",
@@ -1047,7 +1053,8 @@
     "workloadModel": "GLM-5.3",
     "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": null
+    "scenarioEffort": null,
+    "turnProjectionBasis": "token-mix"
   },
   {
     "plan": "Z.ai Coding Max",
@@ -1065,7 +1072,8 @@
     "workloadModel": "GLM-5.3 Flash",
     "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": null
+    "scenarioEffort": null,
+    "turnProjectionBasis": "token-mix"
   },
   {
     "plan": "Z.ai Coding Max",
@@ -1083,7 +1091,8 @@
     "workloadModel": "GLM-5.3 Flash",
     "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": null
+    "scenarioEffort": null,
+    "turnProjectionBasis": "token-mix"
   },
   {
     "plan": "Claude Pro",
@@ -2428,9 +2437,9 @@
     "model": "Qwen4-Max",
     "low": 87.76,
     "high": 87.76,
-    "basis": "Measured · full allowance",
+    "basis": "Nov 15–16 sample · preview period",
     "source": "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
-    "method": "One November 15–16 T3 Code workload used all 80,000 credits in 2,094 responses. The contributor repriced the logs at $87.76 using the contemporaneous rates. Approximately 98% of input tokens were cached.",
+    "method": "One November 15–16 T3 Code workload used all 80,000 credits in 2,094 responses. The contributor repriced the logs at $87.76 using the contemporaneous rates. Approximately 98% of input tokens were cached. This run overlapped discounted preview access. Its billing variant is unconfirmed, so it is excluded from current comparisons.",
     "methodSource": "https://x.com/SSHCodes/status/2123184045572096137",
     "category": "observed",
     "provider": "Alibaba",
@@ -2439,7 +2448,8 @@
     "workloadModel": "Qwen4-Max",
     "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": null
+    "scenarioEffort": null,
+    "historicalSnapshot": true
   },
   {
     "plan": "Claude Ultra",
@@ -2964,5 +2974,241 @@
     "fixedAllowance": false,
     "scenarioEffort": "Medium",
     "tierNote": "1/20 of Ultra 20×"
+  },
+  {
+    "id": "muse-code-everyday-muse-spark-1-3-contributor",
+    "plan": "Muse Code Everyday",
+    "provider": "Meta",
+    "model": "Muse Spark 1.3 Contributor",
+    "workloadModel": "Muse Spark 1.3 Contributor",
+    "low": 3.07,
+    "high": 3.07,
+    "basis": "September sample · monthly run rate",
+    "category": "modeled",
+    "source": "https://www.reddit.com/r/opencode/comments/1w7o67y/muse_spark_13_contributor_muse_code_headless/",
+    "method": "One Everyday account reported a full weekly quota on Spark 1.3 Contributor in September: 5.077M fresh input, 73.406M cached input and 0.270M output tokens. Repriced at $0.10/$0.002/$0.20 per million × 4.33 weeks × 1 (current tier multiplier). Assumes the sampled weekly quota and token mix still apply. Effort was unreported. Other models and privacy modes have different economics.",
+    "methodSource": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "sampleEffort": null,
+    "scenarioEffort": null,
+    "fixedAllowance": false,
+    "metered": false
+  },
+  {
+    "id": "muse-code-high-muse-spark-1-3-contributor",
+    "plan": "Muse Code High",
+    "provider": "Meta",
+    "model": "Muse Spark 1.3 Contributor",
+    "workloadModel": "Muse Spark 1.3 Contributor",
+    "low": 15.34,
+    "high": 15.34,
+    "basis": "5× Everyday · September sample",
+    "category": "modeled",
+    "source": "https://www.reddit.com/r/opencode/comments/1w7o67y/muse_spark_13_contributor_muse_code_headless/",
+    "method": "One Everyday account reported a full weekly quota on Spark 1.3 Contributor in September: 5.077M fresh input, 73.406M cached input and 0.270M output tokens. Repriced at $0.10/$0.002/$0.20 per million × 4.33 weeks × 5 (current tier multiplier). Assumes the sampled weekly quota and token mix still apply. Effort was unreported. Other models and privacy modes have different economics.",
+    "methodSource": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "sampleEffort": null,
+    "scenarioEffort": null,
+    "fixedAllowance": false,
+    "metered": false
+  },
+  {
+    "id": "muse-code-power-muse-spark-1-3-contributor",
+    "plan": "Muse Code Power",
+    "provider": "Meta",
+    "model": "Muse Spark 1.3 Contributor",
+    "workloadModel": "Muse Spark 1.3 Contributor",
+    "low": 61.36,
+    "high": 61.36,
+    "basis": "20× Everyday · September sample",
+    "category": "modeled",
+    "source": "https://www.reddit.com/r/opencode/comments/1w7o67y/muse_spark_13_contributor_muse_code_headless/",
+    "method": "One Everyday account reported a full weekly quota on Spark 1.3 Contributor in September: 5.077M fresh input, 73.406M cached input and 0.270M output tokens. Repriced at $0.10/$0.002/$0.20 per million × 4.33 weeks × 20 (current tier multiplier). Assumes the sampled weekly quota and token mix still apply. Effort was unreported. Other models and privacy modes have different economics.",
+    "methodSource": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "sampleEffort": null,
+    "scenarioEffort": null,
+    "fixedAllowance": false,
+    "metered": false
+  },
+  {
+    "id": "muse-code-maximum-muse-spark-1-3-contributor",
+    "plan": "Muse Code Maximum",
+    "provider": "Meta",
+    "model": "Muse Spark 1.3 Contributor",
+    "workloadModel": "Muse Spark 1.3 Contributor",
+    "low": 245.45,
+    "high": 245.45,
+    "basis": "80× Everyday · September sample",
+    "category": "modeled",
+    "source": "https://www.reddit.com/r/opencode/comments/1w7o67y/muse_spark_13_contributor_muse_code_headless/",
+    "method": "One Everyday account reported a full weekly quota on Spark 1.3 Contributor in September: 5.077M fresh input, 73.406M cached input and 0.270M output tokens. Repriced at $0.10/$0.002/$0.20 per million × 4.33 weeks × 80 (current tier multiplier). Assumes the sampled weekly quota and token mix still apply. Effort was unreported. Other models and privacy modes have different economics.",
+    "methodSource": "https://dev.meta.ai/docs/pricing-rate-limits",
+    "sampleEffort": null,
+    "scenarioEffort": null,
+    "fixedAllowance": false,
+    "metered": false
+  },
+  {
+    "id": "qwen-token-plan-lite-qwen3-7-plus",
+    "plan": "Qwen Token Plan Lite",
+    "provider": "Alibaba",
+    "model": "Qwen3.7 Plus",
+    "workloadModel": "Qwen3.7 Plus",
+    "low": 31.97,
+    "high": 31.97,
+    "basis": "Long-input scenario · July seat sample",
+    "category": "modeled",
+    "source": "https://github.com/oliver-mee/alibaba-token-plan-wiki/blob/main/data/credit-rate-experiment.md",
+    "method": "20,000 credits at 172.75 credits per 287,680-token uncached input, with a one-token output budget. July Team gateway test, non-thinking mode. Valued at the international 256K–1M rate ($1.20/$4.80 per million less 20%). Assumes the measured burn rate still applies to Individual credits under the shared billing logic. Coding sessions with output and cache hits will differ.",
+    "methodSource": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices",
+    "sampleEffort": null,
+    "scenarioEffort": null,
+    "fixedAllowance": false,
+    "metered": false
+  },
+  {
+    "id": "qwen-token-plan-essential-qwen3-7-plus",
+    "plan": "Qwen Token Plan Essential",
+    "provider": "Alibaba",
+    "model": "Qwen3.7 Plus",
+    "workloadModel": "Qwen3.7 Plus",
+    "low": 71.94,
+    "high": 71.94,
+    "basis": "Long-input scenario · July seat sample",
+    "category": "modeled",
+    "source": "https://github.com/oliver-mee/alibaba-token-plan-wiki/blob/main/data/credit-rate-experiment.md",
+    "method": "45,000 credits at 172.75 credits per 287,680-token uncached input, with a one-token output budget. July Team gateway test, non-thinking mode. Valued at the international 256K–1M rate ($1.20/$4.80 per million less 20%). Assumes the measured burn rate still applies to Individual credits under the shared billing logic. Coding sessions with output and cache hits will differ.",
+    "methodSource": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices",
+    "sampleEffort": null,
+    "scenarioEffort": null,
+    "fixedAllowance": false,
+    "metered": false
+  },
+  {
+    "id": "qwen-token-plan-standard-qwen3-7-plus",
+    "plan": "Qwen Token Plan Standard",
+    "provider": "Alibaba",
+    "model": "Qwen3.7 Plus",
+    "workloadModel": "Qwen3.7 Plus",
+    "low": 127.9,
+    "high": 127.9,
+    "basis": "Long-input scenario · July seat sample",
+    "category": "modeled",
+    "source": "https://github.com/oliver-mee/alibaba-token-plan-wiki/blob/main/data/credit-rate-experiment.md",
+    "method": "80,000 credits at 172.75 credits per 287,680-token uncached input, with a one-token output budget. July Team gateway test, non-thinking mode. Valued at the international 256K–1M rate ($1.20/$4.80 per million less 20%). Assumes the measured burn rate still applies to Individual credits under the shared billing logic. Coding sessions with output and cache hits will differ.",
+    "methodSource": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices",
+    "sampleEffort": null,
+    "scenarioEffort": null,
+    "fixedAllowance": false,
+    "metered": false
+  },
+  {
+    "id": "qwen-token-plan-pro-qwen3-7-plus",
+    "plan": "Qwen Token Plan Pro",
+    "provider": "Alibaba",
+    "model": "Qwen3.7 Plus",
+    "workloadModel": "Qwen3.7 Plus",
+    "low": 319.74,
+    "high": 319.74,
+    "basis": "Long-input scenario · July seat sample",
+    "category": "modeled",
+    "source": "https://github.com/oliver-mee/alibaba-token-plan-wiki/blob/main/data/credit-rate-experiment.md",
+    "method": "200,000 credits at 172.75 credits per 287,680-token uncached input, with a one-token output budget. July Team gateway test, non-thinking mode. Valued at the international 256K–1M rate ($1.20/$4.80 per million less 20%). Assumes the measured burn rate still applies to Individual credits under the shared billing logic. Coding sessions with output and cache hits will differ.",
+    "methodSource": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices",
+    "sampleEffort": null,
+    "scenarioEffort": null,
+    "fixedAllowance": false,
+    "metered": false
+  },
+  {
+    "id": "qwen-token-plan-team-standard-qwen3-7-plus",
+    "plan": "Qwen Token Plan Team Standard",
+    "provider": "Alibaba",
+    "model": "Qwen3.7 Plus",
+    "workloadModel": "Qwen3.7 Plus",
+    "low": 39.97,
+    "high": 39.97,
+    "basis": "Long-input scenario · July seat sample",
+    "category": "modeled",
+    "source": "https://github.com/oliver-mee/alibaba-token-plan-wiki/blob/main/data/credit-rate-experiment.md",
+    "method": "25,000 credits at 172.75 credits per 287,680-token uncached input, with a one-token output budget. July Team gateway test, non-thinking mode. Valued at the international 256K–1M rate ($1.20/$4.80 per million less 20%). Assumes the measured burn rate still applies on this seat. Coding sessions with output and cache hits will differ.",
+    "methodSource": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices",
+    "sampleEffort": null,
+    "scenarioEffort": null,
+    "fixedAllowance": false,
+    "metered": false
+  },
+  {
+    "id": "qwen-token-plan-team-pro-qwen3-7-plus",
+    "plan": "Qwen Token Plan Team Pro",
+    "provider": "Alibaba",
+    "model": "Qwen3.7 Plus",
+    "workloadModel": "Qwen3.7 Plus",
+    "low": 159.87,
+    "high": 159.87,
+    "basis": "Long-input scenario · July seat sample",
+    "category": "modeled",
+    "source": "https://github.com/oliver-mee/alibaba-token-plan-wiki/blob/main/data/credit-rate-experiment.md",
+    "method": "100,000 credits at 172.75 credits per 287,680-token uncached input, with a one-token output budget. July Team gateway test, non-thinking mode. Valued at the international 256K–1M rate ($1.20/$4.80 per million less 20%). Assumes the measured burn rate still applies on this seat. Coding sessions with output and cache hits will differ.",
+    "methodSource": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices",
+    "sampleEffort": null,
+    "scenarioEffort": null,
+    "fixedAllowance": false,
+    "metered": false
+  },
+  {
+    "id": "qwen-token-plan-team-max-qwen3-7-plus",
+    "plan": "Qwen Token Plan Team Max",
+    "provider": "Alibaba",
+    "model": "Qwen3.7 Plus",
+    "workloadModel": "Qwen3.7 Plus",
+    "low": 399.68,
+    "high": 399.68,
+    "basis": "Long-input scenario · July seat sample",
+    "category": "modeled",
+    "source": "https://github.com/oliver-mee/alibaba-token-plan-wiki/blob/main/data/credit-rate-experiment.md",
+    "method": "250,000 credits at 172.75 credits per 287,680-token uncached input, with a one-token output budget. July Team gateway test, non-thinking mode. Valued at the international 256K–1M rate ($1.20/$4.80 per million less 20%). Assumes the measured burn rate still applies on this seat. Coding sessions with output and cache hits will differ.",
+    "methodSource": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices",
+    "sampleEffort": null,
+    "scenarioEffort": null,
+    "fixedAllowance": false,
+    "metered": false
+  },
+  {
+    "id": "z-ai-coding-team-standard-glm-5-3",
+    "plan": "Z.ai Coding Team Standard",
+    "provider": "Z.ai",
+    "model": "GLM-5.3",
+    "workloadModel": "GLM-5.3",
+    "low": 457.23,
+    "high": 914.46,
+    "basis": "Per seat · peak to off-peak",
+    "category": "modeled",
+    "source": "https://docs.z.ai/devpack/teamplan.md",
+    "method": "66,000 weekly credits × 4.35 weeks. Using 2.5% fresh input, 97% cached input and 0.5% output, apply the documented GLM-5.3 credit weights and direct API rates. Off-peak consumes half the credits.",
+    "methodSource": "https://docs.z.ai/guides/overview/pricing",
+    "sampleEffort": null,
+    "scenarioEffort": null,
+    "fixedAllowance": false,
+    "metered": false,
+    "turnProjectionBasis": "token-mix"
+  },
+  {
+    "id": "z-ai-coding-team-premium-glm-5-3",
+    "plan": "Z.ai Coding Team Premium",
+    "provider": "Z.ai",
+    "model": "GLM-5.3",
+    "workloadModel": "GLM-5.3",
+    "low": 1073.8,
+    "high": 2147.6,
+    "basis": "Per seat · peak to off-peak",
+    "category": "modeled",
+    "source": "https://docs.z.ai/devpack/teamplan.md",
+    "method": "155,000 weekly credits × 4.35 weeks. Using 2.5% fresh input, 97% cached input and 0.5% output, apply the documented GLM-5.3 credit weights and direct API rates. Off-peak consumes half the credits.",
+    "methodSource": "https://docs.z.ai/guides/overview/pricing",
+    "sampleEffort": null,
+    "scenarioEffort": null,
+    "fixedAllowance": false,
+    "metered": false,
+    "turnProjectionBasis": "token-mix"
   }
 ]

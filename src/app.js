@@ -1,6 +1,7 @@
 'use strict';
 __ATLAS_TABLE_HELPERS__
 const data = __LOAD_DATA__;
+for (const placeholder of document.querySelectorAll('[data-skeleton]')) placeholder.remove();
 const $ = id => document.getElementById(id);
 const modelDb = new Map(data.models.map(r => [r.id,r]));
 const distinct = xs => [...new Set(xs)];
@@ -23,13 +24,12 @@ const formats = {
 };
 const stages = [
   {id:'price', short:'Plan fee', name:'Monthly plan fee', unit:'USD / month', fmt:'price', desc:'Listed fee for one seat before tax. API top-ups are labeled separately.', calc:'Monthly subscription fee'},
-  {id:'base', short:'API value', name:'API-equivalent value', unit:'API USD / month', fmt:'money', desc:'Estimated cost of the included usage at model API rates.', calc:'Base plan capacity × allowance used'},
+  {id:'base', short:'API value', name:'Monthly API value', unit:'API USD / month', fmt:'money', desc:'What the included usage would cost at the model’s API rates.', calc:'Base plan capacity × allowance used'},
   {id:'reset', short:'With resets', name:'API value with observed resets', unit:'API USD / month', fmt:'money', desc:'Hatching marks extra usage from documented resets in a historical 30-day window.', calc:'(Base capacity + observed reset allowance) × allowance used'},
   {id:'aa', short:'AA tasks', name:'Artificial Analysis Index tasks', unit:'Benchmark tasks / month', fmt:'count', desc:'Estimated task count using API costs from the Artificial Analysis Intelligence Index.', calc:'API value with resets ÷ API cost per AA task', source:'aa'},
-  {id:'frontier', short:'FrontierCode attempts', name:'FrontierCode 2.0 task attempts', unit:'Benchmark tasks / month', fmt:'count', desc:'Each estimate divides an allowance valued at API prices by the cost of one benchmark attempt. Usage samples must match the selected reasoning effort.', calc:'API value with resets ÷ API cost per FrontierCode task', source:'frontier'},
-  {id:'solved', short:'FrontierCode score', name:'FrontierCode 2.0 full-credit equivalents', unit:'Full-credit task equivalents / month', fmt:'count', desc:'Projected monthly rubric credit. Two half-credit attempts count as one equivalent. Actual completed tasks are unmeasured.', calc:'Estimated monthly API value ÷ API cost per attempt × mean rubric score', source:'frontier'},
-  {id:'turns', short:'Coding turns', name:'Real T3 Code turns', unit:'Coding turns / month', fmt:'count', desc:'Estimated turns using observed T3 Code sessions repriced at API rates.', calc:'API value with resets ÷ measured API cost per turn', source:'t3'},
-  {id:'ratio', short:'Cost per $1', name:'Subscription cost per $1 of API use', unit:'Subscription USD / API USD', fmt:'ratio', desc:'Lower is better. This uses the base allowance. Rows with zero or unpublished included API value have no cost-per-dollar estimate.', calc:'Monthly fee ÷ base API value used'},
+  {id:'frontier', short:'FrontierCode attempts', name:'FrontierCode 2.0 task attempts', unit:'Benchmark tasks / month', fmt:'count', desc:'How many benchmark attempts the allowance could cover at the measured effort.', calc:'API value with resets ÷ API cost per FrontierCode task', source:'frontier'},
+  {id:'solved', short:'FrontierCode score', name:'FrontierCode 2.0 full-credit equivalents', unit:'Full-credit task equivalents / month', fmt:'count', desc:'Two half-credit attempts count as one full-credit equivalent.', calc:'Estimated monthly API value ÷ API cost per attempt × mean rubric score', source:'frontier'},
+  {id:'turns', short:'Coding turns', name:'Estimated T3 turns per month', unit:'Coding turns / month', fmt:'count', desc:'Uses the average API cost of a turn in recorded T3 Code sessions. A coding task can take several turns.', calc:'API value with resets ÷ measured API cost per turn', source:'t3'},
   {id:'solveCost', short:'Cost per task', name:'Cost per score-adjusted task', unit:'Subscription USD / full-credit task equivalent', fmt:'ratio', desc:'Lower is better. Uses the same model effort and allowance as the score-adjusted FrontierCode view.', calc:'Monthly fee ÷ score-adjusted FrontierCode tasks', source:'frontier'},
   {id:'coding', short:'Coding score', name:'FrontierCode coding score', unit:'Mean rubric score', fmt:'percent', desc:'Artificial Analysis tested the listed models and reasoning settings on repository coding tasks.', calc:'Mean FrontierCode-AA 2.0 score at the displayed model and effort', source:'frontier'},
 ];
@@ -38,8 +38,6 @@ let capacityPlanFilter = [];
 let modelSort = ['name',1];
 let exactModel = '';
 let benchmarkSort = ['model',1];
-let budgetPage = 0;
-const budgetPageSize = 6;
 
 const providerMarks = __ATLAS_MARKS__;
 function providerMark(name) {
@@ -60,10 +58,6 @@ function includes(query,...parts) {
   return terms.every(term=>str.includes(term));
 }
 __ATLAS_BUDGET__
-function filterBudget() {
-  budgetPage=0;
-  renderBudgetExplorer();
-}
 function formatCapacity(r) {return shownRange(r.low,r.high,'money');}
 const byAlpha = (x,y) => String(x).localeCompare(String(y),'en',{numeric:true});
 function sortRows(rows, sort, value) {
@@ -97,23 +91,87 @@ function renderCredits() {
   }).join('');
   refreshMobileTable('creditBody');
 }
+function renderModelOverview() {
+  const body=$('overviewBody');
+  if (body.querySelector('td.name')) return;
+
+  const configurations=new Map();
+  const names=new Map();
+  function add(name, effort) {
+    const modelId=frontierKey(name,'');
+    if (!names.has(modelId)) names.set(modelId,name);
+    const key=frontierKey(name,effort);
+    if (!configurations.has(key)) configurations.set(key,{name:names.get(modelId),effort,modelId});
+  }
+  for (const rate of data.models) {
+    const modelId=frontierKey(rate.name,'');
+    if (!names.has(modelId)) names.set(modelId,rate.name);
+    if (chartEfforts.includes(rate.effort)) add(rate.name,rate.effort);
+  }
+  for (const run of [...data.benchmarkCosts,...data.ramp,...data.deepswe,...data.aaTerminalRuns]) add(run.model,run.effort);
+  for (const [model,effort] of data.terminalTrials) add(model,effort[0].toUpperCase()+effort.slice(1));
+  const configured=new Set([...configurations.values()].map(r=>r.modelId));
+  for (const [id,name] of names) if (!configured.has(id)) add(name,'');
+
+  const workloads=new Map();
+  for (const row of data.capacity) {
+    if (!row.workloadModel || row.historicalSnapshot || !(row.high>0)) continue;
+    const modelId=frontierKey(row.workloadModel,'');
+    if (!workloads.has(modelId)) workloads.set(modelId,new Map());
+    const plans=workloads.get(modelId);
+    if (!plans.has(row.plan) || row.category!=='modeled') plans.set(row.plan,row.category);
+  }
+  const plansByModel=new Map();
+  for (const [modelId,name] of names) {
+    const links=[];
+    for (const plan of data.catalog) {
+      const listed=planListsModel(plan,name);
+      const workload=workloads.get(modelId)?.get(plan.name);
+      if (!listed && !workload) continue;
+      const note=!listed && workload==='modeled'?' <small>Modeled workload</small>':'';
+      links.push('<div><a href="#plans" data-model-plan="'+esc(plan.name)+'">'+esc(plan.name)+'</a>'+note+'</div>');
+    }
+    const html=links.length>1?'<details class="inline"><summary>'+links.length+' plans</summary><div class="model-plan-links">'+links.join('')+'</div></details>':links[0]||'—';
+    plansByModel.set(modelId,'<td data-sort-value="'+links.length+'">'+html+'</td>');
+  }
+  const ratings=new Map(data.models.filter(r=>Number.isFinite(r.aa)&&r.aaSource&&chartEfforts.includes(r.effort)).map(r=>[frontierKey(r.name,r.effort),r]));
+  body.innerHTML=[...configurations.values()].map(({name,effort,modelId})=>{
+    const scenario=budgetScenario({workloadModel:name},effort);
+    const cells=Object.keys(plotEvaluations).map(evaluation=>{
+      let {score,source}=plotScore(scenario,evaluation);
+      if (evaluation==='intelligence' && score==null) {
+        const rate=ratings.get(frontierKey(name,effort));
+        score=rate?.aa;
+        source=rate?.aaSource;
+      }
+      const result=Number.isFinite(score)?link(source,score.toFixed(1)+(evaluation==='intelligence'?'':'%')):'';
+      return '<td class="num" data-sort-value="'+(result?score:'')+'">'+(result||'—')+'</td>';
+    });
+    return '<tr><td class="name"><b>'+esc(name)+'</b></td><td>'+esc(effort||'—')+'</td>'+plansByModel.get(modelId)+cells.join('')+'</tr>';
+  }).join('');
+  refreshMobileTable('overviewBody');
+}
 function renderModels() {
   const route=$('modelRoute').value;
   const query=$('modelSearch').value;
   const filtered=data.models.filter(r=>(!route||r.routeKind===route)
     && (exactModel?modelKey(r.name)===exactModel:includes(query,r.name,r.effort,r.provider,r.routeLabel)));
-  const ordered=sortRows(filtered,modelSort,(r,key)=>r[key]);
-  const score=(n,src)=>n==null ? '—' : (link(src,int.format(n))||int.format(n));
+  const prices = new Map();
+  for (const row of filtered) {
+    const key = JSON.stringify([row.name,row.routeKind,row.routeLabel,row.provider,row.input,row.cache,row.output,row.rateSource,row.ratesNote,row.routerSlug]);
+    if (!prices.has(key)) prices.set(key,{...row,efforts:new Set()});
+    prices.get(key).efforts.add(row.effort);
+  }
+  const ordered=sortRows([...prices.values()],modelSort,(r,key)=>r[key]);
   $('modelBody').innerHTML=ordered.map(r=>{
-    const label=r.routeKind==='openrouter'?r.routeLabel:r.effort+' · '+(r.routeLabel||r.provider);
-    const compareRoutes=r.routerSlug&&!exactModel?'<button type="button" class="catalog-compare route-compare" data-route-model="'+esc(r.name)+'" aria-label="Compare pricing routes for '+esc(r.name)+'">Routes</button>':'';
+    const label=r.routeKind==='openrouter'?r.routeLabel:(r.routeLabel||r.provider)+' · '+[...r.efforts].filter(Boolean).join(', ');
+    const compareRoutes=r.routerSlug&&!exactModel?'<button type="button" class="catalog-compare route-compare" data-route-model="'+esc(r.name)+'" aria-label="Compare pricing routes for '+esc(r.name)+'">Compare rates</button>':'';
     const providerRates=link(r.rateSource,r.routeKind==='openrouter'?'Endpoint prices':'Provider rates');
     return '<tr><td class="name"><div class="model-identity"><span>'+modelNameLink(r.name,r.routerSlug)+'<small>'+esc(label)+'</small></span>'+compareRoutes+'</div></td>'
       +'<td class="num">'+priceRate(r.input)+'</td><td class="num">'+priceRate(r.cache)+'</td><td class="num">'+priceRate(r.output)+'</td>'
-      +'<td class="num">'+score(r.aa,r.aaSource)+'</td><td class="num">'+score(r.arena,r.arenaSource)+'</td>'
       +'<td class="more"><details class="inline"><summary>Rate source</summary><p>'+providerRates+(r.ratesNote?' · '+esc(r.ratesNote):'')+'</p></details></td></tr>';
-  }).join('') || '<tr><td colspan="7" class="empty">No matching model routes.</td></tr>';
-  $('modelCount').textContent=ordered.length+' of '+data.models.length+' model rate rows.';
+  }).join('') || '<tr><td colspan="5" class="empty">No matching model prices. Clear the search or choose another pricing route.</td></tr>';
+  $('modelCount').textContent=ordered.length+' matching model prices.';
   updateSortAria('data-model-sort',modelSort);
   refreshMobileTable('modelBody');
 }
@@ -123,7 +181,6 @@ function renderBenchmarkCosts() {
   const linkedCost=(n,src)=>n==null ? '—' : link(src,measure(n));
   const indexScore=r=>r.aaScore==null?'—':link(r.aaSource,r.aaScore.toFixed(1));
   $('benchmarkBody').innerHTML=rows.map(r=>'<tr><td class="name">'+modelNameLink(r.model)+'<small>'+esc(r.effort)+'</small></td><td class="num">'+indexScore(r)+'</td><td class="num">'+linkedCost(r.aaTask,r.aaSource)+'</td><td class="num">'+linkedCost(r.fcTask,r.fcSource)+'</td><td class="num">'+(r.pass==null?'—':link(r.fcSource,r.pass.toFixed(1)+'%'))+'</td><td class="num">'+linkedCost(r.turnCost,r.turnSource)+'</td><td class="more">'+(r.sampleNote?'<details class="inline"><summary>Measurement notes</summary><p>'+esc(r.sampleNote)+'</p></details>':'—')+'</td></tr>').join('')||'<tr><td colspan="7" class="empty">No matching benchmark costs.</td></tr>';
-  $('benchmarkTotal').textContent=' · '+data.benchmarkCosts.length+' configurations';
   $('benchmarkCount').textContent=rows.length+' of '+data.benchmarkCosts.length+' benchmark configurations.';
   updateSortAria('data-bench-sort',benchmarkSort);
   refreshMobileTable('benchmarkBody');
@@ -160,7 +217,7 @@ function renderMix() {
     const contribution=pct/100*(input*((1-cached)*r.input+cached*r.cache)+output*r.output);
     total+=contribution;
     sum+=pct;
-    if(pct) notes.push(link(r.rateSource,r.name+' '+r.effort)+' '+money(contribution));
+    if(pct) notes.push({model:r,contribution});
   }
   const balanced=Math.abs(sum-100)<.001;
   $('mixTotal').textContent=balanced ? money(total)+'/mo' : '—';
@@ -170,7 +227,9 @@ function renderMix() {
     ? (budget===null?'':total===budget?'Matches the budget.':money(Math.abs(budget-total))+(total<budget?' below':' over')+' your '+money(budget)+' budget.')
     : 'Model shares total '+sum+'%. Set them to 100% to estimate the bill.';
   $('mixDetail').textContent='Input and output show a full month at each model’s intensity, then get weighted by its share. The starting mix and token counts are editable examples.';
-  $('mixNotes').innerHTML=balanced?notes.join('<br>')+'<p>Uses the listed price bands. Cache writes, long-context premiums and hosted execution fees can add cost.</p>':'';
+  $('mixNotes').innerHTML=balanced?notes.map(({model,contribution})=>
+    '<div class="mix-breakdown"><span>'+link(model.rateSource,model.name+' '+model.effort)+'</span><b>'+money(contribution)+'</b>'
+    +'<i aria-hidden="true" style="--share:'+ (total?contribution/total*100:0)+'%"></i></div>').join('')+'<p>Uses the listed price bands. Cache writes, long-context premiums and hosted execution fees can add cost.</p>':'';
 }
 
 function renderMethods() {
@@ -179,26 +238,20 @@ function renderMethods() {
 }
 
 $('findHostedBudget').addEventListener('click',()=>{
-  $('budgetQuery').value='';
+  $('planSearch').value='';
   $('budgetMax').value='';
   $('budgetProvider').value='';
   updateBudgetModels();
   $('budgetModel').value='';
   $('budgetPublished').checked=false;
-  $('budgetHosted').checked=true;
-  filterBudget();
-});
-for(const id of ['budgetQuery','budgetMax','budgetMetric','budgetModel','budgetPublished','budgetHosted']) {
-  $(id).addEventListener(id==='budgetQuery'||id==='budgetMax'?'input':'change',filterBudget);
-}
-for(const [id,change] of [['budgetPrev',-1],['budgetNext',1]]) $(id).addEventListener('click',()=>{
-  budgetPage+=change;
+  $('planCloud').checked=true;
+  $('planCategory').value='';
+  renderPlans();
   renderBudgetExplorer();
-  const results=$('budgetExplorerRows');
-  const first=results.querySelector('a');
-  first?.focus({preventScroll:true});
-  results.scrollIntoView({block:'nearest'});
 });
+for(const id of ['budgetMetric','budgetModel','budgetPublished']) {
+  $(id).addEventListener('change',renderBudgetExplorer);
+}
 $('capSearch').addEventListener('input',()=>{capacityPlanFilter=[];renderCapacity()});
 for(const id of ['capType','capCloud','capCurrent']) $(id).addEventListener('change',renderCapacity);
 $('modelSearch').addEventListener('input',()=>{exactModel='';renderModels()});
@@ -214,7 +267,12 @@ $('modelBody').addEventListener('click',event=>{
 });
 $('benchmarkSearch').addEventListener('input',renderBenchmarkCosts);
 $('cloudSearch').addEventListener('input',renderCloud);
-for(const id of ['planSearch','planCategory','planCloud','planValued']) $(id).addEventListener(id==='planSearch'?'input':'change',renderPlans);
+for(const id of ['planSearch','budgetMax','planCategory','planCloud']) {
+  $(id).addEventListener(['planSearch','budgetMax'].includes(id)?'input':'change',()=>{
+    renderPlans();
+    renderBudgetExplorer();
+  });
+}
 for(const button of document.querySelectorAll('[data-sort]')) button.addEventListener('click',()=>{
   const key=button.dataset.sort;
   capSort=[key,capSort[0]===key ? -capSort[1] : key==='high'?-1:1];
@@ -237,27 +295,16 @@ $('generalMix').addEventListener('click',()=>configureMix('mixed'));
 $('kimiMix').addEventListener('click',()=>configureMix('budget'));
 __ATLAS_NAVIGATION__
 __ATLAS_COMPARATOR__
-const themeButtons = Array.from($('themeControl').querySelectorAll('[data-theme-option]'));
-function updateThemeButtons() {
-  for(const button of themeButtons) button.setAttribute('aria-pressed',String(button.dataset.themeOption===guideTheme.preference));
-}
-$('themeControl').addEventListener('click',event=>{
-  const option=event.target.closest('[data-theme-option]')?.dataset.themeOption;
-  if(!option) return;
-  guideTheme.set(option);
-  updateThemeButtons();
-});
 $('openDockPicker').addEventListener('click',()=>openComparePicker());
-updateThemeButtons();
 setupMobileTables();
 $('benchBody').innerHTML=data.benchRows.map(([name,harness,score,src])=>'<tr><td>'+modelNameLink(name,data.openRouterSlugs[modelKey(name.split(' · ')[0])])+'</td><td>'+esc(harness)+'</td><td class="num">'+score.toFixed(1)+'%</td><td>'+link(src,src.includes('/models/')?'Model card':'Leaderboard')+'</td></tr>').join('');
 refreshMobileTable('benchBody');
 function renderRepositoryRuns() {
   const id=$('repositoryBenchmark').value;
-  const method=id==='ramp'?'500 tasks per model using the provider’s coding agent.':'113 tasks in mini-swe-agent. Pass@1 counts successful attempts across repeated runs.';
+  const method=id==='ramp'?'500 tasks per model using the provider’s coding agent.':'113 tasks. Datacurve reports scored attempts in mini-swe-agent. Additional pass rates link to the publisher and identify the tested effort.';
   $('repositoryMethod').innerHTML=method+' '+link(data.sources[id],'Leaderboard')+(id==='ramp'?' · '+link(data.sources.rampResults,'Per-task results'):'');
-  $('repositoryBody').innerHTML=data[id].map(r=>'<tr><td>'+modelNameLink(r.model)+'</td><td>'+esc(r.effort)+'</td><td>'+esc(r.harness)+'</td><td>'
-    +(100*r.passed/r.attempts).toFixed(1)+'%<small>'+r.passed+' / '+r.attempts+' attempts</small></td><td>'+measure(r.costPerAttempt)+'</td></tr>').join('');
+  $('repositoryBody').innerHTML=data[id].map(r=>'<tr><td>'+modelNameLink(r.model)+'</td><td>'+esc(r.effort)+'</td><td>'+esc(r.harness||'Unreported')+'</td><td>'
+    +link(r.source||data.sources[id],repositoryPercent(r).toFixed(1)+'%')+'<small>'+esc(r.publisher||r.passed+' / '+r.attempts+' attempts')+(r.samples?' · '+r.samples+' samples':'')+'</small></td><td>'+(r.costPerAttempt==null?'—':measure(r.costPerAttempt))+'</td></tr>').join('');
   refreshMobileTable('repositoryBody');
 }
 $('repositoryBenchmark').addEventListener('change',renderRepositoryRuns);
@@ -272,3 +319,6 @@ configureMix('mixed');
 renderCloud();
 renderPlans();
 renderMethods();
+
+__ATLAS_URL_STATE__
+startGuide();

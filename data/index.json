@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "planAliases": {
     "Google AI Ultra": "Google AI Ultra 20×"
   },
@@ -37,7 +37,13 @@
     "mimov26pro": "xiaomi/mimo-v2.6-pro",
     "mimov26flash": "xiaomi/mimo-v2.6-flash",
     "qwen3827b": "qwen/qwen3.8-27b",
-    "deepseekv41flash1017": "deepseek/deepseek-v4.1-flash-1017"
+    "deepseekv41flash1017": "deepseek/deepseek-v4.1-flash-1017",
+    "musespark13contributor": "meta/muse-spark-1.3-contributor",
+    "musespark13": "meta/muse-spark-1.3",
+    "musewonder": "meta/muse-wonder",
+    "qwen37plus": "qwen/qwen3.7-plus",
+    "museember10": "meta/muse-ember",
+    "musewonder10": "meta/muse-wonder"
   },
   "presets": {
     "wider": [

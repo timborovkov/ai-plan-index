@@ -49,6 +49,15 @@ export async function loadIndex() {
   for (const [name, rows] of Object.entries({ramp, deepswe})) {
     unique(rows, modelEffort, name);
     for (const row of rows) {
+      if (row.reportedPercent != null) {
+        requireData(name === 'deepswe' && row.publisher && row.effort && row.passed == null && row.attempts == null,
+          name + ': invalid reported result for ' + row.model);
+        source(row.source, row.model);
+        number(row.reportedPercent, row.model);
+        requireData(row.reportedPercent <= 100, 'Pass rate exceeds 100 for ' + row.model);
+        if (row.costPerAttempt != null) number(row.costPerAttempt, row.model);
+        continue;
+      }
       requireData(row.harness && row.effort && Number.isInteger(row.attempts) && row.attempts > 0 &&
         Number.isInteger(row.passed) && row.passed >= 0 && row.passed <= row.attempts,
         name + ': invalid trial counts for ' + row.model);
@@ -91,7 +100,7 @@ export async function loadIndex() {
       number(row.low, row.id); number(row.high, row.id);
       requireData(row.high >= row.low, row.id + ': inverted allowance range');
     }
-    return { price: plan.price, cloud: plan.cloud, planSource: plan.src, ...row };
+    return { price: plan.price, cloud: plan.cloud, planSource: plan.src, ...row, plan: plan.name };
   });
   for (const preset of Object.values(index.presets)) {
     for (const id of preset) requireData(capacity.some(row => row.id === id), 'Unknown preset allowance ' + id);
@@ -115,16 +124,33 @@ export async function loadIndex() {
     if (run.costPerTrial != null) number(run.costPerTrial, run.model);
     benchRows.push([run.model + ' · ' + run.effort, run.harness, run.fraction*100, run.source]);
   }
-  const cloud = agents.map(r => {
+  // Eligibility is about included monthly inference. Top-ups, app credits and
+  // historical samples alone cannot establish the current subscription's value.
+  const includedNames = new Set(capacity.filter(row =>
+    !row.metered && !row.historicalSnapshot && row.high > 0 && ['published','observed','modeled'].includes(row.category) && row.method?.trim() && row.model?.trim()
+  ).map(row => row.plan));
+  const publishedCatalog = catalog.filter(plan => !plan.metered && Number.isFinite(plan.price) && includedNames.has(plan.name));
+  const publishedNames = new Set(publishedCatalog.map(plan => plan.name));
+  const publishedCapacity = capacity.filter(row => !row.metered && publishedNames.has(row.plan));
+  const publishedIds = new Set(publishedCapacity.map(row => row.id));
+  const cloud = agents.flatMap(r => {
     source(r.terms, r.title); source(r.docs, r.title);
-    return [r.title, r.plans, r.host, r.workflow, r.billing, r.terms, r.docs];
+    const names = r.plans.map(name => planFor(name).name).filter(name => publishedNames.has(name));
+    return names.length ? [[r.title, names.join(', '), r.host, r.workflow, r.billing, r.terms, r.docs]] : [];
   });
-  return { updated: index.updated, comparisons: index.comparisons, capacity, catalog, planInclusions, models, openRouterSlugs: index.openRouterSlugs,
-    credits: credits.map(row => {
-      source(row.source, row.plan);
-      return { ...row, price: planFor(row.plan).price };
-    }), cloud, sources, methodology, benchRows: benchRows.sort((a,b) => b[2]-a[2]),
-    benchmarkCosts, terminalTrials, aaTerminalRuns, ramp, deepswe, presets: index.presets };
+  const publishedCredits = credits.flatMap(row => {
+    source(row.source, row.plan);
+    const plan = planFor(row.plan);
+    return publishedNames.has(plan.name) ? [{ ...row, plan: plan.name, price: plan.price }] : [];
+  });
+  const comparisons = Object.fromEntries(Object.entries(index.comparisons).map(([key, names]) =>
+    [key, names.map(name => planFor(name).name).filter(name => publishedNames.has(name))]));
+  const presets = Object.fromEntries(Object.entries(index.presets).map(([key, ids]) =>
+    [key, ids.filter(id => publishedIds.has(id))]));
+  return { updated: index.updated, comparisons, capacity: publishedCapacity, catalog: publishedCatalog,
+    planInclusions: Object.fromEntries(Object.entries(planInclusions).filter(([name]) => publishedNames.has(name))),
+    models, openRouterSlugs: index.openRouterSlugs, credits: publishedCredits, cloud, sources, methodology,
+    benchRows: benchRows.sort((a,b) => b[2]-a[2]), benchmarkCosts, terminalTrials, aaTerminalRuns, ramp, deepswe, presets };
 }
 
 if (import.meta.main) {
