@@ -12,7 +12,7 @@ for (const section of Object.keys(routes)) {
 }
 let building;
 const server = Bun.serve({
-  hostname:'127.0.0.1', port:Number(process.env.PORT ?? 3000),
+  hostname:process.argv.includes('--public')?'0.0.0.0':'127.0.0.1', port:Number(process.env.PORT ?? 3000),
   async fetch(request) {
     const url = new URL(request.url);
     const route = url.pathname.slice(1);
