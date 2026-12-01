@@ -3,18 +3,33 @@ const measurementId = 'G-PFRXGGQGWT';
 const preference = document.getElementById('allowAnalytics');
 if (location.hostname === 'plans.timb.dev' && preference) {
   const key = 'index-analytics-choice';
-  let choice;
-  try { choice = localStorage.getItem(key); } catch {}
+  const disableFlag = 'ga-disable-' + measurementId;
   let started = false;
 
-  function enable() {
-    if (started) return;
+  function applyChoice(choice) {
+    preference.checked = choice !== 'decline';
+    window[disableFlag] = !preference.checked;
+    if (!preference.checked) {
+      for (const cookie of document.cookie.split(';')) {
+        const name = cookie.split('=')[0].trim();
+        if (name.startsWith('plan_index')) document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + location.hostname;
+      }
+      return;
+    }
+
+    // A first visit sends cookieless measurements. Only an explicit opt-in grants storage.
+    const consent = {
+      analytics_storage:choice === 'allow' ? 'granted' : 'denied',
+      ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
+    };
+    if (started) {
+      window.gtag('consent', 'update', consent);
+      return;
+    }
     started = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('consent', 'default', {
-      analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied',
-    });
+    window.gtag('consent', 'default', consent);
     window.gtag('js', new Date());
     const canonical = document.querySelector('link[rel="canonical"]');
     window.gtag('config', measurementId, {
@@ -29,20 +44,16 @@ if (location.hostname === 'plans.timb.dev' && preference) {
     document.head.append(script);
   }
 
-  preference.checked = choice === 'allow';
+  let savedChoice;
+  try { savedChoice = localStorage.getItem(key); } catch { savedChoice = 'decline'; }
+  applyChoice(savedChoice);
   preference.closest('label').hidden = false;
-  if (preference.checked) enable();
   preference.addEventListener('change', () => {
-    try { localStorage.setItem(key, preference.checked ? 'allow' : 'decline'); } catch {}
-    if (preference.checked) {
-      enable();
-    } else if (started) {
-      window['ga-disable-' + measurementId] = true;
-      for (const cookie of document.cookie.split(';')) {
-        const name = cookie.split('=')[0].trim();
-        if (name.startsWith('plan_index')) document.cookie = name + '=; Max-Age=0; Path=/; Domain=' + location.hostname;
-      }
-      location.reload();
-    }
+    const choice = preference.checked ? 'allow' : 'decline';
+    try { localStorage.setItem(key, choice); } catch {}
+    applyChoice(choice);
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) applyChoice(event.newValue);
   });
 }
