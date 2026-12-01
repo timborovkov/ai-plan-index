@@ -214,6 +214,10 @@ try {
       assert.equal(await page.locator('#planBody tr:visible .catalog-value a').count(),dataset.catalog.length);
       assert.equal(await page.locator('#planBody').getByText('Kiro Power',{exact:true}).count(),0);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      sharedPlans.searchParams.set('plans','X / Cursor Ultra');
+      await page.goto(sharedPlans.href);
+      await page.locator('#selectedPlans .selected-plan-chip').getByText('Grok Ultra', {exact:false}).first().waitFor({state:'attached'});
+      assert.deepEqual(new URL(page.url()).searchParams.getAll('plans'),['Grok Ultra']);
       sharedPlans.searchParams.set('plans','Kiro Power');
       await page.goto(sharedPlans.href);
       await page.locator('.selected-plan-empty').waitFor({state:'attached'});
@@ -269,7 +273,7 @@ try {
       await page.evaluate(()=>setComparedPlans(['ChatGPT Pro 200','Google AI Ultra 20×','Claude Ultra']));
       assert.deepEqual((await chosen()).map(p=>p[1]),['Medium','Medium','Medium']);
       assert.match(await page.locator('.score-y-title').textContent(),/Medium effort/);
-      await page.evaluate(()=>setComparedPlans(['X / Cursor Ultra','Google AI Ultra 20×']));
+      await page.evaluate(()=>setComparedPlans(['Grok Ultra','Google AI Ultra 20×']));
       assert.deepEqual((await chosen()).map(p=>p[1]),['Xhigh','Xhigh']);
       await page.evaluate(()=>setComparedPlans(premiumComparison));
       await page.locator('#plotBenchmark').selectOption('ramp');

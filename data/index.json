@@ -1,7 +1,16 @@
 {
   "updated": "2026-11-30",
   "planAliases": {
-    "Google AI Ultra": "Google AI Ultra 20×"
+    "Google AI Ultra": "Google AI Ultra 20×",
+    "X / Cursor Free": "Grok Free",
+    "X / Cursor Plus": "Grok Plus",
+    "X / Cursor Premium": "Grok Premium",
+    "X / Cursor Super": "Grok Super",
+    "X / Cursor Ultra": "Grok Ultra",
+    "X / Cursor Teams Premium": "Grok Teams Premium",
+    "X / Cursor Teams Super": "Grok Teams Super",
+    "X / Cursor Teams Ultra": "Grok Teams Ultra",
+    "X / Cursor Enterprise": "Grok Enterprise"
   },
   "openRouterSlugs": {
     "gpt62sol": "openai/gpt-6.2-sol",
@@ -71,7 +80,7 @@
     ],
     "premium": [
       "ChatGPT Pro 200",
-      "X / Cursor Ultra",
+      "Grok Ultra",
       "Google AI Ultra 20×",
       "Claude Ultra"
     ]

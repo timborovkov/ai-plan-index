@@ -25,21 +25,21 @@
     "docs": "https://developers.openai.com/codex/cloud/"
   },
   {
-    "title": "Cursor Cloud Agents",
+    "title": "Grok Build Cloud Agents",
     "plans": [
-      "X / Cursor Premium",
-      "X / Cursor Super",
-      "X / Cursor Ultra",
-      "X / Cursor Teams Premium",
-      "X / Cursor Teams Super",
-      "X / Cursor Teams Ultra",
-      "X / Cursor Enterprise"
+      "Grok Premium",
+      "Grok Super",
+      "Grok Ultra",
+      "Grok Teams Premium",
+      "Grok Teams Super",
+      "Grok Teams Ultra",
+      "Grok Enterprise"
     ],
-    "host": "Cursor-managed VM; supports repo and environment setup",
+    "host": "Grok Build cloud VM; supports repo and environment setup",
     "workflow": "PR workflow; event- and schedule-triggered Automations, including integrations.",
     "billing": "Eligible first-party models use the shared weekly pool. Third-party calls draw from prepaid credit at the applicable rates.",
-    "terms": "https://x.ai/pricing",
-    "docs": "https://cursor.com/docs/cloud-agent"
+    "terms": "https://grok.com/pricing",
+    "docs": "https://docs.grok.com/build/agents-window/cloud-agent"
   },
   {
     "title": "Claude Code in the cloud",

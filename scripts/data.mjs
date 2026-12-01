@@ -147,7 +147,7 @@ export async function loadIndex() {
     [key, names.map(name => planFor(name).name).filter(name => publishedNames.has(name))]));
   const presets = Object.fromEntries(Object.entries(index.presets).map(([key, ids]) =>
     [key, ids.filter(id => publishedIds.has(id))]));
-  return { updated: index.updated, comparisons, capacity: publishedCapacity, catalog: publishedCatalog,
+  return { updated: index.updated, planAliases: index.planAliases, comparisons, capacity: publishedCapacity, catalog: publishedCatalog,
     planInclusions: Object.fromEntries(Object.entries(planInclusions).filter(([name]) => publishedNames.has(name))),
     models, openRouterSlugs: index.openRouterSlugs, credits: publishedCredits, cloud, sources, methodology,
     benchRows: benchRows.sort((a,b) => b[2]-a[2]), benchmarkCosts, terminalTrials, aaTerminalRuns, ramp, deepswe, presets };

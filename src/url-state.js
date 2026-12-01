@@ -73,6 +73,14 @@ function setupSharedState() {
     }
   }
   const params = new URLSearchParams(location.search);
+  const canonicalPlan = name => Object.hasOwn(data.planAliases,name) ? data.planAliases[name] : name;
+  for (const key of ['plans','planSearch','capSearch','compareSearch','budgetQuery','allowancePlan']) {
+    if (!params.has(key)) continue;
+    const values=params.getAll(key);
+    params.delete(key);
+    for (const value of values) params.append(key,key==='allowancePlan' ? value.split('|').map(canonicalPlan).join('|') : canonicalPlan(value));
+  }
+  if (params.get('budgetProvider')==='X / Cursor') params.set('budgetProvider','Grok');
   const oldBudget=['budget','deepseek'].includes(location.hash.slice(1)) || params.get('view')==='workloads';
   for (const [oldKey,key] of [['budgetQuery','planSearch'],['budgetHosted','planCloud']]) {
     if (oldBudget && params.has(oldKey)) params.set(key,params.get(oldKey));

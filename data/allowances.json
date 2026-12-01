@@ -73,11 +73,11 @@
     "scenarioEffort": null
   },
   {
-    "plan": "X / Cursor Ultra",
+    "plan": "Grok Ultra",
     "model": "Grok 4.7",
     "low": 4040,
     "high": 4040,
-    "basis": "Modeled · prior usage sample",
+    "basis": "Modeled from a legacy SuperGrok sample",
     "source": "https://mypriors.com/subsidies",
     "method": "Priors estimates X Premium from an earlier SuperGrok account tested September 22. It scales that estimate by the November 23 published ratio, 50× Plus divided by Premium’s 4×. X Ultra itself was unmeasured.",
     "methodSource": "https://cursor.com/docs/models-and-pricing",
@@ -91,11 +91,11 @@
     "scenarioEffort": "Xhigh"
   },
   {
-    "plan": "X / Cursor Super",
+    "plan": "Grok Super",
     "model": "Grok 4.7",
     "low": 1212,
     "high": 1212,
-    "basis": "Modeled · prior usage sample",
+    "basis": "Modeled from a legacy SuperGrok sample",
     "source": "https://mypriors.com/subsidies",
     "method": "Priors estimates X Premium from an earlier SuperGrok account tested September 22. It scales that estimate by Super’s 15× Plus divided by Premium’s 4×. X Super itself was unmeasured.",
     "methodSource": "https://cursor.com/docs/models-and-pricing",
@@ -109,11 +109,11 @@
     "scenarioEffort": "Xhigh"
   },
   {
-    "plan": "X / Cursor Premium",
+    "plan": "Grok Premium",
     "model": "Grok 4.7",
     "low": 323,
     "high": 323,
-    "basis": "Modeled · prior usage sample",
+    "basis": "Modeled from a legacy SuperGrok sample",
     "source": "https://mypriors.com/subsidies",
     "method": "Priors estimates the allowance from an earlier $30 SuperGrok subscription. Its September 22 anchor priced Grok 4.7 xhigh tokens against a weekly quota change. X Premium itself was unmeasured.",
     "methodSource": "https://cursor.com/docs/models-and-pricing",
@@ -1583,7 +1583,7 @@
     "scenarioEffort": null
   },
   {
-    "plan": "X / Cursor Premium",
+    "plan": "Grok Premium",
     "model": "Third-party models",
     "low": 0,
     "high": 0,
@@ -1602,7 +1602,7 @@
     "scenarioEffort": null
   },
   {
-    "plan": "X / Cursor Super",
+    "plan": "Grok Super",
     "model": "Third-party models",
     "low": 0,
     "high": 0,
@@ -1621,7 +1621,7 @@
     "scenarioEffort": null
   },
   {
-    "plan": "X / Cursor Ultra",
+    "plan": "Grok Ultra",
     "model": "Third-party models",
     "low": 0,
     "high": 0,
@@ -1640,7 +1640,7 @@
     "scenarioEffort": null
   },
   {
-    "plan": "X / Cursor Ultra",
+    "plan": "Grok Ultra",
     "model": "Grok and Composer",
     "low": null,
     "high": null,

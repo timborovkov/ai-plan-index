@@ -2241,10 +2241,10 @@
       ]
     }
   },
-  "X / Cursor Free": {
+  "Grok Free": {
     "hosted": {
-      "label": "Cursor Cloud Agents unavailable",
-      "detail": "On The X Subscription, Cursor Cloud Agents are available from Premium upward and on Teams and Enterprise plans.",
+      "label": "Grok Build Cloud Agents unavailable",
+      "detail": "On The X Subscription, Grok Build Cloud Agents are available from Premium upward and on Teams and Enterprise plans.",
       "sources": [
         [
           "Cursor Cloud Agents billing",
@@ -2299,10 +2299,10 @@
       ]
     }
   },
-  "X / Cursor Plus": {
+  "Grok Plus": {
     "hosted": {
-      "label": "Cursor Cloud Agents unavailable",
-      "detail": "On The X Subscription, Cursor Cloud Agents are available from Premium upward and on Teams and Enterprise plans.",
+      "label": "Grok Build Cloud Agents unavailable",
+      "detail": "On The X Subscription, Grok Build Cloud Agents are available from Premium upward and on Teams and Enterprise plans.",
       "sources": [
         [
           "Cursor Cloud Agents billing",
@@ -2316,7 +2316,7 @@
     },
     "portable": {
       "label": "Official CLI and Grok Build",
-      "detail": "Grok Build offers account sign-in, headless use and Agent Client Protocol for compatible clients. Cursor Agent and CLI use the base first-party pool with medium effort and Fast off. Cursor Cloud Agents and third-party model routing are unavailable on Plus.",
+      "detail": "Grok Build offers account sign-in, headless use and Agent Client Protocol for compatible clients. Cursor Agent and CLI use the base first-party pool with medium effort and Fast off. Grok Build Cloud Agents and third-party model routing are unavailable on Plus.",
       "sources": [
         [
           "Grok Build CLI and ACP",
@@ -2393,10 +2393,10 @@
       ]
     }
   },
-  "X / Cursor Premium": {
+  "Grok Premium": {
     "hosted": {
-      "label": "Cursor Cloud Agents",
-      "detail": "Cursor Cloud Agents run repository work with the selected model billed against the eligible plan pool or prepaid balance. Cursor confirms no separate Cloud Agent VM charge.",
+      "label": "Grok Build Cloud Agents",
+      "detail": "Grok Build Cloud Agents run repository work with the selected model billed against the eligible plan pool or prepaid balance. Cursor confirms no separate Cloud Agent VM charge.",
       "sources": [
         [
           "Cursor Cloud Agents billing",
@@ -2519,10 +2519,10 @@
       ]
     }
   },
-  "X / Cursor Super": {
+  "Grok Super": {
     "hosted": {
-      "label": "Cursor Cloud Agents",
-      "detail": "Cursor Cloud Agents run repository work with the selected model billed against the eligible plan pool or prepaid balance. Cursor confirms no separate Cloud Agent VM charge.",
+      "label": "Grok Build Cloud Agents",
+      "detail": "Grok Build Cloud Agents run repository work with the selected model billed against the eligible plan pool or prepaid balance. Cursor confirms no separate Cloud Agent VM charge.",
       "sources": [
         [
           "Cursor Cloud Agents billing",
@@ -2645,10 +2645,10 @@
       ]
     }
   },
-  "X / Cursor Ultra": {
+  "Grok Ultra": {
     "hosted": {
-      "label": "Cursor Cloud Agents",
-      "detail": "Cursor Cloud Agents run repository work with the selected model billed against the eligible plan pool or prepaid balance. Cursor confirms no separate Cloud Agent VM charge.",
+      "label": "Grok Build Cloud Agents",
+      "detail": "Grok Build Cloud Agents run repository work with the selected model billed against the eligible plan pool or prepaid balance. Cursor confirms no separate Cloud Agent VM charge.",
       "sources": [
         [
           "Cursor Cloud Agents billing",
@@ -2771,10 +2771,10 @@
       ]
     }
   },
-  "X / Cursor Teams Premium": {
+  "Grok Teams Premium": {
     "hosted": {
-      "label": "Cursor Cloud Agents",
-      "detail": "Each eligible seat can run repository jobs in Cursor Cloud Agents. Eligible model use shares that seat’s allowance with other Grok and Cursor usage.",
+      "label": "Grok Build Cloud Agents",
+      "detail": "Each eligible seat can run repository jobs in Grok Build Cloud Agents. Eligible model use shares that seat’s allowance with other Grok and Grok Build usage.",
       "sources": [
         [
           "Cursor Cloud Agents billing",
@@ -2897,10 +2897,10 @@
       ]
     }
   },
-  "X / Cursor Teams Super": {
+  "Grok Teams Super": {
     "hosted": {
-      "label": "Cursor Cloud Agents",
-      "detail": "Each eligible seat can run repository jobs in Cursor Cloud Agents. Eligible model use shares that seat’s allowance with other Grok and Cursor usage.",
+      "label": "Grok Build Cloud Agents",
+      "detail": "Each eligible seat can run repository jobs in Grok Build Cloud Agents. Eligible model use shares that seat’s allowance with other Grok and Grok Build usage.",
       "sources": [
         [
           "Cursor Cloud Agents billing",
@@ -3023,10 +3023,10 @@
       ]
     }
   },
-  "X / Cursor Teams Ultra": {
+  "Grok Teams Ultra": {
     "hosted": {
-      "label": "Cursor Cloud Agents",
-      "detail": "Each eligible seat can run repository jobs in Cursor Cloud Agents. Eligible model use shares that seat’s allowance with other Grok and Cursor usage.",
+      "label": "Grok Build Cloud Agents",
+      "detail": "Each eligible seat can run repository jobs in Grok Build Cloud Agents. Eligible model use shares that seat’s allowance with other Grok and Grok Build usage.",
       "sources": [
         [
           "Cursor Cloud Agents billing",
@@ -3149,10 +3149,10 @@
       ]
     }
   },
-  "X / Cursor Enterprise": {
+  "Grok Enterprise": {
     "hosted": {
-      "label": "Cursor Cloud Agents · contract",
-      "detail": "Cursor Cloud Agents are available on Enterprise and run at the chosen model rate. The contract controls pooled limits, settings and usage charges.",
+      "label": "Grok Build Cloud Agents · contract",
+      "detail": "Grok Build Cloud Agents are available on Enterprise and run at the chosen model rate. The contract controls pooled limits, settings and usage charges.",
       "sources": [
         [
           "Cursor Cloud Agents billing",

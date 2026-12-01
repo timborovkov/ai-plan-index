@@ -6,7 +6,7 @@ const terminalByEffort = new Map(data.terminalTrials.map(([name,effort,harness,s
 for(const run of data.aaTerminalRuns) terminalByEffort.set(frontierKey(run.model,run.effort),run);
 const budgetHeaders = document.querySelectorAll('[data-budget-sort]');
 const budgetRows=data.capacity.filter(row=>row.high>0&&Number.isFinite(row.price)&&(!row.historicalSnapshot||row.id==='sol'));
-const planProvider=row=>row.plan.startsWith('X / Cursor')?'X / Cursor':row.provider==='Devin'?'Cognition':row.provider;
+const planProvider=row=>row.plan.startsWith('Grok ')?'Grok':row.provider==='Devin'?'Cognition':row.provider;
 function budgetModelName(row) {
   return row.workloadModel
     .replace(/^Qwen4-Max$/,'Qwen4 Max');
