@@ -1,9 +1,8 @@
 // The portfolio and this subdomain share a GA4 stream. The hostname distinguishes them.
 const measurementId = 'G-PFRXGGQGWT';
-const settings = document.getElementById('analyticsSettings');
-if (location.hostname === 'plans.timb.dev' && settings) {
+const preference = document.getElementById('allowAnalytics');
+if (location.hostname === 'plans.timb.dev' && preference) {
   const key = 'index-analytics-choice';
-  const panel = document.getElementById('analyticsPanel');
   let choice;
   try { choice = localStorage.getItem(key); } catch {}
   let started = false;
@@ -30,17 +29,12 @@ if (location.hostname === 'plans.timb.dev' && settings) {
     document.head.append(script);
   }
 
-  settings.hidden = false;
-  panel.hidden = choice === 'allow' || choice === 'decline';
-  if (choice === 'allow') enable();
-  settings.onclick = () => { panel.hidden = false; panel.querySelector('button').focus(); };
-  panel.addEventListener('click', event => {
-    const decision = event.target.closest('[data-analytics-choice]')?.dataset.analyticsChoice;
-    if (!decision) return;
-    try { localStorage.setItem(key, decision); } catch {}
-    panel.hidden = true;
-    settings.focus({preventScroll:true});
-    if (decision === 'allow') {
+  preference.checked = choice === 'allow';
+  preference.closest('label').hidden = false;
+  if (preference.checked) enable();
+  preference.addEventListener('change', () => {
+    try { localStorage.setItem(key, preference.checked ? 'allow' : 'decline'); } catch {}
+    if (preference.checked) {
       enable();
     } else if (started) {
       window['ga-disable-' + measurementId] = true;

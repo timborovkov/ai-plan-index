@@ -1014,6 +1014,4 @@ dialog::backdrop { background:#09090bcc; }
 .plan-filters { align-items: end; }
 .plan-filters .check { min-height: var(--control-height); }
 
-.analytics-panel { position:fixed; z-index:20; inset:auto 1rem 1rem auto; width:min(23rem,calc(100% - 2rem)); padding:1rem; border:1px solid var(--rule); border-radius:12px; background:var(--surface); color:var(--ink); box-shadow:0 4px 24px #0002; }
-.analytics-panel p { margin:.4rem 0 .8rem; }
-.analytics-panel button { min-width:5rem; }
+.analytics-preference { display:inline-flex; align-items:center; gap:.4rem; min-block-size:38px; cursor:pointer; }

@@ -78,8 +78,6 @@ for (const [section,[title,description]] of Object.entries(routes)) {
     const webPage=page('<link rel="stylesheet" href="'+base+'styles.css">','<script>'+loadingScript+'</script>',true)
       .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => schema(section,publicRoot,data.updated))
       .replace(/<noscript>[\s\S]*?<\/noscript>/, () => readingView(readings[section],section,base,data.updated))
-      .replace('<!--analytics-settings-->', '<button type="button" class="text-button" id="analyticsSettings" hidden>Analytics settings</button>')
-      .replace('<!--analytics-panel-->', '<aside hidden id="analyticsPanel" class="analytics-panel" aria-labelledby="analyticsTitle"><strong id="analyticsTitle">Allow usage analytics?</strong><p>Google Analytics measures visits to this index. You can change your choice in the footer.</p><div><button class="text-button" data-analytics-choice="decline">Decline</button> <button class="text-button" data-analytics-choice="allow">Allow</button></div></aside>')
       .replace('<head>', '<head><script>document.documentElement.dataset.load="pending"</script>')
       .replace('__ROOT__',base).replace('__SECTION__',section).replace('__SOCIAL_META__',meta)
       .replace(/<title>.*?<\/title>/,'<title>'+title+' | Tim’s AI Plan Index</title>')

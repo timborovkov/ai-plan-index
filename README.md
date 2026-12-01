@@ -39,6 +39,6 @@ After reviewing a change, update `updated` in `data/index.json` and run `bun run
 - Section titles and social descriptions live in [routes.json](src/routes.json). Run `bun scripts/social-cards.mjs` with Chrome installed to regenerate the 1200 × 630 PNGs after editing the card copy or design. Shared links use the card for their section.
 - `bun install --frozen-lockfile` installs the browser test dependency. With Chrome installed, `bun run test` builds and exercises both versions. Set `CHROME_CHANNEL=chromium` to use Playwright's Chromium after running `bunx playwright install chromium`.
 
-The production hostname uses the existing timb.dev GA4 stream. The footer’s Analytics settings control opt-in. In Analytics, filter by hostname `plans.timb.dev` to isolate index traffic. Submit `https://plans.timb.dev/sitemap.xml` in Search Console when connecting a new property.
+The production hostname uses the existing timb.dev GA4 stream. Visitors can opt in or out using the checkbox in the footer. Returning visitors keep their saved choice. In Analytics, filter by hostname `plans.timb.dev` to isolate index traffic. Submit `https://plans.timb.dev/sitemap.xml` in Search Console when connecting a new property.
 
 The earlier research and spreadsheet scripts remain under `work/`. Weekly edits belong in `data/`. Only the files under `dist/` belong on the public website.
