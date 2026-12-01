@@ -3,6 +3,7 @@ import { Script } from 'node:vm';
 import { createHash } from 'node:crypto';
 import routes from '../src/routes.json' with {type:'json'};
 import { renderPlaceholders } from './loading.mjs';
+import { discoveryPages, readingView, schema, writeDiscovery } from './discovery.mjs';
 import { loadIndex } from './data.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -52,7 +53,12 @@ await Promise.all([
 ]);
 await rename(tempPath,offlinePath);
 await mkdir(new URL('social/',dist),{recursive:true});
-const publicRoot = process.env.SITE_URL && new URL(process.env.SITE_URL.replace(/\/?$/,'/'));
+const publicRoot = new URL((process.env.SITE_URL || 'https://plans.timb.dev').replace(/\/?$/,'/'));
+const readings = discoveryPages(data);
+await writeDiscovery(dist, publicRoot, data);
+for (const asset of ['analytics.js','favicon.svg','favicon.ico','apple-touch-icon.png']) {
+  await copyFile(new URL(asset,src), new URL(asset,dist));
+}
 const modelViews={overviewPanel:'overview',tokenPanel:'rates',benchmarkPanel:'costs',terminalPanel:'terminal',repositoryPanel:'repository'};
 for (const [section,[title,description]] of Object.entries(routes)) {
   await copyFile(new URL('social/'+section+'.png',src),new URL('social/'+section+'.png',dist));
@@ -60,14 +66,20 @@ for (const [section,[title,description]] of Object.entries(routes)) {
     const base=home?'./':'../';
     const directory=home?dist:new URL(section+'/',dist);
     await mkdir(directory,{recursive:true});
-    const image=publicRoot?new URL('social/'+section+'.png',publicRoot).href:base+'social/'+section+'.png';
-    const canonical=publicRoot?new URL(section+'/',publicRoot).href:null;
-    const meta=(canonical?'<link rel="canonical" href="'+canonical+'"><meta property="og:url" content="'+canonical+'">':'')
+    const image=new URL('social/'+section+'.png',publicRoot).href;
+    const canonical=new URL(section+'/',publicRoot).href;
+    const meta='<link rel="canonical" href="'+canonical+'"><meta property="og:url" content="'+canonical+'">'
+      +'<link rel="icon" href="'+base+'favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="icon" href="'+base+'favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="'+base+'apple-touch-icon.png">'
+      +'<link rel="describedby" href="'+base+'llms.txt" type="text/plain"><script defer src="'+base+'analytics.js"></script>'
       +'<meta property="og:image" content="'+image+'"><meta name="twitter:image" content="'+image+'">'
       +'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png">'
       +'<meta property="og:image:alt" content="'+title+' — Tim’s AI Plan Index"><meta name="twitter:image:alt" content="'+title+' — Tim’s AI Plan Index">';
     const pane=section==='models'?'rates':section;
     const webPage=page('<link rel="stylesheet" href="'+base+'styles.css">','<script>'+loadingScript+'</script>',true)
+      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => schema(section,publicRoot,data.updated))
+      .replace(/<noscript>[\s\S]*?<\/noscript>/, () => readingView(readings[section],section,base,data.updated))
+      .replace('<!--analytics-settings-->', '<button type="button" class="text-button" id="analyticsSettings" hidden>Analytics settings</button>')
+      .replace('<!--analytics-panel-->', '<aside hidden id="analyticsPanel" class="analytics-panel" aria-labelledby="analyticsTitle"><strong id="analyticsTitle">Allow usage analytics?</strong><p>Google Analytics measures visits to this index. You can change your choice in the footer.</p><div><button class="text-button" data-analytics-choice="decline">Decline</button> <button class="text-button" data-analytics-choice="allow">Allow</button></div></aside>')
       .replace('<head>', '<head><script>document.documentElement.dataset.load="pending"</script>')
       .replace('__ROOT__',base).replace('__SECTION__',section).replace('__SOCIAL_META__',meta)
       .replace(/<title>.*?<\/title>/,'<title>'+title+' | Tim’s AI Plan Index</title>')

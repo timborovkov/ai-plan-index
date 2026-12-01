@@ -17,14 +17,23 @@ try {
       server.once('error',reject);
       server.once('exit',code=>reject(new Error('Preview exited with code '+code)));
     });
+    for (const [asset,type] of [['favicon.svg','image/svg+xml'],['favicon.ico','image/'],['robots.txt','text/plain'],['sitemap.xml','xml'],['llms.txt','text/plain']]) {
+      const response=await fetch(new URL(asset,url));
+      assert.equal(response.status,200,asset);
+      assert(response.headers.get('content-type').includes(type),asset);
+    }
     for (const section of ['compare','plans','models','allowances','cloud','workload','sources']) {
       const route=new URL(section+'/',url);
       const response=await fetch(route);
       assert.equal(response.status,200);
       const html=await response.text();
       const image=html.match(/property="og:image" content="([^"]+)"/)?.[1];
-      assert.equal(image,new URL('social/'+section+'.png',url).href);
-      const png=Buffer.from(await (await fetch(image)).arrayBuffer());
+      const publicRoot = (process.env.SITE_URL || 'https://plans.timb.dev').replace(/\/?$/, '/');
+      assert.equal(image,new URL('social/'+section+'.png',publicRoot).href);
+      assert(html.includes('<link rel="canonical" href="'+new URL(section+'/',publicRoot).href+'">'));
+      assert(html.includes('<link rel="describedby"'));
+      assert(html.includes('Download data (JSON)'));
+      const png=Buffer.from(await (await fetch(new URL('social/'+section+'.png',url))).arrayBuffer());
       assert.equal(png.subarray(1,4).toString(),'PNG');
       assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630]);
     }
@@ -68,7 +77,11 @@ try {
       const page=await browser.newPage({viewport:{width,height:850}});
       const errors=[];
       page.on('pageerror',error=>errors.push(error.message));
-      page.on('requestfailed',request=>errors.push(request.url()));
+      page.on('requestfailed',request=>{
+        // A navigation may cancel Chrome’s pending tab icon fetch.
+        if (new URL(request.url()).pathname.endsWith('/favicon.svg') && request.failure()?.errorText==='net::ERR_ABORTED') return;
+        errors.push(request.url()+' '+request.failure()?.errorText);
+      });
       const response=page.waitForResponse(r=>new URL(r.url()).pathname==='/data.json');
       await page.goto(url);
       const dataset=await (await response).json();

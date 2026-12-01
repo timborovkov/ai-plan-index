@@ -35,8 +35,10 @@ After reviewing a change, update `updated` in `data/index.json` and run `bun run
 ## Build and verify
 
 - `bun run build` generates the publishable website in `dist/` and the standalone file in `outputs/AI subscription value.html`. The website loads JSON, JS, CSS and fonts as separate assets. The standalone file works offline.
-- `bun run preview` serves the last build. Publish the contents of `dist/` to a static host that serves directory indexes. Set `SITE_URL` to the full public base URL (including any subdirectory) when running `bun run build` to emit absolute social image and canonical URLs. The preview server resolves image URLs against the incoming request.
+- `bun run preview` serves the last build. Publish the contents of `dist/` to a static host that serves directory indexes. Canonical links, social images, the sitemap and llms.txt default to https://plans.timb.dev/. Set `SITE_URL` at build time to publish under another base URL. Each route includes a sourced reading view for visitors without JavaScript.
 - Section titles and social descriptions live in [routes.json](src/routes.json). Run `bun scripts/social-cards.mjs` with Chrome installed to regenerate the 1200 × 630 PNGs after editing the card copy or design. Shared links use the card for their section.
 - `bun install --frozen-lockfile` installs the browser test dependency. With Chrome installed, `bun run test` builds and exercises both versions. Set `CHROME_CHANNEL=chromium` to use Playwright's Chromium after running `bunx playwright install chromium`.
+
+The production hostname uses the existing timb.dev GA4 stream. The footer’s Analytics settings control opt-in. In Analytics, filter by hostname `plans.timb.dev` to isolate index traffic. Submit `https://plans.timb.dev/sitemap.xml` in Search Console when connecting a new property.
 
 The earlier research and spreadsheet scripts remain under `work/`. Weekly edits belong in `data/`. Only the files under `dist/` belong on the public website.

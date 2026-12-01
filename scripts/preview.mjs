@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 const dist = new URL('../dist/', import.meta.url);
 const buildScript = fileURLToPath(new URL('./build.mjs', import.meta.url));
 const dev = process.argv.includes('--dev');
-const files = new Set(['index.html','app.js','styles.css','data.json','fonts/ui.woff2','fonts/editorial.woff2',
+const files = new Set(['robots.txt','sitemap.xml','llms.txt','favicon.ico','favicon.svg','apple-touch-icon.png','analytics.js','index.html','app.js','styles.css','data.json','fonts/ui.woff2','fonts/editorial.woff2',
   'fonts/ui-OFL.txt','fonts/editorial-OFL.txt']);
 for (const section of Object.keys(routes)) {
   files.add(section+'/index.html');
