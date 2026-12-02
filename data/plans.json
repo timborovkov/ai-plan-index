@@ -237,8 +237,8 @@
     "cloud": "Hosted",
     "dictation": "—",
     "models": "GPT, Claude and Gemini; picker varies by tier.",
-    "usage": "1,500 monthly AI credits including Flex; overage credits available.",
-    "extras": "Cloud agent and CLI. New signup access is rolling out.",
+    "usage": "$10 base + $5 current Flex in monthly AI credits. GitHub can change the Flex amount.",
+    "extras": "Unlimited completions and next edits. Cloud agent and CLI. New signup access is rolling out.",
     "feature": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
   },
   {
@@ -251,8 +251,8 @@
     "cloud": "Hosted",
     "dictation": "—",
     "models": "Broader premium model selection.",
-    "usage": "7,000 monthly AI credits including Flex.",
-    "extras": "Cloud agent and CLI. New signup access is rolling out.",
+    "usage": "$39 base + $31 current Flex in monthly AI credits. GitHub can change the Flex amount.",
+    "extras": "Unlimited completions and next edits. Cloud agent and CLI. New signup access is rolling out.",
     "feature": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
   },
   {
@@ -265,8 +265,8 @@
     "cloud": "Hosted",
     "dictation": "—",
     "models": "Highest individual limits; premium picker.",
-    "usage": "20,000 monthly AI credits including Flex.",
-    "extras": "Cloud agent and CLI. New signup access is rolling out.",
+    "usage": "$100 base + $100 current Flex in monthly AI credits. GitHub can change the Flex amount.",
+    "extras": "Unlimited completions and next edits. Cloud agent and CLI. New signup access is rolling out.",
     "feature": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
   },
   {
@@ -1166,7 +1166,7 @@
     "dictation": "Grok Voice",
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "Base weekly pool across eligible Grok and Grok Build use. Grok Build uses medium effort and standard speed. Grok 4.7 uses a 256k context window.",
-    "extras": "Grok Chat, Voice, Imagine and Build. Grok Bot starts at Premium. $80/year option. Direct Grok API use is separately metered."
+    "extras": "Unlimited Cursor Tab completions and next edits. Grok Chat, Voice, Imagine and Build. Grok Bot starts at Premium. $80/year option. Direct Grok API use is separately metered."
   },
   {
     "name": "Grok Premium",
@@ -1179,7 +1179,7 @@
     "dictation": "Grok Voice",
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "4× the Plus weekly pool. Third-party models are billed at API list price using prepaid credit.",
-    "extras": "Grok Bot and Cloud Agents share the weekly pool with Grok and Grok Build. Includes Bugbot and Origin. $300 billed annually ($25/mo equivalent) or $30 billed monthly."
+    "extras": "Unlimited Cursor Tab completions and next edits. Grok Bot and Cloud Agents share the weekly pool with Grok and Grok Build. Includes Bugbot and Origin. $300 billed annually ($25/mo equivalent) or $30 billed monthly."
   },
   {
     "name": "Grok Super",
@@ -1192,7 +1192,7 @@
     "dictation": "Grok Voice",
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "15× the Plus weekly pool. Third-party models are billed at API list price using prepaid credit.",
-    "extras": "Grok Bot and Cloud Agents share the weekly pool. Priority at peak times and up to 1080p, 15-second Grok video. $1,000/year option."
+    "extras": "Unlimited Cursor Tab completions and next edits. Grok Bot and Cloud Agents share the weekly pool. Priority at peak times and up to 1080p, 15-second Grok video. $1,000/year option."
   },
   {
     "name": "Grok Ultra",
@@ -1205,7 +1205,7 @@
     "dictation": "Grok Voice",
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "50× the Plus weekly pool. Third-party models are billed at API list price using prepaid credit.",
-    "extras": "Grok Bot and Cloud Agents share the weekly pool. Higher limits and early access to models and products. $2,000/year option.",
+    "extras": "Unlimited Cursor Tab completions and next edits. Grok Bot and Cloud Agents share the weekly pool. Higher limits and early access to models and products. $2,000/year option.",
     "auditNote": "Ultra is the $200 individual tier of The X Subscription. Cursor became Grok Build on November 30, 2026. Existing SuperGrok subscriptions can continue separately."
   },
   {
@@ -1220,7 +1220,7 @@
     "dictation": "Grok Voice",
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "$30/seat/month. Each seat has its own weekly pool at 4× Plus. Third-party use draws from shared prepaid credit at list price plus the Grok Build Token Rate on eligible models.",
-    "extras": "Cloud Agents and Grok Bot share each eligible seat’s allowance with other Grok and Grok Build use. Workspace billing, mixed seat tiers and usage analytics. A linked personal X account can use the seat’s X benefits.",
+    "extras": "Unlimited Cursor Tab completions and next edits. Cloud Agents and Grok Bot share each eligible seat’s allowance with other Grok and Grok Build use. Workspace billing, mixed seat tiers and usage analytics. A linked personal X account can use the seat’s X benefits.",
     "billingUnit": "seat"
   },
   {
@@ -1235,7 +1235,7 @@
     "dictation": "Grok Voice",
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "$100/seat/month. Each seat has its own weekly pool at 15× Plus. Third-party use draws from shared prepaid credit at list price plus the Grok Build Token Rate on eligible models.",
-    "extras": "Cloud Agents and Grok Bot share each eligible seat’s allowance with other Grok and Grok Build use. Workspace billing, mixed seat tiers and usage analytics. Priority access at peak times.",
+    "extras": "Unlimited Cursor Tab completions and next edits. Cloud Agents and Grok Bot share each eligible seat’s allowance with other Grok and Grok Build use. Workspace billing, mixed seat tiers and usage analytics. Priority access at peak times.",
     "billingUnit": "seat"
   },
   {
@@ -1250,7 +1250,7 @@
     "dictation": "Grok Voice",
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "$200/seat/month. Each seat has its own weekly pool at 50× Plus. Third-party use draws from shared prepaid credit at list price plus the Grok Build Token Rate on eligible models.",
-    "extras": "Cloud Agents and Grok Bot share each eligible seat’s allowance with other Grok and Grok Build use. Workspace billing, mixed seat tiers and usage analytics. Early access to models and products.",
+    "extras": "Unlimited Cursor Tab completions and next edits. Cloud Agents and Grok Bot share each eligible seat’s allowance with other Grok and Grok Build use. Workspace billing, mixed seat tiers and usage analytics. Early access to models and products.",
     "billingUnit": "seat"
   },
   {
@@ -1415,5 +1415,31 @@
     "usage": "35,000 credits per five hours and 155,000 per week per seat.",
     "extras": "Two-seat minimum. Admins can enable paid overage and member spending limits.",
     "dictation": "—"
+  },
+  {
+    "name": "Venice Pro Plus",
+    "cat": "API routing",
+    "price": 68,
+    "currency": "USD",
+    "src": "https://venice.ai/venice-api",
+    "feature": "https://docs.venice.ai/pricing",
+    "models": "GPT-6.2 Sol and other Venice API models",
+    "cloud": "—",
+    "dictation": "—",
+    "usage": "$75 in monthly Venice API spend, shared across API keys and metered Venice features.",
+    "extras": "Unused spend can bank for 2 months, up to $150."
+  },
+  {
+    "name": "Venice Max",
+    "cat": "API routing",
+    "price": 200,
+    "currency": "USD",
+    "src": "https://venice.ai/venice-api",
+    "feature": "https://docs.venice.ai/pricing",
+    "models": "GPT-6.2 Sol and other Venice API models",
+    "cloud": "—",
+    "dictation": "—",
+    "usage": "$225 in monthly Venice API spend, shared across API keys and metered Venice features.",
+    "extras": "Unused spend can bank for 3 months, up to $675."
   }
 ]

@@ -59,21 +59,21 @@
     "plan": "GitHub Copilot Pro",
     "value": 15,
     "kind": "App credits",
-    "method": "1,500 credits × $0.01, including variable Flex credits.",
+    "method": "$10 base + $5 current Flex at $0.01 per credit. The plan value uses this same pool.",
     "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
   },
   {
     "plan": "GitHub Copilot Pro+",
     "value": 70,
     "kind": "App credits",
-    "method": "7,000 credits × $0.01, including variable Flex credits.",
+    "method": "$39 base + $31 current Flex at $0.01 per credit. The plan value uses this same pool.",
     "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
   },
   {
     "plan": "GitHub Copilot Max",
     "value": 200,
     "kind": "App credits",
-    "method": "20,000 credits × $0.01, including variable Flex credits.",
+    "method": "$100 base + $100 current Flex at $0.01 per credit. The plan value uses this same pool.",
     "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
   },
   {
@@ -201,5 +201,19 @@
     "source": "https://www.augmentcode.com/pricing",
     "method": "The balance pays for model usage, Context Engine and Cosmos compute. At the published 40% LLM service fee, spending the entire balance on inference could cover at most $71.43 at direct API list prices. Other charges reduce that ceiling.",
     "methodSource": "https://www.augmentcode.com/pricing#faq"
+  },
+  {
+    "plan": "Venice Pro Plus",
+    "value": 75,
+    "kind": "Venice API balance",
+    "method": "$75 in monthly Venice API spend, shared across API keys and metered Venice features. The plan value uses this same balance.",
+    "source": "https://venice.ai/venice-api"
+  },
+  {
+    "plan": "Venice Max",
+    "value": 225,
+    "kind": "Venice API balance",
+    "method": "$225 in monthly Venice API spend, shared across API keys and metered Venice features. The plan value uses this same balance.",
+    "source": "https://venice.ai/venice-api"
   }
 ]

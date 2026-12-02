@@ -297,6 +297,16 @@
           "https://docs.github.com/en/github-models"
         ]
       ]
+    },
+    "benefits": {
+      "label": "Unlimited completions and next edits",
+      "detail": "Inline code completions and next-edit suggestions use zero Copilot AI credits.",
+      "sources": [
+        [
+          "Copilot credit billing",
+          "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+        ]
+      ]
     }
   },
   "GitHub Copilot Pro+": {
@@ -345,6 +355,16 @@
           "https://docs.github.com/en/github-models"
         ]
       ]
+    },
+    "benefits": {
+      "label": "Unlimited completions and next edits",
+      "detail": "Inline code completions and next-edit suggestions use zero Copilot AI credits.",
+      "sources": [
+        [
+          "Copilot credit billing",
+          "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
+        ]
+      ]
     }
   },
   "GitHub Copilot Max": {
@@ -391,6 +411,16 @@
         [
           "GitHub Models retirement",
           "https://docs.github.com/en/github-models"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Unlimited completions and next edits",
+      "detail": "Inline code completions and next-edit suggestions use zero Copilot AI credits.",
+      "sources": [
+        [
+          "Copilot credit billing",
+          "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing"
         ]
       ]
     }
@@ -1415,6 +1445,16 @@
           "https://zed.dev/docs/account/plans-and-pricing"
         ]
       ]
+    },
+    "benefits": {
+      "label": "Unlimited edit predictions",
+      "detail": "Edit predictions are included separately from the monthly hosted token credit.",
+      "sources": [
+        [
+          "Zed Pro benefits",
+          "https://zed.dev/docs/account/plans-and-pricing"
+        ]
+      ]
     }
   },
   "DeepRelay Base": {
@@ -2391,6 +2431,20 @@
           "https://docs.x.ai/grok-bot/faq"
         ]
       ]
+    },
+    "benefits": {
+      "label": "Unlimited Cursor Tab",
+      "detail": "Cursor Tab suggests inline completions and next edits across files. These suggestions use none of the weekly agent allowance.",
+      "sources": [
+        [
+          "Cursor Tab allowance",
+          "https://forum.cursor.com/t/tab-completion-in-new-8-usd-plus-plan/175907"
+        ],
+        [
+          "How Cursor Tab works",
+          "https://prod.cursor.com/help/ai-features/tab"
+        ]
+      ]
     }
   },
   "Grok Premium": {
@@ -2493,9 +2547,17 @@
       ]
     },
     "benefits": {
-      "label": "Grok Bot · shared weekly pool",
-      "detail": "Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
+      "label": "Unlimited Cursor Tab · Grok Bot",
+      "detail": "Cursor Tab suggests inline completions and next edits across files. These suggestions use none of the weekly agent allowance. Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
       "sources": [
+        [
+          "Cursor Tab allowance",
+          "https://forum.cursor.com/t/tab-completion-in-new-8-usd-plus-plan/175907"
+        ],
+        [
+          "How Cursor Tab works",
+          "https://prod.cursor.com/help/ai-features/tab"
+        ],
         [
           "Grok Bot on The X Subscription",
           "https://docs.x.ai/x-subscription/grok-bot"
@@ -2619,9 +2681,17 @@
       ]
     },
     "benefits": {
-      "label": "Grok Bot · shared weekly pool",
-      "detail": "Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
+      "label": "Unlimited Cursor Tab · Grok Bot",
+      "detail": "Cursor Tab suggests inline completions and next edits across files. These suggestions use none of the weekly agent allowance. Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
       "sources": [
+        [
+          "Cursor Tab allowance",
+          "https://forum.cursor.com/t/tab-completion-in-new-8-usd-plus-plan/175907"
+        ],
+        [
+          "How Cursor Tab works",
+          "https://prod.cursor.com/help/ai-features/tab"
+        ],
         [
           "Grok Bot on The X Subscription",
           "https://docs.x.ai/x-subscription/grok-bot"
@@ -2745,9 +2815,17 @@
       ]
     },
     "benefits": {
-      "label": "Grok Bot · shared weekly pool",
-      "detail": "Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
+      "label": "Unlimited Cursor Tab · Grok Bot",
+      "detail": "Cursor Tab suggests inline completions and next edits across files. These suggestions use none of the weekly agent allowance. Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
       "sources": [
+        [
+          "Cursor Tab allowance",
+          "https://forum.cursor.com/t/tab-completion-in-new-8-usd-plus-plan/175907"
+        ],
+        [
+          "How Cursor Tab works",
+          "https://prod.cursor.com/help/ai-features/tab"
+        ],
         [
           "Grok Bot on The X Subscription",
           "https://docs.x.ai/x-subscription/grok-bot"
@@ -2871,9 +2949,17 @@
       ]
     },
     "benefits": {
-      "label": "Grok Bot · shared weekly pool",
-      "detail": "Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
+      "label": "Unlimited Cursor Tab · Grok Bot",
+      "detail": "Cursor Tab suggests inline completions and next edits across files. These suggestions use none of the weekly agent allowance. Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
       "sources": [
+        [
+          "Cursor Tab allowance",
+          "https://forum.cursor.com/t/tab-completion-in-new-8-usd-plus-plan/175907"
+        ],
+        [
+          "How Cursor Tab works",
+          "https://prod.cursor.com/help/ai-features/tab"
+        ],
         [
           "Grok Bot on The X Subscription",
           "https://docs.x.ai/x-subscription/grok-bot"
@@ -2997,9 +3083,17 @@
       ]
     },
     "benefits": {
-      "label": "Grok Bot · shared weekly pool",
-      "detail": "Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
+      "label": "Unlimited Cursor Tab · Grok Bot",
+      "detail": "Cursor Tab suggests inline completions and next edits across files. These suggestions use none of the weekly agent allowance. Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
       "sources": [
+        [
+          "Cursor Tab allowance",
+          "https://forum.cursor.com/t/tab-completion-in-new-8-usd-plus-plan/175907"
+        ],
+        [
+          "How Cursor Tab works",
+          "https://prod.cursor.com/help/ai-features/tab"
+        ],
         [
           "Grok Bot on The X Subscription",
           "https://docs.x.ai/x-subscription/grok-bot"
@@ -3123,9 +3217,17 @@
       ]
     },
     "benefits": {
-      "label": "Grok Bot · shared weekly pool",
-      "detail": "Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
+      "label": "Unlimited Cursor Tab · Grok Bot",
+      "detail": "Cursor Tab suggests inline completions and next edits across files. These suggestions use none of the weekly agent allowance. Grok Bot draws from the same weekly allowance as Grok and Cursor. Each user’s Bots share one persistent cloud computer and can work in parallel, with one computer-use task per Bot at a time. Routines allow 200 runs per hour each and 300 across a user’s routines. Every run counts toward usage. The dashboard shows usage and reset time. The provider publishes no fixed weekly task or token count. Auto Review can pause actions for approval, and sites requiring human confirmation hand control back to the user.",
       "sources": [
+        [
+          "Cursor Tab allowance",
+          "https://forum.cursor.com/t/tab-completion-in-new-8-usd-plus-plan/175907"
+        ],
+        [
+          "How Cursor Tab works",
+          "https://prod.cursor.com/help/ai-features/tab"
+        ],
         [
           "Grok Bot on The X Subscription",
           "https://docs.x.ai/x-subscription/grok-bot"
@@ -4978,6 +5080,78 @@
         [
           "Monthly seat price check",
           "https://limithit.com/teams/glm"
+        ]
+      ]
+    }
+  },
+  "Venice Pro Plus": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "Run the coding agent in your own environment and send model requests to Venice.",
+      "sources": [
+        [
+          "Venice API",
+          "https://venice.ai/venice-api"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "OpenAI-compatible API key",
+      "detail": "Use the shared balance in compatible coding clients such as OpenCode or Kilo Code.",
+      "sources": [
+        [
+          "Venice API",
+          "https://venice.ai/venice-api"
+        ]
+      ]
+    },
+    "api": {
+      "label": "$75 per month",
+      "detail": "$75 in monthly Venice API spend, shared across API keys and metered Venice features. Unused spend can bank for 2 months, up to $150.",
+      "sources": [
+        [
+          "Venice API subscriptions",
+          "https://venice.ai/venice-api"
+        ],
+        [
+          "Model rates",
+          "https://docs.venice.ai/pricing"
+        ]
+      ]
+    }
+  },
+  "Venice Max": {
+    "hosted": {
+      "label": "Hosted inference",
+      "detail": "Run the coding agent in your own environment and send model requests to Venice.",
+      "sources": [
+        [
+          "Venice API",
+          "https://venice.ai/venice-api"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "OpenAI-compatible API key",
+      "detail": "Use the shared balance in compatible coding clients such as OpenCode or Kilo Code.",
+      "sources": [
+        [
+          "Venice API",
+          "https://venice.ai/venice-api"
+        ]
+      ]
+    },
+    "api": {
+      "label": "$225 per month",
+      "detail": "$225 in monthly Venice API spend, shared across API keys and metered Venice features. Unused spend can bank for 3 months, up to $675.",
+      "sources": [
+        [
+          "Venice API subscriptions",
+          "https://venice.ai/venice-api"
+        ],
+        [
+          "Model rates",
+          "https://docs.venice.ai/pricing"
         ]
       ]
     }
