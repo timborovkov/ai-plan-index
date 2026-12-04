@@ -1015,3 +1015,21 @@ html[data-section=compare] .workspace-columns { margin-block-start:0; }
   .selected-tradeoffs > div { grid-template-columns:75px minmax(0,1fr); gap:10px; }
   .score-intro { margin-bottom:12px; }
 }
+
+
+/* Frontier comparisons use full source ranges, not rounded display costs. */
+.frontier-line { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.frontier-line polyline { fill:none; stroke:var(--muted); stroke-width:1.5; stroke-dasharray:4 5; vector-effect:non-scaling-stroke; }
+.score-dot[data-frontier=strong] .score-pin { box-shadow:0 0 0 3px var(--page),0 0 0 4px var(--ink); }
+.score-dot[data-frontier=uncertain] .score-pin { outline:2px dashed var(--muted); outline-offset:3px; }
+.frontier-legend { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; margin-top:14px; color:var(--muted); font-size:var(--text-caption); }
+.frontier-legend > span { display:inline-flex; align-items:center; gap:7px; }
+.frontier-legend small { font-size:inherit; }
+.frontier-strong-swatch, .frontier-uncertain-swatch { width:11px; height:11px; border:1.5px solid var(--ink); border-radius:50%; }
+.frontier-uncertain-swatch { border-style:dashed; border-color:var(--muted); }
+.frontier-readout { margin:2px 0 12px; font-size:var(--text-caption); }
+.frontier-status { display:inline-block; padding:3px 7px; border:1px solid var(--rule); border-radius:4px; color:var(--ink); font-weight:600; }
+.frontier-readout[data-frontier=strong] .frontier-status { border-color:var(--ink); }
+.frontier-readout[data-frontier=uncertain] .frontier-status { border-style:dashed; }
+.frontier-readout p { margin-top:6px; max-width:75ch; color:var(--muted); }
+.score-key .frontier-key-status { color:var(--ink); font-weight:500; }

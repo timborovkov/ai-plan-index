@@ -97,6 +97,10 @@ try {
       assert.equal(await page.locator('#plotBenchmark').inputValue(),'frontier');
       assert(!(await page.locator('#scoreOptions').evaluate(el=>el.open)),'secondary settings start collapsed');
       assert(await page.locator('.estimate-evidence').isVisible());
+      assert.equal(await page.locator('.score-dot[data-frontier=strong]').count(),2);
+      assert.equal(await page.locator('.score-dot[data-frontier=outperformed]').count(),2);
+      assert.equal(await page.locator('.frontier-line polyline').count(),1);
+      assert.match(await page.locator('.frontier-legend').innerText(),/Among 4 plotted plans/);
       assert(await page.locator('.selected-tradeoffs').isVisible());
       if(width<=390) assert((await page.locator('.score-area').boundingBox()).y<560,'chart appears before secondary setup');
       const initialCost=Number((await page.locator('.score-facts dd').nth(1).innerText()).replace(/[≈$,\s]/g,''));
@@ -138,6 +142,7 @@ try {
         assert.match(await page.locator('.selected-tradeoffs').innerText(),/Claude Code web/);
         assert.match(await page.locator('.comparison-table thead .selected-plan-column').innerText(),/Claude Ultra/);
         assert.match(await page.locator('.estimate-evidence').innerText(),/Modeled allowance/);
+        assert.match(await page.locator('.frontier-readout').innerText(),/Stronger alternative[\s\S]*ChatGPT Pro 200/);
       }
       const selectedName=await page.locator('#scoreReadout > strong').textContent();
       await page.reload();
@@ -424,6 +429,31 @@ try {
       });
       assert.deepEqual(costChecks,{baseline:[.2,.4],zeroScore:[.2,.4],halfUse:[.4,.8],free:null,
         mismatch:null,incompatible:null,unbounded:null,missing:null,positions:[0,50,100],ticks:[.01,.1,1]});
+      const frontierChecks=await page.evaluate(()=>{
+        const p=(low,high,score)=>({low,high,score});
+        const states=points=>tradeoffFrontier(points).map(r=>r.state);
+        return {
+          tradeoffs:states([p(1,1,50),p(2,2,60)]),
+          dominated:states([p(1,1,60),p(2,3,50)]),
+          sameScore:states([p(1,1,60),p(2,2,60)]),
+          sameCost:states([p(1,1,50),p(1,1,60)]),
+          exactTies:states([p(1,1,60),p(1,1,60)]),
+          overlap:states([p(1,3,50),p(2,4,60)]),
+          sameRanges:states([p(1,3,60),p(1,3,60)]),
+          touching:states([p(1,2,60),p(2,3,60)]),
+          containing:states([p(1,9,60),p(3,4,70)]),
+          invalid:states([p(0,0,70),p(3,2,80),p(1,1,NaN),p(2,Infinity,60),p(1,1,50)]),
+          empty:states([]),single:states([p(1,1,60)]),
+          unrounded:states([p(.02001,.02001,60),p(.02002,.02002,60)]),
+        };
+      });
+      assert.deepEqual(frontierChecks,{
+        tradeoffs:['strong','strong'],dominated:['strong','outperformed'],sameScore:['strong','outperformed'],
+        sameCost:['outperformed','strong'],exactTies:['strong','strong'],overlap:['uncertain','strong'],
+        sameRanges:['uncertain','uncertain'],touching:['strong','uncertain'],containing:['uncertain','strong'],
+        invalid:['unavailable','unavailable','unavailable','unavailable','uncompared'],empty:[],single:['uncompared'],
+        unrounded:['strong','outperformed'],
+      });
       const audit=await page.evaluate(()=>{
         let combinations=0;
         const failures=[];
