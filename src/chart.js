@@ -227,6 +227,13 @@ function plotAmounts(item,evaluation,metric,price) {
   if(!allowanceMatches(item.row,item.effort)||!item.value||item.row.taskCostComparable===false) return null;
   const {cost,score}=plotScore(item,evaluation);
   if(!(cost>0)||!Number.isFinite(score)) return null;
+  if(metric==='subscriptionCost') {
+    // A task is an attempt, not a success-weighted completion. Reverse the
+    // allowance endpoints because a larger allowance means a smaller unit cost.
+    if(!(price>0) || !Number.isFinite(price) || !Number.isFinite(cost) ||
+      !item.value.every(n=>Number.isFinite(n)&&n>0)) return null;
+    return [price*cost/item.value[1],price*cost/item.value[0]];
+  }
   const weight=evaluation==='intelligence'?1:score/100;
   const tasks=item.value.map(value=>value*weight/cost);
   if(metric==='tasks') return tasks;
@@ -237,13 +244,30 @@ function allowanceEffortLabel(row) {
   if(row.sampleEffort) return row.sampleEffort+' effort';
   return row.valueEffortDescription||'Effort unreported';
 }
+const taskCostMoney = n => '$'+plotNumber.format(n);
+function subscriptionLogScale(pairs) {
+  const values=pairs.flat().filter(n=>Number.isFinite(n)&&n>0);
+  let min=Math.floor(Math.log10(Math.min(...values)));
+  let max=Math.ceil(Math.log10(Math.max(...values)));
+  if(!values.length) { min=-2; max=1; }
+  if(min===max) { min--; max++; }
+  const position=n=>(Math.log10(n)-min)/(max-min)*100;
+  const ticks=[];
+  for(let exponent=min;exponent<=max;exponent++) {
+    if(exponent===min || exponent===max || (exponent-min)%Math.max(1,Math.ceil((max-min)/4))===0)
+      ticks.push({value:10**exponent,position:position(10**exponent)});
+  }
+  return {min:10**min,max:10**max,position,ticks};
+}
 function plotAxis(metric,unit) {
+  if(metric==='subscriptionCost') return {label:'Subscription $ / task attempt (log scale)',format:taskCostMoney};
   if(metric==='turns') return {label:'Estimated T3 turns per month',format:estimateCount.format};
   if(metric==='attemptCost') return {label:'API cost per benchmark attempt',format:n=>n===0?'$0':measure(n)};
   if(metric==='value') return {label:'Estimated monthly API value',format:money};
   if(metric==='fee') return {label:'Monthly plan fee',format:money};
   return {label:'Estimated '+unit+(metric==='perDollar'?' per $1 paid':' per month'),format:n=>plotNumber.format(n)};
 }
+$('scoreScenario').addEventListener('click',()=>$('scenarioDialog').showModal());
 for(const select of [$('plotBenchmark'),$('plotValue')]) select.addEventListener('change',()=>renderChart());
 
 // Keep the data marks at their exact coordinates. Only their text labels move.
@@ -295,7 +319,23 @@ function selectScorePoint(name) {
     label.setAttribute('aria-pressed',String(label.dataset.scorePlan===name));
     label.parentElement.classList.toggle('active',label.dataset.scorePlan===name);
   }
+  for (const button of scoreFigure.querySelectorAll('.score-key button')) button.setAttribute('aria-pressed',String(button.dataset.scorePlan===name));
   const benchmark = [point.model, point.effort+' effort', point.context].filter(Boolean).map(esc).join(' · ');
+  if(point.metric==='subscriptionCost') {
+    const area=scoreFigure.querySelector('.score-area');
+    area.style.setProperty('--selected-x',point.x+'%');
+    area.style.setProperty('--selected-y',point.y+'%');
+    area.style.setProperty('--selected-color',planInk(point.plan.name));
+    const attempts=point.usedAllowance.map(n=>n/point.apiTaskCost);
+    $('scoreReadout').innerHTML='<strong>'+providerMark(point.plan.name)+esc(point.plan.name)+'</strong>'
+      +'<dl class="score-facts"><div><dt>Benchmark score</dt><dd>'+link(point.source,point.scoreText)+'</dd></div><div><dt>Subscription / task</dt><dd>'+esc(budgetRange([point.low,point.high],taskCostMoney))+'</dd></div><div><dt>Monthly fee</dt><dd>'+esc(planPrice(point.plan))+'</dd></div></dl>'
+      +'<span>'+benchmark+'</span>'
+      +'<details class="selected-calculation"><summary>Calculation &amp; sources for this plan</summary>'
+      +'<p>'+link(point.plan.src,planPrice(point.plan))+' ÷ '+esc(budgetRange(attempts,plotNumber.format))+' estimated attempts/month = '+esc(budgetRange([point.low,point.high],taskCostMoney))+' per attempt.</p>'
+      +'<p>'+link(point.valueSource,budgetRange(point.usedAllowance,money)+' usable API-equivalent allowance')+' at '+Math.round(share*100)+'% use ÷ '+link(point.source,taskCostMoney(point.apiTaskCost)+' measured API cost per attempt')+'.</p>'
+      +'<p>'+esc(point.row.basis||'Allowance estimate')+' · '+esc(allowanceEffortLabel(point.row))+(point.tierNote?' · '+esc(point.tierNote):'')+'.</p></details>';
+    return;
+  }
   $('scoreReadout').innerHTML = '<strong>'+esc(point.plan.name)+'</strong>'
     +'<span>'+benchmark+' · '+link(point.source,point.scoreText)+'</span>'
     +'<span>'+link(point.valueSource,point.amountText)+(point.valueEffort?' · '+esc(point.valueEffort):'')+(point.tierNote?' · '+esc(point.tierNote):'')+'</span>'
@@ -313,11 +353,29 @@ function t3TurnCost(coding,effort) {
   return cost+' · '+esc(effort);
 }
 
+function subscriptionCostGap(plan,item,evaluation) {
+  if(plan.metered) return 'Metered API billing; no monthly subscription fee.';
+  if(plan.price===0) return 'Free plan: $0 cannot be plotted on a logarithmic axis.';
+  if(!(plan.price>0)) return 'Monthly subscription fee unavailable.';
+  if(!item?.value || !(item.value[0]>0)) return 'No positive lower allowance estimate; a finite cost range is unavailable.';
+  if(!allowanceMatches(item.row,item.effort)) return link(item.row.source,allowanceGap(item.row,item.effort));
+  if(item.row.taskCostComparable===false) return 'Allowance and benchmark use incompatible API rates.';
+  if(!(plotScore(item,evaluation).cost>0)) return 'No measured task cost for this model and reasoning effort.';
+  return 'No matching score, task cost and allowance at the same model and effort.';
+}
+function subscriptionCostMethod() {
+  return '<p class="score-note"><b>Task = one benchmark attempt.</b> A task is not a chat turn or a guaranteed successful completion. Intelligence Index uses its weighted average task cost. Scores retain the selected benchmark’s units; index points are not success percentages.</p>'
+    +'<p class="score-note">Monthly attempts = usable monthly API-equivalent allowance ÷ measured API cost per attempt. Subscription cost per task = monthly plan fee ÷ monthly attempts. The full fee is paid even when you use only part of the allowance.</p>'
+    +'<p class="score-note">Score, allowance and task cost must match the model and reasoning effort. Fixed dollar pools can cover any measured effort. All usable allowance is assigned to the displayed model. Estimates exclude overages, separate API grants, historical resets and tax; rate limits may prevent full use.</p>'
+    +'<p class="score-note">The cost axis is logarithmic: equal distance means the same cost ratio. Ranges reflect allowance uncertainty; dots use the geometric midpoint. Missing or zero costs stay off the log axis. Open a plan’s calculation for its sources.</p>';
+}
+
 function renderScoreFigure(plans, workloads=new Map()) {
   const evaluation=$('plotBenchmark').value;
   const definition=plotEvaluations[evaluation];
   const valuePicker=$('plotValue');
   const options=[...valuePicker.options];
+  let subscriptionCost=valuePicker.value==='subscriptionCost';
   const enabled=new Set();
   const byPlan=new Map();
   for (const plan of plans) {
@@ -338,10 +396,15 @@ function renderScoreFigure(plans, workloads=new Map()) {
     }));
     byPlan.set(plan,runs);
   }
-  for(const option of options) option.disabled=!enabled.has(option.value);
-  if(enabled.size && !enabled.has(valuePicker.value)) valuePicker.value=options.find(o=>!o.disabled).value;
-  valuePicker.disabled=!enabled.size;
+  for(const option of options) option.disabled=option.value!=='subscriptionCost'&&!enabled.has(option.value);
+  if(!subscriptionCost && enabled.size && !enabled.has(valuePicker.value)) valuePicker.value=options.find(o=>enabled.has(o.value)).value;
+  valuePicker.disabled=!enabled.size&&!subscriptionCost;
   const metric=valuePicker.value;
+  subscriptionCost=metric==='subscriptionCost';
+  $('scoreFigureTitle').textContent=subscriptionCost?'Score vs subscription cost per task':'Coding performance';
+  $('scoreDirection').textContent=subscriptionCost?'Higher scores, lower costs. Look toward the top left.':'Compare benchmark results and usage for the selected plans.';
+  $('scoreScenario').textContent=Math.round(share*100)+'%';
+  scoreFigure.classList.toggle('subscription-cost',subscriptionCost);
   function paired(run) {
     if(!Number.isFinite(run.result.score)||!run.amounts.has(metric)) return false;
     const {row,effort}=run.item;
@@ -388,64 +451,69 @@ function renderScoreFigure(plans, workloads=new Map()) {
     const scoreText=hasScore?score.toFixed(1)+suffix:'';
     const turns=metric==='turns' && hasValue ? {effort:level,coding:item.benchmark} : null;
     const valueEffort=turns ? turns.effort+' effort'+(row.turnProjectionBasis==='token-mix'?' · modeled token mix':'') : showsAllowance&&hasValue ? allowanceEffortLabel(row) : '';
-    const amountText=hasValue?budgetRange(amounts,axis.format)+' '+axis.label.replace(/^Estimated/,'estimated').replace(/^Monthly/,'monthly'):'';
+    const amountText=hasValue?budgetRange(amounts,axis.format)+(subscriptionCost?' per task attempt':' '+axis.label.replace(/^Estimated/,'estimated').replace(/^Monthly/,'monthly')):'';
     const valueSource=metric==='attemptCost'?source
       :metric==='fee'?plan.src:row?.source;
     if(hasValue && hasScore && (independent||paired(chosen))) {
       const [low,high]=amounts;
-      scorePoints.push({plan,low,high,score,source,context,model:item.model,effort:scoreEffort,xEffort:level,turnCost:t3TurnCost(item.benchmark,item.effort),valueSource,scoreText,amountText,valueEffort,tierNote:row.listing||(['fee','attemptCost'].includes(metric)?null:row.tierNote||(row.fixedAllowance&&row.category==='modeled'?row.basis:null))});
+      scorePoints.push({plan,low,high,score,source,context,row,apiTaskCost:scored?.result.cost,usedAllowance:item.value,metric,model:item.model,effort:scoreEffort,xEffort:level,turnCost:t3TurnCost(item.benchmark,item.effort),valueSource,scoreText,amountText,valueEffort,tierNote:row.listing||(['fee','attemptCost'].includes(metric)?null:row.tierNote||(row.fixedAllowance&&row.category==='modeled'?row.basis:null))});
     } else {
       const scoreFact=hasScore
         ? link(source,scoreText)+' <small>at '+esc(scoreEffort)+'</small>'
         :'No verified '+link(definition.source,definition.name)+' score for this model';
       const shortAmount=hasValue?budgetRange(amounts,axis.format):'';
       const valueFact=hasValue?link(valueSource,shortAmount)+'<span class="sr">'+esc(amountText.slice(shortAmount.length))+'</span> <small>'+esc(valueEffort)+'</small>'
-        :['tasks','perDollar'].includes(metric)&&row?.low>0&&!allowanceMatches(row,level)
+        :subscriptionCost?subscriptionCostGap(plan,item,evaluation):['tasks','perDollar'].includes(metric)&&row?.low>0&&!allowanceMatches(row,level)
           ?link(row.source,allowanceGap(row,level)):esc(axis.label)+' unavailable';
       incomplete.push({plan,workload:item?.model||'',scoreFact,valueFact,score,
         amounts:hasValue?amounts:null,turnCost:turns?t3TurnCost(turns.coding,turns.effort):null});
     }
   }
+  const logScale=subscriptionCost?subscriptionLogScale(scorePoints.map(p=>[p.low,p.high])):null;
   const highest=Math.max(0,...scorePoints.map(p=>p.high),...incomplete.map(p=>p.amounts?.[1]||0));
   const xMax=highest>0?usageAxisMaximum(highest):1;
   const scoreScale=evaluation==='intelligence'?Math.max(100,...incomplete.map(p=>p.score||0)):100;
   const details=incomplete.map(p=>{
     const color=planInk(p.plan.name);
-    const track=p.amounts ? '<div class="unscored-axis" aria-hidden="true"><i style="width:'+p.amounts[1]/xMax*100+'%"></i><b style="width:'+p.amounts[0]/xMax*100+'%"></b></div>' : '';
+    const track=p.amounts && !subscriptionCost ? '<div class="unscored-axis" aria-hidden="true"><i style="width:'+p.amounts[1]/xMax*100+'%"></i><b style="width:'+p.amounts[0]/xMax*100+'%"></b></div>' : '';
     const scoreBar=Number.isFinite(p.score)?'<div class="measure-track" aria-hidden="true"><b style="width:'+p.score/scoreScale*100+'%"></b></div>':'';
     return '<li style="--ink-series:'+color+'"><strong>'+providerMark(p.plan.name)+esc(p.plan.name)+'</strong><small>'+esc(p.workload)+'</small>'
       +'<div class="separate-measures"><div><span>'+p.scoreFact+'</span>'+scoreBar+'</div><div><span>'+p.valueFact+'</span>'+track+'</div></div>'
       +(p.turnCost?'<small>'+p.turnCost+'</small>':'')+'</li>';
   }).join('');
   const hasScoreBars=incomplete.some(p=>Number.isFinite(p.score));
-  const hasValueBars=incomplete.some(p=>p.amounts);
+  const hasValueBars=!subscriptionCost&&incomplete.some(p=>p.amounts);
   const headers='<div class="measure-head"><span>'+esc(definition.axis)
     +(hasScoreBars?'<small>0–'+scoreScale+suffix+'</small>':'')+'</span><span class="score-x-title">'+esc(axis.label)
     +(hasValueBars?'<small>0–'+esc(axis.format(xMax))+'</small>':'')+'</span></div>';
   const missing=incomplete.length?headers+'<div class="score-gaps"><ul>'+details+'</ul></div>':'';
   if (!scorePoints.length) {
-    scoreFigure.innerHTML=(plans.length ? '<p class="score-note">No selected model has both coordinates for this comparison. Available measurements are listed below.</p>' : '<p class="score-empty">Choose plans to compare their scores and value.</p>')+missing;
+    scoreFigure.innerHTML=(plans.length ? '<p class="score-note">No selected model has both coordinates for this comparison. Available measurements are listed below.</p>' : '<p class="score-empty">Choose plans to compare their scores and value.</p>')+missing+(subscriptionCost?'<details class="plot-method"><summary>Assumptions &amp; calculation</summary>'+subscriptionCostMethod()+'</details>':'');
     return;
   }
   const yMax=Math.max(10,Math.ceil(Math.max(...scorePoints.map(p=>p.score))/10)*10);
-  const ticks=usageTickPositions.map(i=>'<span class="score-x-tick" style="left:'+i+'%">'
+  const yMin=subscriptionCost?Math.min(yMax-10,Math.max(0,Math.floor(Math.min(...scorePoints.map(p=>p.score))/10)*10)):0;
+  const ticks=subscriptionCost?logScale.ticks.map((t,i)=>'<span class="score-x-tick '+(i===0?'axis-start':i===logScale.ticks.length-1?'axis-end':'')+'" style="left:'+t.position+'%">'+esc(taskCostMoney(t.value))+'</span>').join(''):usageTickPositions.map(i=>'<span class="score-x-tick" style="left:'+i+'%">'
     +esc(['value','fee'].includes(metric)?usageAxisLabel(xMax*i/100,'money'):axis.format(xMax*i/100))+'</span>').join('');
   const yTicks=[0,20,40,60,80,100].map(i=>'<span class="score-y-tick" style="bottom:'+i+'%">'
-    +Number((yMax*i/100).toFixed(1))+(evaluation==='intelligence'?'':'%')+'</span>').join('');
+    +Number((yMin+(yMax-yMin)*i/100).toFixed(1))+(evaluation==='intelligence'?'':'%')+'</span>').join('');
   const xEffortName=metric==='turns'?'Turns':'Value';
-  const marks=scorePoints.map(({plan,score,scoreText,amountText,valueEffort,effort,low,high})=>{
+  const marks=scorePoints.map(({plan,score,scoreText,amountText,valueEffort,effort,low,high},index)=>{
     const effortLabel=valueEffort && valueEffort!==effort+' effort'
       ? 'Score '+effort+' · '+xEffortName+' '+valueEffort.replace(' effort','')
       : effort+' effort';
-    const x=(low+high)/2/xMax*100, y=score/yMax*100;
-    const whisker=high>low ? '<span class="score-range" style="left:'+low/xMax*100+'%;bottom:'+y+'%;width:'+(high-low)/xMax*100+'%"></span>':'';
+    const x=subscriptionCost?logScale.position(Math.sqrt(low)*Math.sqrt(high)):(low+high)/2/xMax*100, y=(score-yMin)/(yMax-yMin)*100;
+    scorePoints[index].x=x; scorePoints[index].y=y;
+    const left=subscriptionCost?logScale.position(low):low/xMax*100;
+    const right=subscriptionCost?logScale.position(high):high/xMax*100;
+    const whisker=high>low ? '<span class="score-range" style="left:'+left+'%;bottom:'+y+'%;width:'+(right-left)+'%"></span>':'';
     return '<div style="--point-color:'+planInk(plan.name)+'">'+whisker+'<div class="score-dot" style="left:'+x+'%;bottom:'+y+'%">'
-      +'<span class="score-pin" data-score-plan="'+esc(plan.name)+'" aria-hidden="true"></span><button type="button" class="score-label" data-score-plan="'+esc(plan.name)+'" aria-label="'+esc(plan.name+', '+scoreText+' at '+effort+', '+amountText+(valueEffort?', value estimate: '+valueEffort:''))+'">'+esc(plan.name)+'<small class="point-effort">'+esc(effortLabel)+'</small></button></div></div>';
+      +'<span class="score-pin" data-score-plan="'+esc(plan.name)+'" aria-hidden="true"></span><button type="button" class="score-label" data-score-plan="'+esc(plan.name)+'" aria-label="'+esc(plan.name+', '+scoreText+' at '+effort+', '+amountText+(valueEffort?', value estimate: '+valueEffort:''))+'"><span class="score-label-number" aria-hidden="true">'+(index+1)+'</span><span class="score-label-text">'+esc(plan.name)+'<small class="point-effort">'+esc(effortLabel)+'</small></span></button></div></div>';
   }).join('');
-  const notes=(evaluation==='terminal'?'<p class="score-note">'+(scorePoints.every(p=>p.context==='mini-swe-agent')
+  const notes=(subscriptionCost?subscriptionCostMethod():'')+(evaluation==='terminal'?'<p class="score-note">'+(scorePoints.every(p=>p.context==='mini-swe-agent')
       ?'All plotted models ran in '+link('https://artificialanalysis.ai/evaluations/terminalbench-4-1','mini-swe-agent')+' at the displayed reasoning effort.'
       :new Set(scorePoints.map(p=>p.context)).size>1?'These runs used different agents. Select a plan to see its agent and source.':'Agent: '+esc(scorePoints[0].context))+ '</p>':'')
-    +(scorePoints.some(p=>p.low!==p.high)?'<p class="score-note">Horizontal lines span the estimated range. Dots mark its midpoint.</p>':'')
+    +(scorePoints.some(p=>p.low!==p.high)?'<p class="score-note">Horizontal lines span the estimated range. Dots mark the '+(subscriptionCost?'geometric midpoint on the log axis':'midpoint')+'.</p>':'')
     +(metric==='turns'?'<p class="score-note">Monthly turns divide the plan’s usable API value by the average cost of a T3 Code turn at the labeled effort. A task can take several turns.</p>':'')
     +(showsAllowance?'<p class="score-note">Select a point to see its allowance basis and benchmark source.</p>':'')
     +(['tasks','perDollar'].includes(metric)?'<p class="score-note">'+({
@@ -459,23 +527,13 @@ function renderScoreFigure(plans, workloads=new Map()) {
   const mostFrequent=[...preferredEfforts].sort((a,b)=>plottedCounts.get(b)-plottedCounts.get(a))[0];
   const effortSummary=plottedCounts.get(mostFrequent)===scorePoints.length ? mostFrequent+' effort'
     : plottedCounts.get(mostFrequent)+' of '+scorePoints.length+' plotted plans at '+mostFrequent+' effort';
-  scoreFigure.innerHTML='<div class="score-y-title">'+link(definition.source,definition.axis+' · '+effortSummary)+'</div><div class="score-area'+(scorePoints.length>4?' many-points':'')+'">'+yTicks+ticks+marks+'</div>'
-    +'<div class="score-x-title">'+esc(axis.label)+'</div>'+missing+'<div id="scoreReadout" aria-live="polite"></div>'
-    +(notes?'<details class="plot-method"><summary>How to read this chart</summary>'+notes+'</details>':'');
+  const key='<div class="score-key" role="group" aria-label="Plotted plans">'+scorePoints.map((point,index)=>
+    '<button type="button" data-score-plan="'+esc(point.plan.name)+'" style="--point-color:'+planInk(point.plan.name)+'"><span class="score-key-number" aria-hidden="true">'+(index+1)+'</span><span>'+esc(point.plan.name)+'<small>'+esc(point.scoreText+' · '+point.amountText)+'</small></span></button>').join('')+'</div>';
+  scoreFigure.innerHTML='<div class="score-y-title">'+link(definition.source,definition.axis+' · '+effortSummary)+'</div><div class="score-area'+(scorePoints.length>4?' many-points':'')+'">'+yTicks+ticks+(subscriptionCost?logScale.ticks.map(t=>'<i class="score-log-grid" style="left:'+t.position+'%" aria-hidden="true"></i>').join('')+'<div class="score-crosshair" aria-hidden="true"></div>':'')+marks+'</div>'
+    +'<div class="score-x-title">'+esc(axis.label)+'</div><div id="scoreReadout" aria-live="polite"></div>'+key+missing
+    +(notes?'<details class="plot-method"><summary>Assumptions &amp; calculation</summary>'+notes+'</details>':'');
   selectScorePoint(scorePoints.some(p=>p.plan.name===scoreSelection)?scoreSelection:scorePoints[0].plan.name);
   positionScoreLabels();
-}
-
-function renderValueOverview(plans) {
-  const rows=plans.map(plan=>({plan,row:catalogAllowance(plan)}));
-  const maximum=Math.max(1,...rows.map(({row})=>row?.high||0));
-  $('overviewBars').innerHTML=rows.map(({plan,row})=>{
-    const amount=shownRange(row?.low,row?.high,'money');
-    const low=(row?.low||0)/maximum*100, high=(row?.high||0)/maximum*100;
-    return '<div class="overview-row" style="--ink-series:'+planInk(plan.name)+'"><span>'+esc(plan.name)+'</span>'
-      +'<span class="overview-track" aria-hidden="true"><i style="width:'+high+'%"></i><b style="width:'+low+'%"></b></span>'
-      +'<span>'+ (row?.source?link(row.source,amount):amount)+'</span></div>';
-  }).join('') || '<p>Choose plans to compare their API value.</p>';
 }
 
 function renderChart(names = comparedPlans) {
@@ -498,7 +556,6 @@ function renderChart(names = comparedPlans) {
   $('chartFoot').innerHTML = withLinks(...foot);
 
   const plans=distinct(names).map(name=>planByName.get(name)).filter(Boolean);
-  renderValueOverview(plans);
   const includeResets=stage.id==='reset'||(stage.source&&stage.id!=='coding'&&usageIncludesResets);
   const efforts=stage.source?[...preferredEfforts]:['High'];
   const coverage=new Map(efforts.map(level=>[level,0]));
@@ -553,10 +610,7 @@ function renderChart(names = comparedPlans) {
 
   const maximumValue = Math.max(0, ...entries.map(entry => entry.available ? entry.high : 0));
   const maximum = maximumValue > 0 ? (stage.id==='coding'?100:usageAxisMaximum(maximumValue)) : 0;
-  const axis = maximum ? '<div class="chart-scale" aria-hidden="true"><span class="chart-scale-label">'
-    + esc(stage.short) + '</span><div class="chart-ticks">' + usageTickPositions.map(point =>
-      '<span class="chart-tick" style="--tick:' + point + '%">'
-      + esc(usageAxisLabel(maximum * point / 100, stage.fmt)) + '</span>').join('') + '</div></div>' : '';
+  const axis = '<div class="usage-columns" aria-hidden="true"><span>Plan</span><span>Monthly fee</span><span>'+esc(stage.name)+'</span></div>';
   const lines = entries.map(({plan, row, coding, level, low, high, reset, available, basis, source, sourceLabel, value}) => {
     const modelName = coding?.model || row?.workloadModel || row?.model;
     const model = stage.id === 'price' ? '' : [planPrice(plan), modelName].filter(Boolean).join(' · ');
@@ -580,14 +634,19 @@ function renderChart(names = comparedPlans) {
       :projection?link(row.source,allowance+' est. API value')+(['turns','frontier','aa'].includes(stage.id)?' ÷ ':' · ')+link(source,basis.replace(' · '+level,''))+tier
       :withLinks(knownCost,link(source,basis || sourceLabel) || esc(basis));
     const amount = '<span class="chart-series-value' + (available ? '' : ' is-unavailable') + '">' + esc(missingQuota?'No estimate':value) + '</span>';
-    return '<div class="chart-series" role="listitem"><div class="chart-identity"><div class="chart-plan">'
-      + providerMark(plan.name) + '<b class="record-primary">' + planNameLink(plan.name, row?.planSource) + '</b></div>'
-      + (model ? '<small class="chart-series-model">' + esc(model+(stage.source?' · '+level+' effort':'')) + '</small>' : '')
-      + (score ? '<small class="chart-series-model chart-score-line">' + score + '</small>' : '')
-      + '<small class="chart-series-model chart-turn-cost">'+turnModel+turnLabel+'</small></div>'
-      + usageChartMark(low, high, reset, maximum, planInk(plan.name))
-      + '<div class="chart-result">' + amount + '<small class="chart-series-evidence">'
-      + evidence + '</small></div></div>';
+    const evidenceKind=!available?'Estimate unavailable':stage.id==='coding'?'Benchmark result':row?.category==='published'?'Published allowance':row?.category==='observed'?'Observed estimate':'Modeled estimate';
+    return '<div class="chart-series usage-row" role="listitem"><div class="usage-summary">'
+      + '<div class="chart-identity"><div class="chart-plan">'+providerMark(plan.name)
+      + '<b class="record-primary">'+planNameLink(plan.name,row?.planSource)+'</b></div>'
+      + '<small class="usage-mobile-price">'+esc(planPrice(plan))+'</small></div>'
+      + '<div class="usage-price">'+esc(planPrice(plan))+'</div>'
+      + '<div class="usage-amount">'+amount+usageChartMark(low,high,reset,maximum,planInk(plan.name))+'</div></div>'
+      + '<details class="usage-evidence"><summary><span>'+esc(stage.id==='price'?'Plan terms':evidenceKind)+'</span><span class="usage-evidence-action">Details</span><span class="sr"> for '+esc(plan.name)+'</span></summary>'
+      + '<div class="usage-evidence-body">'
+      + (model ? '<small class="chart-series-model">'+esc(model+(stage.source?' · '+level+' effort':''))+'</small>':'')
+      + (score ? '<small class="chart-series-model chart-score-line">'+score+'</small>':'')
+      + '<small class="chart-series-model chart-turn-cost">'+turnModel+turnLabel+'</small>'
+      + '<small class="chart-series-evidence">'+evidence+'</small></div></details></div>';
   }).join('');
   $('chart').innerHTML = '<div class="chart-grid">' + axis
     + '<div class="chart-rows" role="list" aria-label="' + esc(stage.name) + '">' + lines + '</div></div>';

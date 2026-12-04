@@ -9,6 +9,8 @@ With Bun installed, run `bun run dev` and open the printed localhost address. Ed
 Each section has a static directory route, such as `/compare/`, `/plans/` or `/models/`. Plans shares a monthly budget filter between the subscription catalog and workload rankings (`/plans/?view=workloads`). Existing `/budget/` links open the rankings. Copy the address bar to share the selected plans, chart settings, filters, table sorts and workload inputs. Historical hash links still open the corresponding view.
 
 
+The comparison opens on coding score versus estimated subscription cost per benchmark attempt, using a logarithmic cost axis. Cost is the monthly fee divided by estimated attempts (usable API-equivalent allowance divided by the measured API cost per attempt). Score, allowance and cost must match the model and reasoning effort. It is not cost per successful completion. Free plans, missing costs and unbounded cost ranges are not plotted; each selected plan exposes its calculation and sources. Allowance use and chart selection are saved in shared links.
+
 ## Update the index
 
 | To update | Edit |
@@ -37,7 +39,9 @@ After reviewing a change, update `updated` in `data/index.json` and run `bun run
 - `bun run build` generates the publishable website in `dist/` and the standalone file in `outputs/AI subscription value.html`. The website loads JSON, JS, CSS and fonts as separate assets. The standalone file works offline.
 - `bun run preview` serves the last build. Publish the contents of `dist/` to a static host that serves directory indexes. Canonical links, social images, the sitemap and llms.txt default to https://plans.timb.dev/. Set `SITE_URL` at build time to publish under another base URL. Each route includes a sourced reading view for visitors without JavaScript.
 - Section titles and social descriptions live in [routes.json](src/routes.json). Run `bun scripts/social-cards.mjs` with Chrome installed to regenerate the 1200 × 630 PNGs after editing the card copy or design. Shared links use the card for their section.
-- `bun install --frozen-lockfile` installs the browser test dependency. With Chrome installed, `bun run test` builds and exercises both versions. Set `CHROME_CHANNEL=chromium` to use Playwright's Chromium after running `bunx playwright install chromium`.
+- `bun install --frozen-lockfile` installs the browser test dependency. With Chrome installed, `bun run test` builds and exercises both versions. Set `CHROME_PATH=/path/to/chromium` to use an existing browser, or `CHROME_CHANNEL=chromium` to use Playwright's Chromium after running `bunx playwright install chromium`.
+
+For managed browsers that block local file URLs, `STANDALONE_HTTP=1` runs the same standalone assertions by serving the self-contained HTML through Playwright interception with the browser offline. This verifies operation without network access; it does not verify `file://` navigation.
 
 The production hostname uses the existing timb.dev GA4 stream. First visits send cookieless GA4 measurements. Unchecking the footer checkbox stops analytics and saves the opt-out. Explicit opt-ins allow analytics cookies. Existing choices carry over. In Analytics, filter by hostname `plans.timb.dev` to isolate index traffic. Submit `https://plans.timb.dev/sitemap.xml` in Search Console when connecting a new property.
 

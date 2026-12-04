@@ -110,19 +110,25 @@ function visibleCompareFields(features) {
   return compareFields.filter(([,key])=>key!=='benefits'||features.some(fact=>fact.benefits));
 }
 
+function updateComparisonScrollHint() {
+  const scroll=$('planCompareGrid').querySelector('.comparison-scroll');
+  $('comparisonScrollHint').hidden=!scroll || scroll.scrollWidth<=scroll.clientWidth;
+}
+new ResizeObserver(updateComparisonScrollHint).observe($('planCompareGrid'));
+
 function renderPlanComparison() {
   const plans=comparedPlans.map(name=>planByName.get(name)).filter(Boolean);
   const sheet=$('planCompareGrid');
   $('comparePlanCount').textContent=plans.length+' of '+selectionLimit+' selected';
   sheet.style.setProperty('--plans',Math.max(1,plans.length));
   sheet.dataset.count=String(plans.length);
-  sheet.classList.toggle('many-plans', plans.length > 4);
   if(!plans.length) {
     sheet.innerHTML='<p class="plan-compare-empty">Choose plans to compare their prices, billing, and access.</p>';
+    updateComparisonScrollHint();
     return;
   }
   const features=plans.map(comparisonFeatures);
-  const heads=plans.map(plan=>'<div class="compare-plan-head"><h3 class="record-primary">'+providerMark(plan.name)+planNameLink(plan.name)+'</h3></div>').join('');
+  const heads=plans.map(plan=>'<th scope="col" class="compare-plan-head"><h3 class="record-primary">'+providerMark(plan.name)+planNameLink(plan.name)+'</h3><span class="comparison-plan-price">'+esc(planPrice(plan))+'</span></th>').join('');
   const rows=visibleCompareFields(features).map(([title,key])=>{
     const cells=plans.map((plan,index)=>{
       const fact=features[index][key];
@@ -130,14 +136,14 @@ function renderPlanComparison() {
       const label=(fact?'<b class="compare-fact-label">'+esc(fact.label)+'</b>'
         :'<span class="compare-unknown">'+(key==='api'?'Check API terms':key==='benefits'?'—':'See plan terms')+'</span>')
         +(extra?'<small class="compare-overage">'+esc(extra)+'</small>':'');
-      return '<div class="compare-cell" role="cell" aria-labelledby="compare-field-'+key+' compare-heading-'+index+'"><span class="compare-mobile-name" aria-hidden="true">'+esc(plan.name)+'</span>'+label+'</div>';
+      return '<td class="compare-cell">'+label+'</td>';
     }).join('');
-    return '<div class="compare-row" role="row"><h3 id="compare-field-'+key+'" role="rowheader">'+esc(title)+'</h3><div class="compare-cells" role="presentation">'+cells+'</div></div>';
+    return '<tr class="compare-row"><th scope="row">'+esc(title)+'</th>'+cells+'</tr>';
   }).join('');
-  const headers=plans.map((plan,index)=>'<span role="columnheader" id="compare-heading-'+index+'">'+esc(plan.name)+'</span>').join('');
   const profiles='<details class="compare-profile"><summary>Plan details &amp; evidence</summary><div class="compare-profile-plans">'
     +plans.map((plan,index)=>comparePlanProfile(plan,features[index])).join('')+'</div></details>';
-  sheet.innerHTML='<div class="compare-heads">'+heads+'</div><div class="compare-body" role="table" aria-label="Plan comparison"><div class="sr" role="row"><span role="columnheader">Feature</span>'+headers+'</div>'+rows+'</div>'+profiles;
+  sheet.innerHTML='<div class="comparison-scroll" tabindex="0" role="region" aria-label="Plan features, scroll horizontally for more plans" aria-describedby="comparisonScrollHint"><table class="comparison-table"><caption class="sr">Plan features and limits</caption><thead><tr><th scope="col">Feature</th>'+heads+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+profiles;
+  updateComparisonScrollHint();
 }
 
 function renderSelectedPlans() {

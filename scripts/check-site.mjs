@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const file = new URL('../outputs/AI subscription value.html#compare', import.meta.url);
-const browser = await chromium.launch({channel:process.env.CHROME_CHANNEL || 'chrome'});
+const standaloneHTTP=process.env.STANDALONE_HTTP==='1';
+const standaloneHTML=standaloneHTTP?await readFile(fileURLToPath(new URL('../outputs/AI subscription value.html',import.meta.url)),'utf8'):null;
+const browser = await chromium.launch(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {channel:process.env.CHROME_CHANNEL || 'chrome'});
 try {
   const server=spawn('bun',[fileURLToPath(new URL('./preview.mjs',import.meta.url))],{
     env:{...process.env,PORT:'0'}, stdio:['ignore','pipe','inherit'],
@@ -40,7 +43,7 @@ try {
     for (const width of [390,1440]) {
       const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce',colorScheme:width===390?'dark':'light'});
       for (const [path,target] of [
-        ['compare/','#chart'],['compare/?figure=score','#scoreFigure'],['plans/?view=workloads','#budgetExplorerRows'],
+        ['compare/?figure=values','#chart'],['compare/','#scoreFigure'],['plans/?view=workloads','#budgetExplorerRows'],
         ['plans/','#planBody'],['allowances/','#capacityBody'],['cloud/','#cloudGrid'],
         ['workload/','#mixBody'],['sources/','#methods'],['models/','#overviewBody'],['models/?view=rates','#modelBody'],
         ['models/?view=costs','#benchmarkBody'],['models/?view=terminal','#benchBody'],
@@ -73,7 +76,7 @@ try {
       assert.equal(await page.locator('#planSearch').inputValue(),'Z.ai');
       await page.close();
     }
-    for(const width of [390,1440]) {
+    for(const width of [320,390,1440]) {
       const page=await browser.newPage({viewport:{width,height:850}});
       const errors=[];
       page.on('pageerror',error=>errors.push(error.message));
@@ -85,14 +88,73 @@ try {
       const response=page.waitForResponse(r=>new URL(r.url()).pathname==='/data.json');
       await page.goto(url);
       const dataset=await (await response).json();
-      await page.locator('#chart .chart-series').first().waitFor();
+      await page.locator('#chart .chart-series').first().waitFor({state:'attached'});
       assert.equal(await page.locator('#chart .chart-series').count(),dataset.comparisons.premium.length);
+      // Compare the actual mobile and desktop reading order, including keyboard disclosure.
+      assert.equal(await page.locator('#overviewBars').count(),0);
+      assert(await page.locator('#scorePanel').isVisible());
+      assert.equal(await page.locator('#plotValue').inputValue(),'subscriptionCost');
+      assert.equal(await page.locator('#plotBenchmark').inputValue(),'frontier');
+      const initialCost=Number((await page.locator('.score-facts dd').nth(1).innerText()).replace(/[$,]/g,''));
+      await page.locator('#scoreScenario').click();
+      await page.locator('#useShare').evaluate(input=>{input.value='50';input.dispatchEvent(new Event('input',{bubbles:true}));});
+      await page.locator('#scenarioDialog button').click();
+      assert.equal(await page.locator('#scoreScenario').innerText(),'50%');
+      const reducedUseCost=Number((await page.locator('.score-facts dd').nth(1).innerText()).replace(/[$,]/g,''));
+      assert(Math.abs(reducedUseCost/initialCost-2)<.01,'half the usage doubles subscription cost per attempt');
+      await page.reload();
+      await page.locator('.score-facts').waitFor();
+      assert.equal(await page.locator('#scoreScenario').innerText(),'50%');
+      await page.locator('.selected-calculation summary').click();
+      assert(await page.locator('.selected-calculation a').first().isVisible());
+      await page.locator('#scoreScenario').click();
+      await page.locator('#useShare').evaluate(input=>{input.value='100';input.dispatchEvent(new Event('input',{bubbles:true}));});
+      await page.locator('#scenarioDialog button').click();
+
+      await page.locator('#showValues').click();
+      assert(await page.locator('#featuredChart').isVisible());
+      const evidence=page.locator('.usage-evidence').first();
+      assert(!(await evidence.locator('.chart-series-evidence').isVisible()));
+      await evidence.locator('summary').focus();
+      await page.keyboard.press('Enter');
+      assert(await evidence.locator('.chart-series-evidence a').first().isVisible());
+      await page.keyboard.press('Enter');
+      assert(!(await evidence.locator('.chart-series-evidence').isVisible()));
+      await page.locator('#showScorePlot').click();
+      assert(await page.locator('#scorePanel').isVisible());
+      assert(!(await page.locator('#featuredChart').isVisible()));
+      if(width<=390) {
+        const key=page.locator('.score-key button');
+        assert.equal(await key.count(),dataset.comparisons.premium.length);
+        await key.last().click();
+        assert.match(await page.locator('#scoreReadout strong').innerText(),/Claude Ultra/);
+        assert.equal(await key.last().getAttribute('aria-pressed'),'true');
+      }
+      await page.reload();
+      await page.locator('#scoreFigure .score-pin').first().waitFor({state:'attached'});
+      assert(await page.locator('#scorePanel').isVisible());
+      await page.locator('#showValues').click();
+      assert(await page.locator('#featuredChart').isVisible());
+      assert(!(await page.locator('#scorePanel').isVisible()));
+      if(width<=390) {
+        const scroll=page.locator('.comparison-scroll');
+        const first=page.locator('.comparison-table tbody th').first();
+        const before=await first.boundingBox();
+        await scroll.focus();
+        await page.keyboard.press('ArrowRight');
+        await page.waitForFunction(()=>document.querySelector('.comparison-scroll').scrollLeft>0);
+        assert(Math.abs((await first.boundingBox()).x-before.x)<1,'feature names stay fixed while scrolling');
+        await scroll.evaluate(el=>el.scrollTo({left:el.scrollWidth,behavior:'instant'}));
+        const last=await page.locator('.comparison-table thead th').last().boundingBox();
+        assert(last.x+last.width<=width,'last plan is reachable');
+      }
+
       assert.equal(await page.locator('#scoreFigure .score-pin').count(),dataset.comparisons.premium.length);
       assert.equal(await page.locator('#plotValue option[value="multiple"],#budgetMetric option[value="multiple"]').count(),0);
       await page.goto(new URL('compare/?x=multiple',url).href);
       await page.waitForURL(u=>u.searchParams.get('x')==='value');
       assert.equal(await page.locator('#plotValue').inputValue(),'value');
-      assert.match(await page.locator('.overview-row').first().innerText(),/\$3,880/);
+      assert.match(await page.locator('#chart .chart-series-value').first().textContent(),/\$3,880/);
       await page.goto(url);
       for (const colorScheme of ['dark','light']) {
         await page.emulateMedia({colorScheme});
@@ -128,7 +190,7 @@ try {
       await page.locator('#planCompareDialog .dialog-bottom button').click();
       await page.waitForURL(url=>!url.searchParams.has('picker'));
       const six=[...dataset.comparisons.premium,...additions];
-      assert.deepEqual(await page.locator('.overview-row > span:first-child').allTextContents(),six);
+      assert.deepEqual(await page.locator('#chart .chart-plan b').allTextContents(),six);
       const sixLink=new URL(page.url());
       assert.deepEqual(sixLink.searchParams.getAll('plans'),six);
       await page.reload();
@@ -147,10 +209,10 @@ try {
       assert.equal(await page.locator('.section-tabs a[data-route="budget"]').count(),0);
       await page.locator('#planViews [aria-controls="workloadRankings"]').click();
       await page.locator('#budgetExplorerRows tr:visible').first().waitFor();
-      const budgetCount=async()=>Number.parseInt(await page.locator('#budgetResultSummary').textContent(),10);
-      assert.equal(await page.locator('#budgetExplorerRows tr:visible').count(),await budgetCount());
+      const matchingBudgetCount=()=>page.waitForFunction(()=>document.querySelectorAll('#budgetExplorerRows tr').length===Number.parseInt(document.getElementById('budgetResultSummary').textContent,10));
+      await matchingBudgetCount();
       await page.locator('#planSearch').fill('ChatGPT');
-      assert.equal(await page.locator('#budgetExplorerRows tr:visible').count(),await budgetCount());
+      await matchingBudgetCount();
       assert.match(await page.locator('#budgetExplorerRows').innerText(),/ChatGPT/);
       await page.locator('#budgetMetric').selectOption('intelligence');
       await page.locator('#budgetDirection').click();
@@ -233,7 +295,8 @@ try {
     const page = await browser.newPage({offline:true, viewport:{width, height:850}});
     const errors=[];
     page.on('pageerror', error=>errors.push(error.message));
-    await page.goto(file.href);
+    if(standaloneHTTP) await page.route('http://standalone.invalid/**',route=>route.fulfill({status:200,contentType:'text/html',body:standaloneHTML}));
+    await page.goto(standaloneHTTP?'http://standalone.invalid/compare/':file.href);
     if(await page.evaluate(()=>data.updated==='2026-11-30')) {
       assert.equal(await page.locator('#plotValue').inputValue(),'turns');
       assert.match(await page.locator('.score-x-title').textContent(),/Estimated T3 turns per month/);
@@ -330,6 +393,25 @@ try {
       if(process.env.ATLAS_GRAPH_PREVIEW) await page.locator('#scoreFigure').screenshot({path:process.env.ATLAS_GRAPH_PREVIEW+'-'+width+'.png'});
     }
     if(width===1440) {
+      const costChecks=await page.evaluate(()=>{
+        const item={row:{sampleEffort:'High'},effort:'High',value:[100,200],benchmark:{fcTask:2,pass:60}};
+        const cost=()=>plotAmounts(item,'frontier','subscriptionCost',20);
+        const baseline=cost();
+        item.benchmark.pass=0;
+        const zeroScore=cost(); // The cost of an attempt must not depend on success.
+        item.benchmark.pass=60; item.value=[50,100];
+        const halfUse=cost();
+        const free=plotAmounts(item,'frontier','subscriptionCost',0);
+        item.effort='Low'; const mismatch=cost(); item.effort='High';
+        item.row.taskCostComparable=false; const incompatible=cost(); delete item.row.taskCostComparable;
+        item.value=[0,200]; const unbounded=cost();
+        item.value=[100,200]; item.benchmark.fcTask=null; const missing=cost();
+        const scale=subscriptionLogScale([[.01,1]]);
+        return {baseline,zeroScore,halfUse,free,mismatch,incompatible,unbounded,missing,
+          positions:[.01,.1,1].map(scale.position),ticks:scale.ticks.map(t=>t.value)};
+      });
+      assert.deepEqual(costChecks,{baseline:[.2,.4],zeroScore:[.2,.4],halfUse:[.4,.8],free:null,
+        mismatch:null,incompatible:null,unbounded:null,missing:null,positions:[0,50,100],ticks:[.01,.1,1]});
       const audit=await page.evaluate(()=>{
         let combinations=0;
         const failures=[];
@@ -351,7 +433,7 @@ try {
               const independent=['turns','value'].includes(metric);
               const scored=items.filter(i=>Number.isFinite(plotScore(i,evaluation).score));
               const canPlot=usable.some(x=>scored.some(y=>x.model===y.model&&(independent||x.effort===y.effort)));
-              if(Boolean(usable.length)===option.disabled) failures.push([plan.name,evaluation,metric,'axis availability']);
+              if(metric!=='subscriptionCost'&&Boolean(usable.length)===option.disabled) failures.push([plan.name,evaluation,metric,'axis availability']);
               if(option.disabled) continue;
               if(scorePoints.length!==Number(canPlot)) failures.push([plan.name,evaluation,metric,'pair coverage']);
               for(const point of scorePoints) {
@@ -362,7 +444,7 @@ try {
                 if(!validX||!validY||(!independent&&point.effort!==point.xEffort))
                   failures.push([plan.name,evaluation,metric,'incorrect coordinates']);
               }
-              if(!scorePoints.length&&!scoreFigure.querySelector('.unscored-axis')) failures.push([plan.name,evaluation,metric,'missing horizontal value']);
+              if(metric!=='subscriptionCost'&&!scorePoints.length&&!scoreFigure.querySelector('.unscored-axis')) failures.push([plan.name,evaluation,metric,'missing horizontal value']);
               combinations++;
             }
           }

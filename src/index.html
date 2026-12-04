@@ -88,21 +88,16 @@ __STYLE_ENTRY__
 <div class="shell load-error" id="loadError" hidden role="alert"><h2>Plan data couldn’t load</h2><p>Try loading this page again.</p><button type="button" class="text-button" onclick="location.reload()">Retry</button></div>
 <main class="shell workspace">
   <noscript><p class="noscript">Enable JavaScript to compare plans and explore the data.</p></noscript>
-  <section id="guideIntro" class="guide-intro" aria-labelledby="guideTitle">
-    <div class="intro-copy"><h1 id="guideTitle">Compare coding plans.</h1>
-      <p>Explore the usage, benchmarks and cloud agents included in each subscription.</p>
+  <section id="guideIntro" class="comparison-intro" aria-labelledby="guideTitle">
+    <div><h1 id="guideTitle">Compare coding plans</h1>
+      <p>Compare coding quality with what each task costs on your subscription.</p></div>
     <div class="intro-tools">
-      <div class="featured-presets" role="group" aria-label="Compare popular coding plans by budget">
-        <button type="button" id="featuredStarter" aria-pressed="false">Around $20</button>
-        <button type="button" id="featuredPremium" aria-pressed="true">Around $200</button>
+      <div class="comparison-presets" role="group" aria-label="Compare popular coding plans by budget">
+        <button type="button" id="featuredStarter" aria-label="Plans around $20 per month" aria-pressed="false">≈ $20</button>
+        <button type="button" id="featuredPremium" aria-label="Plans around $200 per month" aria-pressed="true">≈ $200</button>
       </div>
       <button type="button" class="choose-plans" id="chooseFeatured" aria-haspopup="dialog">Choose plans <span aria-hidden="true">+</span></button>
     </div>
-    </div>
-    <figure class="value-overview" aria-labelledby="overviewTitle">
-      <figcaption><strong id="overviewTitle">Estimated monthly API value</strong><span>At full allowance</span></figcaption>
-      <div id="overviewBars"><!--loading:overview--></div>
-    </figure>
   </section>
   <div class="selection-bar" aria-label="Plans in your comparison">
     <div id="selectedPlans" class="selected-plans"><!--loading:chips--></div>
@@ -115,24 +110,26 @@ __STYLE_ENTRY__
   <div class="workspace-columns">
   <div class="workspace-content">
   <section id="compare" class="workspace-pane" aria-labelledby="planCompareTitle">
-    <div class="figure-switch" role="group" aria-label="Comparison chart view">
-      <button type="button" id="showValues" aria-controls="featuredChart" aria-pressed="true">Plan value</button>
-      <button type="button" id="showScorePlot" aria-controls="scorePanel" aria-pressed="false">Coding performance</button>
+    <div class="comparison-views" role="group" aria-label="Comparison chart view">
+      <button type="button" id="showScorePlot" aria-controls="scorePanel" aria-pressed="true">Coding performance</button>
+      <button type="button" id="showValues" aria-controls="featuredChart" aria-pressed="false">Included usage</button>
     </div>
-    <div class="comparison-spread" id="comparisonSpread" data-figure="values">
+    <div class="comparison-figures" id="comparisonSpread" data-figure="score">
       <div id="featuredChart"></div>
       <section id="scorePanel" class="score-figure" aria-labelledby="scoreFigureTitle">
-        <h2 id="scoreFigureTitle">Coding performance</h2>
+        <h2 id="scoreFigureTitle">Score vs subscription cost per task</h2>
+        <p class="score-intro" id="scoreDirection">Higher scores, lower costs. Look toward the top left.</p>
         <div class="plot-controls">
-          <label>Benchmark<select class="control" id="plotBenchmark"><option value="ramp" selected>Ramp SWE-Bench v2.1</option><option value="deepswe">DeepSWE v1.1</option><option value="frontier">FrontierCode-AA 2.0</option><option value="terminal">Terminal-Bench 4.1</option><option value="intelligence">AA Intelligence Index</option></select></label>
-          <label>X-axis<select class="control" id="plotValue"><option value="value">Monthly API value</option><option value="turns" selected>Estimated T3 turns per month</option><option value="attemptCost">API cost per attempt</option><option value="perDollar">Benchmark tasks per $1 paid</option><option value="tasks">Benchmark tasks per month</option><option value="fee">Monthly plan fee</option></select></label>
+          <label>Benchmark<select class="control" id="plotBenchmark"><option value="ramp">Ramp SWE-Bench v2.1</option><option value="deepswe">DeepSWE v1.1</option><option value="frontier" selected>FrontierCode-AA 2.0</option><option value="terminal">Terminal-Bench 4.1</option><option value="intelligence">AA Intelligence Index</option></select></label>
+          <label>Compare by<select class="control" id="plotValue"><option value="subscriptionCost" selected>Subscription cost per task (log)</option><option value="value">Monthly API value</option><option value="turns">Estimated T3 turns per month</option><option value="attemptCost">API cost per attempt</option><option value="perDollar">Benchmark tasks per $1 paid</option><option value="tasks">Benchmark tasks per month</option><option value="fee">Monthly plan fee</option></select></label>
         </div>
+        <div class="score-assumption"><span>Expected allowance use</span><button type="button" id="scoreScenario" class="text-button" aria-haspopup="dialog" aria-label="Change allowance use for subscription task costs">100%</button><span>of the included monthly allowance</span></div>
         <div id="scoreFigure"><!--loading:plot--></div>
       </section>
     </div>
     <div class="plan-comparison">
-      <div class="section-head tradeoff-head"><div><h2 id="planCompareTitle">Plan trade-offs</h2></div></div>
-      <div id="planCompareGrid" class="plan-compare-grid"><!--loading:matrix--></div>
+      <div class="section-head tradeoff-head"><div><h2 id="planCompareTitle">What comes with each plan</h2><p class="comparison-scroll-hint" id="comparisonScrollHint">Scroll across to compare plans. Feature names stay in view.</p></div></div>
+      <div id="planCompareGrid" class="comparison-features"><!--loading:matrix--></div>
     </div>
   </section>
   <section id="allowances" class="workspace-pane" hidden>
@@ -258,7 +255,7 @@ __STYLE_ENTRY__
   </div>
   <aside id="chartRail" class="chart-rail" aria-label="Usage chart">
     <section id="usage-chart" class="chart-panel" aria-labelledby="chartHeading">
-      <div class="rail-heading"><h2 id="chartHeading" tabindex="-1">Plan value</h2></div>
+      <div class="rail-heading"><h2 id="chartHeading" tabindex="-1">Included usage</h2></div>
       <div class="rail-controls">
         <label>Metric<select id="metricSelect" class="control"></select></label>
         <div id="usageControl"><span id="usageControlLabel">Allowance used</span><button type="button" id="openScenario" class="text-button" aria-label="Change allowance usage assumption" aria-describedby="usageControlLabel">100%</button></div>

@@ -13,7 +13,7 @@ const chartRail = document.getElementById('chartRail');
 if (section==='compare') {
   document.getElementById('featuredChart').append(document.getElementById('usage-chart'));
   chartRail.hidden = true;
-  if (params.get('figure')==='score') root.dataset.loadingFigure='score';
+  document.getElementById('comparisonSpread').dataset.figure=params.get('figure')==='values'?'values':'score';
 } else {
   const hasRail=['plans','allowances'].includes(section);
   document.querySelector('.workspace-columns').dataset.chartFloating=String(hasRail);
