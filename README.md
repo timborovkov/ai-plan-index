@@ -11,6 +11,8 @@ Each section has a static directory route, such as `/compare/`, `/plans/` or `/m
 
 The comparison opens on coding score versus estimated subscription cost per benchmark attempt, using a logarithmic cost axis. Cost is the monthly fee divided by estimated attempts (usable API-equivalent allowance divided by the measured API cost per attempt). Score, allowance and cost must match the model and reasoning effort. It is not cost per successful completion. Free plans, missing costs and unbounded cost ranges are not plotted; each selected plan exposes its calculation and sources. Allowance use and chart selection are saved in shared links. The trade-off frontier compares only plotted plans using unrounded cost endpoints and reported scores. Definite alternatives must remain no more expensive across the full ranges and have a strict cost or score advantage. Overlapping ranges remain uncertain, exact ties are retained, and the dotted line joins only strong trade-offs. These ranges are not statistical confidence intervals.
 
+In Coding performance, each plan has independent model and effort selectors below the chart. Auto chooses a run with matching evidence and displays its resolved model and effort. Selecting a model resets effort to Auto; selecting an effort pins the currently displayed model. Explicit choices persist across benchmark changes and shared URLs (`runs`). Missing evidence is shown rather than substituting another model or effort. Model options cover indexed plan access, not an exhaustive provider catalog. These controls apply to Coding performance; Included usage retains its own automatic estimates.
+
 ## Update the index
 
 | To update | Edit |

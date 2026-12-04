@@ -40,6 +40,8 @@ function setupSharedState() {
   field('exactModel', () => exactModel, value => { exactModel = value; });
   field('allowancePlan', () => capacityPlanFilter.join('|'), value => { capacityPlanFilter = value.split('|').filter(Boolean); });
   field('point', () => scoreSelection || '', value => { scoreSelection = value; });
+  field('runs', () => JSON.stringify(comparedPlans.filter(name=>scoreChoices.has(name))
+    .map(name=>{const choice=scoreChoices.get(name);return [name,choice.model,choice.effort]})), restoreScoreChoices);
   function sort(key, read, write, keys) {
     field(key, () => read().join(':'), value => {
       const [column,direction] = value.split(':');

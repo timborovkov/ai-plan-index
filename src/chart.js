@@ -191,6 +191,8 @@ function planInk(name) {
 
 let scoreSelection = '';
 let scorePoints = [];
+const scoreChoices = new Map();
+let resolvedScoreChoices = new Map();
 const scoreFigure = $('scoreFigure');
 const repositoryRuns = Object.fromEntries(['ramp','deepswe'].map(name=>[
   name, new Map(data[name].map(run=>[frontierKey(run.model,run.effort),run]))
@@ -216,6 +218,70 @@ function plotScore(item, evaluation) {
   if(evaluation==='intelligence') return {score:item.intelligence,source:item.benchmark?.aaSource,cost:item.benchmark?.aaTask};
   return {score:item.benchmark?.pass,source:item.benchmark?.fcSource,cost:item.benchmark?.fcTask};
 }
+function comparisonModels(plan) {
+  return [...new Map(comparisonCandidates(plan).filter(row=>row.workloadModel)
+    .map(row=>[frontierKey(row.workloadModel,''),row.workloadModel.replace(/^Claude\s+/i,'')])).values()];
+}
+function modelEfforts(plan, model) {
+  const same=name=>name && frontierKey(name,'')===frontierKey(model,'');
+  const levels=new Set(comparisonCandidates(plan).filter(row=>same(row.workloadModel)).map(row=>row.sampleEffort));
+  for(const effort of chartEfforts) {
+    const key=frontierKey(model,effort);
+    if(budgetBenchmarks.has(key)||terminalByEffort.has(key)||Object.values(repositoryRuns).some(runs=>runs.has(key))) levels.add(effort);
+  }
+  return chartEfforts.filter(effort=>levels.has(effort));
+}
+function restoreScoreChoices(value) {
+  let entries;
+  try { entries=JSON.parse(value); } catch { return; }
+  if(!Array.isArray(entries)) return;
+  scoreChoices.clear();
+  for(const entry of entries) {
+    if(!Array.isArray(entry)) continue;
+    const [name,model,effort]=entry;
+    const plan=planByName.get(name);
+    if(!plan||!comparisonModels(plan).includes(model)) continue;
+    scoreChoices.set(name,{model,effort:modelEfforts(plan,model).includes(effort)?effort:''});
+  }
+}
+function scoreModelControls(plans, subscriptionCost) {
+  if(!plans.length) return '';
+  const cards=plans.map((plan,index)=>{
+    const chosen=resolvedScoreChoices.get(plan.name);
+    const choice=scoreChoices.get(plan.name)||{};
+    const models=comparisonModels(plan);
+    const model=choice.model||chosen?.model?.replace(/^Claude\s+/i,'');
+    const efforts=model?modelEfforts(plan,model):[];
+    const pointIndex=scorePoints.findIndex(p=>p.plan.name===plan.name);
+    const point=scorePoints[pointIndex];
+    const option=(value,label,selected)=>'<option value="'+esc(value)+'"'+(selected?' selected':'')+'>'+esc(label)+'</option>';
+    return '<fieldset class="score-model-card" style="--point-color:'+planInk(plan.name)+'"><legend class="sr">'+esc(plan.name)+'</legend>'
+      +'<button type="button" data-score-plan="'+esc(plan.name)+'"'+(!point?' disabled':'')+'><span class="score-key-number" aria-hidden="true">'+(point?pointIndex+1:'—')+'</span><span>'+esc(plan.name)
+      +'<small>'+esc(point?point.scoreText+' · '+point.amountText:'Not plotted · matching evidence unavailable')+'</small>'
+      +(point&&subscriptionCost?'<small class="frontier-key-status">'+frontierLabels[point.frontier.state]+'</small>':'')+'</span></button>'
+      +'<div class="score-model-fields"><label for="scoreModel'+index+'">Model<select class="control" id="scoreModel'+index+'" data-model-plan="'+esc(plan.name)+'"'+(!models.length?' disabled':'')+'>'
+      +option('',model?'Auto · '+model:'No indexed models',!choice.model)+models.map(m=>option(m,m,m===choice.model)).join('')+'</select></label>'
+      +'<label for="scoreEffort'+index+'">Effort<select class="control" id="scoreEffort'+index+'" data-effort-plan="'+esc(plan.name)+'"'+(!efforts.length?' disabled':'')+'>'
+      +option('',efforts.length?'Auto'+(chosen?.effort?' · '+chosen.effort:''):'No indexed efforts',!choice.effort)+efforts.map(e=>option(e,e,e===choice.effort)).join('')+'</select></label></div></fieldset>';
+  }).join('');
+  return '<section class="score-models" aria-labelledby="scoreModelsTitle"><h3 id="scoreModelsTitle">Models &amp; effort</h3><p>Choose independently for each plan. Auto uses matching evidence; explicit choices stay fixed when you change benchmarks. Only indexed models and efforts are listed.</p><div class="score-key">'+cards+'</div></section>';
+}
+scoreFigure.addEventListener('change',event=>{
+  const select=event.target;
+  const name=select.dataset.modelPlan||select.dataset.effortPlan;
+  if(!name) return;
+  if(select.dataset.modelPlan) {
+    if(select.value) scoreChoices.set(name,{model:select.value,effort:''});
+    else scoreChoices.delete(name);
+  } else {
+    const model=scoreChoices.get(name)?.model||resolvedScoreChoices.get(name)?.model?.replace(/^Claude\s+/i,'');
+    if(model) scoreChoices.set(name,{model,effort:select.value});
+  }
+  const id=select.id;
+  scoreSelection=name;
+  renderChart();
+  $(id)?.focus({preventScroll:true});
+});
 function plotAmounts(item,evaluation,metric,price) {
   if(metric==='turns') return monthlyTurnEstimate(item.row,item.benchmark,item.effort)?.slice(0,2) ?? null;
   if(metric==='attemptCost') {
@@ -378,6 +444,12 @@ function selectScorePoint(name) {
     +'<span>'+point.turnCost+'</span>';
 }
 scoreFigure.addEventListener('click',event=>{
+  if(event.target.closest('.score-model-jump')) {
+    const selects=[...scoreFigure.querySelectorAll('[data-model-plan]:not(:disabled)')];
+    const select=selects.find(el=>el.dataset.modelPlan===scoreSelection)||selects[0];
+    select?.scrollIntoView({block:'center',behavior:'instant'});
+    select?.focus({preventScroll:true});
+  }
   const mark=event.target.closest('[data-score-plan]');
   if (mark) selectScorePoint(mark.dataset.scorePlan);
 });
@@ -416,9 +488,10 @@ function renderScoreFigure(plans, workloads=new Map()) {
   const enabled=new Set();
   const byPlan=new Map();
   for (const plan of plans) {
-    const rows=comparisonCandidates(plan);
+    const choice=scoreChoices.get(plan.name);
+    const rows=comparisonCandidates(plan).filter(row=>!choice?.model||frontierKey(row.workloadModel,'')===frontierKey(choice.model,''));
     const price=plan.metered?null:plan.price;
-    const runs=preferredEfforts.flatMap(effort=>rows.map(row=>{
+    const runs=(choice?.effort?[choice.effort]:preferredEfforts).flatMap(effort=>rows.map(row=>{
       const item=budgetScenario(row,effort);
       const result=plotScore(item,evaluation);
       const amounts=new Map();
@@ -439,7 +512,7 @@ function renderScoreFigure(plans, workloads=new Map()) {
   const metric=valuePicker.value;
   subscriptionCost=metric==='subscriptionCost';
   $('scoreFigureTitle').textContent=subscriptionCost?'Score vs subscription cost per task':'Coding performance';
-  $('scoreDirection').textContent=subscriptionCost?'Higher scores, lower costs. Look toward the top left.':'Compare benchmark results and usage for the selected plans.';
+  $('scoreDirection').innerHTML=subscriptionCost?'<span class="score-better"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 18 6 6m0 10V6h10"/></svg> Top left is better</span><span>Higher score ↑ · Lower cost ←</span>':'Compare benchmark results and usage for the selected plans.';
   $('scoreScenario').textContent=Math.round(share*100)+'%';
   $('scoreSettingsSummary').textContent=definition.name+' · '+Math.round(share*100)+'% use';
   scoreFigure.classList.toggle('subscription-cost',subscriptionCost);
@@ -459,6 +532,7 @@ function renderScoreFigure(plans, workloads=new Map()) {
   const showsAllowance=metric==='value';
   const suffix=evaluation==='intelligence'?' pts':'%';
   scorePoints = [];
+  resolvedScoreChoices = new Map();
   const incomplete=[];
   for(const plan of plans) {
     const runs=byPlan.get(plan);
@@ -481,6 +555,7 @@ function renderScoreFigure(plans, workloads=new Map()) {
       || Number(b.item.model===preferredModel)-Number(a.item.model===preferredModel)
       || comparisonEvidencePriority(a.item.row)-comparisonEvidencePriority(b.item.row));
     const item=chosen?.item, row=item?.row, level=item?.effort;
+    resolvedScoreChoices.set(plan.name,{model:item?.model,effort:level});
     const scored=Number.isFinite(chosen?.result.score)?chosen:scoreByModel.get(item?.model);
     const {score,source,context}=scored?.result||{};
     const scoreEffort=scored?.item.effort;
@@ -503,7 +578,7 @@ function renderScoreFigure(plans, workloads=new Map()) {
       const valueFact=hasValue?link(valueSource,shortAmount)+'<span class="sr">'+esc(amountText.slice(shortAmount.length))+'</span> <small>'+esc(valueEffort)+'</small>'
         :subscriptionCost?subscriptionCostGap(plan,item,evaluation):['tasks','perDollar'].includes(metric)&&row?.low>0&&!allowanceMatches(row,level)
           ?link(row.source,allowanceGap(row,level)):esc(axis.label)+' unavailable';
-      incomplete.push({plan,workload:item?.model||'',scoreFact,valueFact,score,
+      incomplete.push({plan,workload:[item?.model,level&&level+' effort'].filter(Boolean).join(' · '),scoreFact,valueFact,score,
         amounts:hasValue?amounts:null,turnCost:turns?t3TurnCost(turns.coding,turns.effort):null});
     }
   }
@@ -527,7 +602,7 @@ function renderScoreFigure(plans, workloads=new Map()) {
   const missing=incomplete.length?headers+'<div class="score-gaps"><ul>'+details+'</ul></div>':'';
   if (!scorePoints.length) {
     highlightComparedPlan(null);
-    scoreFigure.innerHTML=(plans.length ? '<p class="score-note">No selected model has both coordinates for this comparison. Available measurements are listed below.</p>' : '<p class="score-empty">Choose plans to compare their scores and value.</p>')+missing+(subscriptionCost?'<details class="plot-method"><summary>Assumptions &amp; calculation</summary>'+subscriptionCostMethod()+'</details>':'');
+    scoreFigure.innerHTML=(plans.length ? '<p class="score-note">No selected model has both coordinates for this comparison. Available measurements are listed below.</p>' : '<p class="score-empty">Choose plans to compare their scores and value.</p>')+scoreModelControls(plans,subscriptionCost)+missing+(subscriptionCost?'<details class="plot-method"><summary>Assumptions &amp; calculation</summary>'+subscriptionCostMethod()+'</details>':'');
     return;
   }
   if(subscriptionCost) tradeoffFrontier(scorePoints).forEach((result,index)=>{scorePoints[index].frontier=result;});
@@ -573,10 +648,9 @@ function renderScoreFigure(plans, workloads=new Map()) {
   const mostFrequent=[...preferredEfforts].sort((a,b)=>plottedCounts.get(b)-plottedCounts.get(a))[0];
   const effortSummary=plottedCounts.get(mostFrequent)===scorePoints.length ? mostFrequent+' effort'
     : plottedCounts.get(mostFrequent)+' of '+scorePoints.length+' plotted plans at '+mostFrequent+' effort';
-  const key='<div class="score-key" role="group" aria-label="Plotted plans">'+scorePoints.map((point,index)=>
-    '<button type="button" data-score-plan="'+esc(point.plan.name)+'" style="--point-color:'+planInk(point.plan.name)+'"'+(subscriptionCost?' data-frontier="'+point.frontier.state+'"':'')+'><span class="score-key-number" aria-hidden="true">'+(index+1)+'</span><span>'+esc(point.plan.name)+'<small>'+esc(point.scoreText+' · '+point.amountText)+'</small>'+(subscriptionCost?'<small class="frontier-key-status">'+frontierLabels[point.frontier.state]+'</small>':'')+'</span></button>').join('')+'</div>';
+  const key=scoreModelControls(plans,subscriptionCost);
   scoreFigure.innerHTML='<div class="score-y-title">'+link(definition.source,definition.axis+' · '+effortSummary)+'</div><div class="score-area'+(scorePoints.length>4?' many-points':'')+'">'+yTicks+ticks+frontierLine+(subscriptionCost?logScale.ticks.map(t=>'<i class="score-log-grid" style="left:'+t.position+'%" aria-hidden="true"></i>').join('')+'<div class="score-crosshair" aria-hidden="true"></div>':'')+marks+'</div>'
-    +'<div class="score-x-title">'+esc(axis.label)+'</div>'+frontierLegend+'<div id="scoreReadout" aria-live="polite"></div>'+key+missing
+    +'<div class="score-x-title">'+esc(axis.label)+'</div>'+frontierLegend+'<button type="button" class="text-button score-model-jump">Change models &amp; effort ↓</button><div id="scoreReadout" aria-live="polite"></div>'+key+missing
     +(notes?'<details class="plot-method"><summary>Assumptions &amp; calculation</summary>'+notes+'</details>':'');
   selectScorePoint(scorePoints.some(p=>p.plan.name===scoreSelection)?scoreSelection:scorePoints[0].plan.name);
   positionScoreLabels();
