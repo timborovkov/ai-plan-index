@@ -245,6 +245,7 @@ function allowanceEffortLabel(row) {
   return row.valueEffortDescription||'Effort unreported';
 }
 const taskCostMoney = n => '$'+plotNumber.format(n);
+const estimateMoney = n => '$'+new Intl.NumberFormat('en-US',{maximumSignificantDigits:2}).format(n);
 function subscriptionLogScale(pairs) {
   const values=pairs.flat().filter(n=>Number.isFinite(n)&&n>0);
   let min=Math.floor(Math.log10(Math.min(...values)));
@@ -260,7 +261,7 @@ function subscriptionLogScale(pairs) {
   return {min:10**min,max:10**max,position,ticks};
 }
 function plotAxis(metric,unit) {
-  if(metric==='subscriptionCost') return {label:'Subscription $ / task attempt (log scale)',format:taskCostMoney};
+  if(metric==='subscriptionCost') return {label:'Estimated subscription $ / task attempt (log scale)',format:estimateMoney};
   if(metric==='turns') return {label:'Estimated T3 turns per month',format:estimateCount.format};
   if(metric==='attemptCost') return {label:'API cost per benchmark attempt',format:n=>n===0?'$0':measure(n)};
   if(metric==='value') return {label:'Estimated monthly API value',format:money};
@@ -311,10 +312,15 @@ function positionScoreLabels() {
 new ResizeObserver(positionScoreLabels).observe(scoreFigure);
 document.fonts.ready.then(positionScoreLabels);
 
+function allowanceEvidence(row) {
+  return {published:'Published allowance',observed:'Observed allowance',modeled:'Modeled allowance'}[row?.category] || 'Allowance evidence unavailable';
+}
+
 function selectScorePoint(name) {
   const point = scorePoints.find(p=>p.plan.name===name);
   if (!point) return;
   scoreSelection = name;
+  highlightComparedPlan(name);
   for (const label of scoreFigure.querySelectorAll('.score-label')) {
     label.setAttribute('aria-pressed',String(label.dataset.scorePlan===name));
     label.parentElement.classList.toggle('active',label.dataset.scorePlan===name);
@@ -328,8 +334,10 @@ function selectScorePoint(name) {
     area.style.setProperty('--selected-color',planInk(point.plan.name));
     const attempts=point.usedAllowance.map(n=>n/point.apiTaskCost);
     $('scoreReadout').innerHTML='<strong>'+providerMark(point.plan.name)+esc(point.plan.name)+'</strong>'
-      +'<dl class="score-facts"><div><dt>Benchmark score</dt><dd>'+link(point.source,point.scoreText)+'</dd></div><div><dt>Subscription / task</dt><dd>'+esc(budgetRange([point.low,point.high],taskCostMoney))+'</dd></div><div><dt>Monthly fee</dt><dd>'+esc(planPrice(point.plan))+'</dd></div></dl>'
+      +'<dl class="score-facts"><div><dt>Benchmark score</dt><dd>'+link(point.source,point.scoreText)+'</dd></div><div><dt>Est. subscription / task</dt><dd><span class="estimate-sign" aria-label="approximately">≈ </span>'+esc(budgetRange([point.low,point.high],estimateMoney))+'</dd></div><div><dt>Monthly fee</dt><dd>'+esc(planPrice(point.plan))+'</dd></div></dl>'
       +'<span>'+benchmark+'</span>'
+      +'<div class="estimate-evidence">'+link(point.valueSource,allowanceEvidence(point.row),'evidence-label')+'<span>'+esc(point.row.basis||'')+'</span></div>'
+      +selectedPlanTradeoffs(point.plan)
       +'<details class="selected-calculation"><summary>Calculation &amp; sources for this plan</summary>'
       +'<p>'+link(point.plan.src,planPrice(point.plan))+' ÷ '+esc(budgetRange(attempts,plotNumber.format))+' estimated attempts/month = '+esc(budgetRange([point.low,point.high],taskCostMoney))+' per attempt.</p>'
       +'<p>'+link(point.valueSource,budgetRange(point.usedAllowance,money)+' usable API-equivalent allowance')+' at '+Math.round(share*100)+'% use ÷ '+link(point.source,taskCostMoney(point.apiTaskCost)+' measured API cost per attempt')+'.</p>'
@@ -404,6 +412,7 @@ function renderScoreFigure(plans, workloads=new Map()) {
   $('scoreFigureTitle').textContent=subscriptionCost?'Score vs subscription cost per task':'Coding performance';
   $('scoreDirection').textContent=subscriptionCost?'Higher scores, lower costs. Look toward the top left.':'Compare benchmark results and usage for the selected plans.';
   $('scoreScenario').textContent=Math.round(share*100)+'%';
+  $('scoreSettingsSummary').textContent=definition.name+' · '+Math.round(share*100)+'% use';
   scoreFigure.classList.toggle('subscription-cost',subscriptionCost);
   function paired(run) {
     if(!Number.isFinite(run.result.score)||!run.amounts.has(metric)) return false;
@@ -488,6 +497,7 @@ function renderScoreFigure(plans, workloads=new Map()) {
     +(hasValueBars?'<small>0–'+esc(axis.format(xMax))+'</small>':'')+'</span></div>';
   const missing=incomplete.length?headers+'<div class="score-gaps"><ul>'+details+'</ul></div>':'';
   if (!scorePoints.length) {
+    highlightComparedPlan(null);
     scoreFigure.innerHTML=(plans.length ? '<p class="score-note">No selected model has both coordinates for this comparison. Available measurements are listed below.</p>' : '<p class="score-empty">Choose plans to compare their scores and value.</p>')+missing+(subscriptionCost?'<details class="plot-method"><summary>Assumptions &amp; calculation</summary>'+subscriptionCostMethod()+'</details>':'');
     return;
   }

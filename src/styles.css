@@ -845,7 +845,7 @@ dialog::backdrop { background:#09090bcc; }
 .analytics-preference { display:inline-flex; align-items:center; gap:.4rem; min-block-size:38px; cursor:pointer; }
 
 /* Comparison: one reading order, with evidence beneath each plan. */
-.comparison-intro { display:flex; align-items:end; justify-content:space-between; gap:24px; padding-block:34px 25px; }
+.comparison-intro { display:flex; align-items:center; justify-content:space-between; gap:24px; padding-block:24px 20px; }
 .comparison-intro h1 { font-size:clamp(1.65rem,3vw,2.5rem); letter-spacing:-.045em; font-weight:600; }
 .comparison-intro p { margin-top:7px; color:var(--muted); font-size:var(--text-ui); }
 .intro-tools { display:flex; align-items:center; gap:12px; flex:none; }
@@ -920,7 +920,7 @@ html[data-section=compare] .workspace-columns { margin-block-start:0; }
   .comparison-intro { flex-direction:column; align-items:start; gap:18px; }
 }
 @media (max-width:760px) {
-  .comparison-intro { padding-block:24px 16px; }
+  .comparison-intro { padding-block:18px 12px; }
   .intro-tools { width:100%; gap:8px; justify-content:space-between; }
   .comparison-presets button { padding-inline:10px; font-size:var(--text-caption); }
   .intro-tools .choose-plans { padding-inline:12px; font-size:var(--text-caption); }
@@ -991,3 +991,27 @@ html[data-section=compare] .workspace-columns { margin-block-start:0; }
 }
 .subscription-cost .axis-start { transform:none; }
 .subscription-cost .axis-end { transform:translateX(-100%); }
+
+
+/* Keep the default chart visible; secondary choices are one disclosure away. */
+.chart-options { margin-block:14px 18px; border-block:1px solid var(--rule); }
+.chart-options > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:46px; cursor:pointer; list-style:none; font-size:var(--text-caption); color:var(--muted); }
+.chart-options > summary::-webkit-details-marker { display:none; }
+.chart-options-action { display:flex; align-items:center; gap:6px; color:var(--ink); font-weight:500; }
+.chart-options-action::after { content:'+'; font-size:1rem; }
+.chart-options[open] .chart-options-action::after { content:'−'; }
+.chart-options .score-assumption { margin-bottom:16px; }
+.estimate-sign { color:var(--muted); font-weight:400; }
+.estimate-evidence { display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 10px; margin-top:10px; color:var(--muted); }
+.estimate-evidence .evidence-label { font-weight:600; color:var(--ink); text-decoration-color:var(--underline); }
+.selected-tradeoffs { display:grid; gap:10px; margin:16px 0 0; padding-top:14px; border-top:1px solid var(--rule); font-size:var(--text-ui); }
+.selected-tradeoffs > div { display:grid; grid-template-columns:95px minmax(0,1fr); gap:12px; }
+.selected-tradeoffs dt { color:var(--muted); font-size:var(--text-caption); }
+.selected-tradeoffs dd { margin:0; color:var(--ink); }
+.selected-tradeoffs small { display:block; color:var(--muted); margin-top:3px; }
+.comparison-table .selected-plan-column { background:var(--accent-soft); }
+.comparison-table thead .selected-plan-column { box-shadow:inset 0 2px var(--accent-strong); color:var(--ink); }
+@container (max-width:520px) {
+  .selected-tradeoffs > div { grid-template-columns:75px minmax(0,1fr); gap:10px; }
+  .score-intro { margin-bottom:12px; }
+}

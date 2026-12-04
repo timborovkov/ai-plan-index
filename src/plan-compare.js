@@ -72,6 +72,24 @@ function comparisonFeatures(plan) {
   };
 }
 
+function selectedPlanTradeoffs(plan) {
+  const features=comparisonFeatures(plan);
+  const rows=[['Limits','limits'],['Cloud agent','hosted'],['Other tools','portable']].map(([title,key])=>{
+    const fact=features[key];
+    const extra=key==='limits'?features.overage?.label:null;
+    return '<div><dt>'+esc(title)+'</dt><dd>'+esc(fact?.label||'See plan terms')
+      +(extra?'<small>'+esc(extra)+'</small>':'')+'</dd></div>';
+  }).join('');
+  return '<dl class="selected-tradeoffs" aria-label="Selected plan limits and access">'+rows+'</dl>';
+}
+
+function highlightComparedPlan(name) {
+  const index=comparedPlans.indexOf(name)+1;
+  for(const row of $('planCompareGrid').querySelectorAll('.comparison-table tr')) {
+    Array.from(row.children).forEach((cell,i)=>cell.classList.toggle('selected-plan-column',index>0&&i===index));
+  }
+}
+
 function allowanceExamples(plan) {
   const matches=planAllowanceRows(plan.name).filter(row=>row.high>0);
   if(!matches.length) return '';

@@ -89,8 +89,7 @@ __STYLE_ENTRY__
 <main class="shell workspace">
   <noscript><p class="noscript">Enable JavaScript to compare plans and explore the data.</p></noscript>
   <section id="guideIntro" class="comparison-intro" aria-labelledby="guideTitle">
-    <div><h1 id="guideTitle">Compare coding plans</h1>
-      <p>Compare coding quality with what each task costs on your subscription.</p></div>
+    <div><h1 id="guideTitle">Compare coding plans</h1></div>
     <div class="intro-tools">
       <div class="comparison-presets" role="group" aria-label="Compare popular coding plans by budget">
         <button type="button" id="featuredStarter" aria-label="Plans around $20 per month" aria-pressed="false">≈ $20</button>
@@ -119,11 +118,14 @@ __STYLE_ENTRY__
       <section id="scorePanel" class="score-figure" aria-labelledby="scoreFigureTitle">
         <h2 id="scoreFigureTitle">Score vs subscription cost per task</h2>
         <p class="score-intro" id="scoreDirection">Higher scores, lower costs. Look toward the top left.</p>
+        <details id="scoreOptions" class="chart-options">
+          <summary><span id="scoreSettingsSummary">FrontierCode-AA 2.0 · 100% use</span><span class="chart-options-action">Adjust</span></summary>
         <div class="plot-controls">
           <label>Benchmark<select class="control" id="plotBenchmark"><option value="ramp">Ramp SWE-Bench v2.1</option><option value="deepswe">DeepSWE v1.1</option><option value="frontier" selected>FrontierCode-AA 2.0</option><option value="terminal">Terminal-Bench 4.1</option><option value="intelligence">AA Intelligence Index</option></select></label>
           <label>Compare by<select class="control" id="plotValue"><option value="subscriptionCost" selected>Subscription cost per task (log)</option><option value="value">Monthly API value</option><option value="turns">Estimated T3 turns per month</option><option value="attemptCost">API cost per attempt</option><option value="perDollar">Benchmark tasks per $1 paid</option><option value="tasks">Benchmark tasks per month</option><option value="fee">Monthly plan fee</option></select></label>
         </div>
         <div class="score-assumption"><span>Expected allowance use</span><button type="button" id="scoreScenario" class="text-button" aria-haspopup="dialog" aria-label="Change allowance use for subscription task costs">100%</button><span>of the included monthly allowance</span></div>
+        </details>
         <div id="scoreFigure"><!--loading:plot--></div>
       </section>
     </div>
