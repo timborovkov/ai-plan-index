@@ -189,7 +189,7 @@ try {
       assert(await page.locator('#scorePanel').isVisible());
       assert(!(await page.locator('#featuredChart').isVisible()));
       if(width<=390) {
-        const key=page.locator('.score-key button');
+        const key=page.locator('.score-key button[data-score-plan]');
         assert.equal(await key.count(),dataset.comparisons.premium.length);
         await page.locator('.rank-plan[data-score-plan="Claude Ultra"]').click();
         assert.match(await page.locator('#scoreReadout strong').innerText(),/Claude Ultra/);

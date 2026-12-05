@@ -1442,3 +1442,22 @@ html[data-section=compare] .comparison-intro { padding-block:20px 4px; }
 }
 
 #costScaleNote { color:var(--muted); font-size:12px; padding:6px 7px; }
+
+/* A single explained recommendation; no additional persistent point labels. */
+.score-models .score-key .value-pick-badge { display:block; width:fit-content; min-height:28px; margin:8px 0 0 26px; padding:3px 7px; max-width:calc(100% - 26px); border:1px solid var(--point-color); border-radius:4px; background:transparent; color:var(--ink); font-size:11px; text-align:left; line-height:1.5; cursor:pointer; }
+.value-insight { display:grid; grid-template-columns:minmax(0,1fr) minmax(160px,.8fr); gap:12px 24px; margin:20px 0 8px; padding:16px 0 16px 16px; border-block:1px solid var(--rule); border-left:2px solid var(--pick-color); }
+.value-eyebrow { display:block; font-size:11px; color:var(--muted); }
+.value-insight h4 { margin:5px 0; }
+.value-pick-link { border:0; padding:0; background:transparent; color:var(--ink); font-size:18px; font-weight:550; text-align:left; cursor:pointer; text-decoration:underline; text-decoration-color:var(--rule); text-underline-offset:4px; }
+.value-insight p { margin:0; font-size:12px; line-height:1.55; color:var(--muted); }
+.value-advantage b { display:block; font:24px var(--numeric); color:var(--ink); margin-bottom:5px; }
+.value-insight details { grid-column:1/-1; font-size:11px; color:var(--muted); }
+.value-insight summary { cursor:pointer; }
+.value-insight details p { margin-top:10px; max-width:78ch; }
+.score-dot.is-value-pick .score-pin, .level-point.is-value-pick i { outline:2px solid var(--accent-strong); outline-offset:4px; }
+@media (max-width:600px) {
+  .value-insight { grid-template-columns:1fr; gap:12px; padding:14px 12px; }
+  .value-advantage { display:flex; align-items:baseline; gap:12px; }
+  .value-advantage b { flex:none; font-size:22px; }
+  .score-models .score-key .value-pick-badge { min-height:32px; }
+}
