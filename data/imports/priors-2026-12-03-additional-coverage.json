@@ -1,0 +1,1549 @@
+{
+  "source": "https://github.com/adamholter/priors",
+  "snapshotDate": "2026-12-03",
+  "generatedAt": "2026-12-04T04:56:42.784Z",
+  "compressedSha256": "5d003dce118c275865b1521e46b27f756bab73288ce50e923ee668cef516e642",
+  "importedOn": "2026-12-05",
+  "policy": "Only canonical variants of models already indexed, matched by exact normalized model and effort. Import score/cost pairs together. Preserve all existing benchmark pairs and Terminal-Bench leaderboard fallbacks. Keep missing costs null; no subscription allowances inferred. Max and Max + fallback remain separate.",
+  "additions": [
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Claude Fable 5.2",
+      "effort": "Max",
+      "fields": {
+        "aaScore": 64.7656159586463,
+        "aaTask": 26.53855780398091,
+        "aaSource": "https://artificialanalysis.ai/models/claude-fable-5-2"
+      },
+      "observation": {
+        "sourceModelId": "593f2d23-247b-41c9-a679-cebd225f0a9a",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 64.7656159586463,
+        "sourceUrl": "https://artificialanalysis.ai/models/claude-fable-5-2",
+        "costUsd": 26.53855780398091,
+        "details": {
+          "costToRunIndex": 22191.421519777276,
+          "costPerTask": {
+            "cost": {
+              "total": 26.53855780398091,
+              "input": 15.64678043132377,
+              "nonCacheInput": 0.07111078298630708,
+              "cacheRead": 8.52535562933377,
+              "cacheWrite": 7.050314019003696,
+              "output": 10.891777372657142,
+              "reasoning": 7.666608882155873,
+              "answer": 3.225168490501267
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 8.902730229707965
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.22241591274403966
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 3.15897693022129
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 6.506110742387084
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.03284773122176135
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.1258948491622445
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.1733883952
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.635304112146068
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 6.780888901190461
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 192700.52895423025,
+            "answer": 81075.43138606165,
+            "output": 273775.9603402919
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 2517.1085449433226
+        },
+        "outputTokens": 273775.9603402919,
+        "variantId": "claude-fable-5.2@max",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Claude Fable 5.2",
+      "effort": "Max",
+      "fields": {
+        "pass": 48.7597222222222,
+        "fcTask": 43.37407161591389,
+        "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observation": {
+        "sourceModelId": "593f2d23-247b-41c9-a679-cebd225f0a9a",
+        "benchmarkId": "aa-frontiercode-2-0",
+        "value": 48.7597222222222,
+        "costUsd": 43.37407161591389,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "harness": "Stirrup",
+        "details": {
+          "field": "frontierCode20",
+          "canonicalTokenCounts": {
+            "input": 9690353059,
+            "answer": 14495850,
+            "reasoning": 40920088,
+            "cacheableInput": 9582545345
+          }
+        },
+        "variantId": "claude-fable-5.2@max",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6 Astra",
+      "effort": "Xhigh",
+      "fields": {
+        "aaScore": 55.3562519074731,
+        "aaTask": 3.6589264906126227,
+        "aaSource": "https://artificialanalysis.ai/models/gpt-6-astra-xhigh"
+      },
+      "observation": {
+        "sourceModelId": "1f541ef3-913f-4eb2-9d07-0e93c7a9a5e3",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 55.3562519074731,
+        "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-astra-xhigh",
+        "costUsd": 3.6589264906126227,
+        "details": {
+          "costToRunIndex": 3746.2153585654264,
+          "costPerTask": {
+            "cost": {
+              "total": 3.6589264906126227,
+              "input": 2.3227385608426587,
+              "nonCacheInput": 0.0825188705,
+              "cacheRead": 1.3425376954282364,
+              "cacheWrite": 0.8976819949144229,
+              "output": 1.3361879297699635,
+              "reasoning": 0.7346434320397106,
+              "answer": 0.601544497730253
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 0.9845281987639405
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.07031943574056776
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 0.5855482520522051
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 0.6064502289294526
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.007766557499999998
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.09563615499999999
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.037042833
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.08492838930716662
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 1.1867064403192904
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 14692.868640794215,
+            "answer": 12030.88995460506,
+            "output": 26723.758595399275
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 657.9397009024359
+        },
+        "outputTokens": 26723.758595399275,
+        "note": "deprecated on AA",
+        "variantId": "gpt-6-astra@xhigh",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6 Astra",
+      "effort": "Xhigh",
+      "fields": {
+        "pass": 41.4029545454545,
+        "fcTask": 4.043001526196351,
+        "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observation": {
+        "sourceModelId": "1f541ef3-913f-4eb2-9d07-0e93c7a9a5e3",
+        "benchmarkId": "aa-frontiercode-2-0",
+        "value": 41.4029545454545,
+        "costUsd": 4.043001526196351,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "note": "deprecated on AA",
+        "harness": "Stirrup",
+        "details": {
+          "field": "frontierCode20",
+          "canonicalTokenCounts": {
+            "input": 245237680,
+            "answer": 1573364,
+            "reasoning": 1116087,
+            "cacheableInput": 233391897
+          }
+        },
+        "variantId": "gpt-6-astra@xhigh",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6 Astra",
+      "effort": "Medium",
+      "fields": {
+        "aaScore": 51.7063545379264,
+        "aaTask": 2.732438933013427,
+        "aaSource": "https://artificialanalysis.ai/models/gpt-6-astra-medium"
+      },
+      "observation": {
+        "sourceModelId": "e97a4ef5-e817-480e-9595-12f81dc4974f",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 51.7063545379264,
+        "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-astra-medium",
+        "costUsd": 2.732438933013427,
+        "details": {
+          "costToRunIndex": 2638.289263719404,
+          "costPerTask": {
+            "cost": {
+              "total": 2.732438933013427,
+              "input": 1.829857711656857,
+              "nonCacheInput": 0.0825188705,
+              "cacheRead": 1.0772476392711448,
+              "cacheWrite": 0.6700912018857125,
+              "output": 0.9025812213565696,
+              "reasoning": 0.4290352028581502,
+              "answer": 0.4735460184984194
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 0.5909978493212386
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.05885103741150899
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 0.4430107637760555
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 0.4193049093540063
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.001641505
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.08599042999999999
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.012000677999999999
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.040670732750786864
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 1.0799710273998309
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 8580.704057163004,
+            "answer": 9470.920369968386,
+            "output": 18051.62442713139
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 461.07060133148406
+        },
+        "outputTokens": 18051.62442713139,
+        "note": "deprecated on AA",
+        "variantId": "gpt-6-astra@medium",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6 Astra",
+      "effort": "Medium",
+      "fields": {
+        "pass": 36.5771717171717,
+        "fcTask": 2.7953660623600425,
+        "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observation": {
+        "sourceModelId": "e97a4ef5-e817-480e-9595-12f81dc4974f",
+        "benchmarkId": "aa-frontiercode-2-0",
+        "value": 36.5771717171717,
+        "costUsd": 2.7953660623600425,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "note": "deprecated on AA",
+        "harness": "Stirrup",
+        "details": {
+          "field": "frontierCode20",
+          "canonicalTokenCounts": {
+            "input": 174131955,
+            "answer": 1257594,
+            "reasoning": 520197,
+            "cacheableInput": 166014694
+          }
+        },
+        "variantId": "gpt-6-astra@medium",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Gemini 4 Argon",
+      "effort": "Medium",
+      "fields": {
+        "fraction": 0.560606060606061,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 12.849845539973025
+      },
+      "observation": {
+        "sourceModelId": "48e6f735-f2bc-418f-b99f-3dc5a0ddda77",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 56.0606060606061,
+        "costUsd": 12.849845539973025,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 985372546,
+            "answer": 3770285,
+            "reasoning": 5646453,
+            "cacheableInput": 968080268
+          }
+        },
+        "variantId": "gemini-4@medium",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "GPT-6.2 Astra",
+      "effort": "Low",
+      "fields": {
+        "fraction": 0.51010101010101,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.795390170444278
+      },
+      "observation": {
+        "sourceModelId": "cc93ecfd-845e-455d-9642-6799d7133b7e",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 51.010101010101,
+        "costUsd": 0.795390170444278,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 36745134,
+            "answer": 332118,
+            "reasoning": 149117,
+            "cacheableInput": 35044641
+          }
+        },
+        "variantId": "gpt-6.2-astra@low",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "GPT-6.1 Terra",
+      "effort": "Xhigh",
+      "fields": {
+        "fraction": 0.464646464646465,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.6570154849421312
+      },
+      "observation": {
+        "sourceModelId": "e8d443ba-8aca-4830-a186-ae869bb9c6fe",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 46.4646464646465,
+        "costUsd": 0.6570154849421312,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 336511741,
+            "answer": 1383532,
+            "reasoning": 1751039,
+            "cacheableInput": 329636599
+          }
+        },
+        "variantId": "gpt-6.1-terra@xhigh",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6 Astra",
+      "effort": "Low",
+      "fields": {
+        "aaScore": 43.4864974743676,
+        "aaTask": 1.4237229635663595,
+        "aaSource": "https://artificialanalysis.ai/models/gpt-6-astra-low"
+      },
+      "observation": {
+        "sourceModelId": "a3f8100d-e38f-408b-b0fa-0085dae18dc1",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 43.4864974743676,
+        "sourceUrl": "https://artificialanalysis.ai/models/gpt-6-astra-low",
+        "costUsd": 1.4237229635663595,
+        "details": {
+          "costToRunIndex": 1650.7484149542447,
+          "costPerTask": {
+            "cost": {
+              "total": 1.4237229635663595,
+              "input": 0.9674325135856097,
+              "nonCacheInput": 0.0825188705,
+              "cacheRead": 0.5122563231674682,
+              "cacheWrite": 0.37265731991814144,
+              "output": 0.45629044998074986,
+              "reasoning": 0.16522187297844848,
+              "answer": 0.2910685770023013
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 0.21644863739292058
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.04995425794534181
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 0.22485580260976215
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 0.2005876227071538
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.0010461224999999998
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.08481593
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.004999888
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.02367044943812013
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 0.6173442529730611
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 3304.4374595689696,
+            "answer": 5821.371540046026,
+            "output": 9125.808999614996
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 253.2063007194688
+        },
+        "outputTokens": 9125.808999614996,
+        "note": "deprecated on AA",
+        "variantId": "gpt-6-astra@low",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6 Astra",
+      "effort": "Low",
+      "fields": {
+        "pass": 26.2162878787879,
+        "fcTask": 1.337250818047692,
+        "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observation": {
+        "sourceModelId": "a3f8100d-e38f-408b-b0fa-0085dae18dc1",
+        "benchmarkId": "aa-frontiercode-2-0",
+        "value": 26.2162878787879,
+        "costUsd": 1.337250818047692,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "note": "deprecated on AA",
+        "harness": "Stirrup",
+        "details": {
+          "field": "frontierCode20",
+          "canonicalTokenCounts": {
+            "input": 77039759,
+            "answer": 774474,
+            "reasoning": 122697,
+            "cacheableInput": 72771267
+          }
+        },
+        "variantId": "gpt-6-astra@low",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Qwen4-Max",
+      "effort": "Xhigh",
+      "fields": {
+        "fraction": 0.474747474747475,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 6.425101626821804
+      },
+      "observation": {
+        "sourceModelId": "fef6625d-9097-45f6-95c0-bcaa06e3d8e1",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 47.474747474747495,
+        "costUsd": 6.425101626821804,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 2175478416,
+            "answer": 3299454,
+            "reasoning": 7711963,
+            "cacheableInput": 2153089992
+          }
+        },
+        "variantId": "qwen-4-max@xhigh",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "GPT-6.1 Terra",
+      "effort": "High",
+      "fields": {
+        "fraction": 0.429292929292929,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.43754204742758973
+      },
+      "observation": {
+        "sourceModelId": "ea3e1f50-f62d-41d2-849a-9af0413e4d37",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 42.9292929292929,
+        "costUsd": 0.43754204742758973,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 222146430,
+            "answer": 1035315,
+            "reasoning": 969534,
+            "cacheableInput": 217126314
+          }
+        },
+        "variantId": "gpt-6.1-terra@high",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Medium",
+      "fields": {
+        "fraction": 0.282828282828283,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 1.5814724424738635
+      },
+      "observation": {
+        "sourceModelId": "f0537484-af30-4a8a-bf34-368c552e5cfd",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 28.282828282828298,
+        "costUsd": 1.5814724424738635,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 473628416,
+            "answer": 2041716,
+            "reasoning": 2370829,
+            "cacheableInput": 465766359
+          }
+        },
+        "variantId": "gemini-4-hydrogen@medium",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "GPT-6.1 Terra",
+      "effort": "Medium",
+      "fields": {
+        "fraction": 0.318181818181818,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.2756570916801959
+      },
+      "observation": {
+        "sourceModelId": "c441e158-a87d-4116-911b-93325e4b4f1c",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 31.818181818181802,
+        "costUsd": 0.2756570916801959,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 129470296,
+            "answer": 745355,
+            "reasoning": 525582,
+            "cacheableInput": 125830980
+          }
+        },
+        "variantId": "gpt-6.1-terra@medium",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Claude Haiku 5.5",
+      "effort": "Xhigh",
+      "fields": {
+        "fraction": 0.287878787878788,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.4602907380768243
+      },
+      "observation": {
+        "sourceModelId": "41b5bf5e-daf6-42d9-b8d1-60e340a3028d",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 28.7878787878788,
+        "costUsd": 0.4602907380768243,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 1843793615,
+            "answer": 4069605,
+            "reasoning": 11229228,
+            "cacheableInput": 1823740238
+          }
+        },
+        "variantId": "claude-haiku-5.5@xhigh",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Grok 4.6",
+      "effort": "Xhigh",
+      "fields": {
+        "fraction": 0.171717171717172,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 6.608856511759635
+      },
+      "observation": {
+        "sourceModelId": "d6f43d0a-e8c4-447c-9ff7-5cf0a9d59aa3",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 17.171717171717198,
+        "costUsd": 6.608856511759635,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "note": "deprecated on AA",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 639505545,
+            "answer": 2656057,
+            "reasoning": 3515883,
+            "cacheableInput": 628555896
+          }
+        },
+        "variantId": "grok-4.6@xhigh",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Claude Haiku 5.5",
+      "effort": "High",
+      "fields": {
+        "fraction": 0.227272727272727,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.3314793370029225
+      },
+      "observation": {
+        "sourceModelId": "20829974-af06-497e-9f42-77fb958d43b9",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 22.727272727272698,
+        "costUsd": 0.3314793370029225,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 1323850208,
+            "answer": 3470607,
+            "reasoning": 7490679,
+            "cacheableInput": 1308776393
+          }
+        },
+        "variantId": "claude-haiku-5.5@high",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "GPT-6.1 Terra",
+      "effort": "Low",
+      "fields": {
+        "fraction": 0.151515151515152,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.10660097865080949
+      },
+      "observation": {
+        "sourceModelId": "c955b262-a17f-4f1a-b097-6860b866295b",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 15.151515151515198,
+        "costUsd": 0.10660097865080949,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 39447151,
+            "answer": 356949,
+            "reasoning": 136912,
+            "cacheableInput": 37533554
+          }
+        },
+        "variantId": "gpt-6.1-terra@low",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "High",
+      "fields": {
+        "fraction": 0.297979797979798,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.7829744053109795
+      },
+      "observation": {
+        "sourceModelId": "c3b66080-fdcb-48e4-8ade-6baf77921c7c",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 29.7979797979798,
+        "costUsd": 0.7829744053109795,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 2584058591,
+            "answer": 3808762,
+            "reasoning": 8267565,
+            "cacheableInput": 2563054504
+          }
+        },
+        "variantId": "deepseek-v4.1-flash-1017@high",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Low",
+      "fields": {
+        "fraction": 0.0656565656565657,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.6592881888879205
+      },
+      "observation": {
+        "sourceModelId": "88c68c50-03c1-458a-9292-bd398c27adc5",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 6.56565656565657,
+        "costUsd": 0.6592881888879205,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 87807596,
+            "answer": 711285,
+            "reasoning": 989962,
+            "cacheableInput": 82480697
+          }
+        },
+        "variantId": "gemini-4-hydrogen@low",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Mistral Large 4",
+      "effort": "High",
+      "fields": {
+        "fraction": 0.247474747474747,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 4.592454132573681
+      },
+      "observation": {
+        "sourceModelId": "ea5019ae-b0b7-49a5-80b3-0e584807af0f",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 24.747474747474698,
+        "costUsd": 4.592454132573681,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 1896193938,
+            "answer": 3421012,
+            "reasoning": 7871557,
+            "cacheableInput": 1879346749
+          }
+        },
+        "variantId": "mistral-large-4@high",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Claude Haiku 5.5",
+      "effort": "Medium",
+      "fields": {
+        "fraction": 0.151515151515152,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.19378303790411752
+      },
+      "observation": {
+        "sourceModelId": "af26fff4-8120-41be-a5f0-86aaea023f20",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 15.151515151515198,
+        "costUsd": 0.19378303790411752,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 733475531,
+            "answer": 2444362,
+            "reasoning": 4587469,
+            "cacheableInput": 723464243
+          }
+        },
+        "variantId": "claude-haiku-5.5@medium",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "GPT-6 Luna",
+      "effort": "Xhigh",
+      "fields": {
+        "fraction": 0.0808080808080808,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.19817831002525446
+      },
+      "observation": {
+        "sourceModelId": "19813eb2-460a-475c-af65-810bb8660fec",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 8.08080808080808,
+        "costUsd": 0.19817831002525446,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 785902220,
+            "answer": 2147760,
+            "reasoning": 4732708,
+            "cacheableInput": 775545334
+          }
+        },
+        "variantId": "gpt-6-luna@xhigh",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "GLM-5.3",
+      "effort": "Low",
+      "fields": {
+        "fraction": 0.348484848484849,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 6.4049408285674545
+      },
+      "observation": {
+        "sourceModelId": "cc1e488b-8ba4-464d-875d-690166b15ad3",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 34.8484848484849,
+        "costUsd": 6.4049408285674545,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 1400196207,
+            "answer": 2366461,
+            "reasoning": 6081827,
+            "cacheableInput": 1387857194
+          }
+        },
+        "variantId": "glm-5.3@low",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Mistral Large 4",
+      "effort": "Medium",
+      "fields": {
+        "fraction": 0.227272727272727,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 2.8864046506717114
+      },
+      "observation": {
+        "sourceModelId": "27b24366-fd1a-44b7-8011-e24d7501318d",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 22.727272727272698,
+        "costUsd": 2.8864046506717114,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 1179289700,
+            "answer": 2548767,
+            "reasoning": 5089941,
+            "cacheableInput": 1167550559
+          }
+        },
+        "variantId": "mistral-large-4@medium",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "GPT-6 Luna",
+      "effort": "High",
+      "fields": {
+        "fraction": 0.050505050505050504,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.12040055149702272
+      },
+      "observation": {
+        "sourceModelId": "7d1229bc-deea-4717-ba5b-f59a35d991e3",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 5.05050505050505,
+        "costUsd": 0.12040055149702272,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 423157779,
+            "answer": 1528854,
+            "reasoning": 3370911,
+            "cacheableInput": 414900196
+          }
+        },
+        "variantId": "gpt-6-luna@high",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Qwen 3.8 27B",
+      "effort": "Xhigh",
+      "fields": {
+        "fraction": 0.0555555555555556,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 4.594263973252718
+      },
+      "observation": {
+        "sourceModelId": "b01dee41-c62b-48ed-8d16-984adc405e5c",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 5.55555555555556,
+        "costUsd": 4.594263973252718,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "note": "deprecated on AA",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 1354389874,
+            "answer": 2779599,
+            "reasoning": 7151303,
+            "cacheableInput": 1340448443
+          }
+        },
+        "variantId": "qwen-3.8-27b@xhigh",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Claude Haiku 5.5",
+      "effort": "Low",
+      "fields": {
+        "fraction": 0.126262626262626,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.11856040055072489
+      },
+      "observation": {
+        "sourceModelId": "42908ae3-d3bd-4934-be19-fbff93d3fde8",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 12.6262626262626,
+        "costUsd": 0.11856040055072489,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 424917078,
+            "answer": 1736660,
+            "reasoning": 2902151,
+            "cacheableInput": 417948858
+          }
+        },
+        "variantId": "claude-haiku-5.5@low",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "GPT-6 Luna",
+      "effort": "Medium",
+      "fields": {
+        "fraction": 0.0252525252525253,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.07156543103673527
+      },
+      "observation": {
+        "sourceModelId": "36667da0-9222-4967-adbb-f7efa15ad213",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 2.52525252525253,
+        "costUsd": 0.07156543103673527,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 242258321,
+            "answer": 1060021,
+            "reasoning": 1913126,
+            "cacheableInput": 236743367
+          }
+        },
+        "variantId": "gpt-6-luna@medium",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Qwen 3.8 27B",
+      "effort": "Medium",
+      "fields": {
+        "aaScore": 17.5023479440148,
+        "aaTask": 2.50811174197104,
+        "aaSource": "https://artificialanalysis.ai/models/qwen3-8-27b-medium"
+      },
+      "observation": {
+        "sourceModelId": "6657d7de-a2a9-40bc-a32f-86e80ad63698",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 17.5023479440148,
+        "sourceUrl": "https://artificialanalysis.ai/models/qwen3-8-27b-medium",
+        "costUsd": 2.50811174197104,
+        "details": {
+          "costToRunIndex": 1877.906271225007,
+          "costPerTask": {
+            "cost": {
+              "total": 2.50811174197104,
+              "input": 2.2428199437529885,
+              "nonCacheInput": 0.00296357245,
+              "cacheRead": 0.7105453973912167,
+              "cacheWrite": 1.529310973911772,
+              "output": 0.2652917982180511,
+              "reasoning": 0.17606471616914388,
+              "answer": 0.08922708204890724
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 0.5209188485968123
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.013355604100705774
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 0.849960311049127
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 0.6138851506009553
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.0012062440999999998
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.0035452110000000004
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.0024662429
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.079632991788041
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 0.4231411378353986
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 58688.238723047965,
+            "answer": 29742.36068296908,
+            "output": 88430.59940601705
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 1380.3129559867716
+        },
+        "outputTokens": 88430.59940601705,
+        "note": "deprecated on AA",
+        "variantId": "qwen-3.8-27b@medium",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Qwen 3.8 27B",
+      "effort": "Medium",
+      "fields": {
+        "fraction": 0.0555555555555556,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 8.499603110491268
+      },
+      "observation": {
+        "sourceModelId": "6657d7de-a2a9-40bc-a32f-86e80ad63698",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 5.55555555555556,
+        "costUsd": 8.499603110491268,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "note": "deprecated on AA",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 2409018213,
+            "answer": 3531091,
+            "reasoning": 8008197,
+            "cacheableInput": 2392670436
+          }
+        },
+        "variantId": "qwen-3.8-27b@medium",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Qwen 3.8 27B",
+      "effort": "Medium",
+      "fields": {
+        "pass": 11.294949494949499,
+        "fcTask": 4.092567670673035,
+        "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observation": {
+        "sourceModelId": "6657d7de-a2a9-40bc-a32f-86e80ad63698",
+        "benchmarkId": "aa-frontiercode-2-0",
+        "value": 11.294949494949499,
+        "costUsd": 4.092567670673035,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "note": "deprecated on AA",
+        "harness": "Stirrup",
+        "details": {
+          "field": "frontierCode20",
+          "canonicalTokenCounts": {
+            "input": 2271756247,
+            "answer": 4757629,
+            "reasoning": 8909854,
+            "cacheableInput": 2246279398
+          }
+        },
+        "variantId": "qwen-3.8-27b@medium",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Kimi K3",
+      "effort": "Low",
+      "fields": {
+        "fraction": 0.126262626262626,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 9.471263256022237
+      },
+      "observation": {
+        "sourceModelId": "512d17ef-13d2-4f65-bf9b-154b0dec7e8d",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 12.6262626262626,
+        "costUsd": 9.471263256022237,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "note": "deprecated on AA",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 1143061411,
+            "answer": 2181764,
+            "reasoning": 3125482,
+            "cacheableInput": 1134957255
+          }
+        },
+        "variantId": "kimi-k3@low",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Qwen 3.8 27B",
+      "effort": "Low",
+      "fields": {
+        "aaScore": 15.6850612405479,
+        "aaTask": 1.9059046111258202,
+        "aaSource": "https://artificialanalysis.ai/models/qwen3-8-27b-low"
+      },
+      "observation": {
+        "sourceModelId": "7e30585f-fad7-40df-a8cb-03c1d96df38a",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 15.6850612405479,
+        "sourceUrl": "https://artificialanalysis.ai/models/qwen3-8-27b-low",
+        "costUsd": 1.9059046111258202,
+        "details": {
+          "costToRunIndex": 1460.069889606673,
+          "costPerTask": {
+            "cost": {
+              "total": 1.9059046111258202,
+              "input": 1.6653780767785884,
+              "nonCacheInput": 0.003056422475,
+              "cacheRead": 0.6438212221138617,
+              "cacheWrite": 1.018500432189727,
+              "output": 0.2405265343472313,
+              "reasoning": 0.15156850524761267,
+              "answer": 0.08895802909961865
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 0.34086739637635943
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.014804914717301712
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 0.6904183438510691
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 0.4357179459175595
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.00021483392499999996
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.00351548
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.00156378635
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.04160804386202254
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 0.3771938661265076
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 50522.83508253755,
+            "answer": 29652.67636653955,
+            "output": 80175.51144907711
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 1162.27974211805
+        },
+        "outputTokens": 80175.51144907711,
+        "note": "deprecated on AA",
+        "variantId": "qwen-3.8-27b@low",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Qwen 3.8 27B",
+      "effort": "Low",
+      "fields": {
+        "fraction": 0.0252525252525253,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 6.9041834385106915
+      },
+      "observation": {
+        "sourceModelId": "7e30585f-fad7-40df-a8cb-03c1d96df38a",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 2.52525252525253,
+        "costUsd": 6.9041834385106915,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "note": "deprecated on AA",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 2165279559,
+            "answer": 3797793,
+            "reasoning": 8080484,
+            "cacheableInput": 2148693441
+          }
+        },
+        "variantId": "qwen-3.8-27b@low",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Qwen 3.8 27B",
+      "effort": "Low",
+      "fields": {
+        "pass": 12.3696212121212,
+        "fcTask": 2.904786306117064,
+        "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observation": {
+        "sourceModelId": "7e30585f-fad7-40df-a8cb-03c1d96df38a",
+        "benchmarkId": "aa-frontiercode-2-0",
+        "value": 12.3696212121212,
+        "costUsd": 2.904786306117064,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "note": "deprecated on AA",
+        "harness": "Stirrup",
+        "details": {
+          "field": "frontierCode20",
+          "canonicalTokenCounts": {
+            "input": 1777730725,
+            "answer": 4197704,
+            "reasoning": 7753414,
+            "cacheableInput": 1755300770
+          }
+        },
+        "variantId": "qwen-3.8-27b@low",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "GPT-6 Luna",
+      "effort": "Low",
+      "fields": {
+        "fraction": 0.0,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 0.005448337009257048
+      },
+      "observation": {
+        "sourceModelId": "bf9708d8-933d-44f6-affa-b696a7a650c9",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 0,
+        "costUsd": 0.005448337009257048,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 10978969,
+            "answer": 179924,
+            "reasoning": 63969,
+            "cacheableInput": 9932844
+          }
+        },
+        "variantId": "gpt-6-luna@low",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Mistral Medium 3.5",
+      "effort": "High",
+      "fields": {
+        "fraction": 0.0,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 1.7048494182799916
+      },
+      "observation": {
+        "sourceModelId": "dd059b25-d82a-4ead-82a4-4adceaaec48b",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 0,
+        "costUsd": 1.7048494182799916,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 351992302,
+            "answer": 2511913,
+            "reasoning": 1931576,
+            "cacheableInput": 345146369
+          }
+        },
+        "variantId": "mistral-medium-3.5@high",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Grok 4.6",
+      "effort": "Medium",
+      "fields": {
+        "fraction": 0.126262626262626,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": null
+      },
+      "observation": {
+        "sourceModelId": "26614164-6840-4e17-a65a-2deb2fe7e87b",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 12.6262626262626,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "note": "deprecated on AA",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 474087882,
+            "answer": 2208656,
+            "reasoning": 2556864,
+            "cacheableInput": 465330976
+          }
+        },
+        "variantId": "grok-4.6@medium",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Grok 4.6",
+      "effort": "Low",
+      "fields": {
+        "fraction": 0.030303030303030297,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": null
+      },
+      "observation": {
+        "sourceModelId": "c07e65e6-32fc-451e-938d-7477a1c3ffcc",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 3.03030303030303,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "note": "deprecated on AA",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 171700374,
+            "answer": 1176679,
+            "reasoning": 670661,
+            "cacheableInput": 167874831
+          }
+        },
+        "variantId": "grok-4.6@low",
+        "observedAt": "2026-12-03"
+      }
+    }
+  ]
+}

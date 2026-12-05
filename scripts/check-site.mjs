@@ -8,6 +8,20 @@ import { chromium } from 'playwright';
 const file = new URL('../outputs/AI subscription value.html#compare', import.meta.url);
 const standaloneHTTP=process.env.STANDALONE_HTTP==='1';
 const standaloneHTML=standaloneHTTP?await readFile(fileURLToPath(new URL('../outputs/AI subscription value.html',import.meta.url)),'utf8'):null;
+// Every coverage addition must retain its source value and matching run identity.
+const coverageImport=JSON.parse(await readFile(new URL('../data/imports/priors-2026-12-03-additional-coverage.json',import.meta.url),'utf8'));
+const importedData=new Map();
+for(const addition of coverageImport.additions) {
+  if(!importedData.has(addition.file)) importedData.set(addition.file,JSON.parse(await readFile(new URL('../'+addition.file,import.meta.url),'utf8')));
+  const row=importedData.get(addition.file).find(r=>r.model===addition.model&&r.effort===addition.effort);
+  assert(row,'imported configuration remains indexed');
+  for(const [field,value] of Object.entries(addition.fields)) assert.deepEqual(row[field],value,addition.model+' '+addition.effort+' '+field);
+  assert(addition.observation.sourceUrl.startsWith('https://artificialanalysis.ai/'));
+  if('fraction' in addition.fields) {
+    assert.equal(row.fraction,addition.observation.value/100);
+    assert.equal(row.costPerTrial,addition.observation.costUsd??null);
+  }
+}
 const browser = await chromium.launch(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH} : {channel:process.env.CHROME_CHANNEL || 'chrome'});
 try {
   const server=spawn('bun',[fileURLToPath(new URL('./preview.mjs',import.meta.url))],{
@@ -119,7 +133,7 @@ try {
       assert.equal(await page.locator('#overviewBars').count(),0);
       assert(await page.locator('#scorePanel').isVisible());
       assert.equal(await page.locator('#plotValue').inputValue(),'subscriptionCost');
-      assert.equal(await page.locator('#plotBenchmark').inputValue(),'terminal');
+      assert.equal(await page.locator('#plotBenchmark').inputValue(),'frontier');
       await page.locator('#plotBenchmark').selectOption('codingIndex');
       assert.match(await page.locator('#scoreFigure').innerText(),/Coding Index points/);
       assert.match(await page.locator('#scoreReadout').innerText(),/Index components/);

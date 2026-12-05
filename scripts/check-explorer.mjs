@@ -12,10 +12,10 @@ try {
     page.on('pageerror',error=>errors.push(error.message));
     await page.route('http://explorer.invalid/**',route=>route.fulfill({contentType:'text/html',body:html}));
     await page.goto('http://explorer.invalid/compare/');
-    assert.equal(await page.locator('#plotBenchmark').inputValue(),'terminal');
-    assert.equal(await page.locator('.point-toggle').count(),36,'default uses the broadest cost coverage');
+    assert.equal(await page.locator('#plotBenchmark').inputValue(),'frontier');
+    assert.equal(await page.locator('.point-toggle').count(),38,'default uses the broadest cost coverage');
     assert.equal(await page.locator('.level-point[data-level-plan="Google AI Ultra 20×"]').count(),3,'Google has four plotted levels including the selected point');
-    assert.equal(await page.locator('.level-point[data-level-plan="Claude Ultra"]').count(),9,'Claude has ten plotted model/level combinations');
+    assert.equal(await page.locator('.level-point[data-level-plan="Claude Ultra"]').count(),10,'Claude has eleven plotted model/level combinations');
     assert.equal(await page.locator('.level-point[title]').count(),0,'no duplicate browser-native hover tooltip');
     await page.locator('#plotBenchmark').selectOption('codingIndex');
     assert.equal(await page.locator('.rank-plan').count(),4);

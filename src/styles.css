@@ -1570,7 +1570,8 @@ input[type=range] { min-height:44px; accent-color:var(--accent-strong); }
 /* Independent highlights within the existing comparison chart. */
 /* Pinned configurations expose comparable values without a hover gesture. */
 .point-selection { display:flex; align-items:flex-start; gap:8px; margin:12px 0; min-height:32px; }
-#scoreHighlights { display:grid; flex:1; min-width:0; gap:0; }
+.point-selection-content { flex:1; min-width:0; }
+#scoreHighlights { display:grid; min-width:0; gap:0; }
 .point-chip { display:flex; align-items:center; min-width:0; border-bottom:1px solid var(--rule); }
 .point-chip::before { content:''; flex:none; width:7px; height:7px; background:var(--point-color); border-radius:50%; margin-right:8px; }
 .point-chip button { border:0; border-radius:3px; background:transparent; color:var(--ink); font:var(--text-small)/1.4 var(--ui); cursor:pointer; }
@@ -1612,7 +1613,7 @@ input[type=range] { min-height:44px; accent-color:var(--accent-strong); }
 .score-peek[data-vertical=top] { top:12px; bottom:auto; }
 @media(max-width:600px) {
   .point-selection { flex-wrap:wrap; }
-  #scoreHighlights { flex-basis:100%; order:1; }
+  .point-selection-content { flex-basis:100%; order:1; }
   #clearScoreHighlights { margin-left:auto; }
   .point-chip [data-inspect-point] { grid-template-columns:1fr 1fr; gap:8px; }
   .pinned-identity { grid-column:1/-1; }
@@ -1624,3 +1625,17 @@ input[type=range] { min-height:44px; accent-color:var(--accent-strong); }
 }
 .point-selection { margin-top:12px; }
 .score-dot[data-frontier=strong] .score-pin { box-shadow:none; }
+.point-reference { flex:none; font:var(--weight-medium) var(--text-small)/1 var(--ui); margin-right:10px; color:var(--point-color); }
+.point-chip:has(.point-reference)::before { display:none; }
+.point-comparison { padding:16px 0; min-width:0; }
+.point-comparison h4 { margin:0 0 12px; font:var(--weight-medium) var(--text-ui)/1.4 var(--ui); }
+.point-comparison dl { display:grid; grid-template-columns:1fr 1fr; gap:12px 24px; margin:0; }
+.point-comparison dt, .point-comparison p { color:var(--muted); font-size:var(--text-small); line-height:1.5; }
+.point-comparison dt { min-height:3em; }
+.point-comparison dd { margin:6px 0 0; font:var(--weight-medium) var(--text-section)/1.2 var(--ui); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.point-comparison dd small { display:block; margin-top:4px; color:var(--muted); font:var(--weight-regular) var(--text-small)/1.4 var(--ui); }
+.point-comparison p { margin:12px 0 0; max-width:65ch; }
+@media(max-width:600px) {
+  .point-comparison dl { gap:12px; }
+  .point-reference { margin-top:16px; align-self:flex-start; }
+}

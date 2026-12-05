@@ -1220,7 +1220,13 @@
         "output": 35918
       },
       "window": "2026-11-26 to 2026-12-03"
-    }
+    },
+    "aaScore": 64.7656159586463,
+    "aaTask": 26.53855780398091,
+    "aaSource": "https://artificialanalysis.ai/models/claude-fable-5-2",
+    "pass": 48.7597222222222,
+    "fcTask": 43.37407161591389,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
   },
   {
     "model": "Gemini 4 Neon",
@@ -1240,5 +1246,60 @@
       },
       "window": "2026-11-03 to 2026-12-03"
     }
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "Xhigh",
+    "sampleNote": "",
+    "aaScore": 55.3562519074731,
+    "aaTask": 3.6589264906126227,
+    "aaSource": "https://artificialanalysis.ai/models/gpt-6-astra-xhigh",
+    "pass": 41.4029545454545,
+    "fcTask": 4.043001526196351,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "Medium",
+    "sampleNote": "",
+    "aaScore": 51.7063545379264,
+    "aaTask": 2.732438933013427,
+    "aaSource": "https://artificialanalysis.ai/models/gpt-6-astra-medium",
+    "pass": 36.5771717171717,
+    "fcTask": 2.7953660623600425,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "Low",
+    "sampleNote": "",
+    "aaScore": 43.4864974743676,
+    "aaTask": 1.4237229635663595,
+    "aaSource": "https://artificialanalysis.ai/models/gpt-6-astra-low",
+    "pass": 26.2162878787879,
+    "fcTask": 1.337250818047692,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Qwen 3.8 27B",
+    "effort": "Medium",
+    "sampleNote": "",
+    "aaScore": 17.5023479440148,
+    "aaTask": 2.50811174197104,
+    "aaSource": "https://artificialanalysis.ai/models/qwen3-8-27b-medium",
+    "pass": 11.294949494949499,
+    "fcTask": 4.092567670673035,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Qwen 3.8 27B",
+    "effort": "Low",
+    "sampleNote": "",
+    "aaScore": 15.6850612405479,
+    "aaTask": 1.9059046111258202,
+    "aaSource": "https://artificialanalysis.ai/models/qwen3-8-27b-low",
+    "pass": 12.3696212121212,
+    "fcTask": 2.904786306117064,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
   }
 ]

@@ -228,6 +228,32 @@ function toggleScoreHighlight(point) {
   if(focused) { selectScorePoint(focused.plan.name,focused); previewScorePoint(focused); }
   else { hideScorePreview(); scoreFigure.querySelector('.score-crosshair')?.setAttribute('hidden',''); }
 }
+function comparisonCostRatio(a,b) {
+  if(!a||!b||![...a,...b].every(Number.isFinite)||a[0]<=0||a[1]<a[0]||b[0]<0||b[1]<b[0]) return null;
+  const ratio=[b[0]/a[1],b[1]/a[0]];
+  return ratio.every(Number.isFinite)?ratio:null;
+}
+function selectedPointComparison() {
+  const selected=[...scoreHighlights.keys()].map(key=>plottedScorePoints.find(p=>scorePointKey(p)===key));
+  if(selected.length!==2) return '<p class="selection-hint">'+(selected.length>2?'Keep two points selected to see their score difference and cost ratio.':'Select '+(selected.length?'one more point':'two points')+' to see the score difference and cost ratio.')+'</p>';
+  const [a,b]=selected;
+  if(!a||!b) return '<p class="selection-hint">Comparison unavailable: both selected points need measurements in this view.</p>';
+  const evaluation=$('plotBenchmark').value, metric=$('plotValue').value;
+  const costMetric=['attemptCost','fee'].includes(metric)?metric:'subscriptionCost';
+  const costs=p=>p.metric===costMetric?[p.low,p.high]:plotAmounts(budgetScenario(p.row,p.effort),evaluation,costMetric,p.plan.metered?null:p.plan.price);
+  const ratio=comparisonCostRatio(costs(a),costs(b));
+  const delta=b.score-a.score;
+  const number=new Intl.NumberFormat('en-US',{maximumFractionDigits:1});
+  const difference=delta===0?'0':Math.abs(delta)<.1?(delta>0?'+<0.1':'−<0.1'):(delta>0?'+':'−')+number.format(Math.abs(delta));
+  const unit=['intelligence','codingIndex'].includes(evaluation)?'points':'percentage points';
+  const ratioNumber=new Intl.NumberFormat('en-US',{maximumSignificantDigits:3});
+  const ratioText=ratio?ratioNumber.format(ratio[0])+(ratio[0]===ratio[1]?'':'–'+ratioNumber.format(ratio[1]))+'×':'Unavailable';
+  const label=costMetric==='attemptCost'?'API cost per attempt':costMetric==='fee'?'Monthly fee':'Est. subscription cost per task';
+  const note=!ratio?'A matching cost estimate is missing, or A has zero cost; a cost ratio cannot be calculated.'
+    :(costMetric==='subscriptionCost'?'Subscription costs are estimates at '+Math.round(share*100)+'% allowance use. ':'')
+      +(ratio[0]!==ratio[1]?'The ratio spans both cost ranges; it is not a confidence interval. ':'')+'Below 1× means B costs less than A; above 1× means B costs more. Differences use unrounded source values.';
+  return '<section class="point-comparison" aria-label="Selected point comparison"><h4>B compared with A</h4><dl><div><dt>Score difference</dt><dd>'+esc(difference)+' <small>'+unit+'</small></dd></div><div><dt>'+label+' · B / A</dt><dd>'+esc(ratioText)+'</dd></div></dl><p>'+esc(note)+'</p></section>';
+}
 function refreshScoreHighlights() {
   const visible=plottedScorePoints.filter(p=>scoreHighlights.has(scorePointKey(p)));
   scoreFigure.classList.toggle('has-highlights',visible.length>0);
@@ -243,11 +269,13 @@ function refreshScoreHighlights() {
     line.classList.toggle('highlighted',visible.some(p=>line.dataset.series===p.plan.name+' · '+p.model));
   }
   const chips=$('scoreHighlights');
-  if(chips) chips.innerHTML=[...scoreHighlights].map(([key,[name,model,effort]])=>{
+  if(chips) chips.innerHTML=[...scoreHighlights].map(([key,[name,model,effort]],index)=>{
     const point=plottedScorePoints.find(p=>scorePointKey(p)===key);
     const axis=point&&plotAxis(point.metric,plotEvaluations[$('plotBenchmark').value].unit);
-    return '<div class="point-chip'+(point?'':' is-unavailable')+'" style="--point-color:'+planInk(name)+'"><button type="button" data-inspect-point="'+esc(key)+'"'+(point?'':' disabled')+'><span class="pinned-identity"><strong>'+esc(model.replace(/^Claude\s+/i,'')+' '+effort)+'</strong><small>'+esc(name)+'</small></span>'+(point?'<span class="pinned-metric"><small>Score</small><strong>'+esc(point.scoreText)+'</strong></span><span class="pinned-metric"><small>'+esc(point.metric==='subscriptionCost'?'Est. cost / task':point.metric==='attemptCost'?'API / attempt':axis.label.replace(/ \(log scale\)/,''))+'</small><strong>'+esc(budgetRange([point.low,point.high],axis.format))+'</strong></span>':'<span class="pinned-missing">Unavailable for this view</span>')+'</button><button type="button" data-remove-point="'+esc(key)+'" aria-label="'+esc('Unselect '+name+', '+model+' '+effort)+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button></div>';
-  }).join('')||'<span class="selection-hint">Select points to compare models and levels.</span>';
+    return '<div class="point-chip'+(point?'':' is-unavailable')+'" style="--point-color:'+planInk(name)+'">'+(scoreHighlights.size===2?'<span class="point-reference">'+(index===0?'A':'B')+'</span>':'')+'<button type="button" data-inspect-point="'+esc(key)+'"'+(point?'':' disabled')+'><span class="pinned-identity"><strong>'+esc(model.replace(/^Claude\s+/i,'')+' '+effort)+'</strong><small>'+esc(name)+'</small></span>'+(point?'<span class="pinned-metric"><small>Score</small><strong>'+esc(point.scoreText)+'</strong></span><span class="pinned-metric"><small>'+esc(point.metric==='subscriptionCost'?'Est. cost / task':point.metric==='attemptCost'?'API / attempt':axis.label.replace(/ \(log scale\)/,''))+'</small><strong>'+esc(budgetRange([point.low,point.high],axis.format))+'</strong></span>':'<span class="pinned-missing">Unavailable for this view</span>')+'</button><button type="button" data-remove-point="'+esc(key)+'" aria-label="'+esc('Unselect '+name+', '+model+' '+effort)+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button></div>';
+  }).join('');
+  const comparison=$('scorePairComparison');
+  if(comparison) comparison.innerHTML=selectedPointComparison();
   const clear=$('clearScoreHighlights');
   if(clear) clear.disabled=!scoreHighlights.size;
   positionScoreLabels();
@@ -455,7 +483,7 @@ function layoutScoreDetails() {
   if(main) main.insertAdjacentHTML('afterbegin','<div class="explorer-plot-heading"><h3>'+esc($('scoreFigureTitle').textContent)+'</h3><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-10 0h10v10"/></svg> Top right is better</span></div>');
   const readout=$('scoreReadout');
   if(readout) scoreFigure.append(readout);
-  if(main) (main.querySelector('.score-plot > .score-x-title')||main).insertAdjacentHTML(main.querySelector('.score-plot > .score-x-title')?'afterend':'beforeend','<div class="point-selection"><div id="scoreHighlights" aria-label="Selected points"></div><button type="button" class="text-button" id="clearScoreHighlights">Clear</button></div>');
+  if(main) (main.querySelector('.score-plot > .score-x-title')||main).insertAdjacentHTML(main.querySelector('.score-plot > .score-x-title')?'afterend':'beforeend','<div class="point-selection"><div class="point-selection-content"><div id="scoreHighlights" aria-label="Selected points"></div><div id="scorePairComparison" role="status" aria-live="polite" aria-atomic="true"></div></div><button type="button" class="text-button" id="clearScoreHighlights">Clear</button></div>');
   const area=scoreFigure.querySelector('.score-area');
   if(area) area.insertAdjacentHTML('beforeend','<div id="scorePeek" class="score-peek" hidden></div>');
   refreshScoreHighlights();

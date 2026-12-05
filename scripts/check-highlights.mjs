@@ -9,10 +9,10 @@ try {
     page.setDefaultTimeout(7000);
     const errors=[]; page.on('pageerror',error=>errors.push(error.message));
     await page.route('http://highlights.invalid/**',route=>route.fulfill({contentType:'text/html',body:html}));
-    await page.goto('http://highlights.invalid/compare/');
+    await page.goto('http://highlights.invalid/compare/?benchmark=terminal');
     const points=page.locator('.score-area button[data-point-key]');
     const astra=effort=>page.locator('.score-area button[data-point-key]').filter({hasText:'GPT-6.2 Astra '+effort});
-    assert.equal(await points.count(),36);
+    assert.equal(await points.count(),37);
     assert.equal(await page.locator('.score-dot.active').count(),0,'fresh comparison has no preselected points');
     assert.equal(await page.locator('.point-chip').count(),0);
     await astra('High').focus(); await page.keyboard.press('Enter');
@@ -20,7 +20,33 @@ try {
     assert(await page.locator('#plotBenchmark').isVisible(),'existing controls stay in place');
     assert(await page.locator('.score-area').isVisible());
     await astra('Medium').focus(); await page.keyboard.press('Enter');
+    assert.deepEqual(await page.locator('.point-reference').allTextContents(),['A','B']);
+    assert.match(await page.locator('#scorePairComparison').innerText(),/B compared with A[\s\S]*−3\s+percentage points[\s\S]*0.702×/,'second selection is compared against the first, using unrounded costs');
+    await page.reload();
+    assert.match(await page.locator('#scorePairComparison').innerText(),/−3\s+percentage points[\s\S]*0.702×/,'pair and selection order survive shared state');
+    assert.equal(await page.locator('#scorePairComparison').getAttribute('aria-live'),'polite');
+    await page.locator('#plotBenchmark').selectOption('intelligence');
+    assert.match(await page.locator('#scorePairComparison').innerText(),/\bpoints\b/);
+    assert.doesNotMatch(await page.locator('#scorePairComparison').innerText(),/percentage points/,'index scores use points, not percentages');
+    await page.locator('#plotBenchmark').selectOption('atlas');
+    assert.match(await page.locator('#scorePairComparison').innerText(),/Comparison unavailable/,'hidden or missing selections never produce a stale ratio');
+    await page.locator('#plotValue').selectOption('turns');
+    assert.match(await page.locator('#scorePairComparison').innerText(),/Score difference[\s\S]*Unavailable[\s\S]*matching cost estimate is missing/,'available scores remain comparable without inventing a task-cost ratio');
+    await page.locator('#plotBenchmark').selectOption('terminal');
+    await page.locator('#plotValue').selectOption('turns');
+    assert.match(await page.locator('#scorePairComparison').innerText(),/Est. subscription cost per task[\s\S]*0.702×/,'usage views still compare task costs, not usage ratios');
+    await page.locator('#plotValue').selectOption('fee');
+    assert.match(await page.locator('#scorePairComparison').innerText(),/Monthly fee[\s\S]*1×/,'equal monthly fees have a unit ratio');
+    await page.locator('#plotValue').selectOption('subscriptionCost');
+    const ratioCases=await page.evaluate(()=>[
+      comparisonCostRatio([2,4],[1,6]), comparisonCostRatio([2,2],[0,0]),
+      comparisonCostRatio([0,0],[1,1]), comparisonCostRatio(null,[1,1]),
+      comparisonCostRatio([2,2],[2,2]), comparisonCostRatio([2,Infinity],[1,2]),
+    ]);
+    assert.deepEqual(ratioCases,[[.25,3],[0,0],null,null,[1,1],null],'ratio arithmetic preserves uncertainty and rejects unknown or zero denominators');
     await astra('Xhigh').focus(); await page.keyboard.press('Space');
+    assert.equal(await page.locator('.point-comparison').count(),0,'three selections do not imply an arbitrary pair');
+    assert.match(await page.locator('#scorePairComparison').innerText(),/Keep two points selected/);
     assert.equal(await page.locator('.score-dot.active').count(),3);
     for(const level of ['Medium','High','Xhigh']) assert.equal(await astra(level).getAttribute('aria-pressed'),'true');
     assert.equal(await page.locator('[data-effort-plan="ChatGPT Pro 200"]').inputValue(),'','point selection does not replace a plan default');
@@ -38,10 +64,12 @@ try {
     await page.locator('#plotBenchmark').selectOption('terminal');
     assert.equal(await page.locator('.score-dot.active').count(),3);
     await page.locator('#scoreHighlights button[aria-label="Unselect ChatGPT Pro 200, GPT-6.2 Astra Medium"]').click();
+    assert.match(await page.locator('#scorePairComparison').innerText(),/\+4\s+percentage points[\s\S]*API cost per attempt/,'comparison updates when a selected point is removed');
     assert.equal(await astra('Medium').getAttribute('aria-pressed'),'false');
     assert.equal(await astra('High').getAttribute('aria-pressed'),'true');
     await page.locator('#clearScoreHighlights').click();
     assert.equal(await page.locator('.score-dot.active').count(),0);
+    assert.equal(await page.locator('.point-comparison').count(),0,'clear removes stale comparison');
     await page.reload();
     assert.equal(await page.locator('.score-dot.active').count(),0,'explicit clear survives reload');
     await astra('Medium').focus(); await page.keyboard.press('Enter');
@@ -76,6 +104,7 @@ try {
     assert(await page.locator('.score-dot.active .point-annotation').evaluateAll(labels=>labels.every(el=>getComputedStyle(el).pointerEvents==='none')));
     const pinned=page.locator('.point-chip').filter({hasText:'Opus 5.5 Low'});
     assert.match(await pinned.innerText(),/Claude Ultra[\s\S]*31.3%[\s\S]*\$0.042/,'pinned rows expose score, cost and plan together');
+    assert.match(await page.locator('#scorePairComparison').innerText(),/\+1.5\s+percentage points/,'points from different plans compare on the same benchmark');
     assert.match(await page.locator('[data-editor-plan="Google AI Ultra 20×"] .score-inspected-point').innerText(),/Gemini 4 Neon Low/,'sidebar distinguishes the inspected run from its ranking configuration');
     // Hover must end when leaving a dot, even while staying within scoreFigure.
     await page.mouse.move(opusCenter.x,opusCenter.y);
