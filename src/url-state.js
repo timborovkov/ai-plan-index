@@ -25,7 +25,7 @@ function setupSharedState() {
     const index = stages.findIndex(stage => stage.id === value);
     if (index >= 0) usageMetric = index;
   });
-  const ids = ['plotBenchmark','plotValue','useShare','useTaskResets','budgetMax','budgetProvider','budgetModel',
+  const ids = ['showLevels','plotBenchmark','plotValue','useShare','useTaskResets','budgetMax','budgetProvider','budgetModel',
     'budgetPublished','budgetMetric','capSearch','capType','capCloud','capCurrent','modelSearch','modelRoute',
     'benchmarkSearch','repositoryBenchmark','cloudSearch','planSearch','planCategory','planCloud','budgetMix','cacheMix',
     'compareSearch','compareSort','compareHosted'];
@@ -39,6 +39,7 @@ function setupSharedState() {
   });
   field('exactModel', () => exactModel, value => { exactModel = value; });
   field('allowancePlan', () => capacityPlanFilter.join('|'), value => { capacityPlanFilter = value.split('|').filter(Boolean); });
+  field('rank',()=>scoreRank,value=>{if(['score','cost','fee'].includes(value)) scoreRank=value;});
   field('point', () => scoreSelection || '', value => { scoreSelection = value; });
   field('runs', () => JSON.stringify(comparedPlans.filter(name=>scoreChoices.has(name))
     .map(name=>{const choice=scoreChoices.get(name);return [name,choice.model,choice.effort]})), restoreScoreChoices);

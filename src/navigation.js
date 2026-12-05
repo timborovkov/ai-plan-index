@@ -208,3 +208,9 @@ function startGuide() {
   });
   window.addEventListener('hashchange',()=>showGuideRoute(activeRoute(),true));
 }
+
+$('shareComparison').addEventListener('click',async()=>{
+  syncGuideURL();
+  try { await navigator.clipboard.writeText(location.href); $('shareComparison').textContent='Link copied ✓'; }
+  catch { window.prompt('Copy this comparison link',location.href); }
+});

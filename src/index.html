@@ -89,13 +89,13 @@ __STYLE_ENTRY__
 <main class="shell workspace">
   <noscript><p class="noscript">Enable JavaScript to compare plans and explore the data.</p></noscript>
   <section id="guideIntro" class="comparison-intro" aria-labelledby="guideTitle">
-    <div><h1 id="guideTitle">Compare coding plans</h1></div>
+    <div><h1 id="guideTitle">Plan value</h1></div>
     <div class="intro-tools">
       <div class="comparison-presets" role="group" aria-label="Compare popular coding plans by budget">
         <button type="button" id="featuredStarter" aria-label="Plans around $20 per month" aria-pressed="false">≈ $20</button>
         <button type="button" id="featuredPremium" aria-label="Plans around $200 per month" aria-pressed="true">≈ $200</button>
       </div>
-      <button type="button" class="choose-plans" id="chooseFeatured" aria-haspopup="dialog">Choose plans <span aria-hidden="true">+</span></button>
+      <button type="button" class="choose-plans" id="chooseFeatured" aria-haspopup="dialog"><span class="choose-label">Choose </span>plans <span aria-hidden="true">+</span></button>
     </div>
   </section>
   <div class="selection-bar" aria-label="Plans in your comparison">
@@ -128,6 +128,7 @@ __STYLE_ENTRY__
         <div class="score-assumption"><span>Expected allowance use</span><button type="button" id="scoreScenario" class="text-button" aria-haspopup="dialog" aria-label="Change allowance use for subscription task costs">100%</button><span>of the included monthly allowance</span></div>
         </details>
         </div>
+        <div class="explorer-actions"><label class="check"><input type="checkbox" id="showLevels"> Show other levels</label><button type="button" class="text-button" id="shareComparison">Copy comparison link</button></div>
         <div id="scoreFigure"><!--loading:plot--></div>
       </section>
     </div>

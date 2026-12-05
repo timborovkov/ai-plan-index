@@ -190,9 +190,9 @@ try {
       if(width<=390) {
         const key=page.locator('.score-key button');
         assert.equal(await key.count(),dataset.comparisons.premium.length);
-        await key.last().click();
+        await page.locator('.rank-plan[data-score-plan="Claude Ultra"]').click();
         assert.match(await page.locator('#scoreReadout strong').innerText(),/Claude Ultra/);
-        assert.equal(await key.last().getAttribute('aria-pressed'),'true');
+        assert.equal(await page.locator('.rank-plan[data-score-plan="Claude Ultra"]').getAttribute('aria-pressed'),'true');
         assert.match(await page.locator('.selected-tradeoffs').innerText(),/Claude Code web/);
         assert.match(await page.locator('.comparison-table thead .selected-plan-column').innerText(),/Claude Ultra/);
         assert.match(await page.locator('.estimate-evidence').innerText(),/Modeled allowance/);
@@ -361,7 +361,7 @@ try {
       await page.goto(legacyCompare.href);
       const model=name=>page.locator('[data-model-plan="'+name+'"]');
       const effort=name=>page.locator('[data-effort-plan="'+name+'"]');
-      await model('Claude Ultra').waitFor();
+      await model('Claude Ultra').waitFor({state:'attached'});
       assert.equal(await page.locator('.score-model-card').count(),4);
       assert.match(await page.locator('#scoreDirection').innerText(),/Top left is better/);
       if(width<=390) {
@@ -370,10 +370,11 @@ try {
       } else {
         const chartBox=await page.locator('.score-main').boundingBox();
         const editorBox=await page.locator('.score-models').boundingBox();
-        assert(editorBox.x>chartBox.x+chartBox.width,'model controls sit beside the chart');
+        assert(editorBox.x+editorBox.width<=chartBox.x,'ranked plans sit to the left of the chart');
         await model('ChatGPT Pro 200').focus();
       }
       assert.equal(await page.evaluate(()=>document.activeElement.dataset.modelPlan),'ChatGPT Pro 200');
+      await page.locator('.rank-plan[data-score-plan="ChatGPT Pro 200"]').click();
       await model('ChatGPT Pro 200').selectOption('GPT-6.2 Sol');
       await effort('ChatGPT Pro 200').selectOption('Low');
       assert.match(await page.locator('#scoreReadout').innerText(),/GPT-6.2 Sol · Low effort/);
@@ -383,13 +384,14 @@ try {
       assert.equal(await page.locator('.score-label[data-score-plan="ChatGPT Pro 200"]').count(),0);
       assert.match(await page.locator('.score-gaps').textContent(),/GPT-6.2 Sol · High effort/);
       assert.equal(await page.evaluate(()=>document.activeElement.dataset.effortPlan),'ChatGPT Pro 200');
+      await page.locator('.rank-plan[data-score-plan="Claude Ultra"]').click();
       await model('Claude Ultra').selectOption('Fable 5.2');
       await effort('Claude Ultra').selectOption('Xhigh');
       assert.equal(await page.locator('.score-label[data-score-plan="Claude Ultra"]').count(),1);
       assert.match(await page.locator('#scoreReadout').textContent(),/Fable 5.2 · Xhigh effort/);
       assert.match(await page.locator('#scoreReadout').textContent(),/Modeled estimate/);
       await page.reload();
-      await model('Claude Ultra').waitFor();
+      await model('Claude Ultra').waitFor({state:'attached'});
       assert.equal(await model('Claude Ultra').inputValue(),'Fable 5.2');
       assert.equal(await effort('Claude Ultra').inputValue(),'Xhigh');
       assert.equal(await effort('ChatGPT Pro 200').inputValue(),'High');
@@ -408,18 +410,20 @@ try {
       single.searchParams.set('plans','Claude Ultra');
       single.searchParams.set('runs',JSON.stringify([['Claude Ultra','Opus 5.5','High']]));
       await page.goto(single.href);
-      await model('Claude Ultra').waitFor();
+      await model('Claude Ultra').waitFor({state:'attached'});
       assert.equal(await page.locator('.score-label').count(),0);
+      await page.locator('.rank-plan[data-score-plan="Claude Ultra"]').click();
       await model('Claude Ultra').selectOption('Opus 5.5');
       assert.equal(await effort('Claude Ultra').inputValue(),'');
       await effort('Claude Ultra').selectOption('Medium');
       assert.equal(await page.locator('.score-label').count(),1);
       assert.match(await page.locator('#scoreReadout').innerText(),/Opus 5.5 · Medium effort/);
+      await page.locator('.rank-plan[data-score-plan="Claude Ultra"]').click();
       await model('Claude Ultra').selectOption('');
       assert.equal(new URL(page.url()).searchParams.get('runs'),null);
       single.searchParams.set('runs',JSON.stringify([['Claude Ultra','unlisted model','High'],['unknown plan','Opus 5.5','Medium']]));
       await page.goto(single.href);
-      await model('Claude Ultra').waitFor();
+      await model('Claude Ultra').waitFor({state:'attached'});
       assert.equal(await model('Claude Ultra').inputValue(),'');
       assert.match(await model('Claude Ultra').locator('option:checked').innerText(),/Fable 5.2/);
       assert.equal(await page.locator('.score-label').count(),1);
@@ -453,6 +457,7 @@ try {
       assert.equal(await model('Claude Ultra').inputValue(),'Fable 5.2');
       await page.goto(reported.href);
       assert.equal(await page.locator('[data-score-benchmark]').count(),0,'fixed High runs cannot borrow another effort to recover costs');
+      await page.locator('.rank-plan[data-score-plan="ChatGPT Pro 200"]').click();
       await model('ChatGPT Pro 200').selectOption('GPT-6.2 Sol');
       await effort('ChatGPT Pro 200').selectOption('Low');
       await page.locator('#plotBenchmark').selectOption('frontier');
@@ -480,7 +485,7 @@ try {
       assert.equal(await model('Muse Code Power').inputValue(),'Muse Wonder Full');
       assert.equal(await page.locator('.score-label[data-score-plan="Muse Code Power"]').count(),0,'no invented API cost for Wonder Full');
       await page.reload();
-      await model('Muse Code Power').waitFor();
+      await model('Muse Code Power').waitFor({state:'attached'});
       assert.equal(await model('Muse Code Power').inputValue(),'Muse Wonder Full');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       assert.deepEqual(errors,[]);

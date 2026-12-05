@@ -37,7 +37,7 @@ function page(styleEntry, appEntry, web=false) {
 }
 await Promise.all([mkdir(new URL('fonts/', dist), {recursive:true}), mkdir(new URL('outputs/',root), {recursive:true})]);
 let offlineStyles = styles;
-for (const name of ['ui']) {
+for (const name of ['ui','editorial']) {
   const path = 'fonts/' + name + '.woff2';
   const [font, license] = await Promise.all([readFile(new URL(path, src)), read('fonts/'+name+'-OFL.txt')]);
   offlineStyles = '/*\n'+license+'\n*/\n'+offlineStyles.replace('./'+path,'data:font/woff2;base64,'+font.toString('base64'));
