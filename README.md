@@ -70,7 +70,7 @@ The comparison uses a result-first two-column workspace, editorial headings, war
 
 The selected plan's costs, source calculation, index components and subscription features appear below the workspace. The existing detailed feature comparison and Included usage view remain available. `scripts/check-explorer.mjs` checks ranking, a single active editor, keyboard selection, changing levels through the chart, URL persistence and unavailable states at 320, 390, 768 and 1440 pixels. It is part of `bun run test`.
 
-The comparison supports linear or logarithmic axes. Auto uses a log scale when positive plotted values span at least 8×; subscription cost always uses log. Each scale is labeled. Only the selected point has a persistent label.
+The comparison supports linear or logarithmic axes. Auto uses a log scale when positive plotted values span at least 8×; subscription cost always uses log. Every score comparison favors the top right: cost per task, API cost, and monthly fee decrease from left to right; usage and value increase. This direction applies to linear and logarithmic scales, point ranges, and effort curves. Each scale is labeled. Pinned points have persistent labels and comparison readouts.
 
 Missing Claude and Google benchmark fields imported from the public MyPriors snapshot dated 2026-12-03 are recorded, with original observations and snapshot hash, in [the coverage import](data/imports/priors-2026-12-03-coverage.json). Existing measurements are preserved. Max and Max + fallback remain separate configurations.
 

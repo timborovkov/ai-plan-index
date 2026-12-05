@@ -89,6 +89,32 @@ try {
     await page.locator('#clearScoreHighlights').focus();
     assert(await page.locator('#scorePeek').isHidden(),'moving keyboard focus clears details');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'pinned comparison fits at '+width);
+    // Every score chart has the same visual direction, including both scale modes.
+    if(width===390||width===1440) {
+      for(const metric of ['subscriptionCost','attemptCost','fee','turns','value','tasks','perDollar']) {
+        await page.locator('#plotValue').selectOption(metric);
+        for(const scale of metric==='subscriptionCost'?['log']:['linear','log']) {
+          if(metric!=='subscriptionCost') await page.locator('#plotScale').selectOption(scale);
+          assert.match(await page.locator('.explorer-plot-heading').innerText(),/Top right is better/);
+          const geometry=await page.evaluate(()=>({
+            logarithmic:scoreFigure.classList.contains('log-axis'),
+            points:plottedScorePoints.map(p=>({low:p.low,high:p.high,x:p.x,y:p.y,score:p.score})),
+            ticks:[...scoreFigure.querySelectorAll('.score-x-tick')].map(el=>({x:parseFloat(el.style.left),value:Number(el.textContent.replace(/[^\d.]/g,''))})),
+            ranges:[...scoreFigure.querySelectorAll('.score-range')].map(el=>({x:parseFloat(el.style.left),width:parseFloat(el.style.width)})),
+            grids:[...scoreFigure.querySelectorAll('.score-log-grid')].map(el=>parseFloat(el.style.left)).sort((a,b)=>a-b),
+          }));
+          const cost=['subscriptionCost','attemptCost','fee'].includes(metric);
+          const ordered=geometry.points.map(p=>({...p,value:geometry.logarithmic?Math.sqrt(p.low*p.high):(p.low+p.high)/2})).sort((a,b)=>a.value-b.value);
+          assert(ordered.length>1,metric+' has multiple measured configurations');
+          for(let i=1;i<ordered.length;i++) {
+            assert(cost?ordered[i].x<=ordered[i-1].x+1e-8:ordered[i].x>=ordered[i-1].x-1e-8,metric+' improves to the right on '+scale);
+          }
+          for(let i=1;i<geometry.ticks.length;i++) assert(cost?geometry.ticks[i].value<geometry.ticks[i-1].value:geometry.ticks[i].value>geometry.ticks[i-1].value,metric+' tick order');
+          assert(geometry.ranges.every(r=>r.width>0&&r.x>=-1e-8&&r.x+r.width<=100+1e-8),'uncertainty ranges stay valid after mirroring');
+          if(geometry.logarithmic) assert.deepEqual(geometry.grids,geometry.ticks.map(t=>t.x),'log grid follows the displayed ticks');
+        }
+      }
+    }
     // Defaults and legacy links still resolve the exact named run.
     await page.goto('http://highlights.invalid/compare/?benchmark=frontier&point=ChatGPT+Pro+200&runs='+encodeURIComponent(JSON.stringify([['ChatGPT Pro 200','GPT-6.2 Sol','Low']])));
     assert.match(await page.locator('#scoreReadout').innerText(),/GPT-6.2 Sol · Low/);

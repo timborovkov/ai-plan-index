@@ -452,8 +452,7 @@ function scoreModelControls(plans, subscriptionCost, incomplete=[]) {
 }
 function layoutScoreDetails() {
   const main=scoreFigure.querySelector('.score-main');
-  const costAxis=['subscriptionCost','attemptCost','fee'].includes($('plotValue').value);
-  if(main) main.insertAdjacentHTML('afterbegin','<div class="explorer-plot-heading"><h3>'+esc($('scoreFigureTitle').textContent)+'</h3><span><svg viewBox="0 0 24 24" aria-hidden="true"'+(costAxis?'':' style="transform:scaleX(-1)"')+'><path d="M18 18 6 6m0 10V6h10"/></svg> Top '+(costAxis?'left':'right')+' is better</span></div>');
+  if(main) main.insertAdjacentHTML('afterbegin','<div class="explorer-plot-heading"><h3>'+esc($('scoreFigureTitle').textContent)+'</h3><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-10 0h10v10"/></svg> Top right is better</span></div>');
   const readout=$('scoreReadout');
   if(readout) scoreFigure.append(readout);
   if(main) (main.querySelector('.score-plot > .score-x-title')||main).insertAdjacentHTML(main.querySelector('.score-plot > .score-x-title')?'afterend':'beforeend','<div class="point-selection"><div id="scoreHighlights" aria-label="Selected points"></div><button type="button" class="text-button" id="clearScoreHighlights">Clear</button></div>');
@@ -882,7 +881,7 @@ function subscriptionCostMethod() {
     +'<p class="score-note">Monthly attempts = usable monthly API-equivalent allowance ÷ measured API cost per attempt. Subscription cost per task = monthly plan fee ÷ monthly attempts. The full fee is paid even when you use only part of the allowance.</p>'
     +'<p class="score-note">Scores and API task costs match the selected model, effort and agent. Allowance samples require the same effort; fixed dollar pools can cover any measured effort. Explicitly labeled modeled estimates transfer a sourced subscription/API value ratio to the selected run. That assumes a comparable token mix and billing behavior across efforts, not a measured quota at each effort. All usable allowance is assigned to this model; overages, separate API grants, historical resets and tax are excluded. Rate limits may prevent full use.</p>'
     +'<p class="score-note"><b>Trade-off frontier:</b> among the plotted plans, a strong trade-off has no potentially better combination of cost and reported score within these ranges. A stronger alternative must remain no more expensive across the full cost ranges, with a strict advantage in score or cost. Overlapping or touching cost ranges that leave the ordering unresolved are labeled separately. Exact ties are retained. The dotted line joins strong trade-offs; it does not imply intermediate plans. Reported scores are treated as given; cost ranges are not statistical confidence intervals. Access, limits and evidence quality still matter.</p>'
-    +'<p class="score-note">The cost axis is logarithmic: equal distance means the same cost ratio. Ranges reflect allowance uncertainty; dots use the geometric midpoint. Missing or zero costs stay off the log axis. Open a plan’s calculation for its sources.</p>';
+    +'<p class="score-note">Costs decrease from left to right, so the top right is better. The cost axis is logarithmic: equal distance means the same cost ratio. Ranges reflect allowance uncertainty; dots use the geometric midpoint. Missing or zero costs stay off the log axis. Open a plan’s calculation for its sources.</p>';
 }
 
 function subscriptionProjectionMethod(row) {
@@ -978,9 +977,10 @@ function renderScoreFigure(plans, workloads=new Map()) {
   for(const option of options) option.disabled=false;
   valuePicker.disabled=false;
   const metric=valuePicker.value;
+  const lowerIsBetter=['subscriptionCost','attemptCost','fee'].includes(metric);
   subscriptionCost=metric==='subscriptionCost';
   $('scoreFigureTitle').textContent=subscriptionCost?'Score vs cost per task':({attemptCost:'Score vs API cost',turns:'Score vs monthly turns',value:'Score vs included value',fee:'Score vs monthly fee',tasks:'Score vs monthly tasks',perDollar:'Score vs tasks per dollar'})[metric];
-  $('scoreDirection').innerHTML=subscriptionCost?'<span class="score-better"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 18 6 6m0 10V6h10"/></svg> Top left is better</span><span>Higher score ↑ · Lower cost ←</span>':'Compare benchmark results and usage for the selected plans.';
+  $('scoreDirection').innerHTML='<span class="score-better"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-10 0h10v10"/></svg> Top right is better</span><span>Higher score ↑ · '+(lowerIsBetter?'Lower cost':'More usage / value')+' →</span>';
   $('scoreScenario').textContent=Math.round(share*100)+'%';
   const usesAllowance=!['attemptCost','fee'].includes(metric);
   $('scoreScenario').parentElement.hidden=!usesAllowance;
@@ -1075,7 +1075,7 @@ function renderScoreFigure(plans, workloads=new Map()) {
   $('plotScale').querySelector('[value=auto]').textContent='Auto · '+(logarithmic?'log':'linear');
   const logScale=logarithmic?(subscriptionCost?subscriptionLogScale:positiveLogScale)(scalePoints.map(p=>[p.low,p.high])):null;
   scoreFigure.classList.toggle('log-axis',Boolean(logarithmic));
-  const axisLabel=axis.label+(logarithmic&&!subscriptionCost?' (log scale)':'');
+  const axisLabel=axis.label+(logarithmic&&!subscriptionCost?' (log scale)':'')+(lowerIsBetter?' · lower '+(metric==='fee'?'fee':'cost')+' →':'');
   const highest=Math.max(0,...scalePoints.map(p=>p.high),...incomplete.map(p=>p.amounts?.[1]||0));
   const xMax=highest>0?usageAxisMaximum(highest):1;
   const scoreScale=evaluation==='intelligence'?Math.max(100,...incomplete.map(p=>p.score||0)):100;
@@ -1111,9 +1111,15 @@ function renderScoreFigure(plans, workloads=new Map()) {
   }
   const yMax=Math.max(10,Math.ceil(Math.max(...scalePoints.map(p=>p.score))/10)*10);
   const yMin=Math.min(yMax-10,Math.max(0,Math.floor(Math.min(...scalePoints.map(p=>p.score))/10)*10));
-  const pointX=p=>logarithmic?logScale.position(Math.sqrt(p.low)*Math.sqrt(p.high)):(p.low+p.high)/2/xMax*100;
-  const ticks=logarithmic?logScale.ticks.map((t,i)=>'<span class="score-x-tick '+(i===0?'axis-start':i===logScale.ticks.length-1?'axis-end':'')+'" style="left:'+t.position+'%">'+esc(subscriptionCost?taskCostMoney(t.value):axis.format(t.value))+'</span>').join(''):usageTickPositions.map(i=>'<span class="score-x-tick" style="left:'+i+'%">'
-    +esc(['value','fee'].includes(metric)?usageAxisLabel(xMax*i/100,'money'):axis.format(xMax*i/100))+'</span>').join('');
+  // Mirror only the display coordinates. Costs, ranges and value rankings retain
+  // their original units and ordering in the underlying data.
+  const orientX=position=>lowerIsBetter?100-position:position;
+  const valueX=value=>orientX(logarithmic?logScale.position(value):value/xMax*100);
+  const pointX=p=>valueX(logarithmic?Math.sqrt(p.low)*Math.sqrt(p.high):(p.low+p.high)/2);
+  const axisTicks=(logarithmic?logScale.ticks.map(t=>({...t,position:orientX(t.position)}))
+    :usageTickPositions.map(i=>({position:orientX(i),value:xMax*i/100}))).sort((a,b)=>a.position-b.position);
+  const ticks=axisTicks.map((t,i)=>'<span class="score-x-tick '+(i===0?'axis-start':i===axisTicks.length-1?'axis-end':'')+'" style="left:'+t.position+'%">'
+    +esc(subscriptionCost?taskCostMoney(t.value):!logarithmic&&['value','fee'].includes(metric)?usageAxisLabel(t.value,'money'):axis.format(t.value))+'</span>').join('');
   const yTicks=[0,20,40,60,80,100].map(i=>'<span class="score-y-tick" style="bottom:'+i+'%">'
     +Number((yMin+(yMax-yMin)*i/100).toFixed(1))+(['intelligence','codingIndex'].includes(evaluation)?'':'%')+'</span>').join('');
   const marks=scalePoints.map((point,index)=>{
@@ -1121,8 +1127,8 @@ function renderScoreFigure(plans, workloads=new Map()) {
     const variant=index>=scorePoints.length;
     const x=pointX({low,high}), y=(score-yMin)/(yMax-yMin)*100;
     point.x=x; point.y=y;
-    const left=logarithmic?logScale.position(low):low/xMax*100;
-    const right=logarithmic?logScale.position(high):high/xMax*100;
+    const left=Math.min(valueX(low),valueX(high));
+    const right=Math.max(valueX(low),valueX(high));
     const whisker=high>low ? '<span class="score-range" style="left:'+left+'%;bottom:'+y+'%;width:'+(right-left)+'%"></span>':'';
     return '<div class="point-series" style="--point-color:'+planInk(plan.name)+'">'+whisker+'<div class="score-dot'+(variant?' variant-dot':'')+(isValuePick(plan,model,effort)?' is-value-pick':'')+'"'+(subscriptionCost?' data-frontier="'+point.frontier.state+'"':'')+' style="left:'+x+'%;bottom:'+y+'%">'
       +'<span class="score-pin" data-point-key="'+esc(scorePointKey(point))+'" aria-hidden="true"></span><button type="button" class="point-toggle '+(variant?'level-point':'score-label')+'" data-point-key="'+esc(scorePointKey(point))+'" data-score-plan="'+esc(plan.name)+'"'+(variant?' data-level-plan="'+esc(plan.name)+'" data-level-model="'+esc(model)+'" data-level="'+esc(effort)+'"':'')+' aria-label="'+esc('Toggle '+plan.name+', '+model+' '+effort+', '+scoreText+', '+amountText)+'" aria-pressed="false"><span class="sr">'+esc(model.replace(/^Claude\s+/i,'')+' '+effort)+'</span></button><span class="point-annotation score-label-text" aria-hidden="true">'+esc(model.replace(/^Claude\s+/i,'')+' '+effort)+(new Set(scalePoints.filter(p=>frontierKey(p.model,'')===frontierKey(model,'')).map(p=>p.plan.name)).size>1?'<small class="point-effort">'+esc(plan.name)+'</small>':'')+'</span></div></div>';
@@ -1160,7 +1166,7 @@ function renderScoreFigure(plans, workloads=new Map()) {
   const key=scoreModelControls(plans,subscriptionCost,incomplete);
   const mobileLegend='<div class="score-mobile-legend" aria-label="Chart plans">'+scorePoints.map((p,index)=>
     '<button type="button" data-score-plan="'+esc(p.plan.name)+'" style="--point-color:'+planInk(p.plan.name)+'"><b>'+(index+1)+'</b><span>'+esc(p.plan.name)+'<small>'+esc(p.model.replace(/^Claude\s+/i,'')+' '+p.effort)+'</small></span></button>').join('')+'</div>';
-  scoreFigure.innerHTML='<div class="score-main"><div class="score-plot-layout'+(subscriptionCost&&incomplete.some(p=>Number.isFinite(p.score))?' has-score-only':'')+'"><div class="score-plot"><div class="score-y-title">'+link(definition.source,definition.axis+' · '+($('showLevels').checked?scalePoints.length+' model / level results':effortSummary))+'</div><div class="score-area'+(scorePoints.length>4?' many-points':'')+'">'+yTicks+ticks+trails+frontierLine+(logarithmic?logScale.ticks.map(t=>'<i class="score-log-grid" style="left:'+t.position+'%" aria-hidden="true"></i>').join('')+(subscriptionCost?'<div class="score-crosshair" aria-hidden="true"></div>':''):'')+marks+'</div>'
+  scoreFigure.innerHTML='<div class="score-main"><div class="score-plot-layout'+(subscriptionCost&&incomplete.some(p=>Number.isFinite(p.score))?' has-score-only':'')+'"><div class="score-plot"><div class="score-y-title">'+link(definition.source,definition.axis+' · '+($('showLevels').checked?scalePoints.length+' model / level results':effortSummary))+'</div><div class="score-area'+(scorePoints.length>4?' many-points':'')+'">'+yTicks+ticks+trails+frontierLine+(logarithmic?logScale.ticks.map(t=>'<i class="score-log-grid" style="left:'+orientX(t.position)+'%" aria-hidden="true"></i>').join('')+(subscriptionCost?'<div class="score-crosshair" aria-hidden="true"></div>':''):'')+marks+'</div>'
     +'<div class="score-x-title">'+esc(axisLabel)+'</div>'+mobileLegend+frontierLegend+(alternatives.length?'<p class="levels-caption">'+alternatives.length+' other model / level results · Click points to select or unselect. Lines connect effort levels.</p>':'')+'</div>'+(subscriptionCost?scoreOnlyRail(incomplete):'')+'</div>'+valuePickSummary(incomplete)+variants.coverage+'<button type="button" class="text-button score-model-jump">Edit models &amp; effort ↓</button>'
     +'<div id="scoreReadout" aria-live="polite"></div>'+(incomplete.length?scoreRecovery(plans,evaluation,metric,false):'')
     +(missing?'<details class="missing-measurements" open><summary>'+incomplete.length+' plan'+(incomplete.length===1?'':'s')+' without a plotted estimate</summary>'+missing+'</details>':'')

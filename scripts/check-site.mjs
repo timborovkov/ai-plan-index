@@ -385,7 +385,7 @@ try {
       const effort=name=>page.locator('[data-effort-plan="'+name+'"]');
       await model('Claude Ultra').waitFor({state:'attached'});
       assert.equal(await page.locator('.score-model-card').count(),4);
-      assert.match(await page.locator('#scoreDirection').innerText(),/Top left is better/);
+      assert.match(await page.locator('#scoreDirection').innerText(),/Top right is better/);
       if(width<=390) {
         await page.locator('.score-model-jump').focus();
         await page.keyboard.press('Enter');
