@@ -310,8 +310,15 @@ try {
       await model('Claude Ultra').waitFor();
       assert.equal(await page.locator('.score-model-card').count(),4);
       assert.match(await page.locator('#scoreDirection').innerText(),/Top left is better/);
-      await page.locator('.score-model-jump').focus();
-      await page.keyboard.press('Enter');
+      if(width<=390) {
+        await page.locator('.score-model-jump').focus();
+        await page.keyboard.press('Enter');
+      } else {
+        const chartBox=await page.locator('.score-main').boundingBox();
+        const editorBox=await page.locator('.score-models').boundingBox();
+        assert(editorBox.x>chartBox.x+chartBox.width,'model controls sit beside the chart');
+        await model('ChatGPT Pro 200').focus();
+      }
       assert.equal(await page.evaluate(()=>document.activeElement.dataset.modelPlan),'ChatGPT Pro 200');
       await model('ChatGPT Pro 200').selectOption('GPT-6.2 Sol');
       await effort('ChatGPT Pro 200').selectOption('Low');
@@ -320,13 +327,13 @@ try {
       assert.equal(await page.locator('.score-facts dd').first().innerText(),lowRun.pass.toFixed(1)+'%');
       await effort('ChatGPT Pro 200').selectOption('High');
       assert.equal(await page.locator('.score-label[data-score-plan="ChatGPT Pro 200"]').count(),0);
-      assert.match(await page.locator('.score-gaps').innerText(),/GPT-6.2 Sol · High effort/);
+      assert.match(await page.locator('.score-gaps').textContent(),/GPT-6.2 Sol · High effort/);
       assert.equal(await page.evaluate(()=>document.activeElement.dataset.effortPlan),'ChatGPT Pro 200');
       await model('Claude Ultra').selectOption('Fable 5.2');
       await effort('Claude Ultra').selectOption('Xhigh');
       assert.equal(await page.locator('.score-label[data-score-plan="Claude Ultra"]').count(),0);
-      assert.match(await page.locator('.score-gaps').innerText(),/Fable 5.2 · Xhigh effort/);
-      assert.match(await page.locator('.score-gaps').innerText(),/finite cost range is unavailable/);
+      assert.match(await page.locator('.score-gaps').textContent(),/Fable 5.2 · Xhigh effort/);
+      assert.match(await page.locator('.score-gaps').textContent(),/finite cost range is unavailable/);
       await page.reload();
       await model('Claude Ultra').waitFor();
       assert.equal(await model('Claude Ultra').inputValue(),'Fable 5.2');
@@ -361,6 +368,43 @@ try {
       await model('Claude Ultra').waitFor();
       assert.equal(await model('Claude Ultra').inputValue(),'');
       assert.equal(await page.locator('.score-label').count(),1);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      // Regression: the reported Ramp + Astra/Fable link used to be a dead end.
+      const reported=new URL('compare/',url);
+      reported.searchParams.set('benchmark','ramp');
+      const choices=[['ChatGPT Pro 200','GPT-6 Astra',''],['Claude Ultra','Fable 5.2','']];
+      reported.searchParams.set('runs',JSON.stringify(choices));
+      await page.goto(reported.href);
+      await page.locator('.score-recovery').waitFor();
+      assert.equal(await page.locator('.score-area').count(),0);
+      assert.equal(await page.locator('.measured-results li').count(),4);
+      assert.match(await page.locator('.score-recovery').innerText(),/0 of 4 subscription estimates/);
+      assert.match(await page.locator('.measured-results li').last().innerText(),/73.4%[\s\S]*\$3.79/);
+      assert.match(await page.locator('#plotBenchmark option:checked').innerText(),/0\/4 plans/);
+      assert.match(await model('Claude Ultra').locator('option:checked').innerText(),/unavailable/);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.locator('[data-score-recover="attemptCost"]').click();
+      assert.equal(await page.locator('#plotValue').inputValue(),'attemptCost');
+      assert.equal(await page.locator('.score-label').count(),4);
+      assert.equal(await page.locator('#scoreFigureTitle').innerText(),'Score vs API cost');
+      assert.match(await page.locator('#scoreReadout').innerText(),/Measured API \/ attempt/);
+      assert.equal(await page.locator('#scoreScenario').isVisible(),false);
+      assert.equal(await model('Claude Ultra').inputValue(),'Fable 5.2');
+      assert.equal(await model('ChatGPT Pro 200').inputValue(),'GPT-6 Astra');
+      assert.equal(await page.locator('#plotBenchmark').inputValue(),'ramp');
+      await page.reload();
+      await page.locator('.score-label').first().waitFor();
+      assert.equal(await page.locator('#plotValue').inputValue(),'attemptCost');
+      assert.equal(await model('Claude Ultra').inputValue(),'Fable 5.2');
+      await page.goto(reported.href);
+      await page.locator('[data-score-benchmark]').waitFor();
+      const recoveryBenchmark=await page.locator('[data-score-benchmark]').getAttribute('data-score-benchmark');
+      await page.locator('[data-score-benchmark]').click();
+      assert.equal(await page.locator('#plotBenchmark').inputValue(),recoveryBenchmark);
+      assert.equal(await page.locator('#plotValue').inputValue(),'subscriptionCost');
+      assert(await page.locator('.score-label').count()>0);
+      assert.equal(await model('Claude Ultra').inputValue(),'Fable 5.2');
+      assert.equal(await model('ChatGPT Pro 200').inputValue(),'GPT-6 Astra');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       assert.deepEqual(errors,[]);
       await page.close();

@@ -116,16 +116,18 @@ __STYLE_ENTRY__
     <div class="comparison-figures" id="comparisonSpread" data-figure="score">
       <div id="featuredChart"></div>
       <section id="scorePanel" class="score-figure" aria-labelledby="scoreFigureTitle">
-        <h2 id="scoreFigureTitle">Score vs subscription cost per task</h2>
+        <h2 id="scoreFigureTitle" tabindex="-1">Score vs cost per task</h2>
         <p class="score-intro" id="scoreDirection"><span class="score-better"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 18 6 6m0 10V6h10"/></svg> Top left is better</span><span>Higher score ↑ · Lower cost ←</span></p>
-        <details id="scoreOptions" class="chart-options">
-          <summary><span id="scoreSettingsSummary">FrontierCode-AA 2.0 · 100% use</span><span class="chart-options-action">Adjust</span></summary>
-        <div class="plot-controls">
+        <div class="score-toolbar">
           <label>Benchmark<select class="control" id="plotBenchmark"><option value="ramp">Ramp SWE-Bench v2.1</option><option value="deepswe">DeepSWE v1.1</option><option value="frontier" selected>FrontierCode-AA 2.0</option><option value="terminal">Terminal-Bench 4.1</option><option value="intelligence">AA Intelligence Index</option></select></label>
+        <details id="scoreOptions" class="chart-options">
+          <summary><span id="scoreSettingsSummary">Subscription cost · 100% use</span><span class="chart-options-action">Adjust</span></summary>
+        <div class="plot-controls">
           <label>Compare by<select class="control" id="plotValue"><option value="subscriptionCost" selected>Subscription cost per task (log)</option><option value="value">Monthly API value</option><option value="turns">Estimated T3 turns per month</option><option value="attemptCost">API cost per attempt</option><option value="perDollar">Benchmark tasks per $1 paid</option><option value="tasks">Benchmark tasks per month</option><option value="fee">Monthly plan fee</option></select></label>
         </div>
         <div class="score-assumption"><span>Expected allowance use</span><button type="button" id="scoreScenario" class="text-button" aria-haspopup="dialog" aria-label="Change allowance use for subscription task costs">100%</button><span>of the included monthly allowance</span></div>
         </details>
+        </div>
         <div id="scoreFigure"><!--loading:plot--></div>
       </section>
     </div>
