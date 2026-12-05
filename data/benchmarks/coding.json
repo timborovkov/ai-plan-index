@@ -561,7 +561,8 @@
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 9.078415,
     "aaSource": "https://artificialanalysis.ai/models/claude-fable-5-2-high",
-    "sampleNote": "Artificial Analysis used its default fallback. T3 cost is based on observed sessions at this effort."
+    "sampleNote": "Artificial Analysis used its default fallback. T3 cost is based on observed sessions at this effort.",
+    "aaScore": 61.8723835945334
   },
   {
     "model": "Claude Fable 5.2",
@@ -573,7 +574,8 @@
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 14.828588,
     "aaSource": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
-    "sampleNote": "Artificial Analysis used its default fallback. T3 cost is based on observed sessions at this effort."
+    "sampleNote": "Artificial Analysis used its default fallback. T3 cost is based on observed sessions at this effort.",
+    "aaScore": 62.2167392403357
   },
   {
     "model": "Claude Fable 5.2",
@@ -1085,15 +1087,27 @@
   {
     "model": "Claude Opus 5.5",
     "effort": "Low",
-    "turnCost": null,
-    "turnSource": null,
+    "turnCost": 0.406837,
+    "turnSource": "https://www.mypriors.com/benchmarks/t3-cost-per-turn",
     "fcTask": 0.627124,
     "pass": 15.837828,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 0.975529,
     "aaScore": 34.752785,
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5-low",
-    "sampleNote": "Artificial Analysis model card, default fallback."
+    "sampleNote": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 227,557 turns with token counts from 5,865 T3 Code users, 2026-11-26 to 2026-12-03",
+    "turnObservedAt": "2026-12-03",
+    "turnSample": {
+      "users": 5865,
+      "turns": 227557,
+      "perTurn": {
+        "fresh": 2647,
+        "cached": 1065220,
+        "written": 25009,
+        "output": 2908
+      },
+      "window": "2026-11-26 to 2026-12-03"
+    }
   },
   {
     "model": "Claude Opus 5.5",
@@ -1138,5 +1152,93 @@
     "effort": "Default",
     "aaScore": 43,
     "aaSource": "https://artificialanalysis.ai/models/qwen4-max"
+  },
+  {
+    "model": "Claude Fable 5.2",
+    "effort": "Medium",
+    "sampleNote": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 856,308 turns with token counts from 10,707 T3 Code users, 2026-11-26 to 2026-12-03",
+    "aaScore": 56.3220356596468,
+    "aaTask": 3.8026050641787634,
+    "aaSource": "https://artificialanalysis.ai/models/claude-fable-5-2-medium",
+    "pass": 41.2984090909091,
+    "fcTask": 2.686448941081556,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "turnCost": 0.8117038000000001,
+    "turnSource": "https://www.mypriors.com/benchmarks/t3-cost-per-turn",
+    "turnObservedAt": "2026-12-03",
+    "turnSample": {
+      "users": 10707,
+      "turns": 856308,
+      "perTurn": {
+        "fresh": 819,
+        "cached": 1454809,
+        "written": 31411,
+        "output": 5002
+      },
+      "window": "2026-11-26 to 2026-12-03"
+    }
+  },
+  {
+    "model": "Claude Fable 5.2",
+    "effort": "Low",
+    "sampleNote": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 47,255 turns with token counts from 1,014 T3 Code users, 2026-11-26 to 2026-12-03",
+    "aaScore": 53.8923138799182,
+    "aaTask": 3.097241904274546,
+    "aaSource": "https://artificialanalysis.ai/models/claude-fable-5-2-low",
+    "pass": 38.4397474747475,
+    "fcTask": 2.116580424756317,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "turnCost": 0.6521332,
+    "turnSource": "https://www.mypriors.com/benchmarks/t3-cost-per-turn",
+    "turnObservedAt": "2026-12-03",
+    "turnSample": {
+      "users": 1014,
+      "turns": 47255,
+      "perTurn": {
+        "fresh": 206,
+        "cached": 1125176,
+        "written": 27301,
+        "output": 3811
+      },
+      "window": "2026-11-26 to 2026-12-03"
+    }
+  },
+  {
+    "model": "Claude Fable 5.2",
+    "effort": "Max",
+    "sampleNote": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 75,713 turns with token counts from 2,354 T3 Code users, 2026-11-26 to 2026-12-03",
+    "turnCost": 4.2454238,
+    "turnSource": "https://www.mypriors.com/benchmarks/t3-cost-per-turn",
+    "turnObservedAt": "2026-12-03",
+    "turnSample": {
+      "users": 2354,
+      "turns": 75713,
+      "perTurn": {
+        "fresh": 15499,
+        "cached": 7462659,
+        "written": 119218,
+        "output": 35918
+      },
+      "window": "2026-11-26 to 2026-12-03"
+    }
+  },
+  {
+    "model": "Gemini 4 Neon",
+    "effort": "Max",
+    "sampleNote": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 333 turns with token counts from 5 T3 Code users, 2026-11-03 to 2026-12-03",
+    "turnCost": 1.2594526499999998,
+    "turnSource": "https://www.mypriors.com/benchmarks/t3-cost-per-turn",
+    "turnObservedAt": "2026-12-03",
+    "turnSample": {
+      "users": 5,
+      "turns": 333,
+      "perTurn": {
+        "fresh": 295341,
+        "cached": 1521031,
+        "written": 0,
+        "output": 9685
+      },
+      "window": "2026-11-03 to 2026-12-03"
+    }
   }
 ]

@@ -20,7 +20,7 @@ try {
       server.once('error',reject);
       server.once('exit',code=>reject(new Error('Preview exited with code '+code)));
     });
-    const legacyCompare=new URL('compare/?benchmark=frontier',url);
+    const legacyCompare=new URL('compare/?benchmark=frontier&allowEffortEstimates=0',url);
     legacyCompare.searchParams.set('runs',JSON.stringify([
       ['ChatGPT Pro 200','GPT-6.1 Sol','Medium'],['Grok Ultra','Grok 4.7','Xhigh'],
       ['Google AI Ultra 20×','Gemini 4 Neon','Medium'],['Claude Ultra','Opus 5.5','Medium'],
@@ -99,7 +99,8 @@ try {
       assert.equal(await page.locator('#overviewBars').count(),0);
       assert(await page.locator('#scorePanel').isVisible());
       assert.equal(await page.locator('#plotValue').inputValue(),'subscriptionCost');
-      assert.equal(await page.locator('#plotBenchmark').inputValue(),'codingIndex');
+      assert.equal(await page.locator('#plotBenchmark').inputValue(),'terminal');
+      await page.locator('#plotBenchmark').selectOption('codingIndex');
       assert.match(await page.locator('#scoreFigure').innerText(),/Coding Index points/);
       assert.match(await page.locator('#scoreReadout').innerText(),/Index components/);
       assert.equal(await page.locator('.score-dot').count(),4);
@@ -370,7 +371,7 @@ try {
       } else {
         const chartBox=await page.locator('.score-main').boundingBox();
         const editorBox=await page.locator('.score-models').boundingBox();
-        assert(editorBox.x+editorBox.width<=chartBox.x,'ranked plans sit to the left of the chart');
+        assert(chartBox.x+chartBox.width<=editorBox.x,'the plot leads, with plan editing in the right rail');
         await model('ChatGPT Pro 200').focus();
       }
       assert.equal(await page.evaluate(()=>document.activeElement.dataset.modelPlan),'ChatGPT Pro 200');
@@ -406,7 +407,7 @@ try {
       assert.equal(await effort('ChatGPT Pro 200').inputValue(),'High');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       // A single unavailable point still has usable controls and can recover.
-      const single=new URL('compare/?benchmark=frontier',url);
+      const single=new URL('compare/?benchmark=frontier&allowEffortEstimates=0',url);
       single.searchParams.set('plans','Claude Ultra');
       single.searchParams.set('runs',JSON.stringify([['Claude Ultra','Opus 5.5','High']]));
       await page.goto(single.href);
@@ -431,6 +432,7 @@ try {
       // Regression: the reported Ramp + Astra/Fable link used to be a dead end.
       const reported=new URL('compare/',url);
       reported.searchParams.set('benchmark','ramp');
+      reported.searchParams.set('allowEffortEstimates','0');
       const choices=[['ChatGPT Pro 200','GPT-6 Astra','High'],['Claude Ultra','Fable 5.2','High'],['Grok Ultra','Grok 4.7','High'],['Google AI Ultra 20×','Gemini 4 Neon','High']];
       reported.searchParams.set('runs',JSON.stringify(choices));
       await page.goto(reported.href);
@@ -467,7 +469,7 @@ try {
       assert.equal(await effort('Claude Ultra').inputValue(),'High');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       // Restored subscriptions remain usable even when no dollar allowance is known.
-      const emerging=new URL('compare/',url);
+      const emerging=new URL('compare/?benchmark=codingIndex',url);
       for(const name of ['Muse Code Power','Mistral Vibe Pro','Kimi Pro','MiniMax M Plan Go']) emerging.searchParams.append('plans',name);
       emerging.searchParams.set('runs',JSON.stringify([['Muse Code Power','Muse Wonder Full','Max']]));
       await page.goto(emerging.href);
@@ -716,8 +718,7 @@ try {
               const independent=['turns','value'].includes(metric);
               const scored=items.filter(i=>Number.isFinite(plotScore(i,evaluation).score));
               const canPlot=usable.some(x=>scored.some(y=>x.model===y.model&&(independent||x.effort===y.effort)));
-              if(metric!=='subscriptionCost'&&Boolean(usable.length)===option.disabled) failures.push([plan.name,evaluation,metric,'axis availability']);
-              if(option.disabled) continue;
+              if($('plotValue').value!==metric||option.disabled) failures.push([plan.name,evaluation,metric,'axis changed or disabled']);
               if(scorePoints.length!==Number(canPlot)) failures.push([plan.name,evaluation,metric,'pair coverage']);
               for(const point of scorePoints) {
                 const validY=scored.some(i=>i.model===point.model&&i.effort===point.effort
@@ -727,7 +728,7 @@ try {
                 if(!validX||!validY||(!independent&&point.effort!==point.xEffort))
                   failures.push([plan.name,evaluation,metric,'incorrect coordinates']);
               }
-              if(metric!=='subscriptionCost'&&!scorePoints.length&&!scoreFigure.querySelector('.unscored-axis')) failures.push([plan.name,evaluation,metric,'missing horizontal value']);
+              if(metric!=='subscriptionCost'&&usable.length&&!scorePoints.length&&!scoreFigure.querySelector('.unscored-axis')) failures.push([plan.name,evaluation,metric,'missing horizontal value']);
               combinations++;
             }
           }

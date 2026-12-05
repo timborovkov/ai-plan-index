@@ -1,0 +1,509 @@
+{
+  "source": "https://github.com/adamholter/priors",
+  "snapshotDate": "2026-12-03",
+  "generatedAt": "2026-12-04T04:56:42.784Z",
+  "compressedSha256": "5d003dce118c275865b1521e46b27f756bab73288ce50e923ee668cef516e642",
+  "importedOn": "2026-12-05",
+  "policy": "Fill missing fields only. Preserve model, effort, benchmark version and original source. Do not equate Max with Max + fallback. Subscription costs remain estimates, not benchmark observations.",
+  "additions": [
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Xhigh",
+      "fields": {
+        "aaScore": 62.2167392403357
+      },
+      "observation": {
+        "sourceModelId": "76942526-cc96-46b0-bc27-29561c53ed70",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 62.2167392403357,
+        "sourceUrl": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
+        "costUsd": 14.828587632511116,
+        "details": {
+          "costToRunIndex": 11741.62301405553,
+          "costPerTask": {
+            "cost": {
+              "total": 14.828587632511116,
+              "input": 8.397892264788894,
+              "nonCacheInput": 0.0711322908411501,
+              "cacheRead": 4.383129741240549,
+              "cacheWrite": 3.943630232707196,
+              "output": 6.430695367722222,
+              "reasoning": 4.22269251108988,
+              "answer": 2.2080028566323415
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 4.284497881546184
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.11370283492342466
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 2.08121385936618
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 3.2120853472627293
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.00488897301155435
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.09245762259271
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.08755616879999999
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.24721107765679204
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 4.7049738673515415
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 106355.64958936961,
+            "answer": 55588.474155676675,
+            "output": 161944.1237450463
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 1520.3602345072318
+        },
+        "outputTokens": 161944.1237450463,
+        "variantId": "claude-fable-5.2@xhigh",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "High",
+      "fields": {
+        "aaScore": 61.8723835945334
+      },
+      "observation": {
+        "sourceModelId": "fdc1913b-9497-45ef-83f7-17dae756f37e",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 61.8723835945334,
+        "sourceUrl": "https://artificialanalysis.ai/models/claude-fable-5-2-high",
+        "costUsd": 9.078414777860381,
+        "details": {
+          "costToRunIndex": 7105.770618708859,
+          "costPerTask": {
+            "cost": {
+              "total": 9.078414777860381,
+              "input": 5.190098815448977,
+              "nonCacheInput": 0.07112227306398805,
+              "cacheRead": 2.596983633522906,
+              "cacheWrite": 2.5219929088620816,
+              "output": 3.8883159624114056,
+              "reasoning": 2.3148246519898654,
+              "answer": 1.5734913104215404
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 2.3229852805274547
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.08456010438232674
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 1.3468788577499402
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 1.445298346217908
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.00293308231915455
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.08221409868674348
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.046448924800000006
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.1049383457348336
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 3.6421577374420204
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 58240.62807764298,
+            "answer": 39600.37631626577,
+            "output": 97841.00439390875
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 901.7089903692095
+        },
+        "outputTokens": 97841.00439390875,
+        "variantId": "claude-fable-5.2@high",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Medium",
+      "fields": {
+        "aaScore": 56.3220356596468,
+        "aaTask": 3.8026050641787634
+      },
+      "observation": {
+        "sourceModelId": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 56.3220356596468,
+        "sourceUrl": "https://artificialanalysis.ai/models/claude-fable-5-2-medium",
+        "costUsd": 3.8026050641787634,
+        "details": {
+          "costToRunIndex": 3359.6564849683755,
+          "costPerTask": {
+            "cost": {
+              "total": 3.8026050641787634,
+              "input": 2.0923746150090006,
+              "nonCacheInput": 0.07112351022654609,
+              "cacheRead": 0.8643275943115216,
+              "cacheWrite": 1.1569235104709328,
+              "output": 1.7102304491697624,
+              "reasoning": 0.8169886850709354,
+              "answer": 0.8932417640988272
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 1.025286859973574
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.06658318675877178
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 0.5251012275091596
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 0.40296734116223343
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.0023011982665591
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.07787361423193599
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.0183118464
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.036693128485600066
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 1.6474866613909291
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 20674.60599869932,
+            "answer": 22455.967757538427,
+            "output": 43130.57375623775
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 404.51476219633116
+        },
+        "outputTokens": 43130.57375623775,
+        "variantId": "claude-fable-5.2@medium",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Medium",
+      "fields": {
+        "pass": 41.2984090909091,
+        "fcTask": 2.686448941081556
+      },
+      "observation": {
+        "sourceModelId": "0c9b4e05-9259-42cc-b40e-d6acbbeaa7e8",
+        "benchmarkId": "aa-frontiercode-2-0",
+        "value": 41.2984090909091,
+        "costUsd": 2.686448941081556,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "harness": "Stirrup",
+        "details": {
+          "field": "frontierCode20",
+          "canonicalTokenCounts": {
+            "input": 294007055,
+            "answer": 2763750,
+            "reasoning": 1422114,
+            "cacheableInput": 282453978
+          }
+        },
+        "variantId": "claude-fable-5.2@medium",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Low",
+      "fields": {
+        "aaScore": 53.8923138799182,
+        "aaTask": 3.097241904274546
+      },
+      "observation": {
+        "sourceModelId": "cfc7acb1-d903-4858-9b6c-6c7776caf8f9",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 53.8923138799182,
+        "sourceUrl": "https://artificialanalysis.ai/models/claude-fable-5-2-low",
+        "costUsd": 3.097241904274546,
+        "details": {
+          "costToRunIndex": 2861.7798750438624,
+          "costPerTask": {
+            "cost": {
+              "total": 3.097241904274546,
+              "input": 1.6731499433150656,
+              "nonCacheInput": 0.07112393519574535,
+              "cacheRead": 0.6324847856680946,
+              "cacheWrite": 0.9695412224512256,
+              "output": 1.4240919609594807,
+              "reasoning": 0.6536888193013586,
+              "answer": 0.7704031416581217
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 0.8425991147169233
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.06391931730924605
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 0.43399185175244226
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 0.31748706371344754
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.0020625313294748496
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.076634633100451
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.0128247592
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.031296328663192194
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 1.3164263044893687
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 16503.012760827907,
+            "answer": 19357.209400393673,
+            "output": 35860.22216122158
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 333.52086487459883
+        },
+        "outputTokens": 35860.22216122158,
+        "variantId": "claude-fable-5.2@low",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Low",
+      "fields": {
+        "pass": 38.4397474747475,
+        "fcTask": 2.116580424756317
+      },
+      "observation": {
+        "sourceModelId": "cfc7acb1-d903-4858-9b6c-6c7776caf8f9",
+        "benchmarkId": "aa-frontiercode-2-0",
+        "value": 38.4397474747475,
+        "costUsd": 2.116580424756317,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "harness": "Stirrup",
+        "details": {
+          "field": "frontierCode20",
+          "canonicalTokenCounts": {
+            "input": 208246799,
+            "answer": 2298157,
+            "reasoning": 1069029,
+            "cacheableInput": 198819851
+          }
+        },
+        "variantId": "claude-fable-5.2@low",
+        "observedAt": "2026-12-03"
+      }
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Low",
+      "fields": {
+        "turnCost": 0.406837
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "claude-opus-5.5@low",
+        "value": 0.406837,
+        "observedAt": "2026-12-03",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.406837,
+        "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 227,557 turns with token counts from 5,865 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 5865,
+          "turns": 227557,
+          "perTurn": {
+            "fresh": 2647,
+            "cached": 1065220,
+            "written": 25009,
+            "output": 2908
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Low",
+      "fields": {
+        "turnCost": 0.6521332
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "claude-fable-5.2@low",
+        "value": 0.6521332,
+        "observedAt": "2026-12-03",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.6521332,
+        "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 47,255 turns with token counts from 1,014 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 1014,
+          "turns": 47255,
+          "perTurn": {
+            "fresh": 206,
+            "cached": 1125176,
+            "written": 27301,
+            "output": 3811
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Medium",
+      "fields": {
+        "turnCost": 0.8117038000000001
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "claude-fable-5.2@medium",
+        "value": 0.8117038000000001,
+        "observedAt": "2026-12-03",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.8117038000000001,
+        "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 856,308 turns with token counts from 10,707 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 10707,
+          "turns": 856308,
+          "perTurn": {
+            "fresh": 819,
+            "cached": 1454809,
+            "written": 31411,
+            "output": 5002
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Max",
+      "fields": {
+        "turnCost": 4.2454238
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "claude-fable-5.2@max",
+        "value": 4.2454238,
+        "observedAt": "2026-12-03",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 4.2454238,
+        "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 75,713 turns with token counts from 2,354 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 2354,
+          "turns": 75713,
+          "perTurn": {
+            "fresh": 15499,
+            "cached": 7462659,
+            "written": 119218,
+            "output": 35918
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Max",
+      "fields": {
+        "turnCost": 1.2594526499999998
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "gemini-4-neon@max",
+        "value": 1.2594526499999998,
+        "observedAt": "2026-12-03",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 1.2594526499999998,
+        "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 333 turns with token counts from 5 T3 Code users, 2026-11-03 to 2026-12-03",
+        "details": {
+          "users": 5,
+          "turns": 333,
+          "perTurn": {
+            "fresh": 295341,
+            "cached": 1521031,
+            "written": 0,
+            "output": 9685
+          },
+          "window": "2026-11-03 to 2026-12-03"
+        }
+      }
+    }
+  ]
+}

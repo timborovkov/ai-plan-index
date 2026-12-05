@@ -25,7 +25,7 @@ function setupSharedState() {
     const index = stages.findIndex(stage => stage.id === value);
     if (index >= 0) usageMetric = index;
   });
-  const ids = ['showLevels','plotBenchmark','plotValue','useShare','useTaskResets','budgetMax','budgetProvider','budgetModel',
+  const ids = ['showLevels','allowEffortEstimates','plotScale','plotBenchmark','plotValue','useShare','useTaskResets','budgetMax','budgetProvider','budgetModel',
     'budgetPublished','budgetMetric','capSearch','capType','capCloud','capCurrent','modelSearch','modelRoute',
     'benchmarkSearch','repositoryBenchmark','cloudSearch','planSearch','planCategory','planCloud','budgetMix','cacheMix',
     'compareSearch','compareSort','compareHosted'];
@@ -98,6 +98,7 @@ function setupSharedState() {
   }
   share = Number($('useShare').value)/100;
   usageIncludesResets = $('useTaskResets').checked;
+  if(!params.has('benchmark')) $('plotBenchmark').value=broadestBenchmark(comparedPlans.map(name=>planByName.get(name)).filter(Boolean),$('plotValue').value);
   renderChart(); renderBudgetExplorer(); renderCapacity(); renderModels(); renderPlans();
   renderBenchmarkCosts(); renderRepositoryRuns(); renderCloud(); renderMix();
   for (const state of mobileTableStates.values()) if (state.plain) updatePlainGuideTable(state);
@@ -106,7 +107,7 @@ function setupSharedState() {
     const result=new URLSearchParams();
     for (const [key,f] of fields) {
       const value=String(f.read());
-      if (value===f.initial) continue;
+      if (value===f.initial&&key!=='benchmark') continue;
       if (key==='plans') {
         for (const name of comparedPlans.length?comparedPlans:['']) result.append('plans',name);
       } else result.set(key,value);
