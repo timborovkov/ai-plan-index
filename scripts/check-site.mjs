@@ -49,11 +49,13 @@ try {
       const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce',colorScheme:width===390?'dark':'light'});
       for (const [path,target] of [
         ['compare/?figure=values','#chart'],['compare/','#scoreFigure'],['plans/?view=workloads','#budgetExplorerRows'],
+        ['compare/?x=turns&plans=Claude+Pro&plans=ChatGPT+Plus','#scoreFigure'],
         ['plans/','#planBody'],['allowances/','#capacityBody'],['cloud/','#cloudGrid'],
         ['workload/','#mixBody'],['sources/','#methods'],['models/','#overviewBody'],['models/?view=rates','#modelBody'],
         ['models/?view=costs','#benchmarkBody'],['models/?view=terminal','#benchBody'],
         ['models/?view=repository','#repositoryBody'],['plans/?picker=1','#comparePickerRows'],
       ]) {
+        let loadingGeometry;
         let resume;
         const gate=new Promise(resolve=>{resume=resolve});
         await page.route('**/data.json*',async request=>{await gate; await request.continue()},{times:1});
@@ -65,11 +67,29 @@ try {
           assert.equal(await page.locator('main').getAttribute('aria-busy'),'true');
           assert.equal(await page.locator(target+' .sk-line').first().evaluate(el=>getComputedStyle(el).animationName),'none');
           assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' overflows during loading');
+          if(target==='#scoreFigure') {
+            await page.evaluate(()=>document.fonts.ready);
+            loadingGeometry=await page.locator('.sk-score-main .score-area').boundingBox();
+            const main=await page.locator('.sk-score-main').boundingBox();
+            const rail=await page.locator('.sk-score-models').boundingBox();
+            assert(width<=390?rail.y>main.y:rail.x>main.x+main.width,'loading uses the chart and plan layout');
+            assert.equal(await page.locator('.sk-plan').count(),path.includes('plans=')?2:4);
+            assert.equal(await page.locator('#plotBenchmark + .sk-field-value').innerText(),'Loading benchmarks…');
+            if(path.includes('x=turns')) assert.match(await page.locator('#plotValue + .sk-field-value').innerText(),/turns per month/);
+            assert(await page.locator('#scoreOptions').evaluate(el=>el.inert),'loading settings are inert');
+          }
         } finally {resume()}
         await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-load'));
         assert.equal(await page.locator('[data-skeleton]').count(),0);
         assert.equal(await page.locator('main').getAttribute('aria-busy'),null);
         assert(await page.locator(target).evaluate(el=>el.children.length>0));
+        if(loadingGeometry) {
+          const ready=await page.locator('.score-main .score-area').boundingBox();
+          for(const dimension of ['x','width','height']) assert(Math.abs(ready[dimension]-loadingGeometry[dimension])<1,'chart '+dimension+' stays stable after loading');
+          assert(Math.abs(ready.y-loadingGeometry.y)<16,'chart stays in place after loading');
+          assert(!(await page.locator('#scoreOptions').evaluate(el=>el.inert)));
+          if(path.includes('x=turns')) assert.equal(await page.locator('#plotValue').inputValue(),'turns','temporary loading display preserves shared settings');
+        }
       }
       await page.route('**/data.json*',request=>request.fulfill({status:503,body:''}),{times:1});
       const retryURL=new URL('plans/?planSearch=Z.ai',url).href;

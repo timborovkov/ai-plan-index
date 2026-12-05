@@ -5,7 +5,7 @@ const params = new URLSearchParams(location.search);
 const section = root.dataset.section;
 const dialog = document.getElementById('planCompareDialog');
 const status = document.getElementById('loadStatus');
-const pendingInputs = document.querySelectorAll('main :is(button,input,select), .comparison-dock button, #planCompareDialog :is(.filters,.dialog-presets)');
+const pendingInputs = document.querySelectorAll('main :is(button,input,select), #scoreOptions, .comparison-dock button, #planCompareDialog :is(.filters,.dialog-presets)');
 for (const input of pendingInputs) input.inert = true;
 workspace.setAttribute('aria-busy','true');
 
@@ -13,7 +13,33 @@ const chartRail = document.getElementById('chartRail');
 if (section==='compare') {
   document.getElementById('featuredChart').append(document.getElementById('usage-chart'));
   chartRail.hidden = true;
-  document.getElementById('comparisonSpread').dataset.figure=params.get('figure')==='values'?'values':'score';
+  const figure=params.get('figure')==='values'?'values':'score';
+  document.getElementById('comparisonSpread').dataset.figure=figure;
+  document.getElementById('showScorePlot').setAttribute('aria-pressed',String(figure==='score'));
+  document.getElementById('showValues').setAttribute('aria-pressed',String(figure==='values'));
+  // Keep real form defaults untouched: URL restoration snapshots them after data loads.
+  // Only the temporary, noninteractive display reflects the requested comparison.
+  const metric=params.get('x')==='multiple'?'value':params.get('x')||'subscriptionCost';
+  for (const [id,key,fallback] of [['plotBenchmark','benchmark','Loading benchmarks…'],['plotValue','x','Subscription cost per task (log)']]) {
+    const select=document.getElementById(id);
+    const value=id==='plotValue'?metric:params.get(key);
+    const option=[...select.options].find(option=>option.value===value);
+    const display=document.createElement('span');
+    display.className='sk-field-value';
+    display.setAttribute('data-skeleton','');
+    display.setAttribute('aria-hidden','true');
+    display.textContent=option?.textContent||fallback;
+    select.after(display);
+  }
+  document.getElementById('plotScale').hidden=metric==='subscriptionCost';
+  document.getElementById('costScaleNote').hidden=metric!=='subscriptionCost';
+  document.getElementById('scoreSettingsSummary').textContent='Loading assumptions…';
+  const count=params.has('plans')?Math.min(6,new Set(params.getAll('plans').filter(Boolean)).size):4;
+  for (const selector of ['.sk-plan-list','.sk-legend']) {
+    const list=document.querySelector(selector);
+    const template=list.firstElementChild.cloneNode(true);
+    list.replaceChildren(...Array.from({length:count},()=>template.cloneNode(true)));
+  }
 } else {
   const hasRail=['plans','allowances'].includes(section);
   document.querySelector('.workspace-columns').dataset.chartFloating=String(hasRail);

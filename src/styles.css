@@ -716,9 +716,41 @@ tr[data-skeleton] td { padding-block: 1rem; }
 .sk-bars > div > i { grid-column:1/-1; height:.3rem; }
 .sk-chips { width: min(100%,27rem); display: flex; gap: .5rem; }
 .sk-chips i { width: 30%; height: 2rem; background: var(--soft); border: 1px solid var(--rule); }
-.sk-plot { padding: 1.25rem 12px 1rem 42px; }
-.sk-grid { height: clamp(205px,46cqi,330px); margin-block: .65rem 1rem; border: 1px solid var(--rule); background: linear-gradient(90deg,var(--rule) 1px,transparent 1px),linear-gradient(var(--rule) 1px,transparent 1px); background-size: 25% 20%; }
-.sk-plot i:last-child { margin-inline-start: auto; }
+.sk-score-main .explorer-plot-heading h3 { width:65%; max-width:28ch; }
+.sk-score-main .explorer-plot-heading > span { width:130px; min-height:1.48em; }
+.sk-score-main :is(h3,.score-y-title,.score-x-title), .sk-score-models h3 { min-height:1.2em; display:flex; align-items:center; }
+.sk-score-main :is(.score-y-title,.score-x-title) { min-height:1.4em; }
+.sk-score-main .score-x-title { justify-content:flex-end; }
+.sk-score-main .sk-grid { background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px),linear-gradient(to top,var(--rule) 1px,transparent 1px); background-size:33.333% 100%,100% 20%; }
+.sk-score-models h3 { width:45%; }
+.sk-rank-control { display:flex; align-items:center; gap:10px; margin:6px 0 12px; }
+.sk-field { height:var(--control-height); border:1px solid var(--rule); border-radius:var(--control-radius); display:flex; align-items:center; padding-inline:12px; flex:1; }
+.sk-plan { padding:18px 0; border-top:1px solid var(--rule); }
+.sk-plan-identity { display:grid; grid-template-columns:18px minmax(0,1fr) 42px; gap:8px; align-items:center; min-height:44px; }
+.sk-avatar { width:16px; height:16px; border-radius:50%; background:var(--rule); }
+.sk-plan-value { display:flex; justify-content:space-between; margin:6px 0 0 26px; }
+.sk-plan-value .sk-line + .sk-line { margin-top:0; }
+.sk-model-fields { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(70px,1fr); gap:8px; margin-top:12px; }
+.sk-model-fields .sk-field { margin-top:6px; }
+.sk-caption { margin-top:16px; padding-block:6px; }
+.sk-legend > div { padding:12px 8px; min-height:48px; }
+.sk-score-readout { grid-column:1/-1; width:100%; border-top:1px solid var(--rule); padding-block:24px; }
+.sk-score-readout > div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:24px; }
+.sk-score-readout > div .sk-line:last-child { height:24px; }
+[data-load=pending] .score-toolbar > label { position:relative; }
+[data-load=pending] :is(#plotBenchmark,#plotValue) { color:transparent; }
+[data-load=pending] #plotScale { color:transparent; background-image:linear-gradient(var(--rule),var(--rule)),var(--select-arrow); background-position:12px center,right 12px center; background-size:40% .62rem,16px; background-repeat:no-repeat; }
+.sk-field-value { position:absolute; bottom:0; left:13px; right:36px; height:var(--control-height); display:flex; align-items:center; color:var(--muted); font:var(--weight-regular) var(--control-font-size)/1.4 var(--ui); overflow:hidden; white-space:nowrap; }
+[data-load=pending] .comparison-presets button[aria-pressed=true] { background:transparent; font-weight:var(--weight-regular); }
+[data-load=pending] .explorer-actions input { opacity:0; }
+[data-load=pending] .explorer-actions .check { position:relative; }
+[data-load=pending] .explorer-actions .check::before { content:''; position:absolute; left:2px; width:18px; height:18px; border-radius:3px; background:var(--rule); }
+@media (max-width:950px) { .sk-score-readout { order:2; } }
+@media (max-width:600px) {
+  .sk-score-main .explorer-plot-heading h3 { width:100%; }
+  .sk-score-main .explorer-plot-heading > span { margin-top:6px; }
+  .sk-score-readout > div { grid-template-columns:1fr; }
+}
 .sk-matrix > div { display: grid; grid-template-columns: repeat(4,1fr); align-items: center; gap: 1rem; min-height: 3.4rem; border-block-start: 1px solid var(--rule); }
 .sk-matrix .sk-line { margin: 0; }
 .sk-cards, .sk-total { padding: 1rem 0; }
