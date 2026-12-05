@@ -772,17 +772,17 @@ function renderScoreFigure(plans, workloads=new Map()) {
   const yTicks=[0,20,40,60,80,100].map(i=>'<span class="score-y-tick" style="bottom:'+i+'%">'
     +Number((yMin+(yMax-yMin)*i/100).toFixed(1))+(['intelligence','codingIndex'].includes(evaluation)?'':'%')+'</span>').join('');
   const xEffortName=metric==='turns'?'Turns':'Value';
-  const marks=scorePoints.map(({plan,score,scoreText,amountText,valueEffort,effort,low,high},index)=>{
-    const effortLabel=valueEffort && valueEffort!==effort+' effort'
+  const marks=scorePoints.map(({plan,model,score,scoreText,amountText,valueEffort,effort,low,high},index)=>{
+    const effortLabel=model.replace(/^Claude\s+/i,'')+' '+(valueEffort && valueEffort!==effort+' effort'
       ? 'Score '+effort+' · '+xEffortName+' '+valueEffort.replace(' effort','')
-      : effort+' effort';
+      : effort);
     const x=subscriptionCost?logScale.position(Math.sqrt(low)*Math.sqrt(high)):(low+high)/2/xMax*100, y=(score-yMin)/(yMax-yMin)*100;
     scorePoints[index].x=x; scorePoints[index].y=y;
     const left=subscriptionCost?logScale.position(low):low/xMax*100;
     const right=subscriptionCost?logScale.position(high):high/xMax*100;
     const whisker=high>low ? '<span class="score-range" style="left:'+left+'%;bottom:'+y+'%;width:'+(right-left)+'%"></span>':'';
     return '<div style="--point-color:'+planInk(plan.name)+'">'+whisker+'<div class="score-dot"'+(subscriptionCost?' data-frontier="'+scorePoints[index].frontier.state+'"':'')+' style="left:'+x+'%;bottom:'+y+'%">'
-      +'<span class="score-pin" data-score-plan="'+esc(plan.name)+'" aria-hidden="true"></span><button type="button" class="score-label" data-score-plan="'+esc(plan.name)+'" aria-label="'+esc(plan.name+', '+scoreText+' at '+effort+', '+amountText+(valueEffort?', value estimate: '+valueEffort:'')+(subscriptionCost?', '+frontierLabels[scorePoints[index].frontier.state]:''))+'"><span class="score-label-number" aria-hidden="true">'+(index+1)+'</span><span class="score-label-text">'+esc(plan.name)+'<small class="point-effort">'+esc(effortLabel)+'</small></span></button></div></div>';
+      +'<span class="score-pin" data-score-plan="'+esc(plan.name)+'" aria-hidden="true"></span><button type="button" class="score-label" data-score-plan="'+esc(plan.name)+'" aria-label="'+esc(plan.name+', '+model+' '+effort+', '+scoreText+', '+amountText+(valueEffort?', value estimate: '+valueEffort:'')+(subscriptionCost?', '+frontierLabels[scorePoints[index].frontier.state]:''))+'"><span class="score-label-number" aria-hidden="true">'+(index+1)+'</span><span class="score-label-text">'+esc(plan.name)+'<small class="point-effort">'+esc(effortLabel)+'</small></span></button></div></div>';
   }).join('');
   const strong=subscriptionCost?scorePoints.filter(p=>p.frontier.state==='strong').sort((a,b)=>a.x-b.x):[];
   const uncertain=subscriptionCost?scorePoints.filter(p=>p.frontier.state==='uncertain'):[];
@@ -811,7 +811,7 @@ function renderScoreFigure(plans, workloads=new Map()) {
     : plottedCounts.get(mostFrequent)+' of '+scorePoints.length+' plotted plans at '+mostFrequent+' effort';
   const key=scoreModelControls(plans,subscriptionCost,incomplete);
   const mobileLegend='<div class="score-mobile-legend" aria-label="Chart plans">'+scorePoints.map((p,index)=>
-    '<button type="button" data-score-plan="'+esc(p.plan.name)+'" style="--point-color:'+planInk(p.plan.name)+'"><b>'+(index+1)+'</b><span>'+esc(p.plan.name)+'</span></button>').join('')+'</div>';
+    '<button type="button" data-score-plan="'+esc(p.plan.name)+'" style="--point-color:'+planInk(p.plan.name)+'"><b>'+(index+1)+'</b><span>'+esc(p.plan.name)+'<small>'+esc(p.model.replace(/^Claude\s+/i,'')+' '+p.effort)+'</small></span></button>').join('')+'</div>';
   scoreFigure.innerHTML='<div class="score-main"><div class="score-plot-layout'+(subscriptionCost&&incomplete.some(p=>Number.isFinite(p.score))?' has-score-only':'')+'"><div class="score-plot"><div class="score-y-title">'+link(definition.source,definition.axis+' · '+effortSummary)+'</div><div class="score-area'+(scorePoints.length>4?' many-points':'')+'">'+yTicks+ticks+frontierLine+(subscriptionCost?logScale.ticks.map(t=>'<i class="score-log-grid" style="left:'+t.position+'%" aria-hidden="true"></i>').join('')+'<div class="score-crosshair" aria-hidden="true"></div>':'')+marks+'</div>'
     +'<div class="score-x-title">'+esc(axis.label)+'</div>'+mobileLegend+frontierLegend+'</div>'+(subscriptionCost?scoreOnlyRail(incomplete):'')+'</div><button type="button" class="text-button score-model-jump">Edit models &amp; effort ↓</button>'
     +'<div id="scoreReadout" aria-live="polite"></div>'+(incomplete.length?scoreRecovery(plans,evaluation,metric,false):'')

@@ -1062,6 +1062,7 @@ html[data-section=compare] .comparison-intro { padding-block:22px 14px; }
   .score-mobile-legend button[aria-pressed=true] { border-color:var(--rule); background:var(--soft); }
   .score-mobile-legend b { display:grid; place-items:center; flex:none; width:24px; height:24px; border:1px solid var(--point-color); border-radius:5px; }
   .score-mobile-legend span { overflow-wrap:anywhere; }
+  .score-mobile-legend small { display:block; color:var(--muted); font-size:inherit; margin-top:2px; }
 }
 .score-models { min-width:0; margin:0; padding:16px; border:1px solid var(--rule); border-radius:8px; background:var(--surface); }
 .score-models-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; }
