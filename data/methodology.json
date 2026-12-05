@@ -1,7 +1,7 @@
 [
   {
     "title": "Chart examples",
-    "text": "The catalog includes paid subscriptions with sourced current included usage, even when an absolute allowance is unpublished. Cost estimates require positive API-equivalent allowance evidence for the displayed model and effort. Known benchmark scores remain visible when cost is unknown. The calculation starts at full utilization.",
+    "text": "The catalog includes paid subscriptions with sourced current included usage, even when an absolute allowance is unpublished. Cost estimates use matching allowance evidence or an explicit, sourced subscription-value projection for the displayed model. Projections assume the source workload transfers to the selected benchmark and effort. Known benchmark scores remain visible when cost is unknown. The calculation starts at full utilization.",
     "links": [
       {
         "label": "Priors plan measurements",
@@ -42,6 +42,20 @@
       {
         "label": "Tokenusage methodology",
         "source": "tokenusage"
+      }
+    ]
+  },
+  {
+    "title": "Modeled subscription task costs",
+    "text": "Coding performance can project a model-specific subscription/API value ratio onto a benchmark run: API task cost ÷ value ratio ÷ allowance-use fraction. These estimates are labeled modeled, with source dates, token mix and usage terms in the selected plan calculation. They are not measured subscription benchmark results or guaranteed quotas. Ratios are rounded and have no published uncertainty interval. Historical allowance samples remain separate; ratios are never transferred between models or plans.",
+    "links": [
+      {
+        "label": "Astra subscription estimates",
+        "url": "https://www.mypriors.com/models/gpt-6.2-astra"
+      },
+      {
+        "label": "Fable subscription estimates",
+        "url": "https://www.mypriors.com/models/claude-fable-5.2"
       }
     ]
   },

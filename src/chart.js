@@ -4,7 +4,7 @@ let usageIncludesResets = false;
 
 const usageEvidenceLabels = { aa: 'Artificial Analysis Index', frontier: 'FrontierCode', t3: 'T3 Code' };
 const usageTickPositions = [0, 25, 50, 75, 100];
-const comparisonEvidencePriority = row => row.id === 'sol' ? -1
+const comparisonEvidencePriority = row => row.projectionBasis === 'subscription-value-ratio' ? 1.5 : row.id === 'sol' ? -1
   : row.historicalSnapshot ? 3 : row.category === 'published' ? 0 : row.category === 'observed' ? 1 : 2;
 
 function frontierKey(model, effort) {
@@ -31,7 +31,7 @@ function shownRange(low, high, format) {
 }
 
 function allowanceMatches(row, effort) {
-  return Boolean(row && (row.fixedAllowance || (effort && row.sampleEffort===effort)));
+  return Boolean(row && (row.fixedAllowance || row.projectionBasis==='subscription-value-ratio' || (effort && row.sampleEffort===effort)));
 }
 function planAllowanceRows(name) {
   return data.capacity.filter(row=>row.plan===name);
@@ -248,13 +248,16 @@ function plotScore(item, evaluation) {
   if(evaluation==='intelligence') return {score:item.intelligence,source:item.benchmark?.aaSource,cost:item.benchmark?.aaTask};
   return {score:item.benchmark?.pass,source:item.benchmark?.fcSource,cost:item.benchmark?.fcTask};
 }
+function scoreAllowanceCandidates(plan) {
+  return [...data.subscriptionProjections.filter(row=>row.plan===plan.name),...comparisonCandidates(plan)];
+}
 function comparisonModels(plan) {
-  return [...new Map(comparisonCandidates(plan).filter(row=>row.workloadModel)
+  return [...new Map(scoreAllowanceCandidates(plan).filter(row=>row.workloadModel)
     .map(row=>[frontierKey(row.workloadModel,''),row.workloadModel.replace(/^Claude\s+/i,'')])).values()];
 }
 function modelEfforts(plan, model) {
   const same=name=>name && frontierKey(name,'')===frontierKey(model,'');
-  const levels=new Set(comparisonCandidates(plan).filter(row=>same(row.workloadModel)).map(row=>row.sampleEffort));
+  const levels=new Set(scoreAllowanceCandidates(plan).filter(row=>same(row.workloadModel)).map(row=>row.sampleEffort));
   for(const effort of chartEfforts) {
     const key=frontierKey(model,effort);
     if(codingAgentRun({model,effort})||budgetBenchmarks.has(key)||terminalByEffort.has(key)||Object.values(repositoryRuns).some(runs=>runs.has(key))) levels.add(effort);
@@ -282,7 +285,7 @@ function effectiveScoreChoice(plan, override) {
 }
 function scoreCandidates(plan, override) {
   const choice=effectiveScoreChoice(plan,override);
-  return {choice,rows:comparisonCandidates(plan).filter(row=>!choice.model||frontierKey(row.workloadModel,'')===frontierKey(choice.model,''))};
+  return {choice,rows:scoreAllowanceCandidates(plan).filter(row=>!choice.model||frontierKey(row.workloadModel,'')===frontierKey(choice.model,''))};
 }
 function restoreScoreChoices(value) {
   let entries;
@@ -395,6 +398,7 @@ function plotAmounts(item,evaluation,metric,price) {
   return price>0&&tasks?tasks.map(n=>n/price):null;
 }
 function allowanceEffortLabel(row) {
+  if(row.projectionBasis==='subscription-value-ratio') return 'Modeled across efforts · token-mix assumption';
   if(row.fixedAllowance) return 'Fixed dollar allowance';
   if(row.sampleEffort) return row.sampleEffort+' effort';
   return row.valueEffortDescription||'Effort unreported';
@@ -468,6 +472,7 @@ new ResizeObserver(positionScoreLabels).observe(scoreFigure);
 document.fonts.ready.then(positionScoreLabels);
 
 function allowanceEvidence(row) {
+  if(row?.projectionBasis==='subscription-value-ratio') return 'Modeled estimate';
   return {published:'Published allowance',observed:'Observed allowance',modeled:'Modeled allowance'}[row?.category] || 'Allowance evidence unavailable';
 }
 
@@ -516,6 +521,7 @@ function selectScorePoint(name) {
     label.parentElement.classList.toggle('active',label.dataset.scorePlan===name);
   }
   for (const button of scoreFigure.querySelectorAll('.score-key button')) button.setAttribute('aria-pressed',String(button.dataset.scorePlan===name));
+  for (const button of scoreFigure.querySelectorAll('.score-mobile-legend button')) button.setAttribute('aria-pressed',String(button.dataset.scorePlan===name));
   for(const button of scoreFigure.querySelectorAll('.score-without-cost button')) button.setAttribute('aria-pressed',String(button.dataset.scorePlan===name));
   const crosshair=scoreFigure.querySelector('.score-crosshair');
   if(crosshair) crosshair.hidden=!point;
@@ -538,11 +544,12 @@ function selectScorePoint(name) {
       +frontierReadout(point)
       +'<span>'+benchmark+'</span>'
       +'<div class="estimate-evidence">'+link(point.valueSource,allowanceEvidence(point.row),'evidence-label')+'<span>'+esc(point.row.basis||'')+'</span></div>'
-      +codingComponents(point)+selectedPlanTradeoffs(point.plan)
       +'<details class="selected-calculation"><summary>Calculation &amp; sources for this plan</summary>'
       +'<p>'+link(point.plan.src,planPrice(point.plan))+' ÷ '+esc(budgetRange(attempts,plotNumber.format))+' estimated attempts/month = '+esc(budgetRange([point.low,point.high],taskCostMoney))+' per attempt.</p>'
       +'<p>'+link(point.valueSource,budgetRange(point.usedAllowance,money)+' usable API-equivalent allowance')+' at '+Math.round(share*100)+'% use ÷ '+link(point.source,taskCostMoney(point.apiTaskCost)+' measured API cost per attempt')+'.</p>'
-      +'<p>'+esc(point.row.basis||'Allowance estimate')+' · '+esc(allowanceEffortLabel(point.row))+(point.tierNote?' · '+esc(point.tierNote):'')+'.</p></details>';
+      +'<p>'+esc(point.row.basis||'Allowance estimate')+' · '+esc(allowanceEffortLabel(point.row))+(point.tierNote?' · '+esc(point.tierNote):'')+'.</p>'
+      +subscriptionProjectionMethod(point.row)+'</details>'
+      +codingComponents(point)+selectedPlanTradeoffs(point.plan);
     return;
   }
   if(point.metric==='attemptCost') {
@@ -555,7 +562,8 @@ function selectScorePoint(name) {
   $('scoreReadout').innerHTML = '<strong>'+esc(point.plan.name)+'</strong>'
     +'<span>'+benchmark+' · '+link(point.source,point.scoreText)+'</span>'
     +'<span>'+link(point.valueSource,point.amountText)+(point.valueEffort?' · '+esc(point.valueEffort):'')+(point.tierNote?' · '+esc(point.tierNote):'')+'</span>'
-    +'<span>'+point.turnCost+'</span>';
+    +'<span>'+point.turnCost+'</span>'
+    +(point.metric!=='fee'&&point.row.projectionBasis==='subscription-value-ratio'?'<details class="selected-calculation"><summary>Estimate assumptions &amp; sources</summary>'+subscriptionProjectionMethod(point.row)+'</details>':'');
 }
 scoreFigure.addEventListener('click',event=>{
   const recovery=event.target.closest('[data-score-recover],[data-score-benchmark]');
@@ -598,9 +606,18 @@ function subscriptionCostMethod() {
   return '<p class="score-note">The default '+link(codingIndexSource,'AA Coding Agent Index v2.1')+' equally weights FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA. It uses published scores, without filling missing results. Reference agent and fallback settings are shown for each run. Imported comparison tables report whole-point scores and costs rounded to cents (checked 5 Dec 2026).</p>'
     +'<p class="score-note"><b>Task = one benchmark attempt.</b> A task is not a chat turn or a guaranteed successful completion. Coding Agent Index uses the published average API task cost across its three benchmarks. Intelligence Index uses its weighted average task cost. Scores retain the selected benchmark’s units; index points are not success percentages.</p>'
     +'<p class="score-note">Monthly attempts = usable monthly API-equivalent allowance ÷ measured API cost per attempt. Subscription cost per task = monthly plan fee ÷ monthly attempts. The full fee is paid even when you use only part of the allowance.</p>'
-    +'<p class="score-note">Score, allowance and task cost must match the model and reasoning effort. Fixed dollar pools can cover any measured effort. All usable allowance is assigned to the displayed model. Estimates exclude overages, separate API grants, historical resets and tax; rate limits may prevent full use.</p>'
+    +'<p class="score-note">Scores and API task costs match the selected model, effort and agent. Allowance samples require the same effort; fixed dollar pools can cover any measured effort. Explicitly labeled modeled estimates transfer a sourced subscription/API value ratio to the selected run. That assumes a comparable token mix and billing behavior across efforts, not a measured quota at each effort. All usable allowance is assigned to this model; overages, separate API grants, historical resets and tax are excluded. Rate limits may prevent full use.</p>'
     +'<p class="score-note"><b>Trade-off frontier:</b> among the plotted plans, a strong trade-off has no potentially better combination of cost and reported score within these ranges. A stronger alternative must remain no more expensive across the full cost ranges, with a strict advantage in score or cost. Overlapping or touching cost ranges that leave the ordering unresolved are labeled separately. Exact ties are retained. The dotted line joins strong trade-offs; it does not imply intermediate plans. Reported scores are treated as given; cost ranges are not statistical confidence intervals. Access, limits and evidence quality still matter.</p>'
     +'<p class="score-note">The cost axis is logarithmic: equal distance means the same cost ratio. Ranges reflect allowance uncertainty; dots use the geometric midpoint. Missing or zero costs stay off the log axis. Open a plan’s calculation for its sources.</p>';
+}
+
+function subscriptionProjectionMethod(row) {
+  if(row.projectionBasis!=='subscription-value-ratio') return '';
+  return '<p><b>Modeled, not a measured subscription benchmark.</b> '+link(row.source,row.apiValueRatio+'× API value per subscription dollar')
+    +' from '+esc(row.sample)+' ('+esc(row.period)+'); checked '+esc(row.checked)+'.</p>'
+    +'<p>Estimated cost = benchmark API cost ÷ '+esc(String(row.apiValueRatio))+' ÷ allowance-use fraction. The source publishes a rounded ratio; no uncertainty interval is available.</p>'
+    +'<p>Source token mix: '+esc(row.tokenMix)+'. We assume this ratio transfers to the selected benchmark and effort. '+esc(row.limitations)+'</p>'
+    +'<p>'+link(row.terms,'Provider usage terms')+'</p>';
 }
 
 function scoreOnlyRail(incomplete) {
@@ -699,7 +716,7 @@ function renderScoreFigure(plans, workloads=new Map()) {
     const scoreText=hasScore?score.toFixed(['codingIndex','atlas'].includes(evaluation)?0:1)+suffix:'';
     const turns=metric==='turns' && hasValue ? {effort:level,coding:item.benchmark} : null;
     const valueEffort=turns ? turns.effort+' effort'+(row.turnProjectionBasis==='token-mix'?' · modeled token mix':'') : showsAllowance&&hasValue ? allowanceEffortLabel(row) : '';
-    const amountText=hasValue?budgetRange(amounts,axis.format)+(subscriptionCost?' per task attempt':' '+axis.label.replace(/^Estimated/,'estimated').replace(/^Monthly/,'monthly')):'';
+    const amountText=hasValue?budgetRange(amounts,axis.format)+(subscriptionCost?' per task attempt'+(row.projectionBasis==='subscription-value-ratio'?' · modeled':''):' '+axis.label.replace(/^Estimated/,'estimated').replace(/^Monthly/,'monthly')):'';
     const valueSource=metric==='attemptCost'?source
       :metric==='fee'?plan.src:row?.source;
     if(hasValue && hasScore && (independent||paired(chosen))) {
@@ -793,8 +810,10 @@ function renderScoreFigure(plans, workloads=new Map()) {
   const effortSummary=plottedCounts.get(mostFrequent)===scorePoints.length ? mostFrequent+' effort'
     : plottedCounts.get(mostFrequent)+' of '+scorePoints.length+' plotted plans at '+mostFrequent+' effort';
   const key=scoreModelControls(plans,subscriptionCost,incomplete);
+  const mobileLegend='<div class="score-mobile-legend" aria-label="Chart plans">'+scorePoints.map((p,index)=>
+    '<button type="button" data-score-plan="'+esc(p.plan.name)+'" style="--point-color:'+planInk(p.plan.name)+'"><b>'+(index+1)+'</b><span>'+esc(p.plan.name)+'</span></button>').join('')+'</div>';
   scoreFigure.innerHTML='<div class="score-main"><div class="score-plot-layout'+(subscriptionCost&&incomplete.some(p=>Number.isFinite(p.score))?' has-score-only':'')+'"><div class="score-plot"><div class="score-y-title">'+link(definition.source,definition.axis+' · '+effortSummary)+'</div><div class="score-area'+(scorePoints.length>4?' many-points':'')+'">'+yTicks+ticks+frontierLine+(subscriptionCost?logScale.ticks.map(t=>'<i class="score-log-grid" style="left:'+t.position+'%" aria-hidden="true"></i>').join('')+'<div class="score-crosshair" aria-hidden="true"></div>':'')+marks+'</div>'
-    +'<div class="score-x-title">'+esc(axis.label)+'</div>'+frontierLegend+'</div>'+(subscriptionCost?scoreOnlyRail(incomplete):'')+'</div><button type="button" class="text-button score-model-jump">Edit models &amp; effort ↓</button>'
+    +'<div class="score-x-title">'+esc(axis.label)+'</div>'+mobileLegend+frontierLegend+'</div>'+(subscriptionCost?scoreOnlyRail(incomplete):'')+'</div><button type="button" class="text-button score-model-jump">Edit models &amp; effort ↓</button>'
     +'<div id="scoreReadout" aria-live="polite"></div>'+(incomplete.length?scoreRecovery(plans,evaluation,metric,false):'')
     +(missing?'<details class="missing-measurements" open><summary>'+incomplete.length+' plan'+(incomplete.length===1?'':'s')+' without a plotted estimate</summary>'+missing+'</details>':'')
     +(notes?'<details class="plot-method"><summary>Assumptions &amp; calculation</summary>'+notes+'</details>':'')+'</div>'+key;

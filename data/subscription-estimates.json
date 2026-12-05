@@ -1,0 +1,31 @@
+[
+  {
+    "model": "GPT-6.2 Astra",
+    "source": "https://www.mypriors.com/models/gpt-6.2-astra",
+    "terms": "https://learn.chatgpt.com/docs/pricing",
+    "checked": "2026-12-05",
+    "period": "27 Nov–3 Dec 2026",
+    "sample": "T3 Code users running Codex",
+    "tokenMix": "97.9% cache read, 1.81% fresh input, 0.01% cache write, 0.25% output (rounded)",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. Fast mode and separate API credits are excluded.",
+    "plans": [
+      { "plan": "ChatGPT Plus", "monthlyFee": 20, "apiValueRatio": 7.7 },
+      { "plan": "ChatGPT Pro 100", "monthlyFee": 100, "apiValueRatio": 15 },
+      { "plan": "ChatGPT Pro 200", "monthlyFee": 200, "apiValueRatio": 15 },
+      { "plan": "ChatGPT Pro 500", "monthlyFee": 500, "apiValueRatio": 15 }
+    ]
+  },
+  {
+    "model": "Fable 5.2",
+    "source": "https://www.mypriors.com/models/claude-fable-5.2",
+    "terms": "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
+    "checked": "2026-12-05",
+    "period": "27 Nov–3 Dec 2026",
+    "sample": "T3 Code users running Claude Code",
+    "tokenMix": "97.4% cache read, 0.05% fresh input, 2.06% cache write, 0.44% output (rounded)",
+    "limitations": "Fable has a separate weekly limit as well as the shared plan limit. The source's token mix may differ from the benchmark. Fallback to other models may consume a different pool; this projection applies the Fable ratio to the run's total API cost.",
+    "plans": [
+      { "plan": "Claude Ultra", "monthlyFee": 200, "apiValueRatio": 27 }
+    ]
+  }
+]

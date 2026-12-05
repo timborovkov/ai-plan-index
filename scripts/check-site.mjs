@@ -102,16 +102,27 @@ try {
       assert.equal(await page.locator('#plotBenchmark').inputValue(),'codingIndex');
       assert.match(await page.locator('#scoreFigure').innerText(),/Coding Index points/);
       assert.match(await page.locator('#scoreReadout').innerText(),/Index components/);
-      assert.equal(await page.locator('.score-dot').count(),2);
+      assert.equal(await page.locator('.score-dot').count(),4);
       assert.match(await page.locator('[data-model-plan="ChatGPT Pro 200"] option:checked').innerText(),/Astra/);
       assert.match(await page.locator('[data-effort-plan="ChatGPT Pro 200"] option:checked').innerText(),/High/);
       assert.match(await page.locator('[data-model-plan="Claude Ultra"] option:checked').innerText(),/Fable 5.2/);
       assert.match(await page.locator('[data-effort-plan="Claude Ultra"] option:checked').innerText(),/High/);
-      const claudeScore=page.locator('.score-without-cost [data-score-plan="Claude Ultra"]');
+      const claudeScore=page.locator('.score-label[data-score-plan="Claude Ultra"]');
       assert(await claudeScore.isVisible());
       await claudeScore.click();
-      assert.match(await page.locator('#scoreReadout').innerText(),/Claude Ultra[\s\S]*58 pts[\s\S]*Unknown/);
-      assert.equal(await page.locator('.score-crosshair').isVisible(),false);
+      if(width<=390) {
+        const legend=page.locator('.score-mobile-legend [data-score-plan="Claude Ultra"]');
+        assert(await legend.isVisible());
+        await legend.click();
+        assert.equal(await legend.getAttribute('aria-pressed'),'true');
+        assert((await legend.boundingBox()).height>=44);
+      }
+      assert.match(await page.locator('#scoreReadout').innerText(),/Claude Ultra[\s\S]*58 pts[\s\S]*\$0.28[\s\S]*Modeled estimate/);
+      assert.equal(await page.locator('.score-crosshair').isVisible(),true);
+      const calculation=page.locator('.selected-calculation').filter({hasText:'Calculation & sources for this plan'});
+      await calculation.locator('summary').click();
+      assert.match(await calculation.innerText(),/27×[\s\S]*2026-12-05[\s\S]*token mix[\s\S]*separate weekly limit/);
+      assert.equal(await calculation.locator('a').last().getAttribute('href'),'https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan');
       await page.reload();
       await claudeScore.waitFor();
       assert.equal(await claudeScore.getAttribute('aria-pressed'),'true');
@@ -122,7 +133,18 @@ try {
       assert.match(await page.locator('[data-model-plan="ChatGPT Pro 200"] option:checked').innerText(),/Astra/);
       assert.match(await page.locator('[data-effort-plan="ChatGPT Pro 200"] option:checked').innerText(),/High/);
       await page.locator('#plotValue').selectOption('subscriptionCost');
-      assert.match(await page.locator('.missing-measurements').innerText(),/58 pts/);
+      assert.equal(await page.locator('.score-recovery').count(),0);
+      assert.equal(await page.locator('.score-without-cost').count(),0);
+      await page.locator('[data-effort-plan="Claude Ultra"]').selectOption('Xhigh');
+      assert.match(await page.locator('#scoreReadout').innerText(),/\$0.57[\s\S]*Xhigh effort/);
+      await page.reload();
+      await page.locator('.score-label').first().waitFor();
+      assert.equal(await page.locator('[data-effort-plan="Claude Ultra"]').inputValue(),'Xhigh');
+      // A genuinely missing per-benchmark API cost still has no invented x-coordinate.
+      await page.locator('#scoreOptions > summary').click();
+      await page.locator('#plotBenchmark').selectOption('atlas');
+      assert.equal(await page.locator('.score-dot').count(),0);
+      assert.match(await page.locator('#scoreReadout').innerText(),/Unknown/);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       // The established frontier regression cases use their original benchmark.
       await page.goto(legacyCompare.href);
@@ -363,9 +385,9 @@ try {
       assert.equal(await page.evaluate(()=>document.activeElement.dataset.effortPlan),'ChatGPT Pro 200');
       await model('Claude Ultra').selectOption('Fable 5.2');
       await effort('Claude Ultra').selectOption('Xhigh');
-      assert.equal(await page.locator('.score-label[data-score-plan="Claude Ultra"]').count(),0);
-      assert.match(await page.locator('.score-gaps').textContent(),/Fable 5.2 · Xhigh effort/);
-      assert.match(await page.locator('.score-gaps').textContent(),/allowance is unquantified/);
+      assert.equal(await page.locator('.score-label[data-score-plan="Claude Ultra"]').count(),1);
+      assert.match(await page.locator('#scoreReadout').textContent(),/Fable 5.2 · Xhigh effort/);
+      assert.match(await page.locator('#scoreReadout').textContent(),/Modeled estimate/);
       await page.reload();
       await model('Claude Ultra').waitFor();
       assert.equal(await model('Claude Ultra').inputValue(),'Fable 5.2');
@@ -384,7 +406,7 @@ try {
       // A single unavailable point still has usable controls and can recover.
       const single=new URL('compare/?benchmark=frontier',url);
       single.searchParams.set('plans','Claude Ultra');
-      single.searchParams.set('runs',JSON.stringify([['Claude Ultra','Fable 5.2','Xhigh']]));
+      single.searchParams.set('runs',JSON.stringify([['Claude Ultra','Opus 5.5','High']]));
       await page.goto(single.href);
       await model('Claude Ultra').waitFor();
       assert.equal(await page.locator('.score-label').count(),0);
@@ -400,7 +422,7 @@ try {
       await model('Claude Ultra').waitFor();
       assert.equal(await model('Claude Ultra').inputValue(),'');
       assert.match(await model('Claude Ultra').locator('option:checked').innerText(),/Fable 5.2/);
-      assert.equal(await page.locator('.score-label').count(),0);
+      assert.equal(await page.locator('.score-label').count(),1);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       // Regression: the reported Ramp + Astra/Fable link used to be a dead end.
       const reported=new URL('compare/',url);
@@ -409,12 +431,12 @@ try {
       reported.searchParams.set('runs',JSON.stringify(choices));
       await page.goto(reported.href);
       await page.locator('.score-recovery').waitFor();
-      assert.equal(await page.locator('.score-area').count(),0);
-      assert.equal(await page.locator('.measured-results li').count(),4);
-      assert.match(await page.locator('.score-recovery').innerText(),/0 of 4 subscription estimates/);
-      assert.match(await page.locator('.measured-results li').last().innerText(),/73.4%[\s\S]*\$3.79/);
-      assert.match(await page.locator('#plotBenchmark option:checked').innerText(),/0\/4 cost estimates/);
-      assert.match(await model('Claude Ultra').locator('option:checked').innerText(),/unavailable/);
+      assert.equal(await page.locator('.score-area').count(),1);
+      assert.equal(await page.locator('.score-label').count(),1);
+      assert.equal(await page.locator('.score-label').getAttribute('data-score-plan'),'Claude Ultra');
+      assert.match(await page.locator('.score-recovery').innerText(),/1 of 4 subscription estimates/);
+      assert.match(await page.locator('#plotBenchmark option:checked').innerText(),/1\/4 cost estimates/);
+      assert.doesNotMatch(await model('Claude Ultra').locator('option:checked').innerText(),/unavailable/);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await page.locator('[data-score-recover="attemptCost"]').click();
       assert.equal(await page.locator('#plotValue').inputValue(),'attemptCost');
@@ -618,6 +640,30 @@ try {
       });
       assert.deepEqual(costChecks,{baseline:[.2,.4],zeroScore:[.2,.4],halfUse:[.4,.8],free:null,
         mismatch:null,incompatible:null,unbounded:null,missing:null,positions:[0,50,100],ticks:[.01,.1,1]});
+      const projections=await page.evaluate(()=>{
+        const previousShare=share;
+        const rows=data.subscriptionProjections;
+        const costs=rows.map(row=>{
+          share=1;
+          const full=plotAmounts(budgetScenario(row,'High'),'codingIndex','subscriptionCost',row.price)?.[0];
+          share=.5;
+          const half=plotAmounts(budgetScenario(row,'High'),'codingIndex','subscriptionCost',row.price)?.[0];
+          return {plan:row.plan,full,half,ratio:row.apiValueRatio,fixed:row.fixedAllowance,sample:row.sampleEffort};
+        });
+        share=previousShare;
+        return {costs,ledgerUnchanged:!data.capacity.some(r=>r.projectionBasis==='subscription-value-ratio'),
+          wrongModel:scoreCandidates(planByName.get('Claude Ultra'),{model:'Opus 5.5',effort:'High'}).rows.some(r=>r.projectionBasis==='subscription-value-ratio')};
+      });
+      assert.equal(projections.costs.length,5);
+      for(const row of projections.costs) {
+        const apiCost=row.plan==='Claude Ultra'?7.51:2.37;
+        assert(Math.abs(row.full-apiCost/row.ratio)<1e-10,row.plan+' uses its own sourced ratio');
+        assert.equal(row.half,row.full*2,'partial use changes modeled cost too');
+        assert.equal(row.fixed,false);
+        assert.equal(row.sample,null,'a projection must not invent a measured effort');
+      }
+      assert.equal(projections.ledgerUnchanged,true);
+      assert.equal(projections.wrongModel,false,'never transfer a ratio to another model');
       const frontierChecks=await page.evaluate(()=>{
         const p=(low,high,score)=>({low,high,score});
         const states=points=>tradeoffFrontier(points).map(r=>r.state);

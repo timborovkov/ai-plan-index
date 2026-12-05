@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 const files = {
   index: 'index', catalog: 'plans', planInclusions: 'plan-features', allowances: 'allowances',
   models: 'model-rates', credits: 'credits', agents: 'cloud-agents', sources: 'sources',
-  methodology: 'methodology', benchmarkCosts: 'benchmarks/coding', codingAgentIndex: 'benchmarks/coding-agent-index',
+  methodology: 'methodology', subscriptionEstimates: 'subscription-estimates', benchmarkCosts: 'benchmarks/coding', codingAgentIndex: 'benchmarks/coding-agent-index',
   leaderboard: 'benchmarks/terminal-leaderboard', aaTerminalRuns: 'benchmarks/terminal-model-cards',
   additionalRuns: 'benchmarks/terminal-additional', ramp: 'benchmarks/ramp', deepswe: 'benchmarks/deepswe',
 };
@@ -37,7 +37,7 @@ export async function loadIndex() {
     catch (error) { throw new Error(name + '.json: ' + error.message); }
   }));
   const { index, catalog, planInclusions, allowances, models, credits, agents, sources, methodology,
-    benchmarkCosts, codingAgentIndex, leaderboard, aaTerminalRuns, additionalRuns, ramp, deepswe } = Object.fromEntries(entries);
+    benchmarkCosts, codingAgentIndex, subscriptionEstimates, leaderboard, aaTerminalRuns, additionalRuns, ramp, deepswe } = Object.fromEntries(entries);
   requireData(/^\d{4}-\d{2}-\d{2}$/.test(index.updated)
     && new Date(index.updated).toISOString().slice(0, 10) === index.updated, 'Invalid snapshot date');
   unique(catalog, r => r.name, 'plans');
@@ -114,6 +114,30 @@ export async function loadIndex() {
     }
     return { price: plan.price, cloud: plan.cloud, planSource: plan.src, ...row, plan: plan.name };
   });
+  // These are workload-transfer assumptions, not new measurements or fixed pools.
+  // Keep them separate from the allowance ledger and its historical samples.
+  unique(subscriptionEstimates, r => r.model, 'subscription-estimates');
+  const subscriptionProjections = subscriptionEstimates.flatMap(estimate => {
+    source(estimate.source, estimate.model);
+    source(estimate.terms, estimate.model);
+    requireData(/^\d{4}-\d{2}-\d{2}$/.test(estimate.checked) && new Date(estimate.checked).toISOString().slice(0,10) === estimate.checked
+      && estimate.checked <= index.updated && estimate.period && estimate.sample && estimate.tokenMix && estimate.limitations
+      && Array.isArray(estimate.plans) && estimate.plans.length,
+      estimate.model + ': missing subscription estimate provenance');
+    return estimate.plans.map(entry => {
+      const plan = planFor(entry.plan);
+      requireData(entry.monthlyFee === plan.price && entry.monthlyFee > 0,
+        entry.plan + ': subscription price changed; recheck value ratio');
+      requireData(Number.isFinite(entry.apiValueRatio) && entry.apiValueRatio > 0,
+        entry.plan + ': invalid subscription value ratio');
+      const allowance = entry.monthlyFee * entry.apiValueRatio;
+      return {...estimate, ...entry, plans: undefined, workloadModel: estimate.model,
+        price: plan.price, planSource: plan.src, category: 'modeled',
+        projectionBasis: 'subscription-value-ratio', fixedAllowance: false, sampleEffort: null,
+        low: allowance, high: allowance, basis: 'Priors · ' + estimate.period};
+    });
+  });
+  unique(subscriptionProjections, r => r.plan + '/' + r.model, 'subscription-estimates');
   for (const preset of Object.values(index.presets)) {
     for (const id of preset) requireData(capacity.some(row => row.id === id), 'Unknown preset allowance ' + id);
   }
@@ -163,6 +187,7 @@ export async function loadIndex() {
   return { updated: index.updated, planAliases: index.planAliases, comparisons, capacity: publishedCapacity, catalog: publishedCatalog,
     planInclusions: Object.fromEntries(Object.entries(planInclusions).filter(([name]) => publishedNames.has(name))),
     models, openRouterSlugs: index.openRouterSlugs, credits: publishedCredits, cloud, sources, methodology,
+    subscriptionProjections: subscriptionProjections.filter(row => publishedNames.has(row.plan)),
     benchRows: benchRows.sort((a,b) => b[2]-a[2]), benchmarkCosts, codingAgentIndex, terminalTrials, aaTerminalRuns, ramp, deepswe, presets };
 }
 
