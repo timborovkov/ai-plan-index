@@ -1566,3 +1566,49 @@ input[type=range] { min-height:44px; accent-color:var(--accent-strong); }
   .explorer-actions > .scale-control { flex:0 1 120px; min-width:0; }
   .explorer-actions #shareComparison { flex:none; min-height:44px; min-width:44px; }
 }
+
+/* Independent highlights within the existing comparison chart. */
+.point-selection { display:flex; align-items:center; gap:8px; margin:0 0 12px; min-height:32px; }
+#scoreHighlights { display:flex; flex:1; min-width:0; gap:6px; overflow-x:auto; padding:3px 1px; scrollbar-width:thin; }
+.point-chip { display:flex; align-items:center; flex:none; border:1px solid var(--rule); border-radius:4px; }
+.point-chip::before { content:''; width:6px; height:6px; background:var(--point-color); border-radius:50%; margin-left:7px; }
+.point-chip button { background:transparent; border:0; border-radius:3px; color:var(--ink); font:var(--text-small)/1.4 var(--ui); padding:5px 6px; min-height:30px; white-space:nowrap; cursor:pointer; }
+.point-chip button:hover { background:var(--hover); }
+.point-chip button:disabled { color:var(--muted); cursor:default; }
+.point-chip svg { width:12px; height:12px; fill:none; stroke:currentColor; stroke-width:1.5; vertical-align:middle; }
+.point-chip.is-unavailable::before { background:var(--muted); }
+.selection-hint { font-size:var(--text-small); color:var(--muted); }
+#clearScoreHighlights { flex:none; min-height:32px; padding:4px; border:0; color:var(--muted); background:transparent; font-size:var(--text-small); }
+#clearScoreHighlights:disabled { opacity:.5; cursor:default; }
+.score-dot .point-toggle { position:absolute; transform:none; width:auto; height:auto; padding:4px; border:0; border-radius:3px; background:var(--page); color:var(--ink); font:var(--weight-medium) var(--text-small)/1.35 var(--ui); text-align:left; white-space:nowrap; cursor:pointer; z-index:auto; }
+.score-dot.active .point-toggle { max-width:min(240px,70cqi); min-height:0; overflow:visible; }
+.score-dot:not(.active) .point-toggle { width:28px; height:28px; min-height:28px; padding:0; background:transparent; border-radius:50%; }
+.score-dot:not(.active) .score-label-text { display:none; }
+.score-dot.active .score-label-text { display:block; pointer-events:none; }
+.score-dot:not(.active) .point-toggle:is(:hover,:focus-visible) .score-label-text { display:block; position:absolute; left:24px; top:0; width:max-content; max-width:190px; white-space:normal; padding:5px 7px; background:var(--surface); border:1px solid var(--rule); border-radius:4px; pointer-events:none; }
+.score-dot:not(.active) .point-toggle[data-peek-side=left]:is(:hover,:focus-visible) .score-label-text { left:auto; right:24px; }
+.score-dot .score-pin, .subscription-cost .score-dot.active .score-pin { width:12px; height:12px; border:1.5px solid var(--page); outline:0; box-shadow:none; }
+.score-dot.active .score-pin, .subscription-cost .score-dot.active .score-pin { width:15px; height:15px; border:2px solid var(--ink); }
+.has-highlights .score-dot:not(.active) .score-pin { opacity:.22; }
+.has-highlights .score-dot:not(.active):is(:hover,:focus-within) .score-pin { opacity:1; }
+.point-series:has(.score-dot:not(.active)) .score-range { opacity:.2; }
+.level-trails polyline { opacity:.2; stroke-width:1; }
+.level-trails polyline.highlighted { opacity:.8; stroke-width:1.5; }
+.score-dot.is-value-pick .score-pin { outline:0; }
+.score-area:not(:has(.score-crosshair:not([hidden])))::after { display:none; }
+.score-peek { position:absolute; right:12px; bottom:12px; z-index:6; max-width:calc(100% - 24px); display:grid; grid-template-columns:1fr 1fr; gap:8px 20px; padding:12px; border:1px solid var(--rule); border-radius:6px; background:var(--surface); color:var(--ink); font-size:var(--text-small); pointer-events:none; }
+.score-peek[hidden] { display:none; }
+.score-peek > span { display:grid; gap:3px; }
+.score-peek .peek-model { grid-column:1/-1; }
+.score-peek strong { font-weight:var(--weight-medium); font-variant-numeric:tabular-nums; }
+.score-peek small { font-size:var(--text-small); color:var(--muted); }
+.score-peek[data-horizontal=left] { left:12px; right:auto; }
+.score-peek[data-vertical=top] { top:12px; bottom:auto; }
+@media(max-width:600px) {
+  .point-chip button { min-height:36px; }
+  .point-chip button:last-child { min-width:32px; }
+  .score-dot.active .point-toggle { font-size:12px; }
+  .score-peek { padding:8px; gap:6px 12px; }
+}
+.point-selection { margin-top:12px; }
+.score-dot[data-frontier=strong] .score-pin { box-shadow:none; }

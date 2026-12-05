@@ -194,6 +194,85 @@ function planInk(name) {
 }
 
 let scoreSelection = '';
+// Point highlights are independent of the plan's model/effort defaults.
+let scoreHighlights = null;
+let scoreFocus = '';
+let plottedScorePoints = [];
+const scorePointKey = point => JSON.stringify([point.plan.name,frontierKey(point.model,point.effort)]);
+function restoreScoreHighlights(value) {
+  let entries;
+  try { entries=JSON.parse(value); } catch { return; }
+  if(!Array.isArray(entries)) return;
+  scoreHighlights=new Map();
+  for(const entry of entries.slice(0,200)) {
+    if(!Array.isArray(entry)||entry.length!==3) continue;
+    const [name,model,effort]=entry;
+    const plan=planByName.get(name);
+    if(!plan||typeof model!=='string'||typeof effort!=='string') continue;
+    const matched=comparisonModels(plan).find(m=>frontierKey(m,'')===frontierKey(model,''));
+    if(matched&&modelEfforts(plan,matched).includes(effort))
+      scoreHighlights.set(scorePointKey({plan,model:matched,effort}),[name,matched,effort]);
+  }
+}
+function toggleScoreHighlight(point) {
+  const key=scorePointKey(point);
+  if(scoreHighlights.has(key)) {
+    scoreHighlights.delete(key);
+    if(scoreFocus===key) scoreFocus=[...scoreHighlights.keys()].findLast(id=>plottedScorePoints.some(p=>scorePointKey(p)===id))||'';
+  } else {
+    scoreHighlights.set(key,[point.plan.name,point.model,point.effort]);
+    scoreFocus=key;
+  }
+  refreshScoreHighlights();
+  const focused=plottedScorePoints.find(p=>scorePointKey(p)===scoreFocus);
+  if(focused) { selectScorePoint(focused.plan.name,focused); previewScorePoint(focused); }
+  else { hideScorePreview(); scoreFigure.querySelector('.score-crosshair')?.setAttribute('hidden',''); }
+}
+function refreshScoreHighlights() {
+  const visible=plottedScorePoints.filter(p=>scoreHighlights.has(scorePointKey(p)));
+  scoreFigure.classList.toggle('has-highlights',visible.length>0);
+  for(const button of scoreFigure.querySelectorAll('button[data-point-key]')) {
+    const selected=scoreHighlights.has(button.dataset.pointKey);
+    button.setAttribute('aria-pressed',String(selected));
+    button.closest('.score-dot')?.classList.toggle('active',selected);
+  }
+  for(const button of scoreFigure.querySelectorAll('.variant-coverage [data-level-plan]')) {
+    button.setAttribute('aria-pressed',String(scoreHighlights.has(scorePointKey({plan:{name:button.dataset.levelPlan},model:button.dataset.levelModel,effort:button.dataset.level}))));
+  }
+  for(const line of scoreFigure.querySelectorAll('.level-trails polyline')) {
+    line.classList.toggle('highlighted',visible.some(p=>line.dataset.series===p.plan.name+' · '+p.model));
+  }
+  const chips=$('scoreHighlights');
+  if(chips) chips.innerHTML=[...scoreHighlights].map(([key,[name,model,effort]])=>{
+    const available=plottedScorePoints.some(p=>scorePointKey(p)===key);
+    return '<span class="point-chip'+(available?'':' is-unavailable')+'" style="--point-color:'+planInk(name)+'"><button type="button" data-inspect-point="'+esc(key)+'" title="'+esc(name)+'"'+(available?'':' disabled')+'>'+esc(model.replace(/^Claude\s+/i,'')+' '+effort)+(available?'':' · unavailable')+'</button><button type="button" data-remove-point="'+esc(key)+'" aria-label="'+esc('Unselect '+name+', '+model+' '+effort)+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button></span>';
+  }).join('')||'<span class="selection-hint">Select points to compare models and levels.</span>';
+  const clear=$('clearScoreHighlights');
+  if(clear) clear.disabled=!scoreHighlights.size;
+  positionScoreLabels();
+}
+function hideScorePreview() {
+  const peek=$('scorePeek');
+  if(peek) peek.hidden=true;
+}
+function previewScorePoint(point) {
+  const peek=$('scorePeek');
+  if(!peek) return;
+  peek.hidden=false;
+  peek.dataset.horizontal=point.x>50?'left':'right';
+  peek.dataset.vertical=point.y<50?'top':'bottom';
+  const axis=plotAxis(point.metric,plotEvaluations[$('plotBenchmark').value].unit);
+  peek.innerHTML='<span class="peek-model"><strong>'+esc(point.model.replace(/^Claude\s+/i,'')+' '+point.effort)+'</strong><small>'+esc(point.plan.name)+'</small></span><span><strong>'+esc(point.scoreText)+'</strong><small>Score</small></span><span><strong>'+esc(budgetRange([point.low,point.high],axis.format))+'</strong><small>'+esc(point.metric==='subscriptionCost'?'Estimated / task':point.metric==='attemptCost'?'API / attempt':axis.label.replace(/ \(log scale\)/,''))+'</small></span>';
+  const crosshair=scoreFigure.querySelector('.score-crosshair');
+  if(crosshair) {
+    crosshair.hidden=false;
+    const area=scoreFigure.querySelector('.score-area');
+    area.style.setProperty('--selected-x',point.x+'%');
+    area.style.setProperty('--selected-y',point.y+'%');
+    area.style.setProperty('--selected-color',planInk(point.plan.name));
+  }
+}
+
 let scoreRank = 'score';
 let scorePoints = [];
 let scoreUnavailable = [];
@@ -375,6 +454,10 @@ function layoutScoreDetails() {
   if(main) main.insertAdjacentHTML('afterbegin','<div class="explorer-plot-heading"><h3>'+esc($('scoreFigureTitle').textContent)+'</h3><span><svg viewBox="0 0 24 24" aria-hidden="true"'+(costAxis?'':' style="transform:scaleX(-1)"')+'><path d="M18 18 6 6m0 10V6h10"/></svg> Top '+(costAxis?'left':'right')+' is better</span></div>');
   const readout=$('scoreReadout');
   if(readout) scoreFigure.append(readout);
+  if(main) (main.querySelector('.score-plot > .score-x-title')||main).insertAdjacentHTML(main.querySelector('.score-plot > .score-x-title')?'afterend':'beforeend','<div class="point-selection"><div id="scoreHighlights" aria-label="Selected points"></div><button type="button" class="text-button" id="clearScoreHighlights">Clear</button></div>');
+  const area=scoreFigure.querySelector('.score-area');
+  if(area) area.insertAdjacentHTML('beforeend','<div id="scorePeek" class="score-peek" hidden></div>');
+  refreshScoreHighlights();
   const method=scoreFigure.querySelector('.plot-method');
   if(method) scoreFigure.append(method);
 }
@@ -408,6 +491,9 @@ scoreFigure.addEventListener('change',event=>{
   const id=select.id;
   scoreSelection=name;
   renderChart();
+  const point=scorePoints.find(p=>p.plan.name===name);
+  if(point) { scoreHighlights.set(scorePointKey(point),[name,point.model,point.effort]); refreshScoreHighlights(); selectScorePoint(name,point); }
+  else selectScorePoint(name);
   $(id)?.focus({preventScroll:true});
 });
 function plotAmounts(item,evaluation,metric,price) {
@@ -487,8 +573,8 @@ for(const select of [$('plotBenchmark'),$('plotValue'),$('showLevels'),$('allowE
 function positionScoreLabels() {
   const area = scoreFigure.querySelector('.score-area');
   if (!area?.clientWidth) return;
-  const labels = [...area.querySelectorAll('.score-label')];
-  const occupied = labels.map(({parentElement: dot}) => ({
+  const labels = [...area.querySelectorAll('.point-toggle')];
+  const occupied = labels.filter(label=>label.parentElement.classList.contains('active')).map(({parentElement: dot}) => ({
     left:dot.offsetLeft-7, right:dot.offsetLeft+7, top:dot.offsetTop-7, bottom:dot.offsetTop+7,
   }));
   for (const label of labels) {
@@ -610,8 +696,8 @@ function codingComponents(point) {
     +'.</p><p>Each component has equal weight. '+esc(point.precision)+'. Scores and costs belong to this model, effort and agent configuration; they are not a measurement of the subscription itself.</p>'
     +link(codingIndexSource,'Published methodology')+'</details>';
 }
-function selectScorePoint(name) {
-  const point = scorePoints.find(p=>p.plan.name===name);
+function selectScorePoint(name, override) {
+  const point = override || scorePoints.find(p=>p.plan.name===name);
   const gap = scoreUnavailable.find(p=>p.plan.name===name);
   if (!point && !gap) return;
   scoreSelection = name;
@@ -622,17 +708,15 @@ function selectScorePoint(name) {
     card.classList.toggle('is-active',active);
     card.querySelector('.rank-plan').setAttribute('aria-expanded',String(active));
   }
-  for (const label of scoreFigure.querySelectorAll('.score-label')) {
-    label.setAttribute('aria-pressed',String(label.dataset.scorePlan===name));
-    label.parentElement.classList.toggle('active',label.dataset.scorePlan===name);
-  }
+  if(point) scoreFocus=scorePointKey(point);
   for (const button of scoreFigure.querySelectorAll('.score-key button[data-score-plan]')) button.setAttribute('aria-pressed',String(button.dataset.scorePlan===name));
   for (const button of scoreFigure.querySelectorAll('.score-mobile-legend button')) button.setAttribute('aria-pressed',String(button.dataset.scorePlan===name));
   for(const button of scoreFigure.querySelectorAll('.score-without-cost button')) button.setAttribute('aria-pressed',String(button.dataset.scorePlan===name));
   positionScoreLabels();
   const crosshair=scoreFigure.querySelector('.score-crosshair');
-  if(crosshair) crosshair.hidden=!point;
+  if(crosshair) crosshair.hidden=!point||!scoreHighlights.has(scorePointKey(point));
   if(!point) {
+    hideScorePreview();
     $('scoreReadout').innerHTML='<strong>'+providerMark(name)+esc(name)+'</strong>'
       +'<dl class="score-facts"><div><dt>Benchmark score</dt><dd>'+(Number.isFinite(gap.score)?link(gap.source,gap.scoreText):'Not indexed')+'</dd></div><div><dt>'+esc(gap.metric==='subscriptionCost'?'Subscription / task':gap.metric==='attemptCost'?'API / attempt':'Selected measure')+'</dt><dd>Unknown</dd></div><div><dt>Monthly fee</dt><dd>'+esc(planPrice(gap.plan))+'</dd></div></dl>'
       +'<span>'+esc(gap.workload)+'</span><p>'+gap.valueFact+'</p>'
@@ -673,12 +757,50 @@ function selectScorePoint(name) {
     +'<details class="selected-calculation"><summary>Estimate assumptions &amp; sources</summary><p>'+link(point.valueSource,point.amountText)+'</p>'+(point.metric==='turns'?'<p>'+point.turnCost+'</p>':'')+subscriptionProjectionMethod(point.row)+'</details>';
 
 }
+// Resolve overlapping hit areas by distance to the actual data mark. Labels and
+// keyboard activation retain their exact identity.
+function scorePointFromEvent(event) {
+  const target=event.target.closest('[data-point-key]');
+  if(!target) return null;
+  const direct=plottedScorePoints.find(p=>scorePointKey(p)===target.dataset.pointKey);
+  if(event.type==='click'&&event.detail===0||target.matches('button')&&target.closest('.score-dot.active')) return direct;
+  const area=scoreFigure.querySelector('.score-area');
+  const bounds=area.getBoundingClientRect();
+  let nearest=direct, distance=15;
+  for(const point of plottedScorePoints) {
+    const d=Math.hypot(event.clientX-bounds.left-area.clientLeft-point.x/100*area.clientWidth,
+      event.clientY-bounds.top-area.clientTop-(1-point.y/100)*area.clientHeight);
+    if(d<distance) { nearest=point; distance=d; }
+  }
+  return nearest;
+}
 scoreFigure.addEventListener('click',event=>{
+  if(event.target.closest('#clearScoreHighlights')) {
+    scoreHighlights.clear(); scoreFocus=''; refreshScoreHighlights();
+    hideScorePreview();
+    scoreFigure.querySelector('.score-crosshair')?.setAttribute('hidden',''); return;
+  }
+  const remove=event.target.closest('[data-remove-point]');
+  if(remove) {
+    const point=plottedScorePoints.find(p=>scorePointKey(p)===remove.dataset.removePoint);
+    if(point) toggleScoreHighlight(point);
+    else { scoreHighlights.delete(remove.dataset.removePoint); refreshScoreHighlights(); }
+    $('clearScoreHighlights').focus({preventScroll:true}); return;
+  }
+  const inspect=event.target.closest('[data-inspect-point]');
+  if(inspect) {
+    const point=plottedScorePoints.find(p=>scorePointKey(p)===inspect.dataset.inspectPoint);
+    if(point) { selectScorePoint(point.plan.name,point); previewScorePoint(point); } return;
+  }
+  const toggle=event.target.closest('[data-point-key]');
   const level=event.target.closest('[data-level-plan]');
-  if(level) {
-    scoreChoices.set(level.dataset.levelPlan,{model:level.dataset.levelModel,effort:level.dataset.level});
-    scoreSelection=level.dataset.levelPlan; renderChart();
-    scoreFigure.querySelector('.score-label[data-score-plan="'+CSS.escape(scoreSelection)+'"]')?.focus({preventScroll:true});
+  if(toggle||level) {
+    const key=toggle?.dataset.pointKey||scorePointKey({plan:{name:level.dataset.levelPlan},model:level.dataset.levelModel,effort:level.dataset.level});
+    const point=toggle?scorePointFromEvent(event):plottedScorePoints.find(p=>scorePointKey(p)===key);
+    if(point) {
+      if(level?.matches('.value-pick-link,.value-pick-badge')&&scoreHighlights.has(key)) selectScorePoint(point.plan.name,point);
+      else toggleScoreHighlight(point);
+    }
     return;
   }
   if(event.target.closest('.rank-add')) { $('chooseFeatured').click(); return; }
@@ -698,7 +820,20 @@ scoreFigure.addEventListener('click',event=>{
     select?.focus({preventScroll:true});
   }
   const mark=event.target.closest('[data-score-plan]');
-  if (mark) selectScorePoint(mark.dataset.scorePlan);
+  if(mark) selectScorePoint(mark.dataset.scorePlan);
+});
+scoreFigure.addEventListener('pointermove',event=>{
+  const mark=event.target.closest('[data-point-key]');
+  const point=mark&&scorePointFromEvent(event);
+  if(point) previewScorePoint(point);
+});
+scoreFigure.addEventListener('focusin',event=>{
+  const mark=event.target.closest('[data-point-key]');
+  const point=mark&&plottedScorePoints.find(p=>scorePointKey(p)===mark.dataset.pointKey);
+  if(point) previewScorePoint(point);
+});
+scoreFigure.addEventListener('pointerleave',()=>{
+  hideScorePreview();
 });
 
 function t3TurnCost(coding,effort) {
@@ -770,7 +905,7 @@ function comparisonVariants(plans,evaluation,metric,includeCoverage=true) {
         const candidates=rows.map(row=>{
           const item=budgetScenario(row,effort), result=plotScore(item,evaluation);
           const compatible=metric!=='value'||allowanceMatches(row,effort)||row.turnProjectionBasis==='token-mix';
-          return {row,result,amounts:compatible?plotAmounts(item,evaluation,metric,plan.metered?null:plan.price):null};
+          return {row,item,result,amounts:compatible?plotAmounts(item,evaluation,metric,plan.metered?null:plan.price):null};
         });
         const candidate=candidates.filter(r=>Number.isFinite(r.result.score)&&r.amounts?.every(n=>Number.isFinite(n)&&(metric==='subscriptionCost'?n>0:n>=0)))
           .sort((a,b)=>comparisonEvidencePriority(a.row)-comparisonEvidencePriority(b.row))[0];
@@ -779,7 +914,15 @@ function comparisonVariants(plans,evaluation,metric,includeCoverage=true) {
         levels.push(candidate
           ?'<button type="button" data-level-plan="'+esc(plan.name)+'" data-level-model="'+esc(model)+'" data-level="'+esc(effort)+'" aria-pressed="'+selected+'">'+esc(effort)+'</button>'
           :'<span class="unavailable-level" title="'+esc(reason)+'">'+esc(effort)+'<small>'+esc(reason)+'</small></span>');
-        if(candidate&&!selected) points.push({plan,model,effort,score:candidate.result.score,context:candidate.result.context,low:candidate.amounts[0],high:candidate.amounts[1]});
+        if(candidate&&!selected) {
+          const {row,item,result,amounts}=candidate;
+          const axis=plotAxis(metric,plotEvaluations[evaluation].unit);
+          points.push({plan,model,effort,xEffort:effort,metric,row,...result,apiTaskCost:result.cost,usedAllowance:item.value,
+            low:amounts[0],high:amounts[1],scoreText:result.score.toFixed(['codingIndex','atlas'].includes(evaluation)?0:1)+(['codingIndex','intelligence'].includes(evaluation)?' pts':'%'),
+            valueSource:metric==='attemptCost'?result.source:metric==='fee'?plan.src:row.source,
+            amountText:budgetRange(amounts,axis.format)+' '+axis.label,valueEffort:allowanceEffortLabel(row),
+            turnCost:t3TurnCost(item.benchmark,effort),tierNote:row.listing||row.tierNote});
+        }
       }
       if(includeCoverage) coverage.push('<div class="variant-coverage-row"><strong>'+esc(model)+'<small>'+esc(plan.name)+'</small></strong><div>'+levels.join('')+'</div></div>');
     }
@@ -905,6 +1048,9 @@ function renderScoreFigure(plans, workloads=new Map()) {
   const variants=comparisonVariants(plans,evaluation,metric);
   const alternatives=variants.points;
   const scalePoints=[...scorePoints,...alternatives];
+  plottedScorePoints=scalePoints;
+  if(scoreHighlights===null) scoreHighlights=new Map();
+  for(const [key,[name]] of scoreHighlights) if(!plans.some(p=>p.name===name)) scoreHighlights.delete(key);
   scoreValuePick=valueRecommendation(scalePoints,metric);
   $('showLevels').disabled=false;
   const allPositive=scalePoints.length&&scalePoints.every(p=>p.low>0&&p.high>0);
@@ -947,7 +1093,10 @@ function renderScoreFigure(plans, workloads=new Map()) {
     selectScorePoint(incomplete.some(p=>p.plan.name===scoreSelection)?scoreSelection:incomplete.find(p=>Number.isFinite(p.score))?.plan.name);
     return;
   }
-  if(subscriptionCost) tradeoffFrontier(scorePoints).forEach((result,index)=>{scorePoints[index].frontier=result;});
+  if(subscriptionCost) {
+    tradeoffFrontier(scorePoints).forEach((result,index)=>{scorePoints[index].frontier=result;});
+    tradeoffFrontier(scalePoints).slice(scorePoints.length).forEach((result,index)=>{alternatives[index].frontier=result;});
+  }
   const yMax=Math.max(10,Math.ceil(Math.max(...scalePoints.map(p=>p.score))/10)*10);
   const yMin=Math.min(yMax-10,Math.max(0,Math.floor(Math.min(...scalePoints.map(p=>p.score))/10)*10));
   const pointX=p=>logarithmic?logScale.position(Math.sqrt(p.low)*Math.sqrt(p.high)):(p.low+p.high)/2/xMax*100;
@@ -955,24 +1104,22 @@ function renderScoreFigure(plans, workloads=new Map()) {
     +esc(['value','fee'].includes(metric)?usageAxisLabel(xMax*i/100,'money'):axis.format(xMax*i/100))+'</span>').join('');
   const yTicks=[0,20,40,60,80,100].map(i=>'<span class="score-y-tick" style="bottom:'+i+'%">'
     +Number((yMin+(yMax-yMin)*i/100).toFixed(1))+(['intelligence','codingIndex'].includes(evaluation)?'':'%')+'</span>').join('');
-  const xEffortName=metric==='turns'?'Turns':'Value';
-  const marks=scorePoints.map(({plan,model,score,scoreText,amountText,valueEffort,effort,low,high},index)=>{
-    const effortLabel=model.replace(/^Claude\s+/i,'')+' '+(valueEffort && valueEffort!==effort+' effort'
-      ? 'Score '+effort+' · '+xEffortName+' '+valueEffort.replace(' effort','')
-      : effort);
+  const marks=scalePoints.map((point,index)=>{
+    const {plan,model,score,scoreText,amountText,valueEffort,effort,low,high}=point;
+    const variant=index>=scorePoints.length;
     const x=pointX({low,high}), y=(score-yMin)/(yMax-yMin)*100;
-    scorePoints[index].x=x; scorePoints[index].y=y;
+    point.x=x; point.y=y;
     const left=logarithmic?logScale.position(low):low/xMax*100;
     const right=logarithmic?logScale.position(high):high/xMax*100;
     const whisker=high>low ? '<span class="score-range" style="left:'+left+'%;bottom:'+y+'%;width:'+(right-left)+'%"></span>':'';
-    return '<div style="--point-color:'+planInk(plan.name)+'">'+whisker+'<div class="score-dot'+(isValuePick(plan,model,effort)?' is-value-pick':'')+'"'+(subscriptionCost?' data-frontier="'+scorePoints[index].frontier.state+'"':'')+' style="left:'+x+'%;bottom:'+y+'%">'
-      +'<span class="score-pin" data-score-plan="'+esc(plan.name)+'" aria-hidden="true"></span><button type="button" class="score-label" data-score-plan="'+esc(plan.name)+'" aria-label="'+esc(plan.name+', '+model+' '+effort+', '+scoreText+', '+amountText+(valueEffort?', value estimate: '+valueEffort:'')+(subscriptionCost?', '+frontierLabels[scorePoints[index].frontier.state]:''))+'"><span class="score-label-number" aria-hidden="true">'+(index+1)+'</span><span class="score-label-text">'+esc(plan.name)+'<small class="point-effort">'+esc(effortLabel)+'</small></span></button></div></div>';
+    return '<div class="point-series" style="--point-color:'+planInk(plan.name)+'">'+whisker+'<div class="score-dot'+(variant?' variant-dot':'')+(isValuePick(plan,model,effort)?' is-value-pick':'')+'"'+(subscriptionCost?' data-frontier="'+point.frontier.state+'"':'')+' style="left:'+x+'%;bottom:'+y+'%">'
+      +'<span class="score-pin" data-point-key="'+esc(scorePointKey(point))+'" aria-hidden="true"></span><button type="button" class="point-toggle '+(variant?'level-point':'score-label')+'" data-point-key="'+esc(scorePointKey(point))+'" data-score-plan="'+esc(plan.name)+'"'+(variant?' data-level-plan="'+esc(plan.name)+'" data-level-model="'+esc(model)+'" data-level="'+esc(effort)+'"':'')+' aria-label="'+esc('Toggle '+plan.name+', '+model+' '+effort+', '+scoreText+', '+amountText)+'" aria-pressed="false"><span class="score-label-text">'+esc(model.replace(/^Claude\s+/i,'')+' '+effort)+(new Set(scalePoints.filter(p=>frontierKey(p.model,'')===frontierKey(model,'')).map(p=>p.plan.name)).size>1?'<small class="point-effort">'+esc(plan.name)+'</small>':'')+'</span></button></div></div>';
   }).join('');
   const levelOrder=['None','Non-reasoning','Default','Low','Medium','High','Xhigh','Max','Max + fallback'];
   const trails=alternatives.length?'<svg class="level-trails" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+[...new Set(scalePoints.map(p=>p.plan.name+'\0'+frontierKey(p.model,'')))].map(series=>{
     const points=scalePoints.filter(p=>p.plan.name+'\0'+frontierKey(p.model,'')===series).sort((a,b)=>levelOrder.indexOf(a.effort)-levelOrder.indexOf(b.effort));
     return '<polyline data-series="'+esc(points[0].plan.name+' · '+points[0].model)+'" style="stroke:'+planInk(points[0].plan.name)+'" points="'+points.map(p=>pointX(p)+','+(100-(p.score-yMin)/(yMax-yMin)*100)).join(' ')+'"/>';
-  }).join('')+'</svg>'+alternatives.map(p=>'<button type="button" class="level-point'+(isValuePick(p.plan,p.model,p.effort)?' is-value-pick':'')+'" data-level-plan="'+esc(p.plan.name)+'" data-level-model="'+esc(p.model)+'" data-level="'+esc(p.effort)+'" style="left:'+pointX(p)+'%;bottom:'+(p.score-yMin)/(yMax-yMin)*100+'%;--point-color:'+planInk(p.plan.name)+'" aria-label="'+esc('Select '+p.plan.name+', '+p.model+' '+p.effort+', '+p.score+suffix+', '+budgetRange([p.low,p.high],axis.format)+' · '+axis.label)+'" ><i></i><span class="level-name"'+(pointX(p)>65?' style="left:auto;right:22px"':'')+'>'+esc(p.model+' '+p.effort)+'</span></button>').join(''):'';
+  }).join('')+'</svg>':'';
   const strong=subscriptionCost?scorePoints.filter(p=>p.frontier.state==='strong').sort((a,b)=>a.x-b.x):[];
   const uncertain=subscriptionCost?scorePoints.filter(p=>p.frontier.state==='uncertain'):[];
   const vertices=[...new Set(strong.map(p=>p.x+','+(100-p.y)))];
@@ -1002,12 +1149,15 @@ function renderScoreFigure(plans, workloads=new Map()) {
   const mobileLegend='<div class="score-mobile-legend" aria-label="Chart plans">'+scorePoints.map((p,index)=>
     '<button type="button" data-score-plan="'+esc(p.plan.name)+'" style="--point-color:'+planInk(p.plan.name)+'"><b>'+(index+1)+'</b><span>'+esc(p.plan.name)+'<small>'+esc(p.model.replace(/^Claude\s+/i,'')+' '+p.effort)+'</small></span></button>').join('')+'</div>';
   scoreFigure.innerHTML='<div class="score-main"><div class="score-plot-layout'+(subscriptionCost&&incomplete.some(p=>Number.isFinite(p.score))?' has-score-only':'')+'"><div class="score-plot"><div class="score-y-title">'+link(definition.source,definition.axis+' · '+($('showLevels').checked?scalePoints.length+' model / level results':effortSummary))+'</div><div class="score-area'+(scorePoints.length>4?' many-points':'')+'">'+yTicks+ticks+trails+frontierLine+(logarithmic?logScale.ticks.map(t=>'<i class="score-log-grid" style="left:'+t.position+'%" aria-hidden="true"></i>').join('')+(subscriptionCost?'<div class="score-crosshair" aria-hidden="true"></div>':''):'')+marks+'</div>'
-    +'<div class="score-x-title">'+esc(axisLabel)+'</div>'+mobileLegend+frontierLegend+(alternatives.length?'<p class="levels-caption">'+alternatives.length+' other model / level results · Select a dot to compare it. Lines connect the same model within each plan.</p>':'')+'</div>'+(subscriptionCost?scoreOnlyRail(incomplete):'')+'</div>'+valuePickSummary(incomplete)+variants.coverage+'<button type="button" class="text-button score-model-jump">Edit models &amp; effort ↓</button>'
+    +'<div class="score-x-title">'+esc(axisLabel)+'</div>'+mobileLegend+frontierLegend+(alternatives.length?'<p class="levels-caption">'+alternatives.length+' other model / level results · Click points to select or unselect. Lines connect effort levels.</p>':'')+'</div>'+(subscriptionCost?scoreOnlyRail(incomplete):'')+'</div>'+valuePickSummary(incomplete)+variants.coverage+'<button type="button" class="text-button score-model-jump">Edit models &amp; effort ↓</button>'
     +'<div id="scoreReadout" aria-live="polite"></div>'+(incomplete.length?scoreRecovery(plans,evaluation,metric,false):'')
     +(missing?'<details class="missing-measurements" open><summary>'+incomplete.length+' plan'+(incomplete.length===1?'':'s')+' without a plotted estimate</summary>'+missing+'</details>':'')
     +(notes?'<details class="plot-method"><summary>Assumptions &amp; calculation</summary>'+notes+'</details>':'')+'</div>'+key;
   layoutScoreDetails();
-  selectScorePoint([...scorePoints,...incomplete].some(p=>p.plan.name===scoreSelection)?scoreSelection:plans.find(plan=>[...scorePoints,...incomplete].some(p=>p.plan.name===plan.name))?.name);
+  const focused=scalePoints.find(p=>scorePointKey(p)===scoreFocus)||scalePoints.find(p=>scoreHighlights.has(scorePointKey(p))&&p.plan.name===scoreSelection)||scalePoints.find(p=>scoreHighlights.has(scorePointKey(p)))||scorePoints.find(p=>p.plan.name===scoreSelection)||scorePoints[0];
+  if(focused) selectScorePoint(focused.plan.name,focused);
+  else if(incomplete.some(p=>p.plan.name===scoreSelection)) selectScorePoint(scoreSelection);
+  else { hideScorePreview(); scoreFigure.querySelector('.score-crosshair')?.setAttribute('hidden',''); }
   positionScoreLabels();
 }
 
@@ -1162,7 +1312,7 @@ $('useTaskResets').addEventListener('change', event => {
   renderChart();
 });
 
-scoreFigure.addEventListener('pointerover',event=>{
+scoreFigure.addEventListener('pointermove',event=>{
   const button=event.target.closest('.rank-plan');
   if(!button) return;
   for(const dot of scoreFigure.querySelectorAll('.score-dot')) dot.classList.toggle('is-preview',dot.querySelector('[data-score-plan]')?.dataset.scorePlan===button.dataset.scorePlan);

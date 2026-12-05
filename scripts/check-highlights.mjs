@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {chromium} from 'playwright';
+const html=await readFile(new URL('../outputs/AI subscription value.html',import.meta.url),'utf8');
+const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:process.env.CHROME_CHANNEL||'chrome'});
+try {
+  for(const width of [320,390,768,1440]) {
+    const page=await browser.newPage({viewport:{width,height:900},colorScheme:width===1440?'light':'dark',reducedMotion:'reduce'});
+    page.setDefaultTimeout(7000);
+    const errors=[]; page.on('pageerror',error=>errors.push(error.message));
+    await page.route('http://highlights.invalid/**',route=>route.fulfill({contentType:'text/html',body:html}));
+    await page.goto('http://highlights.invalid/compare/');
+    const points=page.locator('.score-area button[data-point-key]');
+    const astra=effort=>page.locator('.score-area button[data-point-key]').filter({hasText:'GPT-6.2 Astra '+effort});
+    assert.equal(await points.count(),36);
+    assert.equal(await page.locator('.score-dot.active').count(),0,'fresh comparison has no preselected points');
+    assert.equal(await page.locator('.point-chip').count(),0);
+    await astra('High').focus(); await page.keyboard.press('Enter');
+    assert(await page.locator('.score-models').isVisible(),'existing plan sidebar stays visible');
+    assert(await page.locator('#plotBenchmark').isVisible(),'existing controls stay in place');
+    assert(await page.locator('.score-area').isVisible());
+    await astra('Medium').focus(); await page.keyboard.press('Enter');
+    await astra('Xhigh').focus(); await page.keyboard.press('Space');
+    assert.equal(await page.locator('.score-dot.active').count(),3);
+    for(const level of ['Medium','High','Xhigh']) assert.equal(await astra(level).getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('[data-effort-plan="ChatGPT Pro 200"]').inputValue(),'','point selection does not replace a plan default');
+    assert.match(await page.locator('#scorePeek').innerText(),/GPT-6.2 Astra Xhigh/);
+    assert.match(await page.locator('#scoreReadout').innerText(),/GPT-6.2 Astra · Xhigh/);
+    await page.reload();
+    for(const level of ['Medium','High','Xhigh']) assert.equal(await astra(level).getAttribute('aria-pressed'),'true','highlight survives reload');
+    await page.locator('#plotBenchmark').selectOption('intelligence');
+    for(const level of ['Medium','High','Xhigh']) assert.equal(await astra(level).getAttribute('aria-pressed'),'true','highlight survives benchmark changes');
+    await page.locator('#plotValue').selectOption('attemptCost');
+    assert.match(await page.locator('#scoreReadout').innerText(),/Measured API \/ attempt/);
+    await page.locator('#plotBenchmark').selectOption('atlas');
+    assert.equal(await points.count(),0,'missing costs do not become invented points');
+    assert.equal(await page.locator('.point-chip').count(),3,'unavailable selections retained');
+    await page.locator('#plotBenchmark').selectOption('terminal');
+    assert.equal(await page.locator('.score-dot.active').count(),3);
+    await page.locator('#scoreHighlights button[aria-label="Unselect ChatGPT Pro 200, GPT-6.2 Astra Medium"]').click();
+    assert.equal(await astra('Medium').getAttribute('aria-pressed'),'false');
+    assert.equal(await astra('High').getAttribute('aria-pressed'),'true');
+    await page.locator('#clearScoreHighlights').click();
+    assert.equal(await page.locator('.score-dot.active').count(),0);
+    await page.reload();
+    assert.equal(await page.locator('.score-dot.active').count(),0,'explicit clear survives reload');
+    await astra('Medium').focus(); await page.keyboard.press('Enter');
+    assert.equal(await page.locator('.score-dot.active').count(),1);
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('.score-dot.active').count(),0,'same point toggles off');
+    await page.locator('.variant-coverage > summary').click();
+    await page.locator('.variant-coverage [data-level-model="GPT-6.2 Astra"][data-level="Medium"]').click();
+    assert.equal(await astra('Medium').getAttribute('aria-pressed'),'true');
+    // Crowded dots stay clickable even when another point's hit area overlaps.
+    await page.goto('http://highlights.invalid/compare/?benchmark=codingIndex');
+    const fable=page.locator('.score-label[data-score-plan="Claude Ultra"]');
+    const center=await fable.locator('..').evaluate(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y};});
+    await page.mouse.move(center.x,center.y);
+    assert.match(await page.locator('#scorePeek').innerText(),/Fable 5.2 High/,'hover resolves to the nearest mark');
+    await page.mouse.click(center.x,center.y);
+    assert.equal(await fable.getAttribute('aria-pressed'),'true','click resolves to the nearest mark');
+    // Defaults and legacy links still resolve the exact named run.
+    await page.goto('http://highlights.invalid/compare/?benchmark=frontier&point=ChatGPT+Pro+200&runs='+encodeURIComponent(JSON.stringify([['ChatGPT Pro 200','GPT-6.2 Sol','Low']])));
+    assert.match(await page.locator('#scoreReadout').innerText(),/GPT-6.2 Sol · Low/);
+    assert.equal(await page.locator('[data-effort-plan="ChatGPT Pro 200"]').inputValue(),'Low');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no overflow at '+width);
+    assert.deepEqual(errors,[]);
+    console.log('Point highlights verified at '+width+'px: multiple efforts, keyboard, links, axes, missing data, clear, exact model list.');
+    await page.close();
+  }
+} finally {await browser.close();}

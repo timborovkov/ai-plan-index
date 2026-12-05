@@ -15,7 +15,7 @@ function placeholder(kind, columns) {
       +'<div class="explorer-plot-heading"><h3>'+line(85)+'</h3><span>'+line(80)+'</span></div>'
       +'<div class="score-plot-layout"><div class="score-plot"><div class="score-y-title">'+line(40)+'</div>'
       +'<div class="score-area sk-grid"></div><div class="score-x-title">'+line(46)+'</div>'
-      +'<div class="score-mobile-legend sk-legend">'+repeat(4,()=>'<div>'+line(72)+line(52)+'</div>')+'</div>'
+      +'<div class="point-selection sk-highlight-row">'+line(75)+'</div><div class="score-mobile-legend sk-legend">'+repeat(4,()=>'<div>'+line(72)+line(52)+'</div>')+'</div>'
       +'<div class="sk-caption">'+line(62)+'</div></div></div></div>'
       +'<div class="score-models sk-score-models" data-skeleton aria-hidden="true">'
       +'<div class="score-models-heading"><h3>'+line(75)+'</h3>'+line(22)+'</div>'

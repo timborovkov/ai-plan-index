@@ -21,15 +21,15 @@ try {
     await page.locator('.rank-plan[data-score-plan="Claude Pro"]').click();
     await page.locator('[data-effort-plan="Claude Pro"]').selectOption('Medium');
     assert.match(await page.locator('.value-pick-badge').innerText(),/Opus 5.5 Max/,'badge names the actual winning configuration');
-    assert.equal(await page.locator('.level-point.is-value-pick').count(),1);
+    assert.equal(await page.locator('.variant-dot.is-value-pick').count(),1);
     await page.locator('#showLevels').uncheck();
     assert.equal(await page.locator('.value-insight,.value-pick-badge,.is-value-pick').count(),0,'hidden model options cannot keep a recommendation');
     await page.locator('#showLevels').check();
     await page.locator('.value-pick-badge').focus();await page.keyboard.press('Enter');
-    assert.equal(await page.locator('[data-effort-plan="Claude Pro"]').inputValue(),'Max');
+    assert.equal(await page.locator('[data-effort-plan="Claude Pro"]').inputValue(),'Medium');
     assert.match(await page.locator('#scoreReadout').innerText(),/Opus 5.5 · Max/);
     await page.reload();
-    assert.equal(await page.locator('[data-effort-plan="Claude Pro"]').inputValue(),'Max');
+    assert.equal(await page.locator('[data-effort-plan="Claude Pro"]').inputValue(),'Medium');
     await page.locator('#plotValue').selectOption('fee');
     assert.equal(await page.locator('.value-insight,.value-pick-badge,.is-value-pick').count(),0,'fee alone is not subscription value');
     if(width===1440) {

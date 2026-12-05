@@ -123,14 +123,15 @@ try {
       await page.locator('#plotBenchmark').selectOption('codingIndex');
       assert.match(await page.locator('#scoreFigure').innerText(),/Coding Index points/);
       assert.match(await page.locator('#scoreReadout').innerText(),/Index components/);
-      assert.equal(await page.locator('.score-dot').count(),4);
+      assert.equal(await page.locator('.score-dot:not(.variant-dot)').count(),4);
       assert.match(await page.locator('[data-model-plan="ChatGPT Pro 200"] option:checked').innerText(),/Astra/);
       assert.match(await page.locator('[data-effort-plan="ChatGPT Pro 200"] option:checked').innerText(),/High/);
       assert.match(await page.locator('[data-model-plan="Claude Ultra"] option:checked').innerText(),/Fable 5.2/);
       assert.match(await page.locator('[data-effort-plan="Claude Ultra"] option:checked').innerText(),/High/);
       const claudeScore=page.locator('.score-label[data-score-plan="Claude Ultra"]');
       assert(await claudeScore.isVisible());
-      await claudeScore.click();
+      await claudeScore.focus();
+      await page.keyboard.press('Enter');
       if(width<=390) {
         const legend=page.locator('.score-mobile-legend [data-score-plan="Claude Ultra"]');
         assert(await legend.isVisible());
@@ -150,7 +151,7 @@ try {
       assert.match(await page.locator('#scoreReadout').innerText(),/Fable 5.2 · High/);
       await page.locator('#scoreOptions > summary').click();
       await page.locator('#plotValue').selectOption('attemptCost');
-      assert.equal(await page.locator('.score-dot').count(),4);
+      assert.equal(await page.locator('.score-dot:not(.variant-dot)').count(),4);
       assert.match(await page.locator('[data-model-plan="ChatGPT Pro 200"] option:checked').innerText(),/Astra/);
       assert.match(await page.locator('[data-effort-plan="ChatGPT Pro 200"] option:checked').innerText(),/High/);
       await page.locator('#plotValue').selectOption('subscriptionCost');
@@ -164,7 +165,7 @@ try {
       // A genuinely missing per-benchmark API cost still has no invented x-coordinate.
       await page.locator('#scoreOptions > summary').click();
       await page.locator('#plotBenchmark').selectOption('atlas');
-      assert.equal(await page.locator('.score-dot').count(),0);
+      assert.equal(await page.locator('.score-dot:not(.variant-dot)').count(),0);
       assert.match(await page.locator('#scoreReadout').innerText(),/Unknown/);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       // The established frontier regression cases use their original benchmark.
@@ -172,8 +173,8 @@ try {
       await page.locator('.score-area').waitFor();
       assert(!(await page.locator('#scoreOptions').evaluate(el=>el.open)),'secondary settings start collapsed');
       assert(await page.locator('.estimate-evidence').isVisible());
-      assert.equal(await page.locator('.score-dot[data-frontier=strong]').count(),2);
-      assert.equal(await page.locator('.score-dot[data-frontier=outperformed]').count(),2);
+      assert.equal(await page.locator('.score-dot:not(.variant-dot)[data-frontier=strong]').count(),2);
+      assert.equal(await page.locator('.score-dot:not(.variant-dot)[data-frontier=outperformed]').count(),2);
       assert.equal(await page.locator('.frontier-line polyline').count(),1);
       assert.match(await page.locator('.frontier-legend').innerText(),/Among 4 selected configurations/);
       assert(await page.locator('.selected-tradeoffs').isVisible());
@@ -241,7 +242,7 @@ try {
         assert(last.x+last.width<=width,'last plan is reachable');
       }
 
-      assert.equal(await page.locator('#scoreFigure .score-pin').count(),dataset.comparisons.premium.length);
+      assert.equal(await page.locator('#scoreFigure .score-dot:not(.variant-dot) .score-pin').count(),dataset.comparisons.premium.length);
       assert.equal(await page.locator('#plotValue option[value="multiple"],#budgetMetric option[value="multiple"]').count(),0);
       await page.goto(new URL('compare/?x=multiple',url).href);
       await page.waitForURL(u=>u.searchParams.get('x')==='value');

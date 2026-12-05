@@ -41,6 +41,8 @@ function setupSharedState() {
   field('allowancePlan', () => capacityPlanFilter.join('|'), value => { capacityPlanFilter = value.split('|').filter(Boolean); });
   field('rank',()=>scoreRank,value=>{if(['score','cost','fee'].includes(value)) scoreRank=value;});
   field('point', () => scoreSelection || '', value => { scoreSelection = value; });
+  field('highlights',()=>scoreHighlights===null?'':JSON.stringify([...scoreHighlights.values()]),restoreScoreHighlights);
+  field('focus',()=>scoreFocus,value=>{scoreFocus=value;});
   field('runs', () => JSON.stringify(comparedPlans.filter(name=>scoreChoices.has(name))
     .map(name=>{const choice=scoreChoices.get(name);return [name,choice.model,choice.effort]})), restoreScoreChoices);
   function sort(key, read, write, keys) {
@@ -96,6 +98,8 @@ function setupSharedState() {
     if (!params.has(key)) continue;
     f.write(key==='plans' ? params.getAll(key) : params.get(key));
   }
+  if(!params.has('highlights')) scoreHighlights=null;
+  if(!params.has('focus')) scoreFocus='';
   share = Number($('useShare').value)/100;
   usageIncludesResets = $('useTaskResets').checked;
   if(!params.has('benchmark')) $('plotBenchmark').value=broadestBenchmark(comparedPlans.map(name=>planByName.get(name)).filter(Boolean),$('plotValue').value);
