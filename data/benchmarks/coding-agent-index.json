@@ -1,0 +1,930 @@
+[
+  {
+    "model": "Claude Fable 5.2",
+    "effort": "Xhigh",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 58,
+    "components": {
+      "frontier": 49,
+      "terminal": 64,
+      "atlas": 62
+    },
+    "costPerTask": 15.47,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Fable 5.2",
+    "effort": "High",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 58,
+    "components": {
+      "frontier": 49,
+      "terminal": 64,
+      "atlas": 62
+    },
+    "costPerTask": 7.51,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Opus 5.5",
+    "effort": "Max",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 58,
+    "components": {
+      "frontier": 44,
+      "terminal": 65,
+      "atlas": 66
+    },
+    "costPerTask": 12.61,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Sonnet 5.5",
+    "effort": "Max",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 56,
+    "components": {
+      "frontier": 39,
+      "terminal": 66,
+      "atlas": 64
+    },
+    "costPerTask": 11.4,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Fable 5.2",
+    "effort": "Max",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 56,
+    "components": {
+      "frontier": 44,
+      "terminal": 63,
+      "atlas": 60
+    },
+    "costPerTask": 44.22,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Fable 5.2",
+    "effort": "Medium",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 53,
+    "components": {
+      "frontier": 36,
+      "terminal": 60,
+      "atlas": 64
+    },
+    "costPerTask": 2.89,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Fable 5.1",
+    "effort": "Max",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 52,
+    "components": {
+      "frontier": 33,
+      "terminal": 58,
+      "atlas": 66
+    },
+    "costPerTask": 11.7,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Fable 5.2",
+    "effort": "Low",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 48,
+    "components": {
+      "frontier": 31,
+      "terminal": 53,
+      "atlas": 60
+    },
+    "costPerTask": 2.49,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Max",
+    "harness": "Claude Code",
+    "settings": "",
+    "score": 39,
+    "components": {
+      "frontier": 19,
+      "terminal": 42,
+      "atlas": 56
+    },
+    "costPerTask": 0.58,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Step 5 Preview",
+    "effort": "Reasoning",
+    "harness": "Claude Code",
+    "settings": "",
+    "score": 36,
+    "components": {
+      "frontier": 18,
+      "terminal": 30,
+      "atlas": 59
+    },
+    "costPerTask": 5.99,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Qwen3.8 Max",
+    "effort": "Reasoning",
+    "harness": "Claude Code",
+    "settings": "",
+    "score": 33,
+    "components": {
+      "frontier": 25,
+      "terminal": 17,
+      "atlas": 56
+    },
+    "costPerTask": 4.03,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Haiku 5.5",
+    "effort": "Max",
+    "harness": "Claude Code",
+    "settings": "",
+    "score": 30,
+    "components": {
+      "frontier": 23,
+      "terminal": 32,
+      "atlas": 34
+    },
+    "costPerTask": 2.25,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "Claude Code",
+    "settings": "",
+    "score": 22,
+    "components": {
+      "frontier": 22,
+      "terminal": 10,
+      "atlas": 34
+    },
+    "costPerTask": 0.18,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "effort": "Max",
+    "harness": "Codex",
+    "settings": "",
+    "score": 53,
+    "components": {
+      "frontier": 42,
+      "terminal": 64,
+      "atlas": 55
+    },
+    "costPerTask": 5.12,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "effort": "Xhigh",
+    "harness": "Codex",
+    "settings": "",
+    "score": 53,
+    "components": {
+      "frontier": 43,
+      "terminal": 62,
+      "atlas": 54
+    },
+    "costPerTask": 3.2,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "Max",
+    "harness": "Codex",
+    "settings": "",
+    "score": 53,
+    "components": {
+      "frontier": 43,
+      "terminal": 58,
+      "atlas": 59
+    },
+    "costPerTask": 7.63,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "effort": "High",
+    "harness": "Codex",
+    "settings": "",
+    "score": 52,
+    "components": {
+      "frontier": 42,
+      "terminal": 60,
+      "atlas": 55
+    },
+    "costPerTask": 2.37,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.1 Sol",
+    "effort": "Max",
+    "harness": "Codex",
+    "settings": "",
+    "score": 52,
+    "components": {
+      "frontier": 42,
+      "terminal": 54,
+      "atlas": 60
+    },
+    "costPerTask": 1.51,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "effort": "Xhigh",
+    "harness": "Codex",
+    "settings": "",
+    "score": 50,
+    "components": {
+      "frontier": 40,
+      "terminal": 58,
+      "atlas": 51
+    },
+    "costPerTask": 0.9,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "effort": "Medium",
+    "harness": "Codex",
+    "settings": "",
+    "score": 49,
+    "components": {
+      "frontier": 40,
+      "terminal": 54,
+      "atlas": 54
+    },
+    "costPerTask": 1.2,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.1 Terra",
+    "effort": "Max",
+    "harness": "Codex",
+    "settings": "",
+    "score": 49,
+    "components": {
+      "frontier": 41,
+      "terminal": 51,
+      "atlas": 54
+    },
+    "costPerTask": 1.53,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "effort": "Max",
+    "harness": "Codex",
+    "settings": "",
+    "score": 49,
+    "components": {
+      "frontier": 42,
+      "terminal": 58,
+      "atlas": 46
+    },
+    "costPerTask": 1.22,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "effort": "High",
+    "harness": "Codex",
+    "settings": "",
+    "score": 47,
+    "components": {
+      "frontier": 38,
+      "terminal": 54,
+      "atlas": 51
+    },
+    "costPerTask": 0.76,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "effort": "Medium",
+    "harness": "Codex",
+    "settings": "",
+    "score": 45,
+    "components": {
+      "frontier": 36,
+      "terminal": 49,
+      "atlas": 50
+    },
+    "costPerTask": 0.57,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "effort": "Low",
+    "harness": "Codex",
+    "settings": "",
+    "score": 37,
+    "components": {
+      "frontier": 28,
+      "terminal": 41,
+      "atlas": 42
+    },
+    "costPerTask": 0.33,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "effort": "Low",
+    "harness": "Codex",
+    "settings": "",
+    "score": 36,
+    "components": {
+      "frontier": 27,
+      "terminal": 44,
+      "atlas": 36
+    },
+    "costPerTask": 0.7,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Max",
+    "harness": "Codex",
+    "settings": "",
+    "score": 28,
+    "components": {
+      "frontier": 15,
+      "terminal": 22,
+      "atlas": 47
+    },
+    "costPerTask": 0.59,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "Codex",
+    "settings": "",
+    "score": 26,
+    "components": {
+      "frontier": 24,
+      "terminal": 15,
+      "atlas": 38
+    },
+    "costPerTask": 0.19,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Kimi K3.1 Pro",
+    "effort": "Max",
+    "harness": "Kimi Code CLI",
+    "settings": "",
+    "score": 49,
+    "components": {
+      "frontier": 22,
+      "terminal": 67,
+      "atlas": 57
+    },
+    "costPerTask": 2.94,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/kimi-code-cli-vs-qwen-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Max",
+    "harness": "Kimi Code CLI",
+    "settings": "",
+    "score": 37,
+    "components": {
+      "frontier": 19,
+      "terminal": 38,
+      "atlas": 56
+    },
+    "costPerTask": 0.56,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/kimi-code-cli-vs-qwen-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "Kimi Code CLI",
+    "settings": "",
+    "score": 20,
+    "components": {
+      "frontier": 22,
+      "terminal": 15,
+      "atlas": 24
+    },
+    "costPerTask": 0.34,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/kimi-code-cli-vs-qwen-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Max",
+    "harness": "Qwen Code",
+    "settings": "",
+    "score": 35,
+    "components": {
+      "frontier": 17,
+      "terminal": 33,
+      "atlas": 55
+    },
+    "costPerTask": 0.54,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/kimi-code-cli-vs-qwen-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "Qwen Code",
+    "settings": "",
+    "score": 17,
+    "components": {
+      "frontier": 18,
+      "terminal": 12,
+      "atlas": 22
+    },
+    "costPerTask": 0.17,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/kimi-code-cli-vs-qwen-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Mistral Large 4",
+    "effort": "High",
+    "harness": "Mistral Vibe",
+    "settings": "",
+    "score": 41,
+    "components": {
+      "frontier": 20,
+      "terminal": 42,
+      "atlas": 59
+    },
+    "costPerTask": 1.34,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-muse-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Max",
+    "harness": "Mistral Vibe",
+    "settings": "",
+    "score": 37,
+    "components": {
+      "frontier": 19,
+      "terminal": 34,
+      "atlas": 57
+    },
+    "costPerTask": 0.38,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-muse-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Mistral Large 4",
+    "effort": "Medium",
+    "harness": "Mistral Vibe",
+    "settings": "",
+    "score": 30,
+    "components": {
+      "frontier": 18,
+      "terminal": 26,
+      "atlas": 45
+    },
+    "costPerTask": 1.02,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-muse-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "Mistral Vibe",
+    "settings": "",
+    "score": 21,
+    "components": {
+      "frontier": 18,
+      "terminal": 16,
+      "atlas": 31
+    },
+    "costPerTask": 0.23,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-muse-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Muse Wonder Full",
+    "effort": "Max",
+    "harness": "Muse Code",
+    "settings": "",
+    "score": 54,
+    "components": {
+      "frontier": 35,
+      "terminal": 60,
+      "atlas": 69
+    },
+    "costPerTask": null,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-muse-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Muse Wonder",
+    "effort": "Max",
+    "harness": "Muse Code",
+    "settings": "",
+    "score": 44,
+    "components": {
+      "frontier": 24,
+      "terminal": 47,
+      "atlas": 62
+    },
+    "costPerTask": 7.59,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-muse-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Muse Ember",
+    "effort": "Max",
+    "harness": "Muse Code",
+    "settings": "",
+    "score": 40,
+    "components": {
+      "frontier": 21,
+      "terminal": 43,
+      "atlas": 55
+    },
+    "costPerTask": 0.22,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-muse-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Muse Spark 1.3",
+    "effort": "Max",
+    "harness": "Muse Code",
+    "settings": "",
+    "score": 37,
+    "components": {
+      "frontier": 22,
+      "terminal": 30,
+      "atlas": 59
+    },
+    "costPerTask": 4.34,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-muse-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Max",
+    "harness": "Muse Code",
+    "settings": "",
+    "score": 32,
+    "components": {
+      "frontier": 17,
+      "terminal": 29,
+      "atlas": 51
+    },
+    "costPerTask": 0.8,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-muse-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "Muse Code",
+    "settings": "",
+    "score": 23,
+    "components": {
+      "frontier": 17,
+      "terminal": 13,
+      "atlas": 40
+    },
+    "costPerTask": 0.62,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-muse-code",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Gemini 4 Neon",
+    "effort": "Xhigh",
+    "harness": "Antigravity CLI",
+    "settings": "",
+    "score": 59,
+    "components": {
+      "frontier": 43,
+      "terminal": 65,
+      "atlas": 68
+    },
+    "costPerTask": 6.86,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Gemini 4 Carbon",
+    "effort": "High",
+    "harness": "Antigravity CLI",
+    "settings": "",
+    "score": 55,
+    "components": {
+      "frontier": 38,
+      "terminal": 65,
+      "atlas": 64
+    },
+    "costPerTask": 9.75,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Gemini 4 Hydrogen",
+    "effort": "Xhigh",
+    "harness": "Antigravity CLI",
+    "settings": "",
+    "score": 52,
+    "components": {
+      "frontier": 37,
+      "terminal": 60,
+      "atlas": 60
+    },
+    "costPerTask": 4.45,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Gemini 4 Argon",
+    "effort": "High",
+    "harness": "Antigravity CLI",
+    "settings": "",
+    "score": 45,
+    "components": {
+      "frontier": 25,
+      "terminal": 57,
+      "atlas": 55
+    },
+    "costPerTask": 9.46,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Grok 4.7",
+    "effort": "Xhigh",
+    "harness": "Grok Build",
+    "settings": "",
+    "score": 42,
+    "components": {
+      "frontier": 30,
+      "terminal": 32,
+      "atlas": 63
+    },
+    "costPerTask": 15.35,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Max",
+    "harness": "Grok Build",
+    "settings": "",
+    "score": 35,
+    "components": {
+      "frontier": 17,
+      "terminal": 33,
+      "atlas": 56
+    },
+    "costPerTask": 0.59,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "Grok Build",
+    "settings": "",
+    "score": 25,
+    "components": {
+      "frontier": 21,
+      "terminal": 17,
+      "atlas": 37
+    },
+    "costPerTask": 0.28,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Max",
+    "harness": "DeepSeek Harness",
+    "settings": "",
+    "score": 37,
+    "components": {
+      "frontier": 18,
+      "terminal": 37,
+      "atlas": 57
+    },
+    "costPerTask": 0.7,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/deepseek-harness-vs-grok-build",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "DeepSeek V4.1 Flash 1017",
+    "effort": "Max",
+    "harness": "DeepSeek Harness",
+    "settings": "",
+    "score": 37,
+    "components": {
+      "frontier": 21,
+      "terminal": 28,
+      "atlas": 62
+    },
+    "costPerTask": 0.32,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/deepseek-harness-vs-grok-build",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "DeepSeek Harness",
+    "settings": "",
+    "score": 22,
+    "components": {
+      "frontier": 22,
+      "terminal": 11,
+      "atlas": 32
+    },
+    "costPerTask": 0.35,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/deepseek-harness-vs-grok-build",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Max",
+    "harness": "ZCode",
+    "settings": "",
+    "score": 37,
+    "components": {
+      "frontier": 18,
+      "terminal": 38,
+      "atlas": 55
+    },
+    "costPerTask": 0.54,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-zcode",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "ZCode",
+    "settings": "",
+    "score": 21,
+    "components": {
+      "frontier": 21,
+      "terminal": 8,
+      "atlas": 34
+    },
+    "costPerTask": 0.97,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-zcode",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3",
+    "effort": "Max",
+    "harness": "OpenCode",
+    "settings": "",
+    "score": 40,
+    "components": {
+      "frontier": 21,
+      "terminal": 40,
+      "atlas": 59
+    },
+    "costPerTask": 5.41,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/opencode-vs-zcode",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Max",
+    "harness": "OpenCode",
+    "settings": "",
+    "score": 39,
+    "components": {
+      "frontier": 19,
+      "terminal": 41,
+      "atlas": 55
+    },
+    "costPerTask": 0.6,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/opencode-vs-zcode",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "OpenCode",
+    "settings": "",
+    "score": 23,
+    "components": {
+      "frontier": 22,
+      "terminal": 13,
+      "atlas": 34
+    },
+    "costPerTask": 0.16,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/opencode-vs-zcode",
+    "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  }
+]

@@ -1,7 +1,7 @@
 const mobileTableStates = new Map();
 const mobileTableSortSelector = 'button[data-sort], button[data-model-sort], button[data-bench-sort], button[data-table-sort]';
 const plainGuideTables = {
-  overviewBody: { columns: [0,1,2,3,4,5,6,7], numeric: [2,3,4,5,6,7], initial: [0,1], search: 'Search models, plans or effort' },
+  overviewBody: { columns: [0,1,2,3,4,5,6,7,8,9], numeric: [2,3,4,5,6,7,8,9], initial: [0,1], search: 'Search models, plans or effort' },
   creditBody: { columns: [0, 1, 2, 3], numeric: [1, 2], initial: [0, 1], search: 'Search credit terms' },
   repositoryBody: { columns: [0, 1, 2, 3, 4], numeric: [3, 4], initial: [3, -1], search: 'Search models, efforts or agents' },
   benchBody: { columns: [0, 1, 2], numeric: [2], initial: [2, -1], search: 'Search models or harnesses' },
@@ -236,7 +236,7 @@ function renderGuideCapacity() {
 
 function catalogAllowance(plan) {
   return comparisonRow(plan, row => Number(row.high > 0), false, 'High',
-      planAllowanceRows(plan.name).filter(row => row.high > 0 && (!row.historicalSnapshot || row.id==='sol')));
+      planAllowanceRows(plan.name).filter(row => !row.historicalSnapshot || row.id==='sol'));
 }
 
 function renderGuideCatalog() {
@@ -251,7 +251,7 @@ function renderGuideCatalog() {
   const rows = exactPlan ? [exactPlan] : [...pinned, ...filtered.filter(plan => !isComparedPlan(plan.name))];
   $('planBody').innerHTML = rows.map(plan => {
     const allowance = catalogAllowance(plan);
-    const value = link(allowance.source, shownRange(allowance.low, allowance.high, 'money'));
+    const value = link(allowance.source, allowance.low==null?'Not quantified':shownRange(allowance.low, allowance.high, 'money'));
     const scenario = [allowance.model, allowance.basis].filter(Boolean).join(' · ');
     const detailLinks = withLinks(link(plan.src,'Provider pricing'),plan.src!==plan.feature&&link(plan.feature,'Feature details'),link(plan.checkout,'Open checkout'));
     const detail = '<details class="inline catalog-detail"'+(plan===exactPlan?' open':'')+'><summary>Models and terms</summary><b>'+esc(plan.models)+'</b><p>'+esc(plan.usage)+'</p>'

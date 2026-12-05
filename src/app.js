@@ -108,7 +108,7 @@ function renderModelOverview() {
     if (!names.has(modelId)) names.set(modelId,rate.name);
     if (chartEfforts.includes(rate.effort)) add(rate.name,rate.effort);
   }
-  for (const run of [...data.benchmarkCosts,...data.ramp,...data.deepswe,...data.aaTerminalRuns]) add(run.model,run.effort);
+  for (const run of [...data.benchmarkCosts,...data.ramp,...data.deepswe,...data.aaTerminalRuns,...data.codingAgentIndex]) add(run.model,run.effort);
   for (const [model,effort] of data.terminalTrials) add(model,effort[0].toUpperCase()+effort.slice(1));
   const configured=new Set([...configurations.values()].map(r=>r.modelId));
   for (const [id,name] of names) if (!configured.has(id)) add(name,'');
@@ -138,14 +138,14 @@ function renderModelOverview() {
   body.innerHTML=[...configurations.values()].map(({name,effort,modelId})=>{
     const scenario=budgetScenario({workloadModel:name},effort);
     const cells=Object.keys(plotEvaluations).map(evaluation=>{
-      let {score,source}=plotScore(scenario,evaluation);
+      let {score,source,context}=plotScore(scenario,evaluation);
       if (evaluation==='intelligence' && score==null) {
         const rate=ratings.get(frontierKey(name,effort));
         score=rate?.aa;
         source=rate?.aaSource;
       }
-      const result=Number.isFinite(score)?link(source,score.toFixed(1)+(evaluation==='intelligence'?'':'%')):'';
-      return '<td class="num" data-sort-value="'+(result?score:'')+'">'+(result||'—')+'</td>';
+      const result=Number.isFinite(score)?link(source,score.toFixed(['codingIndex','atlas'].includes(evaluation)?0:1)+(['intelligence','codingIndex'].includes(evaluation)?'':'%')):'';
+      return '<td class="num" data-sort-value="'+(result?score:'')+'">'+(result||'—')+(result&&context&&['codingIndex','atlas'].includes(evaluation)?'<small>'+esc(context)+'</small>':'')+'</td>';
     });
     return '<tr><td class="name"><b>'+esc(name)+'</b></td><td>'+esc(effort||'—')+'</td>'+plansByModel.get(modelId)+cells.join('')+'</tr>';
   }).join('');

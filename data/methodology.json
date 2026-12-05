@@ -1,7 +1,7 @@
 [
   {
     "title": "Chart examples",
-    "text": "The index includes subscriptions with a known monthly fee and a sourced, positive API-equivalent estimate for included inference. Each estimate names its workload and evidence. Open Allowances for more models and scenarios under that plan. The calculation starts at full utilization.",
+    "text": "The catalog includes paid subscriptions with sourced current included usage, even when an absolute allowance is unpublished. Cost estimates require positive API-equivalent allowance evidence for the displayed model and effort. Known benchmark scores remain visible when cost is unknown. The calculation starts at full utilization.",
     "links": [
       {
         "label": "Priors plan measurements",
@@ -10,6 +10,20 @@
       {
         "label": "Measurement ledger",
         "source": "ledger"
+      }
+    ]
+  },
+  {
+    "title": "Default coding composite",
+    "text": "AA Coding Agent Index v2.1 equally weights FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA. The snapshot imports published whole-point scores and API costs rounded to cents, checked 5 December 2026. Each run retains its model, effort, agent and fallback settings. Reference agents are selected explicitly, not by highest score. Missing components are not imputed, and composite task costs are never substituted for an individual benchmark. Coverage is partial; absent means not in this snapshot, not never tested.",
+    "links": [
+      {
+        "label": "AA coding agent methodology",
+        "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking/"
+      },
+      {
+        "label": "AA coding agent results",
+        "url": "https://artificialanalysis.ai/agents/coding-agents"
       }
     ]
   },

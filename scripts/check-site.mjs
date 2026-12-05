@@ -94,7 +94,14 @@ try {
       assert.equal(await page.locator('#overviewBars').count(),0);
       assert(await page.locator('#scorePanel').isVisible());
       assert.equal(await page.locator('#plotValue').inputValue(),'subscriptionCost');
-      assert.equal(await page.locator('#plotBenchmark').inputValue(),'frontier');
+      assert.equal(await page.locator('#plotBenchmark').inputValue(),'codingIndex');
+      assert.match(await page.locator('#scoreFigure').innerText(),/Coding Index points/);
+      assert.match(await page.locator('#scoreReadout').innerText(),/Index components/);
+      assert.equal(await page.locator('.score-dot').count(),3);
+      assert.match(await page.locator('.missing-measurements').innerText(),/58 pts/);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      // The established frontier regression cases use their original benchmark.
+      await page.locator('#plotBenchmark').selectOption('frontier');
       assert(!(await page.locator('#scoreOptions').evaluate(el=>el.open)),'secondary settings start collapsed');
       assert(await page.locator('.estimate-evidence').isVisible());
       assert.equal(await page.locator('.score-dot[data-frontier=strong]').count(),2);
@@ -261,8 +268,8 @@ try {
       const high=page.locator('#overviewBody tr:visible').filter({has:page.locator('td[data-label="Effort"]').filter({hasText:/^High$/})});
       const low=page.locator('#overviewBody tr:visible').filter({has:page.locator('td[data-label="Effort"]').filter({hasText:/^Low$/})});
       await high.waitFor();
-      assert.equal(await high.locator('td').nth(3).innerText(),'73.4%');
-      assert.equal(await low.locator('td').nth(3).innerText(),'—');
+      assert.equal(await high.locator('td').nth(5).innerText(),'73.4%');
+      assert.equal(await low.locator('td').nth(5).innerText(),'—');
       await high.locator('summary').click();
       await high.locator('[data-model-plan="ChatGPT Pro 200"]').click();
       await page.waitForURL(u=>u.pathname==='/plans/' && u.searchParams.get('planSearch')==='ChatGPT Pro 200');
@@ -282,16 +289,16 @@ try {
       assert.equal(await page.locator('#repositoryPanel input[type=search]').inputValue(),'GPT-6 Astra High');
       assert.equal(await page.locator('time').first().getAttribute('datetime'),dataset.updated);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-      // Shared selections survive pruning, including an entirely removed selection.
+      // Unknown allowance caps no longer remove valid plans from shared selections.
       const sharedPlans=new URL('plans/',url);
       sharedPlans.searchParams.set('planBodyPage','3');
       sharedPlans.searchParams.append('plans','Kiro Power');
       sharedPlans.searchParams.append('plans','ChatGPT Plus');
       await page.goto(sharedPlans.href);
       await page.locator('.catalog-value a').first().waitFor();
-      assert.deepEqual(new URL(page.url()).searchParams.getAll('plans'),['ChatGPT Plus']);
+      assert.deepEqual(new URL(page.url()).searchParams.getAll('plans'),['Kiro Power','ChatGPT Plus']);
       assert.equal(await page.locator('#planBody tr:visible .catalog-value a').count(),dataset.catalog.length);
-      assert.equal(await page.locator('#planBody').getByText('Kiro Power',{exact:true}).count(),0);
+      assert.equal(await page.locator('#planBody').getByText('Kiro Power',{exact:true}).count(),1);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       sharedPlans.searchParams.set('plans','X / Cursor Ultra');
       await page.goto(sharedPlans.href);
@@ -299,12 +306,12 @@ try {
       assert.deepEqual(new URL(page.url()).searchParams.getAll('plans'),['Grok Ultra']);
       sharedPlans.searchParams.set('plans','Kiro Power');
       await page.goto(sharedPlans.href);
-      await page.locator('.selected-plan-empty').waitFor({state:'attached'});
-      assert.equal(await page.locator('#selectedPlans .selected-plan-chip').count(),0);
+      await page.locator('#selectedPlans .selected-plan-chip').waitFor({state:'attached'});
+      assert.equal(await page.locator('#selectedPlans .selected-plan-chip').count(),1);
 
       // Explicit model/effort choices must survive reloads and must never fall
       // back to a different model or effort to manufacture a plotted point.
-      await page.goto(new URL('compare/',url).href);
+      await page.goto(new URL('compare/?benchmark=frontier',url).href);
       const model=name=>page.locator('[data-model-plan="'+name+'"]');
       const effort=name=>page.locator('[data-effort-plan="'+name+'"]');
       await model('Claude Ultra').waitFor();
@@ -333,7 +340,7 @@ try {
       await effort('Claude Ultra').selectOption('Xhigh');
       assert.equal(await page.locator('.score-label[data-score-plan="Claude Ultra"]').count(),0);
       assert.match(await page.locator('.score-gaps').textContent(),/Fable 5.2 · Xhigh effort/);
-      assert.match(await page.locator('.score-gaps').textContent(),/finite cost range is unavailable/);
+      assert.match(await page.locator('.score-gaps').textContent(),/allowance is unquantified/);
       await page.reload();
       await model('Claude Ultra').waitFor();
       assert.equal(await model('Claude Ultra').inputValue(),'Fable 5.2');
@@ -350,7 +357,7 @@ try {
       assert.equal(await effort('ChatGPT Pro 200').inputValue(),'High');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       // A single unavailable point still has usable controls and can recover.
-      const single=new URL('compare/',url);
+      const single=new URL('compare/?benchmark=frontier',url);
       single.searchParams.set('plans','Claude Ultra');
       single.searchParams.set('runs',JSON.stringify([['Claude Ultra','Fable 5.2','Xhigh']]));
       await page.goto(single.href);
@@ -380,7 +387,7 @@ try {
       assert.equal(await page.locator('.measured-results li').count(),4);
       assert.match(await page.locator('.score-recovery').innerText(),/0 of 4 subscription estimates/);
       assert.match(await page.locator('.measured-results li').last().innerText(),/73.4%[\s\S]*\$3.79/);
-      assert.match(await page.locator('#plotBenchmark option:checked').innerText(),/0\/4 plans/);
+      assert.match(await page.locator('#plotBenchmark option:checked').innerText(),/0\/4 cost estimates/);
       assert.match(await model('Claude Ultra').locator('option:checked').innerText(),/unavailable/);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await page.locator('[data-score-recover="attemptCost"]').click();
@@ -405,6 +412,28 @@ try {
       assert(await page.locator('.score-label').count()>0);
       assert.equal(await model('Claude Ultra').inputValue(),'Fable 5.2');
       assert.equal(await model('ChatGPT Pro 200').inputValue(),'GPT-6 Astra');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      // Restored subscriptions remain usable even when no dollar allowance is known.
+      const emerging=new URL('compare/',url);
+      for(const name of ['Muse Code Power','Mistral Vibe Pro','Kimi Pro','MiniMax M Plan Go']) emerging.searchParams.append('plans',name);
+      emerging.searchParams.set('runs',JSON.stringify([['Muse Code Power','Muse Wonder Full','Max']]));
+      await page.goto(emerging.href);
+      await page.locator('.measured-results').waitFor();
+      assert.equal(await page.locator('#plotBenchmark').inputValue(),'codingIndex');
+      assert.equal(await page.locator('.score-area').count(),0);
+      assert.match(await page.locator('.measured-results').innerText(),/Muse Wonder Full[\s\S]*54 pts/);
+      assert.match(await page.locator('.measured-results').innerText(),/Mistral Large 4[\s\S]*41 pts/);
+      assert.match(await page.locator('.measured-results').innerText(),/Kimi K3.1 Pro[\s\S]*49 pts/);
+      assert.match(await page.locator('.measured-results').innerText(),/result in this snapshot/);
+      await page.locator('.measured-results details').first().locator('summary').click();
+      assert.match(await page.locator('.measured-results details').first().innerText(),/FrontierCode-AA 2.0: 35[\s\S]*Terminal-Bench 4.1: 60[\s\S]*SWE-Atlas-QnA-AA: 69/);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.locator('[data-score-recover="attemptCost"]').click();
+      assert.equal(await model('Muse Code Power').inputValue(),'Muse Wonder Full');
+      assert.equal(await page.locator('.score-label[data-score-plan="Muse Code Power"]').count(),0,'no invented API cost for Wonder Full');
+      await page.reload();
+      await model('Muse Code Power').waitFor();
+      assert.equal(await model('Muse Code Power').inputValue(),'Muse Wonder Full');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       assert.deepEqual(errors,[]);
       await page.close();
@@ -515,6 +544,23 @@ try {
       if(process.env.ATLAS_GRAPH_PREVIEW) await page.locator('#scoreFigure').screenshot({path:process.env.ATLAS_GRAPH_PREVIEW+'-'+width+'.png'});
     }
     if(width===1440) {
+      const indexChecks=await page.evaluate(()=>{
+        const muse=plotScore({model:'Muse Wonder 1.0',effort:'Max'},'codingIndex');
+        const glm=plotScore({model:'GLM-5.3 Flash',effort:'Max'},'codingIndex');
+        const mistral=plotScore({model:'Mistral Large 4',effort:'High'},'codingIndex');
+        const missing=plotScore({model:'Mistral Large 4',effort:'Low'},'codingIndex');
+        const atlas=plotScore({model:'Muse Wonder Full',effort:'Max'},'atlas');
+        return {muse:[muse.score,muse.context],glm:[glm.score,glm.context],mistral:[mistral.score,mistral.cost],missing:Object.keys(missing).length,
+          atlas:[atlas.score,atlas.cost],museModels:comparisonModels(planByName.get('Muse Code Power')),
+          mistralModels:comparisonModels(planByName.get('Mistral Vibe Pro'))};
+      });
+      assert.deepEqual(indexChecks.muse,[44,'Muse Code']);
+      assert.deepEqual(indexChecks.glm,[37,'ZCode'],'never choose the higher-scoring alternate harness');
+      assert.deepEqual(indexChecks.mistral,[41,1.34]);
+      assert.equal(indexChecks.missing,0,'never substitute another effort');
+      assert.deepEqual(indexChecks.atlas,[69,null],'never substitute composite cost for one component');
+      assert(indexChecks.museModels.includes('Muse Spark 1.3'));
+      assert(indexChecks.mistralModels.includes('Mistral Large 4'));
       const costChecks=await page.evaluate(()=>{
         const item={row:{sampleEffort:'High'},effort:'High',value:[100,200],benchmark:{fcTask:2,pass:60}};
         const cost=()=>plotAmounts(item,'frontier','subscriptionCost',20);
@@ -565,7 +611,7 @@ try {
         for(const plan of data.catalog) {
           usageMetric=stages.findIndex(stage=>stage.id==='base');
           renderChart([plan.name]);
-          if (!document.querySelector('#chart .chart-fill') || !document.querySelector('#chart .chart-series-evidence a'))
+          if ((planAllowanceRows(plan.name).some(r=>r.high>0&&!r.historicalSnapshot)&&!document.querySelector('#chart .chart-fill')) || !document.querySelector('#chart .chart-series-evidence a'))
             failures.push([plan.name,'missing included API value or source']);
           const rows=comparisonCandidates(plan);
           const items=rows.flatMap(row=>chartEfforts.map(e=>budgetScenario(row,e)));

@@ -3318,5 +3318,23 @@
     "fixedAllowance": true,
     "sampleEffort": null,
     "scenarioEffort": null
+  },
+  {
+    "id": "mistral-large4-access",
+    "plan": "Mistral Vibe Pro",
+    "model": "Mistral Large 4",
+    "workloadModel": "Mistral Large 4",
+    "low": null,
+    "high": null,
+    "basis": "Vibe CLI default · absolute allowance unpublished",
+    "source": "https://docs.mistral.ai/vibe/code/cli/configuration",
+    "methodSource": "https://docs.mistral.ai/admin/billing-usage/subscriptions",
+    "method": "Vibe CLI defaults to Mistral Large 4. Pro includes Vibe usage; Mistral publishes no absolute allowance for this model. This establishes model access, not a transferable dollar quota or hosted-web model.",
+    "category": "unknown",
+    "provider": "Mistral",
+    "metered": false,
+    "sampleEffort": null,
+    "fixedAllowance": false,
+    "scenarioEffort": null
   }
 ]

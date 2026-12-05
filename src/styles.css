@@ -1089,6 +1089,7 @@ html[data-section=compare] .comparison-intro { padding-block:22px 14px; }
 .available-scores .score-gaps li { padding-block:14px; }
 .available-scores .measure-head { margin-top:0; }
 .measured-results li { display:grid; grid-template-columns:minmax(0,1fr) 90px 110px; gap:18px; align-items:center; }
+.measured-results .selected-calculation { grid-column:1/-1; margin-top:0; }
 .measured-plan strong { display:flex; align-items:center; gap:8px; }
 .measured-plan small { display:block; margin-top:5px; color:var(--muted); font-size:var(--text-caption); }
 .measured-results :is(.measured-score,.measured-cost) > span { display:block; color:var(--muted); font-size:var(--text-caption); margin-bottom:5px; }

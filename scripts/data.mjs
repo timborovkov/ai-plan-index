@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 const files = {
   index: 'index', catalog: 'plans', planInclusions: 'plan-features', allowances: 'allowances',
   models: 'model-rates', credits: 'credits', agents: 'cloud-agents', sources: 'sources',
-  methodology: 'methodology', benchmarkCosts: 'benchmarks/coding',
+  methodology: 'methodology', benchmarkCosts: 'benchmarks/coding', codingAgentIndex: 'benchmarks/coding-agent-index',
   leaderboard: 'benchmarks/terminal-leaderboard', aaTerminalRuns: 'benchmarks/terminal-model-cards',
   additionalRuns: 'benchmarks/terminal-additional', ramp: 'benchmarks/ramp', deepswe: 'benchmarks/deepswe',
 };
@@ -37,7 +37,7 @@ export async function loadIndex() {
     catch (error) { throw new Error(name + '.json: ' + error.message); }
   }));
   const { index, catalog, planInclusions, allowances, models, credits, agents, sources, methodology,
-    benchmarkCosts, leaderboard, aaTerminalRuns, additionalRuns, ramp, deepswe } = Object.fromEntries(entries);
+    benchmarkCosts, codingAgentIndex, leaderboard, aaTerminalRuns, additionalRuns, ramp, deepswe } = Object.fromEntries(entries);
   requireData(/^\d{4}-\d{2}-\d{2}$/.test(index.updated)
     && new Date(index.updated).toISOString().slice(0, 10) === index.updated, 'Invalid snapshot date');
   unique(catalog, r => r.name, 'plans');
@@ -45,6 +45,18 @@ export async function loadIndex() {
   unique(models, r => r.id, 'model-rates');
   const modelEffort = r => r.model.toLowerCase().replace(/^claude /, '').replace(/[^a-z0-9]/g, '') + '/' + r.effort.toLowerCase();
   unique(benchmarkCosts, modelEffort, 'benchmarks/coding');
+  unique(codingAgentIndex, r => modelEffort(r) + '/' + r.harness, 'coding-agent-index');
+  for (const run of codingAgentIndex) {
+    source(run.source, run.model);
+    requireData(run.harness && run.checked && run.precision, 'Missing index provenance for ' + run.model);
+    for (const score of [run.score, ...['frontier','terminal','atlas'].map(k => run.components[k])]) {
+      number(score, run.model);
+      requireData(score <= 100, 'Invalid coding index score for ' + run.model);
+    }
+    requireData(Math.abs(run.score - Object.values(run.components).reduce((a,b) => a+b,0)/3) <= 1,
+      'Index and components disagree beyond published rounding for ' + run.model);
+    if (run.costPerTask != null) number(run.costPerTask, run.model);
+  }
   unique(aaTerminalRuns, modelEffort, 'benchmarks/terminal-model-cards');
   for (const [name, rows] of Object.entries({ramp, deepswe})) {
     unique(rows, modelEffort, name);
@@ -124,12 +136,13 @@ export async function loadIndex() {
     if (run.costPerTrial != null) number(run.costPerTrial, run.model);
     benchRows.push([run.model + ' · ' + run.effort, run.harness, run.fraction*100, run.source]);
   }
-  // Eligibility is about included monthly inference. Top-ups, app credits and
-  // historical samples alone cannot establish the current subscription's value.
+  // Catalog eligibility is independent of whether an allowance can be priced.
+  // Retain current included-usage records with unknown caps; chart estimates
+  // still require positive, compatible model/effort-specific evidence.
   const includedNames = new Set(capacity.filter(row =>
-    !row.metered && !row.historicalSnapshot && row.high > 0 && ['published','observed','modeled'].includes(row.category) && row.method?.trim() && row.model?.trim()
+    !row.metered && !row.historicalSnapshot && ['published','observed','modeled','unknown'].includes(row.category) && row.method?.trim() && row.model?.trim()
   ).map(row => row.plan));
-  const publishedCatalog = catalog.filter(plan => !plan.metered && Number.isFinite(plan.price) && includedNames.has(plan.name));
+  const publishedCatalog = catalog.filter(plan => !plan.metered && Number.isFinite(plan.price) && plan.price > 0 && includedNames.has(plan.name));
   const publishedNames = new Set(publishedCatalog.map(plan => plan.name));
   const publishedCapacity = capacity.filter(row => !row.metered && publishedNames.has(row.plan));
   const publishedIds = new Set(publishedCapacity.map(row => row.id));
@@ -150,7 +163,7 @@ export async function loadIndex() {
   return { updated: index.updated, planAliases: index.planAliases, comparisons, capacity: publishedCapacity, catalog: publishedCatalog,
     planInclusions: Object.fromEntries(Object.entries(planInclusions).filter(([name]) => publishedNames.has(name))),
     models, openRouterSlugs: index.openRouterSlugs, credits: publishedCredits, cloud, sources, methodology,
-    benchRows: benchRows.sort((a,b) => b[2]-a[2]), benchmarkCosts, terminalTrials, aaTerminalRuns, ramp, deepswe, presets };
+    benchRows: benchRows.sort((a,b) => b[2]-a[2]), benchmarkCosts, codingAgentIndex, terminalTrials, aaTerminalRuns, ramp, deepswe, presets };
 }
 
 if (import.meta.main) {
