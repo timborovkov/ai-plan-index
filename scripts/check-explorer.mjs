@@ -13,6 +13,12 @@ try {
     await page.route('http://explorer.invalid/**',route=>route.fulfill({contentType:'text/html',body:html}));
     await page.goto('http://explorer.invalid/compare/');
     assert.equal(await page.locator('.rank-plan').count(),4);
+    assert(await page.locator('#showLevels').isChecked(),'all available levels appear by default');
+    assert(await page.locator('.level-point').count()>5);
+    await page.locator('#showLevels').uncheck();
+    await page.reload();
+    assert.equal(await page.locator('.level-point').count(),0,'shared links retain selected-level-only mode');
+    assert.equal(await page.locator('#showLevels').isChecked(),false);
     assert.equal(await page.locator('.score-model-fields:visible').count(),1,'one editor at a time');
     assert.match(await page.locator('.rank-plan').first().innerText(),/Google AI Ultra/);
     await page.locator('#scoreRank').selectOption('cost');
