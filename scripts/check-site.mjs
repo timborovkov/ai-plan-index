@@ -154,7 +154,7 @@ try {
       assert.equal(await page.locator('.score-dot[data-frontier=strong]').count(),2);
       assert.equal(await page.locator('.score-dot[data-frontier=outperformed]').count(),2);
       assert.equal(await page.locator('.frontier-line polyline').count(),1);
-      assert.match(await page.locator('.frontier-legend').innerText(),/Among 4 plotted plans/);
+      assert.match(await page.locator('.frontier-legend').innerText(),/Among 4 selected configurations/);
       assert(await page.locator('.selected-tradeoffs').isVisible());
       if(width<=390) assert((await page.locator('.score-area').boundingBox()).y<560,'chart appears before secondary setup');
       const initialCost=Number((await page.locator('.score-facts dd').nth(1).innerText()).replace(/[≈$,\s]/g,''));
@@ -536,6 +536,7 @@ try {
         ['GPT-6.1 Sol','Medium'],['Grok 4.7','Xhigh'],['Gemini 4 Neon','Medium'],['Opus 5.5','Medium']]);
       assert(group.every(p=>p[2]===p[1]+' effort'));
       assert.equal(group[0][3],4100/0.312022);
+      await page.locator('#showLevels').uncheck();
       assert.match(await page.locator('.score-y-title').textContent(),/3 of 4 plotted plans at Medium/);
       await page.evaluate(()=>setComparedPlans(['ChatGPT Pro 200','Google AI Ultra 20×','Claude Ultra']));
       assert.deepEqual((await chosen()).map(p=>p[1]),['Medium','Medium','Medium']);

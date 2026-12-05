@@ -214,3 +214,15 @@ $('shareComparison').addEventListener('click',async()=>{
   try { await navigator.clipboard.writeText(location.href); $('shareComparison').textContent='Link copied ✓'; }
   catch { window.prompt('Copy this comparison link',location.href); }
 });
+
+// Assumptions are a popover: dismiss without changing the comparison layout.
+document.addEventListener('click',event=>{
+  const options=$('scoreOptions');
+  if(options.open&&!options.contains(event.target)) options.open=false;
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&$('scoreOptions').open&&!document.querySelector('dialog[open]')) {
+    $('scoreOptions').open=false;
+    $('scoreOptions').querySelector('summary').focus();
+  }
+});

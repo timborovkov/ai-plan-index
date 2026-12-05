@@ -64,13 +64,13 @@
 }
 :root[data-theme=dark] {
   color-scheme: dark;
-  --page: #141613;
-  --surface: #1b1e19;
-  --ink: #eceee5;
-  --muted: #a3aa9a;
-  --rule: #353a31;
-  --soft: #232820;
-  --hover: #272d23;
+  --page: #141414;
+  --surface: #1c1c1c;
+  --ink: #eeede8;
+  --muted: #aaa9a3;
+  --rule: #343432;
+  --soft: #242423;
+  --hover: #292928;
   --control-border: #515156;
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c9c7bd' stroke-width='1.6'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
   --underline: #67676f;
@@ -992,7 +992,6 @@ html[data-section=compare] .workspace-columns { margin-block-start:0; }
   .score-facts { grid-template-columns:1fr 1.2fr; gap:14px 10px; }
   .score-facts > :last-child { grid-column:1/-1; display:flex; align-items:baseline; gap:8px; }
   .score-facts > :last-child dd { font-size:var(--text-ui); margin:0; }
-  .score-assumption > :last-child { display:none; }
 }
 .subscription-cost .axis-start { transform:none; }
 .subscription-cost .axis-end { transform:translateX(-100%); }
@@ -1056,7 +1055,6 @@ html[data-section=compare] .comparison-intro { padding-block:22px 14px; }
 .score-toolbar .plot-controls { margin-top:12px; display:block; }
 .score-toolbar .plot-controls select { width:100%; font-size:16px; }
 .score-toolbar .score-assumption { margin-block:12px 0; }
-.score-toolbar .score-assumption > :last-child { display:none; }
 #scoreFigure { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:32px; align-items:start; }
 .score-main { min-width:0; container-type:inline-size; }
 .score-main .score-y-title { margin-top:0; }
@@ -1298,3 +1296,66 @@ html[data-section=compare] .comparison-intro { padding-block:28px 8px; }
   .comparison-presets button { font-size:11px; padding:8px 6px; min-width:0; }
   .rank-position { visibility:hidden; }
 }
+
+/* Keep controls in flow; opening assumptions must never move the plot. */
+.score-toolbar { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto; align-items:end; gap:16px; margin-bottom:8px; }
+.score-toolbar > label { min-width:0; }
+.score-toolbar .chart-options { position:relative; padding:0; margin:0; }
+.score-toolbar .chart-options > summary { min-height:40px; }
+.assumption-popover { position:absolute; z-index:20; right:0; top:calc(100% + 8px); width:300px; max-width:calc(100vw - 32px); padding:18px; border:1px solid var(--rule); border-radius:6px; background:var(--surface); box-shadow:0 12px 36px #0003; font-size:13px; }
+.assumption-popover p { margin:0 0 12px; }
+.assumption-popover small { display:block; margin-top:12px; color:var(--muted); }
+.explorer-actions { margin:0 0 20px; justify-content:space-between; }
+.level-trails polyline { stroke-width:1.6; opacity:.6; }
+.level-point { z-index:2; width:28px; height:28px; padding:8px; }
+.level-point i { width:12px; height:12px; opacity:.75; border:1.5px solid var(--page); }
+.level-point.is-active i { opacity:1; }
+.level-name { display:none; position:absolute; left:22px; top:4px; font:10px var(--numeric); color:var(--point-color); background:var(--page); padding:2px 4px; pointer-events:none; white-space:normal; width:max-content; max-width:180px; text-align:left; }
+.level-point:hover .level-name, .level-point:focus-visible .level-name { display:block; }
+.level-point:hover, .level-point:focus-visible { z-index:5; }
+@media (max-width:950px) {
+  .score-toolbar { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px 16px; }
+  .score-toolbar .chart-options { grid-column:1/-1; justify-self:start; }
+  .assumption-popover { left:0; right:auto; }
+}
+@media (max-width:600px) {
+  .score-toolbar { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .score-toolbar .chart-options { justify-self:stretch; }
+  .score-toolbar .chart-options > summary { min-height:36px; border:0; padding:0; }
+  .score-toolbar > label > select { min-height:44px; }
+  .explorer-actions { margin:0 0 14px; }
+  .level-name { display:none !important; }
+}
+
+.variant-coverage { margin-top:16px; border-top:1px solid var(--rule); font-size:12px; }
+.variant-coverage > summary { min-height:44px; display:flex; align-items:center; cursor:pointer; color:var(--muted); }
+.variant-coverage > summary::after { content:'+'; margin-left:auto; }
+.variant-coverage[open] > summary::after { content:'−'; }
+.variant-coverage > p { color:var(--muted); margin:0 0 12px; }
+.variant-coverage-row { display:grid; grid-template-columns:minmax(110px,1fr) 2fr; gap:12px; padding:12px 0; border-top:1px solid var(--rule); }
+.variant-coverage-row strong { font-weight:500; }
+.variant-coverage-row small { display:block; color:var(--muted); font-size:10px; font-weight:400; margin-top:3px; }
+.variant-coverage-row > div { display:flex; flex-wrap:wrap; align-items:start; gap:6px; }
+.variant-coverage-row button, .unavailable-level { border:1px solid var(--rule); border-radius:4px; padding:7px 9px; background:var(--surface); color:var(--ink); font-size:12px; }
+.variant-coverage-row button[aria-pressed=true] { border-color:var(--accent-strong); }
+.unavailable-level { color:var(--muted); background:transparent; max-width:130px; }
+@media (max-width:600px) {
+  .comparison-views { margin-bottom:8px; }
+  .explorer-plot-heading { margin-bottom:10px; }
+  .score-main .score-y-title { margin-top:0; margin-bottom:8px; }
+  .explorer-actions { min-height:32px; margin-bottom:8px; }
+  .variant-coverage-row { grid-template-columns:1fr; }
+  .variant-coverage-row button { min-height:44px; }
+}
+
+/* One persistent chart label. Other points reveal their identity on interaction. */
+.score-dot { z-index:3; }
+.score-dot.active { z-index:4; }
+.score-dot:not(.active) .score-label { width:28px; height:28px; min-height:28px; padding:0; border:0; border-radius:50%; background:transparent; overflow:visible; }
+.score-dot:not(.active) .score-label-text, .score-label-number { display:none; }
+.score-dot.active .score-label-text { display:block; }
+.score-dot.active .score-label { max-width:min(240px,70cqi); }
+.score-dot:not(.active) .score-label:is(:hover,:focus-visible) .score-label-text { display:block; position:absolute; top:0; left:24px; width:max-content; max-width:180px; padding:5px 7px; background:var(--surface); border:1px solid var(--rule); border-radius:4px; font-size:12px; white-space:normal; text-align:left; pointer-events:none; }
+.score-dot:not(.active) .score-label[data-peek-side=left]:is(:hover,:focus-visible) .score-label-text { left:auto; right:24px; }
+.score-dot:focus-within, .score-dot:hover { z-index:5; }
+.score-mobile-legend b { font-size:0; width:9px; height:9px; min-width:9px; border:0; border-radius:50%; background:var(--point-color); }
