@@ -59,6 +59,36 @@ try {
     assert.match(await page.locator('#scorePeek').innerText(),/Fable 5.2 High/,'hover resolves to the nearest mark');
     await page.mouse.click(center.x,center.y);
     assert.equal(await fable.getAttribute('aria-pressed'),'true','click resolves to the nearest mark');
+    // Regression: a pinned label used to steal clicks from a nearby Google dot.
+    await page.goto('http://highlights.invalid/compare/?benchmark=terminal');
+    const opusLow=page.locator('.point-toggle').filter({hasText:'Opus 5.5 Low'});
+    const neonLow=page.locator('.point-toggle').filter({hasText:'Gemini 4 Neon Low'});
+    const centerOf=async locator=>{
+      await locator.scrollIntoViewIfNeeded();
+      return locator.locator('..').evaluate(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y};});
+    };
+    const opusCenter=await centerOf(opusLow);
+    await page.mouse.click(opusCenter.x,opusCenter.y);
+    const neonCenter=await centerOf(neonLow);
+    await page.mouse.click(neonCenter.x,neonCenter.y);
+    assert.equal(await opusLow.getAttribute('aria-pressed'),'true','neighbor click does not unpin Claude');
+    assert.equal(await neonLow.getAttribute('aria-pressed'),'true','neighbor Google dot is independently selectable');
+    assert(await page.locator('.score-dot.active .point-annotation').evaluateAll(labels=>labels.every(el=>getComputedStyle(el).pointerEvents==='none')));
+    const pinned=page.locator('.point-chip').filter({hasText:'Opus 5.5 Low'});
+    assert.match(await pinned.innerText(),/Claude Ultra[\s\S]*31.3%[\s\S]*\$0.042/,'pinned rows expose score, cost and plan together');
+    assert.match(await page.locator('[data-editor-plan="Google AI Ultra 20×"] .score-inspected-point').innerText(),/Gemini 4 Neon Low/,'sidebar distinguishes the inspected run from its ranking configuration');
+    // Hover must end when leaving a dot, even while staying within scoreFigure.
+    await page.mouse.move(opusCenter.x,opusCenter.y);
+    assert.match(await page.locator('#scorePeek').innerText(),/Opus 5.5 Low/);
+    const area=await page.locator('.score-area').boundingBox();
+    await page.mouse.move(area.x+area.width-2,area.y+area.height-2);
+    assert(await page.locator('#scorePeek').isHidden(),'empty plot space clears hover details');
+    assert(await page.locator('.score-crosshair').isHidden(),'empty plot space clears the hover guides');
+    await opusLow.focus();
+    assert(await page.locator('#scorePeek').isVisible(),'keyboard focus reveals the same details');
+    await page.locator('#clearScoreHighlights').focus();
+    assert(await page.locator('#scorePeek').isHidden(),'moving keyboard focus clears details');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'pinned comparison fits at '+width);
     // Defaults and legacy links still resolve the exact named run.
     await page.goto('http://highlights.invalid/compare/?benchmark=frontier&point=ChatGPT+Pro+200&runs='+encodeURIComponent(JSON.stringify([['ChatGPT Pro 200','GPT-6.2 Sol','Low']])));
     assert.match(await page.locator('#scoreReadout').innerText(),/GPT-6.2 Sol · Low/);

@@ -176,7 +176,7 @@ try {
       assert.equal(await page.locator('.score-dot:not(.variant-dot)[data-frontier=strong]').count(),2);
       assert.equal(await page.locator('.score-dot:not(.variant-dot)[data-frontier=outperformed]').count(),2);
       assert.equal(await page.locator('.frontier-line polyline').count(),1);
-      assert.match(await page.locator('.frontier-legend').innerText(),/Among 4 selected configurations/);
+      assert.match(await page.locator('.frontier-legend').innerText(),/Among 4 ranking configurations/);
       assert(await page.locator('.selected-tradeoffs').isVisible());
       if(width<=390) assert((await page.locator('.score-area').boundingBox()).y<560,'chart appears before secondary setup');
       const initialCost=Number((await page.locator('.score-facts dd').nth(1).innerText()).replace(/[≈$,\s]/g,''));
