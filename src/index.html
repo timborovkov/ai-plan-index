@@ -123,7 +123,7 @@ __STYLE_ENTRY__
           <label>Compare by<select class="control" id="plotValue"><option value="subscriptionCost" selected>Subscription cost per task (log)</option><option value="value">Monthly API value</option><option value="turns">Estimated T3 turns per month</option><option value="attemptCost">API cost per attempt</option><option value="perDollar">Benchmark tasks per $1 paid</option><option value="tasks">Benchmark tasks per month</option><option value="fee">Monthly plan fee</option></select></label>
           <details id="scoreOptions" class="chart-options">
             <summary><span id="scoreSettingsSummary">100% allowance use</span><span class="chart-options-action">Adjust</span></summary>
-            <div class="assumption-popover"><p>Use changes estimated capacity and cost per task. Benchmark scores stay the same.</p><div class="score-assumption"><span>Expected allowance use</span><button type="button" id="scoreScenario" class="text-button" aria-haspopup="dialog" aria-label="Change allowance use for subscription task costs">100%</button></div><label class="check estimate-toggle"><input type="checkbox" id="allowEffortEstimates" checked> Estimate across levels</label><small>Reuse a model’s allowance at other levels, with the assumption disclosed.</small><small>Model-specific sources and calculations are below the chart.</small></div>
+            <div class="assumption-popover"><p>Use changes estimated capacity and cost per task. Benchmark scores stay the same.</p><div class="score-assumption"><span>Expected allowance use</span><button type="button" id="scoreScenario" class="control" aria-haspopup="dialog" aria-label="Change allowance use for subscription task costs">100%</button></div><label class="check estimate-toggle"><input type="checkbox" id="allowEffortEstimates" checked> Estimate across levels</label><small>Reuse a model’s allowance at other levels, with the assumption disclosed.</small><small>Model-specific sources and calculations are below the chart.</small></div>
           </details>
         </div>
         <div class="explorer-actions"><label class="scale-control">Scale <select class="control" id="plotScale"><option value="auto">Auto</option><option value="linear">Linear</option><option value="log">Log</option></select><span id="costScaleNote" hidden>Log scale</span></label><label class="check"><input type="checkbox" id="showLevels" checked> All models &amp; levels</label><button type="button" class="text-button" id="shareComparison">Copy comparison link</button></div>
@@ -177,8 +177,8 @@ __STYLE_ENTRY__
           <thead><tr><th scope="col">Model and effort</th><th scope="col">Share</th><th scope="col">Input (M tokens)</th><th scope="col">Output (M tokens)</th></tr></thead><tbody id="mixBody"><!--loading:table 4--></tbody>
         </table></div>
         <div class="bottom-controls">
-          <label class="group">Cached input % <input class="control" type="number" id="cacheMix" min="0" max="100" value="96"></label>
-          <label class="group">Monthly budget $ <input class="control" type="number" id="budgetMix" min="0" placeholder="Optional"></label>
+          <label class="field">Cached input % <input class="control" type="number" id="cacheMix" min="0" max="100" value="96"></label>
+          <label class="field">Monthly budget $ <input class="control" type="number" id="budgetMix" min="0" placeholder="Optional"></label>
           <button type="button" class="text-button" id="generalMix">Mixed-model example</button><button type="button" class="text-button" id="kimiMix">Lower-cost example</button>
         </div>
       </div>
@@ -197,9 +197,9 @@ __STYLE_ENTRY__
     <div class="section-head"><div><h1>Plans</h1><p>Set a monthly budget to browse subscriptions or rank the coding workloads they cover.</p></div></div>
     <nav class="view-switch" id="planViews" aria-label="Plan views"><a class="stage" href="#plans" aria-controls="planCatalog">Subscriptions</a><a class="stage" href="#workloadRankings" aria-controls="workloadRankings">Workload rankings</a></nav>
     <div class="filters plan-filters">
-      <input class="control search" id="planSearch" type="search" placeholder="Search plans or models" aria-label="Search plans">
-      <label class="budget-ceiling">Monthly budget<span class="budget-limit"><span aria-hidden="true">$</span><input type="number" id="budgetMax" min="0" step="any" placeholder="Any" aria-label="Maximum monthly plan fee"></span></label>
-      <select id="planCategory" class="control" aria-label="Plan category"><option value="">All coding options</option></select>
+      <label class="field search">Search<input class="control" id="planSearch" type="search" placeholder="Plans or models" aria-label="Search plans"></label>
+      <label class="budget-ceiling">Monthly budget<span class="budget-limit field-shell"><span aria-hidden="true">$</span><input type="number" id="budgetMax" min="0" step="any" placeholder="Any" aria-label="Maximum monthly plan fee"></span></label>
+      <label class="field category">Category<select id="planCategory" class="control" aria-label="Plan category"><option value="">All coding options</option></select></label>
       <label class="check"><input type="checkbox" id="planCloud"> Cloud agents</label>
     </div>
     <div id="planCatalog">
@@ -209,7 +209,7 @@ __STYLE_ENTRY__
     <div class="budget-view" id="workloadRankings" hidden>
       <div class="pane" id="budgetExplorerPane">
         <div class="budget-tools">
-          <button type="button" class="budget-filter-toggle" id="budgetFiltersToggle" aria-expanded="false" aria-controls="budgetRefine">
+          <button type="button" class="budget-filter-toggle control" id="budgetFiltersToggle" aria-expanded="false" aria-controls="budgetRefine">
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h6m4 0h6M2 14h10m4 0h2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="14" r="2"/></svg>
             Workload filters<span id="budgetFilterCount" hidden></span>
           </button>
@@ -228,7 +228,7 @@ __STYLE_ENTRY__
           <p id="budgetResultSummary" aria-live="polite"></p>
           <div class="budget-ranking">
             <label for="budgetMetric">Sort by</label>
-            <select id="budgetMetric" aria-label="Sort workloads by"><option value="value">Monthly API value</option><option value="tasks">Est. tasks resolved</option><option value="resolved">Benchmark pass rate</option><option value="intelligence">Intelligence Index</option></select>
+            <select class="control" id="budgetMetric" aria-label="Sort workloads by"><option value="value">Monthly API value</option><option value="tasks">Est. tasks resolved</option><option value="resolved">Benchmark pass rate</option><option value="intelligence">Intelligence Index</option></select>
             <button type="button" id="budgetDirection" value="desc" aria-label="Highest first. Switch to lowest first.">↓</button>
           </div>
         </div>
@@ -260,7 +260,7 @@ __STYLE_ENTRY__
       <div class="rail-heading"><h2 id="chartHeading" tabindex="-1">Included usage</h2></div>
       <div class="rail-controls">
         <label>Metric<select id="metricSelect" class="control"></select></label>
-        <div id="usageControl"><span id="usageControlLabel">Allowance used</span><button type="button" id="openScenario" class="text-button" aria-label="Change allowance usage assumption" aria-describedby="usageControlLabel">100%</button></div>
+        <div id="usageControl"><span id="usageControlLabel">Allowance used</span><button type="button" id="openScenario" class="control" aria-label="Change allowance usage assumption" aria-describedby="usageControlLabel">100%</button></div>
       </div>
       <p class="rail-description" id="chartDesc"></p>
       <div class="chart-viewport" role="region" aria-label="Usage values"><div id="chart"><!--loading:bars--></div></div>
