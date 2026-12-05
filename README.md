@@ -45,6 +45,6 @@ After reviewing a change, update `updated` in `data/index.json` and run `bun run
 
 For managed browsers that block local file URLs, `STANDALONE_HTTP=1` runs the same standalone assertions by serving the self-contained HTML through Playwright interception with the browser offline. This verifies operation without network access; it does not verify `file://` navigation.
 
-The production hostname uses the existing timb.dev GA4 stream. First visits send cookieless GA4 measurements. Unchecking the footer checkbox stops analytics and saves the opt-out. Explicit opt-ins allow analytics cookies. Existing choices carry over. In Analytics, filter by hostname `plans.timb.dev` to isolate index traffic. Submit `https://plans.timb.dev/sitemap.xml` in Search Console when connecting a new property.
+The production hostname uses the existing timb.dev GA4 stream. Usage analytics and analytics cookies are enabled automatically, without a footer preference control. Advertising storage, Google signals and ad personalization remain disabled. In Analytics, filter by hostname `plans.timb.dev` to isolate index traffic. Submit `https://plans.timb.dev/sitemap.xml` in Search Console when connecting a new property.
 
 The earlier research and spreadsheet scripts remain under `work/`. Weekly edits belong in `data/`. Only the files under `dist/` belong on the public website.
