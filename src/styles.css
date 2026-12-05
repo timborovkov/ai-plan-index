@@ -1125,3 +1125,25 @@ html[data-section=compare] .comparison-intro { padding-block:22px 14px; }
   html[data-section=compare] .comparison-intro { padding-block:12px 6px; }
   .comparison-views { margin-block:12px 16px; }
 }
+
+/* Scores with unknown costs sit outside the cost axis, never at an invented price. */
+.score-plot-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; }
+.score-plot-layout.has-score-only { grid-template-columns:minmax(0,1fr) 180px; }
+.score-plot { min-width:0; }
+.score-without-cost { border-left:1px solid var(--rule); padding-left:18px; }
+.score-without-cost h3 { font-size:var(--text-ui); margin:0 0 8px; }
+.score-without-cost > p { color:var(--muted); font-size:var(--text-caption); line-height:1.5; margin:0 0 14px; }
+.score-without-cost button { display:grid; grid-template-columns:1fr auto; gap:8px; width:100%; text-align:left; padding:14px 0; border:0; border-top:1px solid var(--rule); border-radius:0; background:transparent; color:var(--ink); cursor:pointer; }
+.score-without-cost button strong { font-size:var(--text-caption); }
+.score-without-cost button b { font-size:var(--text-ui); }
+.score-without-cost button span { grid-column:1/-1; font-size:var(--text-caption); color:var(--muted); }
+.score-without-cost button i { grid-column:1/-1; height:4px; background:linear-gradient(to right,var(--point-color) var(--score),var(--rule) var(--score)); }
+.score-without-cost button[aria-pressed=true] strong { text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:600px) {
+  .score-plot-layout.has-score-only { grid-template-columns:minmax(0,1fr); }
+  .score-without-cost { order:-1; border-left:0; border-bottom:1px solid var(--rule); padding:0 0 12px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
+  .score-without-cost h3,.score-without-cost > p { grid-column:1/-1; }
+  .score-without-cost > p { margin-bottom:4px; }
+  .score-without-cost button { grid-template-columns:minmax(0,1fr); }
+  .score-without-cost button strong { overflow-wrap:anywhere; }
+}

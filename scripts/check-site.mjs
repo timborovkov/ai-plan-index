@@ -20,6 +20,11 @@ try {
       server.once('error',reject);
       server.once('exit',code=>reject(new Error('Preview exited with code '+code)));
     });
+    const legacyCompare=new URL('compare/?benchmark=frontier',url);
+    legacyCompare.searchParams.set('runs',JSON.stringify([
+      ['ChatGPT Pro 200','GPT-6.1 Sol','Medium'],['Grok Ultra','Grok 4.7','Xhigh'],
+      ['Google AI Ultra 20×','Gemini 4 Neon','Medium'],['Claude Ultra','Opus 5.5','Medium'],
+    ]));
     for (const [asset,type] of [['favicon.svg','image/svg+xml'],['favicon.ico','image/'],['robots.txt','text/plain'],['sitemap.xml','xml'],['llms.txt','text/plain']]) {
       const response=await fetch(new URL(asset,url));
       assert.equal(response.status,200,asset);
@@ -81,8 +86,8 @@ try {
       const errors=[];
       page.on('pageerror',error=>errors.push(error.message));
       page.on('requestfailed',request=>{
-        // A navigation may cancel Chrome’s pending tab icon fetch.
-        if (new URL(request.url()).pathname.endsWith('/favicon.svg') && request.failure()?.errorText==='net::ERR_ABORTED') return;
+        // A navigation may cancel pending tab icons or font loads.
+        if ((new URL(request.url()).pathname.endsWith('/favicon.svg') || request.resourceType()==='font') && request.failure()?.errorText==='net::ERR_ABORTED') return;
         errors.push(request.url()+' '+request.failure()?.errorText);
       });
       const response=page.waitForResponse(r=>new URL(r.url()).pathname==='/data.json');
@@ -97,11 +102,31 @@ try {
       assert.equal(await page.locator('#plotBenchmark').inputValue(),'codingIndex');
       assert.match(await page.locator('#scoreFigure').innerText(),/Coding Index points/);
       assert.match(await page.locator('#scoreReadout').innerText(),/Index components/);
-      assert.equal(await page.locator('.score-dot').count(),3);
+      assert.equal(await page.locator('.score-dot').count(),2);
+      assert.match(await page.locator('[data-model-plan="ChatGPT Pro 200"] option:checked').innerText(),/Astra/);
+      assert.match(await page.locator('[data-effort-plan="ChatGPT Pro 200"] option:checked').innerText(),/High/);
+      assert.match(await page.locator('[data-model-plan="Claude Ultra"] option:checked').innerText(),/Fable 5.2/);
+      assert.match(await page.locator('[data-effort-plan="Claude Ultra"] option:checked').innerText(),/High/);
+      const claudeScore=page.locator('.score-without-cost [data-score-plan="Claude Ultra"]');
+      assert(await claudeScore.isVisible());
+      await claudeScore.click();
+      assert.match(await page.locator('#scoreReadout').innerText(),/Claude Ultra[\s\S]*58 pts[\s\S]*Unknown/);
+      assert.equal(await page.locator('.score-crosshair').isVisible(),false);
+      await page.reload();
+      await claudeScore.waitFor();
+      assert.equal(await claudeScore.getAttribute('aria-pressed'),'true');
+      assert.match(await page.locator('#scoreReadout').innerText(),/Fable 5.2 · High/);
+      await page.locator('#scoreOptions > summary').click();
+      await page.locator('#plotValue').selectOption('attemptCost');
+      assert.equal(await page.locator('.score-dot').count(),4);
+      assert.match(await page.locator('[data-model-plan="ChatGPT Pro 200"] option:checked').innerText(),/Astra/);
+      assert.match(await page.locator('[data-effort-plan="ChatGPT Pro 200"] option:checked').innerText(),/High/);
+      await page.locator('#plotValue').selectOption('subscriptionCost');
       assert.match(await page.locator('.missing-measurements').innerText(),/58 pts/);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       // The established frontier regression cases use their original benchmark.
-      await page.locator('#plotBenchmark').selectOption('frontier');
+      await page.goto(legacyCompare.href);
+      await page.locator('.score-area').waitFor();
       assert(!(await page.locator('#scoreOptions').evaluate(el=>el.open)),'secondary settings start collapsed');
       assert(await page.locator('.estimate-evidence').isVisible());
       assert.equal(await page.locator('.score-dot[data-frontier=strong]').count(),2);
@@ -311,7 +336,7 @@ try {
 
       // Explicit model/effort choices must survive reloads and must never fall
       // back to a different model or effort to manufacture a plotted point.
-      await page.goto(new URL('compare/?benchmark=frontier',url).href);
+      await page.goto(legacyCompare.href);
       const model=name=>page.locator('[data-model-plan="'+name+'"]');
       const effort=name=>page.locator('[data-effort-plan="'+name+'"]');
       await model('Claude Ultra').waitFor();
@@ -374,12 +399,13 @@ try {
       await page.goto(single.href);
       await model('Claude Ultra').waitFor();
       assert.equal(await model('Claude Ultra').inputValue(),'');
-      assert.equal(await page.locator('.score-label').count(),1);
+      assert.match(await model('Claude Ultra').locator('option:checked').innerText(),/Fable 5.2/);
+      assert.equal(await page.locator('.score-label').count(),0);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       // Regression: the reported Ramp + Astra/Fable link used to be a dead end.
       const reported=new URL('compare/',url);
       reported.searchParams.set('benchmark','ramp');
-      const choices=[['ChatGPT Pro 200','GPT-6 Astra',''],['Claude Ultra','Fable 5.2','']];
+      const choices=[['ChatGPT Pro 200','GPT-6 Astra','High'],['Claude Ultra','Fable 5.2','High'],['Grok Ultra','Grok 4.7','High'],['Google AI Ultra 20×','Gemini 4 Neon','High']];
       reported.searchParams.set('runs',JSON.stringify(choices));
       await page.goto(reported.href);
       await page.locator('.score-recovery').waitFor();
@@ -404,14 +430,14 @@ try {
       assert.equal(await page.locator('#plotValue').inputValue(),'attemptCost');
       assert.equal(await model('Claude Ultra').inputValue(),'Fable 5.2');
       await page.goto(reported.href);
-      await page.locator('[data-score-benchmark]').waitFor();
-      const recoveryBenchmark=await page.locator('[data-score-benchmark]').getAttribute('data-score-benchmark');
-      await page.locator('[data-score-benchmark]').click();
-      assert.equal(await page.locator('#plotBenchmark').inputValue(),recoveryBenchmark);
+      assert.equal(await page.locator('[data-score-benchmark]').count(),0,'fixed High runs cannot borrow another effort to recover costs');
+      await model('ChatGPT Pro 200').selectOption('GPT-6.2 Sol');
+      await effort('ChatGPT Pro 200').selectOption('Low');
+      await page.locator('#plotBenchmark').selectOption('frontier');
       assert.equal(await page.locator('#plotValue').inputValue(),'subscriptionCost');
       assert(await page.locator('.score-label').count()>0);
       assert.equal(await model('Claude Ultra').inputValue(),'Fable 5.2');
-      assert.equal(await model('ChatGPT Pro 200').inputValue(),'GPT-6 Astra');
+      assert.equal(await effort('Claude Ultra').inputValue(),'High');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       // Restored subscriptions remain usable even when no dollar allowance is known.
       const emerging=new URL('compare/',url);
@@ -561,6 +587,18 @@ try {
       assert.deepEqual(indexChecks.atlas,[69,null],'never substitute composite cost for one component');
       assert(indexChecks.museModels.includes('Muse Spark 1.3'));
       assert(indexChecks.mistralModels.includes('Mistral Large 4'));
+      const drift=await page.evaluate(()=>{
+        const original=JSON.stringify([...resolvedScoreChoices]);
+        const previous=[$('plotBenchmark').value,$('plotValue').value];
+        const changed=[];
+        for(const benchmark of Object.keys(plotEvaluations)) for(const axis of ['subscriptionCost','attemptCost','fee']) {
+          $('plotBenchmark').value=benchmark; $('plotValue').value=axis; renderChart();
+          if(JSON.stringify([...resolvedScoreChoices])!==original) changed.push([benchmark,axis]);
+        }
+        [$('plotBenchmark').value,$('plotValue').value]=previous; renderChart();
+        return changed;
+      });
+      assert.deepEqual(drift,[],'Auto never changes models or effort to fill missing costs or benchmark results');
       const costChecks=await page.evaluate(()=>{
         const item={row:{sampleEffort:'High'},effort:'High',value:[100,200],benchmark:{fcTask:2,pass:60}};
         const cost=()=>plotAmounts(item,'frontier','subscriptionCost',20);
@@ -613,8 +651,8 @@ try {
           renderChart([plan.name]);
           if ((planAllowanceRows(plan.name).some(r=>r.high>0&&!r.historicalSnapshot)&&!document.querySelector('#chart .chart-fill')) || !document.querySelector('#chart .chart-series-evidence a'))
             failures.push([plan.name,'missing included API value or source']);
-          const rows=comparisonCandidates(plan);
-          const items=rows.flatMap(row=>chartEfforts.map(e=>budgetScenario(row,e)));
+          const {rows,choice}=scoreCandidates(plan);
+          const items=rows.map(row=>budgetScenario(row,choice.effort));
           for(const evaluation of Object.keys(plotEvaluations)) {
             $('plotBenchmark').value=evaluation;
             for(const option of $('plotValue').options) {
