@@ -51,7 +51,7 @@ try {
     await page.locator(".allowance-review summary").click();
     assert.match(
       await page.locator(".allowance-review").innerText(),
-      /2026-12-06[\s\S]*Sample date: not recorded[\s\S]*Recorded level: Medium/,
+      /2026-12-06[\s\S]*Sample date: not recorded[\s\S]*Recorded level: not reported[\s\S]*Value ratio transferred/,
     );
     assert.equal(
       await page.evaluate(
@@ -64,6 +64,7 @@ try {
     // live catalog's deliberately incomplete evidence. Production data is unchanged.
     await page.evaluate(() => {
       data.sharedPoolProjections = []; // isolate the fixed-quota interaction fixture
+      data.subscriptionProjections = []; // isolate from live Priors value ratios
       for (const row of [...data.capacity, ...data.subscriptionProjections])
         row.evidence = { ...row.evidence, blockers: [], eligible: true };
       // Synthetic fixed pool keeps this UI fixture's 5.5× comparison stable;

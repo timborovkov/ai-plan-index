@@ -28,7 +28,7 @@ try {
     assert.equal(await page.locator("#plotBenchmark").inputValue(), "frontier");
     assert.equal(
       await page.locator(".point-toggle").count(),
-      44,
+      55,
       "default uses the broadest cost coverage",
     );
     assert.equal(
@@ -42,8 +42,8 @@ try {
       await page
         .locator('.level-point[data-level-plan="Claude Ultra"]')
         .count(),
-      9,
-      "Claude has ten single-model combinations; the mixed fallback cost is unallocated",
+      14,
+      "Claude has fifteen single-model combinations; the mixed fallback cost is unallocated",
     );
     assert.equal(
       await page.locator(".level-point[title]").count(),
@@ -83,7 +83,7 @@ try {
     await page.locator("#scoreRank").selectOption("cost");
     assert.match(
       await page.locator(".rank-plan").first().innerText(),
-      /ChatGPT Pro 200/,
+      /Google AI Ultra/,
     );
     const claude = page.locator('.rank-plan[data-score-plan="Claude Ultra"]');
     await claude.focus();
@@ -296,16 +296,16 @@ try {
     assert.equal(
       await page.locator(".score-dot:not(.variant-dot)").count(),
       1,
-      "same-model cross-effort estimate is disclosed and plotted",
+      "sourced Sol value-ratio is plotted at High",
     );
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /47 pts[\s\S]*6,400–7,100[\s\S]*Usage estimated from Low allowance/,
+      /47 pts[\s\S]*6,600/,
     );
     await page.locator("#scoreReadout .selected-calculation > summary").click();
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /Low allowance[\s\S]*same API-equivalent value/,
+      /Modeled, not a measured subscription benchmark[\s\S]*19× API value/,
     );
     await page.locator("#scoreOptions > summary").click();
     await page.locator("#allowEffortEstimates").uncheck();
@@ -316,8 +316,8 @@ try {
     );
     assert.equal(
       await page.locator(".score-dot:not(.variant-dot)").count(),
-      0,
-      "strict mode retains the missing allowance state",
+      1,
+      "value-ratio estimates remain available without cross-effort quota transfer",
     );
     await page.reload();
     assert.equal(

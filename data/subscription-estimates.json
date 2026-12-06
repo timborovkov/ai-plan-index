@@ -65,5 +65,150 @@
       ],
       "note": "One Ultra account, through 9 Nov 2026: the Fable half supplies $705/week of API-equivalent usage; a full Opus week supplies $3,421, so the remaining half supplies $1,710.50. Four weeks per month, no resets or separate API credits. This uses the raw weekly observations, not the rounded Fable-only ratio. No mixed-workflow benchmark score or error bound is available."
     }
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "source": "https://www.mypriors.com/models/gpt-6.2-sol",
+    "terms": "https://learn.chatgpt.com/docs/pricing",
+    "checked": "2026-12-06",
+    "period": "28 Nov–4 Dec 2026",
+    "sample": "T3 Code usage in Codex, high confidence",
+    "tokenMix": "98.0% cache read, 1.79% fresh input, 0.01% cache write, 0.23% output",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. Fast mode and separate API credits are excluded. One app's users, not everyone's. The rounded ratios have no published uncertainty interval.",
+    "plans": [
+      {
+        "plan": "ChatGPT Plus",
+        "monthlyFee": 20,
+        "apiValueRatio": 9.7
+      },
+      {
+        "plan": "ChatGPT Pro 100",
+        "monthlyFee": 100,
+        "apiValueRatio": 19
+      },
+      {
+        "plan": "ChatGPT Pro 200",
+        "monthlyFee": 200,
+        "apiValueRatio": 19
+      },
+      {
+        "plan": "ChatGPT Pro 500",
+        "monthlyFee": 500,
+        "apiValueRatio": 19
+      }
+    ]
+  },
+  {
+    "model": "Opus 5.5",
+    "source": "https://www.mypriors.com/models/claude-opus-5.5",
+    "terms": "https://claude.com/pricing",
+    "checked": "2026-12-06",
+    "period": "28 Nov–4 Dec 2026",
+    "sample": "T3 Code usage in Claude Code, high confidence",
+    "tokenMix": "98.0% cache read, 0.02% fresh input, 1.62% cache write, 0.31% output",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. Separate API credits are excluded. One app's users, not everyone's. The rounded ratios have no published uncertainty interval.",
+    "plans": [
+      {
+        "plan": "Claude Pro",
+        "monthlyFee": 20,
+        "apiValueRatio": 64
+      },
+      {
+        "plan": "Claude Max",
+        "monthlyFee": 100,
+        "apiValueRatio": 77
+      },
+      {
+        "plan": "Claude Ultra",
+        "monthlyFee": 200,
+        "apiValueRatio": 66
+      },
+      {
+        "plan": "Claude Team Premium",
+        "monthlyFee": 125,
+        "apiValueRatio": 42
+      }
+    ]
+  },
+  {
+    "model": "Gemini 4 Neon",
+    "source": "https://www.mypriors.com/models/gemini-4-neon",
+    "terms": "https://gemini.google/us/subscriptions/?hl=en",
+    "checked": "2026-12-06",
+    "period": "28 Nov–4 Dec 2026",
+    "sample": "T3 Code usage in antigravity, high confidence. Google AI Pro preliminary (2 users). Google AI Ultra 20× preliminary (1 user).",
+    "tokenMix": "94.7% cache read, 4.72% fresh input, 0.00% cache write, 0.60% output",
+    "limitations": "Priors marks the Google AI Pro and Ultra 20× ratios preliminary (2 users and 1 user). The schema has no preliminary field, so that status is recorded here and in the sample. The Ultra 5× row is an extrapolation from the 20× plan and is omitted. Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval.",
+    "plans": [
+      {
+        "plan": "Google AI Pro",
+        "monthlyFee": 19.99,
+        "apiValueRatio": 21
+      },
+      {
+        "plan": "Google AI Ultra 20×",
+        "monthlyFee": 199.99,
+        "apiValueRatio": 48
+      }
+    ]
+  },
+  {
+    "model": "GPT-6.1 Terra",
+    "source": "https://www.mypriors.com/models/gpt-6.1-terra",
+    "terms": "https://learn.chatgpt.com/docs/pricing",
+    "checked": "2026-12-06",
+    "period": "28 Nov–4 Dec 2026",
+    "sample": "T3 Code usage in Codex, medium confidence. ChatGPT subscription ratios marked assumed on the source page.",
+    "tokenMix": "98.0% cache read, 1.78% fresh input, 0.02% cache write, 0.15% output",
+    "limitations": "Priors marks these ChatGPT subscription ratios assumed. The schema has no assumed-status field, so that label is recorded here and in the sample. Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. Fast mode and separate API credits are excluded. One app's users, not everyone's. The rounded ratios have no published uncertainty interval.",
+    "plans": [
+      {
+        "plan": "ChatGPT Plus",
+        "monthlyFee": 20,
+        "apiValueRatio": 11
+      },
+      {
+        "plan": "ChatGPT Pro 100",
+        "monthlyFee": 100,
+        "apiValueRatio": 21
+      },
+      {
+        "plan": "ChatGPT Pro 200",
+        "monthlyFee": 200,
+        "apiValueRatio": 23
+      },
+      {
+        "plan": "ChatGPT Pro 500",
+        "monthlyFee": 500,
+        "apiValueRatio": 21
+      }
+    ]
+  },
+  {
+    "model": "Sonnet 5.5",
+    "source": "https://www.mypriors.com/models/claude-sonnet-5.5",
+    "terms": "https://claude.com/pricing",
+    "checked": "2026-12-06",
+    "period": "28 Nov–4 Dec 2026",
+    "sample": "T3 Code usage in Claude Code, medium confidence",
+    "tokenMix": "97.3% cache read, 0.05% fresh input, 2.19% cache write, 0.42% output",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. Separate API credits are excluded. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Pro/Max/Ultra ratios match Opus 5.5's published figures but were copied from Sonnet's own page, not borrowed from Opus.",
+    "plans": [
+      {
+        "plan": "Claude Pro",
+        "monthlyFee": 20,
+        "apiValueRatio": 64
+      },
+      {
+        "plan": "Claude Max",
+        "monthlyFee": 100,
+        "apiValueRatio": 77
+      },
+      {
+        "plan": "Claude Ultra",
+        "monthlyFee": 200,
+        "apiValueRatio": 66
+      }
+    ]
   }
 ]

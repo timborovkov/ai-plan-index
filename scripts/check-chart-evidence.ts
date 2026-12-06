@@ -209,7 +209,7 @@ try {
       "workload tables use the same mixed-sample projection",
     );
     for (const p of neon) {
-      assert.equal(p.allowance, (683.172576 / 0.39) * 4);
+      assert.equal(p.allowance, 199.99 * 48);
       assert(p.allowance != null && p.cost != null);
       assert(Math.abs(p.tasks - (p.allowance * p.score) / 100 / p.cost) < 1e-8);
     }
@@ -239,7 +239,7 @@ try {
       "Low,Medium,High,Xhigh",
       "one audited allowance basis across reasoning levels",
     );
-    assert.equal(await trails.getAttribute("stroke-dasharray"), "4 4");
+    assert.equal(await trails.getAttribute("stroke-dasharray"), null);
     await page
       .locator(
         '.point-toggle[data-level-model="Gemini 4 Neon"][data-level="Medium"]',
@@ -248,7 +248,7 @@ try {
     await page.keyboard.press("Enter");
     assert.match(
       await page.locator("#scoreHighlights").innerText(),
-      /7,000 API value\/month · github.com/,
+      /9,600 API value\/month · mypriors.com/,
     );
     await page
       .locator(
@@ -258,7 +258,7 @@ try {
     await page.keyboard.press("Enter");
     assert.match(
       await page.locator("#scoreHighlights").innerText(),
-      /7,000 API value\/month · github.com/,
+      /9,600 API value\/month · mypriors.com/,
     );
     assert.match(
       await page.locator("#scoreFigureTitle").innerText(),
@@ -295,13 +295,16 @@ try {
       $("allowEffortEstimates").checked = false;
       renderChart();
     });
-    assert.equal(
+    assert(
       await page.evaluate(
         () =>
-          plottedScorePoints.filter((p) => p.model === "Gemini 4 Neon").length,
+          plottedScorePoints.filter((p) => p.model === "Gemini 4 Neon").length >
+            0 &&
+          plottedScorePoints
+            .filter((p) => p.model === "Gemini 4 Neon")
+            .every((p) => p.row.projectionBasis === "subscription-value-ratio"),
       ),
-      0,
-      "mixed-effort sample is not relabeled as a matched effort when estimates are disabled",
+      "with estimates off, Neon uses its sourced value-ratio rather than a relabeled mixed sample",
     );
     assert.equal(
       await page.evaluate(

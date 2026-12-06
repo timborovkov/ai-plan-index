@@ -177,9 +177,17 @@ try {
     await page.locator("#scoreOptions > summary").click();
     await page.locator("#allowEffortEstimates").uncheck();
     assert.equal(
-      await page.locator(".point-toggle").count(),
+      await page
+        .locator(
+          '.point-toggle[data-level-model="Gemini 4 Hydrogen"], .point-toggle[data-level-model="Gemini 4 Carbon"]',
+        )
+        .count(),
       0,
       "mixed samples and shared-model projections require estimates",
+    );
+    assert(
+      (await page.locator(".point-toggle").count()) > 0,
+      "Neon's sourced value-ratio is modeled across efforts",
     );
     assert(
       await page.evaluate(() =>

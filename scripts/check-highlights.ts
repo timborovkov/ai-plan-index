@@ -29,7 +29,7 @@ try {
       page
         .locator(".score-area button[data-point-key]")
         .filter({ hasText: "GPT-6.2 Astra " + effort });
-    assert.equal(await points.count(), 44);
+    assert.equal(await points.count(), 55);
     assert.equal(
       await page.locator(".score-dot.active").count(),
       0,
@@ -277,7 +277,7 @@ try {
       .filter({ hasText: "Opus 5.5 Low" });
     assert.match(
       await pinned.innerText(),
-      /Claude Ultra[\s\S]*31.3%[\s\S]*\$0.042/,
+      /Claude Ultra[\s\S]*31.3%[\s\S]*\$0.031/,
       "pinned rows expose score, cost and plan together",
     );
     assert.match(
