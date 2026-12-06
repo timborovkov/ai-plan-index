@@ -5587,11 +5587,51 @@
     {
       "model": "Fable 5.2",
       "status": "source-limited",
-      "finding": "Pinned snapshot supports 13.6× Fable-only allocation and the alternative mixed Fable/Opus pool. $705/week Fable plus $1,710.50/week Opus ×4 = $9,662 total, not $2,720 plus a full Opus allowance. The current official pricing comparison explicitly limits Fable to 50% of weekly usage on Max and Ultra; the API-dollar amounts come from the dated sample, not a published dollar quota.",
+      "finding": "Pinned snapshot supports 13.6× Fable-only allocation and the alternative mixed Fable/Opus pool. $705/week Fable plus $1,710.50/week Opus ×4 = $9,662 total, not $2,720 plus a full Opus allowance. The current official pricing comparison explicitly limits Fable to 50% of weekly usage on Max and Ultra; the API-dollar amounts come from the dated sample, not a published dollar quota. The live Priors model page headline of 27× is the shared-pool reading (1/0.0367281045), not this Fable-only allocation.",
       "sources": [
         "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
         "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
         "https://claude.com/pricing"
+      ]
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "status": "source-limited",
+      "finding": "Priors model page 6 Dec 2026: ChatGPT Plus 9.7× at $20, Pro 10x/20x/500 19× at $100/$200/$500. T3 Code in Codex, 28 Nov–4 Dec, high confidence. Token mix 98.0% cache read, 1.79% fresh input, 0.01% cache write, 0.23% output. One-app users; rounded ratios; Devin Max 3.3× omitted as third-party.",
+      "sources": [
+        "https://www.mypriors.com/models/gpt-6.2-sol"
+      ]
+    },
+    {
+      "model": "Opus 5.5",
+      "status": "source-limited",
+      "finding": "Priors model page 6 Dec 2026: Claude Pro 64× at $20, Max 5x 77× at $100, Ultra 66× at $200, Team Premium 42× at $125. T3 Code in Claude Code, 28 Nov–4 Dec, high confidence. Token mix 98.0% cache read, 0.02% fresh input, 1.62% cache write, 0.31% output. Google AI rows not measured; Devin/Droid/Cursor omitted as third-party.",
+      "sources": [
+        "https://www.mypriors.com/models/claude-opus-5.5"
+      ]
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "status": "source-limited",
+      "finding": "Priors model page 6 Dec 2026: Google AI Pro 21× at $19.99, preliminary, 2 users; Ultra 20× 48× at $199.99, preliminary, 1 user. T3 Code in antigravity, 28 Nov–4 Dec, high confidence. Token mix 94.7% cache read, 4.72% fresh input, 0.00% cache write, 0.60% output. Ultra 5× 24× omitted because Priors marks it extrapolated from the 20× plan. Schema has no preliminary field; status is in sample and limitations.",
+      "sources": [
+        "https://www.mypriors.com/models/gemini-4-neon"
+      ]
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "status": "source-limited",
+      "finding": "Priors model page 6 Dec 2026: ChatGPT Plus 11× at $20, Pro 10x 21× at $100, Pro 20x 23× at $200, Pro 500 21× at $500, all marked assumed. Token mix is measured from T3 Code in Codex, 28 Nov–4 Dec, medium confidence: 98.0% cache read, 1.78% fresh input, 0.02% cache write, 0.15% output. Assumed status is recorded in sample and limitations; ratios are the published assumed figures, not recomputed.",
+      "sources": [
+        "https://www.mypriors.com/models/gpt-6.1-terra"
+      ]
+    },
+    {
+      "model": "Sonnet 5.5",
+      "status": "source-limited",
+      "finding": "Priors model page 6 Dec 2026: Claude Pro 64× at $20, Max 5x 77× at $100, Ultra 66× at $200. T3 Code in Claude Code, 28 Nov–4 Dec, medium confidence. Token mix 97.3% cache read, 0.05% fresh input, 2.19% cache write, 0.42% output. Pro/Max/Ultra ratios numerically match Opus 5.5's page but were copied from Sonnet's own page. Team Premium is not published on this page. Command Code / Devin / Droid omitted as third-party.",
+      "sources": [
+        "https://www.mypriors.com/models/claude-sonnet-5.5"
       ]
     }
   ]

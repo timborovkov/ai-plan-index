@@ -80,15 +80,18 @@ try {
     await page.locator("#plotValue").selectOption("subscriptionCost");
     assert.equal(
       await point("Sonnet 5.5 High").count(),
-      0,
-      "do not reuse Opus allowance for Sonnet",
+      1,
+      "Sonnet plots from its own Priors ratio, not an Opus allowance",
     );
     await page.locator(".variant-coverage > summary").click();
     const sonnet = page
       .locator(".variant-coverage-row")
       .filter({ has: page.locator("strong", { hasText: "Sonnet 5.5" }) })
       .first();
-    assert.match(await sonnet.innerText(), /Subscription allowance unknown/);
+    assert.doesNotMatch(
+      await sonnet.innerText(),
+      /Subscription allowance unknown/,
+    );
     const wonder = page
       .locator(".variant-coverage-row")
       .filter({ has: page.locator("strong", { hasText: "Muse Wonder Full" }) });

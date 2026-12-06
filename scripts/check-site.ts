@@ -603,7 +603,7 @@ try {
         );
         assert.match(
           await page.locator(".estimate-evidence").innerText(),
-          /Modeled allowance/,
+          /Modeled estimate/,
         );
         assert.equal(
           await page.locator(".frontier-readout").count(),
@@ -1068,10 +1068,10 @@ try {
         await page
           .locator('.score-label[data-score-plan="ChatGPT Pro 200"]')
           .count(),
-        0,
+        1,
       );
       assert.match(
-        (await page.locator(".score-gaps").textContent()) ?? "",
+        (await page.locator("#scoreReadout").textContent()) ?? "",
         /GPT-6.2 Sol · High effort/,
       );
       assert.equal(
@@ -1132,7 +1132,11 @@ try {
       );
       await page.goto(single.href);
       await model("Claude Ultra").waitFor({ state: "attached" });
-      assert.equal(await page.locator(".score-label").count(), 0);
+      assert.equal(await page.locator(".score-label").count(), 1);
+      assert.match(
+        await page.locator("#scoreReadout").innerText(),
+        /Opus 5.5 · High effort/,
+      );
       await page.locator('.rank-plan[data-score-plan="Claude Ultra"]').click();
       await model("Claude Ultra").selectOption("Opus 5.5");
       assert.equal(await effort("Claude Ultra").inputValue(), "");
@@ -1179,18 +1183,20 @@ try {
       await page.goto(reported.href);
       await page.locator(".score-recovery").waitFor();
       assert.equal(await page.locator(".score-area").count(), 1);
-      assert.equal(await page.locator(".score-label").count(), 1);
-      assert.equal(
-        await page.locator(".score-label").getAttribute("data-score-plan"),
-        "Claude Ultra",
+      assert.equal(await page.locator(".score-label").count(), 2);
+      assert.deepEqual(
+        (await page.locator(".score-label").evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute("data-score-plan")),
+        )).sort(),
+        ["Claude Ultra", "Google AI Ultra 20×"],
       );
       assert.match(
         await page.locator(".score-recovery").innerText(),
-        /1 of 4 subscription estimates/,
+        /2 of 4 subscription estimates/,
       );
       assert.match(
         await page.locator("#plotBenchmark option:checked").innerText(),
-        /1\/4 cost estimates/,
+        /2\/4 cost estimates/,
       );
       assert.doesNotMatch(
         await model("Claude Ultra").locator("option:checked").innerText(),
@@ -1715,11 +1721,21 @@ try {
           )?.[0];
           return {
             plan: row.plan,
+            model: row.workloadModel || row.model,
             full,
             half,
             ratio: row.apiValueRatio,
             fixed: row.fixedAllowance,
             sample: row.sampleEffort,
+            apiCost: data.codingAgentIndex.find((run) => {
+              const model = row.workloadModel || row.model || "";
+              return (
+                run.effort === "High" &&
+                run.harness &&
+                (run.model === model ||
+                  run.model.replace(/^Claude\s+/i, "") === model)
+              );
+            })?.costPerTask,
           };
         });
         share = previousShare;
@@ -1732,27 +1748,42 @@ try {
           wrongModel: scoreCandidates(planByName.get("Claude Ultra")!, {
             model: "Opus 5.5",
             effort: "High",
-          }).rows.some((r) => r.projectionBasis === "subscription-value-ratio"),
+          }).rows.some(
+            (r) =>
+              r.projectionBasis === "subscription-value-ratio" &&
+              (r.workloadModel === "Fable 5.2" || r.model === "Fable 5.2"),
+          ),
         };
       });
-      assert.equal(projections.costs.length, 5);
+      assert.deepEqual(
+        [...new Set(projections.costs.map((r) => r.model))].sort(),
+        [
+          "Fable 5.2",
+          "GPT-6.1 Terra",
+          "GPT-6.2 Astra",
+          "GPT-6.2 Sol",
+          "Gemini 4 Neon",
+          "Opus 5.5",
+          "Sonnet 5.5",
+        ],
+      );
       for (const row of projections.costs) {
-        const apiCost = row.plan === "Claude Ultra" ? 7.51 : 2.37;
-        assert(row.full !== undefined);
-        assert(
-          Math.abs(row.full - apiCost / row.ratio) < 1e-10,
-          row.plan + " uses its own sourced ratio",
-        );
-        assert.equal(
-          row.half,
-          row.full * 2,
-          "partial use changes modeled cost too",
-        );
         assert.equal(row.fixed, false);
         assert.equal(
           row.sample,
           null,
           "a projection must not invent a measured effort",
+        );
+        if (row.apiCost == null) continue;
+        assert(row.full !== undefined);
+        assert(
+          Math.abs(row.full - row.apiCost / row.ratio) < 1e-10,
+          row.plan + " " + row.model + " uses its own sourced ratio",
+        );
+        assert.equal(
+          row.half,
+          row.full * 2,
+          "partial use changes modeled cost too",
         );
       }
       assert.equal(projections.ledgerUnchanged, true);
