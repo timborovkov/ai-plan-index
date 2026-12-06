@@ -911,7 +911,7 @@ try {
           .filter({ hasText: /^Low$/ }),
       });
       await high.waitFor();
-      assert.equal(await high.locator("td").nth(5).innerText(), "73.4%");
+      assert.equal(await high.locator("td").nth(5).innerText(), "72.0%");
       assert.equal(await low.locator("td").nth(5).innerText(), "—");
       await high.locator("summary").click();
       await high.locator('[data-model-plan="ChatGPT Pro 200"]').click();

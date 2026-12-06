@@ -101,8 +101,12 @@ try {
     );
     await page.locator("#plotBenchmark").selectOption("ramp");
     await page.locator(".variant-coverage > summary").click();
+    const minimax = page
+      .locator(".variant-coverage-row")
+      .filter({ has: page.locator("strong", { hasText: "MiniMax M4" }) })
+      .first();
     assert.match(
-      await sonnet.innerText(),
+      await minimax.innerText(),
       /Score not indexed/,
       "missing benchmark is distinct from missing allowance",
     );
