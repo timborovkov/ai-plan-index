@@ -46,24 +46,27 @@ try {
     await page.locator('#plotValue').selectOption('attemptCost');
     await page.locator('.point-toggle[data-level-model="GPT-6.1 Sol"][data-level="Low"]').focus();await page.keyboard.press('Enter');
     assert.match(await page.locator('#scoreHighlights').innerText(),/Reported API cost/);
-    // Neon has two independent quota samples. Connecting them invents a
-    // reasoning curve; neither sample nor the original coordinates should change.
+    // All Neon efforts must use the corrected primary quota sample, never
+    // silently switch to the alternative TokenUsage estimate at Medium.
     await page.locator('#plotValue').selectOption('tasks');
     await page.locator('#clearScoreHighlights').click();
     const neon=await page.evaluate(()=>plottedScorePoints.filter(p=>p.model==='Gemini 4 Neon').map(p=>({effort:p.effort,score:p.score,cost:p.apiTaskCost,allowance:p.usedAllowance[0],tasks:p.low})));
     assert.equal(neon.length,4);
+    assert(await page.evaluate(()=>['p60','p62','p63'].every(id=>budgetScenario(data.capacity.find(r=>r.id===id),'High').tasks?.[0]>0)),'workload tables use the same mixed-sample projection');
     for(const p of neon) {
-      assert.equal(p.allowance,p.effort==='Medium'?10000:4183);
+      assert.equal(p.allowance,683.172576/.39*4);
       assert(Math.abs(p.tasks-p.allowance*p.score/100/p.cost)<1e-8);
     }
+    assert(await page.evaluate(()=>!scoreAllowanceCandidates(planByName.get('Google AI Ultra 20×')).some(r=>r.alternativeTo)),'alternative allowances never silently enter the curve');
+    assert(await page.evaluate(()=>data.capacity.some(r=>r.id==='neon-medium-tokenusage-ultra20'&&r.low===10000)),'alternative source remains in evidence ledger');
     const trails=page.locator('.level-trails polyline[data-series="Google AI Ultra 20× · Gemini 4 Neon"]');
     assert.equal(await trails.count(),1);
-    assert.equal(await trails.getAttribute('data-levels'),'High,Xhigh','no bridge across the separate Medium sample');
+    assert.equal(await trails.getAttribute('data-levels'),'Low,Medium,High,Xhigh','one audited allowance basis across reasoning levels');
     assert.equal(await trails.getAttribute('stroke-dasharray'),'4 4');
     await page.locator('.point-toggle[data-level-model="Gemini 4 Neon"][data-level="Medium"]').focus();await page.keyboard.press('Enter');
-    assert.match(await page.locator('#scoreHighlights').innerText(),/10,000 API value\/month · tokenusage.dev/);
+    assert.match(await page.locator('#scoreHighlights').innerText(),/7,000 API value\/month · github.com/);
     await page.locator('.point-toggle[data-level-model="Gemini 4 Neon"][data-level="Low"]').focus();await page.keyboard.press('Enter');
-    assert.match(await page.locator('#scoreHighlights').innerText(),/4,200 API value\/month · benchleader.com/);
+    assert.match(await page.locator('#scoreHighlights').innerText(),/7,000 API value\/month · github.com/);
     assert.match(await page.locator('#scoreFigureTitle').innerText(),/resolved tasks/);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await page.screenshot({path:`outputs/neon-evidence-${width}.png`,fullPage:true});
@@ -71,7 +74,14 @@ try {
     assert.equal(await trails.count(),1);
     assert.equal(await trails.getAttribute('data-levels'),'Low,Medium,High,Xhigh','reported API-cost runs retain their complete curve');
     assert.equal(await trails.getAttribute('stroke-dasharray'),null);
+    await page.locator('#plotValue').selectOption('value');
+    const googleValue=page.locator('.monthly-value-row').filter({has:page.locator('[data-monthly-plan="Google AI Ultra 20×"]')});
+    assert.match(await googleValue.innerText(),/7,007/,'monthly value uses the same corrected sample');
     await page.locator('#plotValue').selectOption('subscriptionCost');
+    await page.evaluate(()=>{$('allowEffortEstimates').checked=false;renderChart();});
+    assert.equal(await page.evaluate(()=>plottedScorePoints.filter(p=>p.model==='Gemini 4 Neon').length),0,'mixed-effort sample is not relabeled as a matched effort when estimates are disabled');
+    assert.equal(await page.evaluate(()=>budgetScenario(data.capacity.find(r=>r.id==='p63'),'High').tasks),null,'workload tables also respect the estimates setting');
+    await page.evaluate(()=>{$('allowEffortEstimates').checked=true;renderChart();});
     await page.locator('#clearScoreHighlights').click();
     await page.mouse.move(0,0);
     await page.screenshot({path:`outputs/chart-evidence-${width}.png`,fullPage:true});

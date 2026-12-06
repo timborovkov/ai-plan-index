@@ -12,7 +12,7 @@ export function auditAllowance(row, review, asOf) {
   if(sampleAge>allowanceReviewPolicy.sampleDays) blockers.push('Older quota sample · recheck needed');
   if(days(review?.sourceDataOn,asOf)>allowanceReviewPolicy.sampleDays) blockers.push('Older source record · recheck needed');
   if(!row.fixedAllowance&&!review?.tokenMix) blockers.push('Token mix undocumented');
-  if(!row.fixedAllowance&&!row.sampleEffort) blockers.push('Sample effort unreported');
+  if(!row.fixedAllowance&&!row.sampleEffort) blockers.push(row.sampleEfforts?.length?'Mixed reasoning quota sample':'Sample effort unreported');
   if(!(row.low>0)||!Number.isFinite(row.high)) blockers.push('Allowance unquantified');
   if(row.taskCostComparable===false) blockers.push('Incompatible API rate basis');
   if(row.historicalSnapshot&&row.id!=='sol') blockers.push('Historical allowance');

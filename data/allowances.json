@@ -1133,20 +1133,25 @@
   {
     "plan": "Google AI Pro",
     "model": "Gemini 4 Neon",
-    "low": 204,
-    "high": 204,
-    "basis": "Measured and extrapolated",
-    "source": "https://www.benchleader.com/coding-plans",
-    "method": "Nov 20 sample extrapolated to monthly usage on Neon at xhigh effort.",
-    "methodSource": "https://www.benchleader.com/coding-plans",
-    "category": "modeled",
+    "low": 341.9588432432432,
+    "high": 341.9588432432432,
+    "basis": "Quota-meter sample · four-week estimate",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round2-2026-11-20.json",
+    "method": "Real API Pricing recorded 277 model calls consuming 37% of one weekly quota. Recorded tokens were worth $31.631193 at API rates: $31.631193 ÷ 0.37 × 4 weeks = $341.96. The sample mixes High and Xhigh; individual effort allowances were not measured separately. This corrects Benchleader’s repricing of 90%-cache normalized tokens using a 97%-cache mix. Single-account extrapolation; not a guaranteed credit pool. TokenUsage separately displays $520 per calendar month for its coding workload. That smaller meter-calibrated probe is retained as alternative evidence, not a separate Medium-effort pool.",
+    "methodSource": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round2-2026-11-20.json",
+    "category": "observed",
     "metered": false,
     "id": "p60",
     "provider": "Google",
     "workloadModel": "Gemini 4 Neon",
-    "sampleEffort": "Xhigh",
+    "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": "Xhigh"
+    "scenarioEffort": null,
+    "sampleEfforts": [
+      "High",
+      "Xhigh"
+    ],
+    "tierNote": "Mixed High / Xhigh sample"
   },
   {
     "plan": "Google AI Pro",
@@ -1169,38 +1174,48 @@
   {
     "plan": "Google AI Ultra 5×",
     "model": "Gemini 4 Neon",
-    "low": 1272,
-    "high": 1272,
-    "basis": "Measured and extrapolated",
-    "source": "https://www.benchleader.com/coding-plans",
-    "method": "Nov 25 sample extrapolated to monthly usage on Neon at xhigh effort.",
-    "methodSource": "https://www.benchleader.com/coding-plans",
-    "category": "modeled",
+    "low": 2131.5084444444446,
+    "high": 2131.5084444444446,
+    "basis": "Quota-meter sample · four-week estimate",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round5-2026-11-25.json",
+    "method": "Real API Pricing recorded 1,904 model calls consuming 36% of one weekly quota. Recorded tokens were worth $191.835760 at API rates: $191.835760 ÷ 0.36 × 4 weeks = $2,131.51. The sample mixes High and Xhigh; individual effort allowances were not measured separately. This corrects Benchleader’s repricing of 90%-cache normalized tokens using a 97%-cache mix. Single-account extrapolation; not a guaranteed credit pool. The shared-pool sample includes 1.11% Hydrogen by API value. TokenUsage separately displays $2,600 per calendar month for its coding workload. That smaller meter-calibrated probe is retained as alternative evidence, not a separate Medium-effort pool.",
+    "methodSource": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round5-2026-11-25.json",
+    "category": "observed",
     "metered": false,
     "id": "p62",
     "provider": "Google",
     "workloadModel": "Gemini 4 Neon",
-    "sampleEffort": "Xhigh",
+    "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": "Xhigh"
+    "scenarioEffort": null,
+    "sampleEfforts": [
+      "High",
+      "Xhigh"
+    ],
+    "tierNote": "Mixed High / Xhigh sample"
   },
   {
     "plan": "Google AI Ultra 20×",
     "model": "Gemini 4 Neon",
-    "low": 4183,
-    "high": 4183,
-    "basis": "Measured and extrapolated",
-    "source": "https://www.benchleader.com/coding-plans",
-    "method": "Nov 25 sample extrapolated to monthly usage on Neon at xhigh effort.",
-    "methodSource": "https://www.benchleader.com/coding-plans",
-    "category": "modeled",
+    "low": 7006.8982153846155,
+    "high": 7006.8982153846155,
+    "basis": "Quota-meter sample · four-week estimate",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round4-2026-11-23.json",
+    "method": "Real API Pricing recorded 6,941 model calls consuming 39% of one weekly quota. Recorded tokens were worth $683.172576 at API rates: $683.172576 ÷ 0.39 × 4 weeks = $7,006.90. The sample mixes High and Xhigh; individual effort allowances were not measured separately. This corrects Benchleader’s repricing of 90%-cache normalized tokens using a 97%-cache mix. Single-account extrapolation; not a guaranteed credit pool. TokenUsage separately displays $10,000 per calendar month for its coding workload. That smaller meter-calibrated probe is retained as alternative evidence, not a separate Medium-effort pool.",
+    "methodSource": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round4-2026-11-23.json",
+    "category": "observed",
     "metered": false,
     "id": "p63",
     "provider": "Google",
     "workloadModel": "Gemini 4 Neon",
-    "sampleEffort": "Xhigh",
+    "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": "Xhigh"
+    "scenarioEffort": null,
+    "sampleEfforts": [
+      "High",
+      "Xhigh"
+    ],
+    "tierNote": "Mixed High / Xhigh sample"
   },
   {
     "plan": "ChatGPT Pro 200",
@@ -1568,8 +1583,8 @@
     "model": "Gemini 4 Neon",
     "low": 158,
     "high": 158,
-    "basis": "Measured + scaled",
-    "method": "20 Nov independent estimate. Remote agent access is rolling out separately.",
+    "basis": "Alternative estimate · Measured + scaled",
+    "method": "20 Nov independent estimate. Remote agent access is rolling out separately. Retained for comparison of sources; the default uses the larger documented quota-meter sample from Real API Pricing. This alternative is not combined with that sample across reasoning levels.",
     "source": "https://www.benchleader.com/coding-plans",
     "methodSource": null,
     "category": "observed",
@@ -1580,7 +1595,8 @@
     "provider": "Google",
     "workloadModel": "Gemini 4 Neon",
     "fixedAllowance": false,
-    "scenarioEffort": null
+    "scenarioEffort": null,
+    "alternativeTo": "p60"
   },
   {
     "plan": "Grok Premium",
@@ -2401,9 +2417,9 @@
     "model": "Gemini 4 Neon",
     "low": 411,
     "high": 420,
-    "basis": "Preliminary · two accounts",
+    "basis": "Alternative estimate · Preliminary · two accounts",
     "source": "https://www.mypriors.com/models/gemini-4-neon",
-    "method": "November 18 accounts. An uncached Antigravity CLI probe implied about $105 per week. A second user reported $72.91 of combined Neon and Hydrogen usage over 71% of a weekly pool, implying about $102.70 per week. Four weeks per month.",
+    "method": "November 18 accounts. An uncached Antigravity CLI probe implied about $105 per week. A second user reported $72.91 of combined Neon and Hydrogen usage over 71% of a weekly pool, implying about $102.70 per week. Four weeks per month. Retained for comparison of sources; the default uses the larger documented quota-meter sample from Real API Pricing. This alternative is not combined with that sample across reasoning levels.",
     "methodSource": "https://one.google.com/about/google-ai-plans/",
     "category": "modeled",
     "provider": "Google",
@@ -2412,16 +2428,17 @@
     "workloadModel": "Gemini 4 Neon",
     "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": null
+    "scenarioEffort": null,
+    "alternativeTo": "p60"
   },
   {
     "plan": "Google AI Ultra 5×",
     "model": "Gemini 4 Neon",
     "low": 2402,
     "high": 2402,
-    "basis": "Preliminary · tier scaling",
+    "basis": "Alternative estimate · Preliminary · tier scaling",
     "source": "https://www.mypriors.com/models/gemini-4-neon",
-    "method": "Priors scales its November 18 Ultra 20× probe by one-quarter. This specific $2,402 monthly estimate has no dedicated Ultra 5× experiment behind it.",
+    "method": "Priors scales its November 18 Ultra 20× probe by one-quarter. This specific $2,402 monthly estimate has no dedicated Ultra 5× experiment behind it. Retained for comparison of sources; the default uses the larger documented quota-meter sample from Real API Pricing. This alternative is not combined with that sample across reasoning levels.",
     "methodSource": "https://one.google.com/about/google-ai-plans/",
     "category": "modeled",
     "provider": "Google",
@@ -2430,7 +2447,8 @@
     "workloadModel": "Gemini 4 Neon",
     "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": null
+    "scenarioEffort": null,
+    "alternativeTo": "p62"
   },
   {
     "plan": "Qwen Token Plan Standard",
@@ -2923,9 +2941,9 @@
     "model": "Gemini 4 Neon",
     "low": 10000,
     "high": 10000,
-    "basis": "Medium coding quota sample",
+    "basis": "Alternative estimate · Medium coding quota sample",
     "source": "https://tokenusage.dev/",
-    "method": "TokenUsage ran three ten-turn coding sessions on Ultra 20× in Antigravity CLI at Medium on November 25. Its meter-calibrated token calculation attributed 0.16849% of weekly quota to the sample. The monthly API equivalent assumes full use at that workload mix.",
+    "method": "TokenUsage ran three ten-turn coding sessions on Ultra 20× in Antigravity CLI at Medium on November 25. Its meter-calibrated token calculation attributed 0.16849% of weekly quota to the sample. The monthly API equivalent assumes full use at that workload mix. Retained for comparison of sources; the default uses the larger documented quota-meter sample from Real API Pricing. This alternative is not combined with that sample across reasoning levels.",
     "methodSource": "https://tokenusage.dev/api/subscriptions",
     "category": "observed",
     "metered": false,
@@ -2935,16 +2953,17 @@
     "sampleEffort": "Medium",
     "fixedAllowance": false,
     "scenarioEffort": "Medium",
-    "tierNote": "3-session quota sample"
+    "tierNote": "3-session quota sample",
+    "alternativeTo": "p63"
   },
   {
     "plan": "Google AI Ultra 5×",
     "model": "Gemini 4 Neon",
     "low": 2600,
     "high": 2600,
-    "basis": "Scaled from Ultra 20×",
+    "basis": "Alternative estimate · Scaled from Ultra 20×",
     "source": "https://tokenusage.dev/",
-    "method": "TokenUsage ran three ten-turn coding sessions on Ultra 20× in Antigravity CLI at Medium on November 25. Its meter-calibrated token calculation attributed 0.16849% of weekly quota to the sample. The monthly API equivalent assumes full use at that workload mix. The source applies the ¼ quota ratio to the unrounded Ultra 20× estimate.",
+    "method": "TokenUsage ran three ten-turn coding sessions on Ultra 20× in Antigravity CLI at Medium on November 25. Its meter-calibrated token calculation attributed 0.16849% of weekly quota to the sample. The monthly API equivalent assumes full use at that workload mix. The source applies the ¼ quota ratio to the unrounded Ultra 20× estimate. Retained for comparison of sources; the default uses the larger documented quota-meter sample from Real API Pricing. This alternative is not combined with that sample across reasoning levels.",
     "methodSource": "https://tokenusage.dev/api/subscriptions",
     "category": "modeled",
     "metered": false,
@@ -2954,16 +2973,17 @@
     "sampleEffort": "Medium",
     "fixedAllowance": false,
     "scenarioEffort": "Medium",
-    "tierNote": "¼ of Ultra 20×"
+    "tierNote": "¼ of Ultra 20×",
+    "alternativeTo": "p62"
   },
   {
     "plan": "Google AI Pro",
     "model": "Gemini 4 Neon",
     "low": 520,
     "high": 520,
-    "basis": "Scaled from Ultra 20×",
+    "basis": "Alternative estimate · Scaled from Ultra 20×",
     "source": "https://tokenusage.dev/",
-    "method": "TokenUsage ran three ten-turn coding sessions on Ultra 20× in Antigravity CLI at Medium on November 25. Its meter-calibrated token calculation attributed 0.16849% of weekly quota to the sample. The monthly API equivalent assumes full use at that workload mix. The source applies the 1/20 quota ratio to the unrounded Ultra 20× estimate.",
+    "method": "TokenUsage ran three ten-turn coding sessions on Ultra 20× in Antigravity CLI at Medium on November 25. Its meter-calibrated token calculation attributed 0.16849% of weekly quota to the sample. The monthly API equivalent assumes full use at that workload mix. The source applies the 1/20 quota ratio to the unrounded Ultra 20× estimate. Retained for comparison of sources; the default uses the larger documented quota-meter sample from Real API Pricing. This alternative is not combined with that sample across reasoning levels.",
     "methodSource": "https://tokenusage.dev/api/subscriptions",
     "category": "modeled",
     "metered": false,
@@ -2973,7 +2993,8 @@
     "sampleEffort": "Medium",
     "fixedAllowance": false,
     "scenarioEffort": "Medium",
-    "tierNote": "1/20 of Ultra 20×"
+    "tierNote": "1/20 of Ultra 20×",
+    "alternativeTo": "p60"
   },
   {
     "id": "muse-code-everyday-muse-spark-1-3-contributor",

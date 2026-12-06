@@ -5,7 +5,7 @@ const terminalByEffort = new Map(data.terminalTrials.map(([name,effort,harness,s
 // Prefer a common harness for comparisons. Retain leaderboard coverage for other efforts.
 for(const run of data.aaTerminalRuns) terminalByEffort.set(frontierKey(run.model,run.effort),run);
 const budgetHeaders = document.querySelectorAll('[data-budget-sort]');
-const budgetRows=data.capacity.filter(row=>row.high>0&&Number.isFinite(row.price)&&(!row.historicalSnapshot||row.id==='sol'));
+const budgetRows=data.capacity.filter(row=>!row.alternativeTo&&row.high>0&&Number.isFinite(row.price)&&(!row.historicalSnapshot||row.id==='sol'));
 const planProvider=row=>row.plan.startsWith('Grok ')?'Grok':row.provider==='Devin'?'Cognition':row.provider;
 function budgetModelName(row) {
   return row.workloadModel
@@ -63,6 +63,7 @@ function budgetEffort(row) {
   return efforts.sort((a,b)=>coverage(b)-coverage(a)).find(e=>coverage(e)>0)||row.scenarioEffort;
 }
 function budgetScenario(row, effort=budgetEffort(row)) {
+  if(row.sampleEfforts?.length&&!row.projectionBasis&&$('allowEffortEstimates').checked) row=projectedEffortAllowance(row);
   const model=row.workloadModel;
   const key=effort && frontierKey(model,effort);
   const benchmark=budgetBenchmarks.get(key);

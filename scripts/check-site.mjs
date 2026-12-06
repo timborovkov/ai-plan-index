@@ -34,7 +34,7 @@ try {
       server.once('error',reject);
       server.once('exit',code=>reject(new Error('Preview exited with code '+code)));
     });
-    const legacyCompare=new URL('compare/?benchmark=frontier&allowEffortEstimates=0',url);
+    const legacyCompare=new URL('compare/?benchmark=frontier&allowEffortEstimates=1',url);
     legacyCompare.searchParams.set('runs',JSON.stringify([
       ['ChatGPT Pro 200','GPT-6.1 Sol','Medium'],['Grok Ultra','Grok 4.7','Xhigh'],
       ['Google AI Ultra 20×','Gemini 4 Neon','Medium'],['Claude Ultra','Opus 5.5','Medium'],
@@ -391,7 +391,7 @@ try {
 
       // Explicit model/effort choices must survive reloads and must never fall
       // back to a different model or effort to manufacture a plotted point.
-      await page.goto(legacyCompare.href);
+      await page.goto(legacyCompare.href.replace('allowEffortEstimates=1','allowEffortEstimates=0'));
       const model=name=>page.locator('[data-model-plan="'+name+'"]');
       const effort=name=>page.locator('[data-effort-plan="'+name+'"]');
       await model('Claude Ultra').waitFor({state:'attached'});

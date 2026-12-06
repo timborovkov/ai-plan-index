@@ -115,7 +115,7 @@ function renderModelOverview() {
 
   const workloads=new Map();
   for (const row of data.capacity) {
-    if (!row.workloadModel || row.historicalSnapshot || !(row.high>0)) continue;
+    if (!row.workloadModel || row.alternativeTo || row.historicalSnapshot || !(row.high>0)) continue;
     const modelId=frontierKey(row.workloadModel,'');
     if (!workloads.has(modelId)) workloads.set(modelId,new Map());
     const plans=workloads.get(modelId);

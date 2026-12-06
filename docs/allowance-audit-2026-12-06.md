@@ -60,3 +60,48 @@ level with a different estimate. Transferred allowances have dashed connectors;
 selected points expose their allowance amount and source. All four original
 Neon observations remain available, and API-cost mode retains the full curve.
 No benchmark observations or allowance values were changed to smooth the shape.
+
+### Follow-up: correct the Neon allowance data, not just its connectors
+
+The source investigation supersedes the preceding connector-only explanation.
+Benchleader's $4,183 is reproducible but uses the wrong workload conversion:
+14,155 million normalized tokens × $0.2955/M (97% cached) = $4,182.8025.
+Real API Pricing generated those tokens with the Gemini 90%-cache mixture,
+$0.495/M. Multiplying by that original blend instead gives $7,006.725; the
+small rounding difference disappears when starting with the recorded API worth.
+
+The adopted calculation now uses the published original token/meter summaries:
+
+| Plan | Recorded API worth | Weekly quota consumed | Four-week API value |
+| --- | ---: | ---: | ---: |
+| Google AI Pro | $31.631193 | 37% | $341.96 |
+| Google AI Ultra 5× | $191.835760 | 36% | $2,131.51 |
+| Google AI Ultra 20× | $683.172576 | 39% | $7,006.90 |
+
+Formula: recorded API worth ÷ quota fraction × 4. No token-mixture conversion
+is needed. Ultra 20× contains 6,941 calls across five quota readings; the raw
+reported counts (103,568,240 fresh-input, 1,535,286,038 cached-input and 9,478,330
+output) reproduce the recorded worth at $3/$0.15/$15 per million. All three
+samples mix High and Xhigh. The former `sampleEffort: Xhigh` label was wrong.
+The 5× sample includes 1.11% Hydrogen worth in the same quota pool.
+
+The published summaries and source links are retained in
+`data/imports/neon-allowance-audit-2026-12-06.json`, pinned to upstream commit
+`64d484145f187563cdf0ac34552e58aa63917538` (Real API Pricing, MIT).
+The upstream private transcripts and screenshots were not independently replayed.
+Single-account and workload uncertainty remain unquantified; the meter-rounding
+interval is not treated as a full confidence interval or a best-value endorsement.
+
+TokenUsage's live homepage and method page were rechecked on 6 December. Its
+$10,000/$2,600/$520 display figures remain intact as alternative evidence. Its
+method uses three ten-turn coding sessions, meter-calibrated token charges and
+365.25/12/7 weeks/month. The exact API result was inaccessible during this review.
+The longer month explains about 8.7% of the difference, not the entire residual.
+We cannot claim that the two samples measure an identical, guaranteed allowance.
+The more substantial, reproducible quota-consumption summary is the default;
+competing estimates stay in the allowance evidence table via `alternativeTo`.
+
+All Neon effort projections now use that default consistently when estimating
+across levels is enabled. Turning estimates off does not pretend the mixed
+sample is a separate measurement for any one reasoning level. Benchmark scores
+and reported API costs are unchanged.

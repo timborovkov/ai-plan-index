@@ -113,6 +113,9 @@ try {
     await page.mouse.move(area.x+area.width-2,area.y+area.height-2);
     assert(await page.locator('#scorePeek').isHidden(),'empty plot space clears hover details');
     assert(await page.locator('.score-crosshair').isHidden(),'empty plot space clears the hover guides');
+    // The preceding pointer selection may already have focused this button.
+    // Move focus away so this step actually tests a new keyboard focus event.
+    await page.locator('#clearScoreHighlights').focus();
     await opusLow.focus();
     assert(await page.locator('#scorePeek').isVisible(),'keyboard focus reveals the same details');
     await page.locator('#clearScoreHighlights').focus();

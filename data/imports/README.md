@@ -13,3 +13,9 @@ The benchmark catalog and subscription allowance ledger are separate. A model's 
 Rerunning the same snapshot adds nothing. Tests cover conflicting observations, model identity changes, benchmark versions, zero scores, missing costs, configured variants and preserved fallbacks. The import report retains source observations and input hashes. Imports are additive, not an unattended replacement of historical measurements.
 
 See [the 6 December audit](coverage-audit-2026-12-06.md) for remaining provider-specific gaps.
+
+`neon-allowance-audit-2026-12-06.json` retains the published Real API Pricing
+quota/token summaries (Fei-Craft, MIT, pinned upstream commit) and the rejected
+Benchleader conversions. It also records the conflicting TokenUsage display
+values and the limit of their verification. Derived allowance corrections use
+original API worth, not repriced normalized token totals.

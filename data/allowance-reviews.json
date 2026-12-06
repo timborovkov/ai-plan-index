@@ -135,16 +135,16 @@
   {
     "id": "p60",
     "reviewedOn": "2026-12-06",
-    "sampledOn": null,
+    "sampledOn": "2026-11-20",
     "samplePlan": "Google AI Pro",
     "status": "limited",
-    "source": "https://www.benchleader.com/coding-plans",
-    "monthlyBasis": "Published full-use monthly estimate",
-    "tokenMix": "97% cache reads, 2.5% fresh input, 0.5% output; assumed agentic mix.",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round2-2026-11-20.json",
+    "monthlyBasis": "Recorded API worth / weekly quota fraction × 4 weeks",
+    "tokenMix": "Recorded fresh-input, cache-read and output counts; no normalized-token repricing.",
     "issues": [
-      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
-      "The published model/effort label does not prove the quota sample used that exact reasoning setting.",
-      "Source table gives a data date; the original experiment date is not independently verified."
+      "One account; quota and workload variation remain unquantified.",
+      "Mixed High/Xhigh quota sample; per-effort projections assume the same API-equivalent pool.",
+      "Four weeks per month; calendar-month extrapolation would be about 8.7% higher."
     ],
     "sourceDataOn": "2026-11-20"
   },
@@ -167,32 +167,32 @@
   {
     "id": "p62",
     "reviewedOn": "2026-12-06",
-    "sampledOn": null,
+    "sampledOn": "2026-11-25",
     "samplePlan": "Google AI Ultra 5×",
     "status": "limited",
-    "source": "https://www.benchleader.com/coding-plans",
-    "monthlyBasis": "Published full-use monthly estimate",
-    "tokenMix": "97% cache reads, 2.5% fresh input, 0.5% output; assumed agentic mix.",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round5-2026-11-25.json",
+    "monthlyBasis": "Recorded API worth / weekly quota fraction × 4 weeks",
+    "tokenMix": "Recorded fresh-input, cache-read and output counts; no normalized-token repricing.",
     "issues": [
-      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
-      "The published model/effort label does not prove the quota sample used that exact reasoning setting.",
-      "Source table gives a data date; the original experiment date is not independently verified."
+      "One account; quota and workload variation remain unquantified.",
+      "Mixed High/Xhigh quota sample; per-effort projections assume the same API-equivalent pool.",
+      "Four weeks per month; calendar-month extrapolation would be about 8.7% higher."
     ],
     "sourceDataOn": "2026-11-25"
   },
   {
     "id": "p63",
     "reviewedOn": "2026-12-06",
-    "sampledOn": null,
+    "sampledOn": "2026-11-25",
     "samplePlan": "Google AI Ultra 20×",
     "status": "limited",
-    "source": "https://www.benchleader.com/coding-plans",
-    "monthlyBasis": "Published full-use monthly estimate",
-    "tokenMix": "97% cache reads, 2.5% fresh input, 0.5% output; assumed agentic mix.",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round4-2026-11-23.json",
+    "monthlyBasis": "Recorded API worth / weekly quota fraction × 4 weeks",
+    "tokenMix": "Recorded fresh-input, cache-read and output counts; no normalized-token repricing.",
     "issues": [
-      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
-      "The published model/effort label does not prove the quota sample used that exact reasoning setting.",
-      "Source table gives a data date; the original experiment date is not independently verified."
+      "One account; quota and workload variation remain unquantified.",
+      "Mixed High/Xhigh quota sample; per-effort projections assume the same API-equivalent pool.",
+      "Four weeks per month; calendar-month extrapolation would be about 8.7% higher."
     ],
     "sourceDataOn": "2026-11-25"
   },

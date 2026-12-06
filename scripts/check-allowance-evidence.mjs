@@ -29,3 +29,23 @@ assert.equal(sol.category,'modeled','tier transfer is not a direct observation')
 assert.deepEqual(sol.nominalAllowance,[3880,3880]);
 assert.deepEqual([sol.low,sol.high],[3686,4074]);
 console.log('Allowance provenance, range propagation, stale samples and Fable-only allocation verified.');
+
+const neonAudit=JSON.parse(await readFile(new URL('../data/imports/neon-allowance-audit-2026-12-06.json',import.meta.url),'utf8'));
+for(const record of neonAudit.sources) {
+  const row=data.capacity.find(r=>r.id===record.id);
+  const expected=record.recordedApiWorth/(record.weeklyQuotaPoints/100)*record.weeksPerMonth;
+  assert.equal(row.low,expected);assert.equal(row.high,expected);
+  assert.equal(row.sampleEffort,null,'mixed sample must not masquerade as an Xhigh measurement');
+  assert.deepEqual(row.sampleEfforts,['High','Xhigh']);
+  assert.equal(row.source,record.source);
+  assert(!row.evidence.eligible,'larger sample still has unquantified workload/account uncertainty');
+  const tokens=record.id==='p60'?record.sample.tokens:record.id==='p63'?record.sample.segments.weekCumulative39:null;
+  if(tokens) assert(Math.abs((tokens.input*3+tokens.output*15+tokens.cacheRead*.15)/1e6-record.recordedApiWorth)<1e-6,'reprice recorded token counts, not normalized totals');
+}
+const ultra=data.capacity.find(r=>r.id==='p63');
+assert(Math.abs(ultra.low-7006.898215384615)<1e-8);
+assert(Math.abs(14155*.2955-4183)<1,'reproduce the rejected 97%-mix conversion');
+assert(Math.abs(14155*.495-ultra.low)<1,'90%-mix conversion agrees with original API worth within stored-token rounding');
+assert.equal(data.capacity.find(r=>r.id==='neon-medium-tokenusage-ultra20').alternativeTo,'p63');
+assert.equal(data.capacity.find(r=>r.id==='neon-medium-tokenusage-ultra20').low,10000,'retain conflicting source instead of rewriting it');
+console.log('Neon original-token arithmetic, mixed effort provenance and alternative estimates verified.');

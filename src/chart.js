@@ -35,9 +35,10 @@ function allowanceMatches(row, effort) {
   return Boolean(row && (row.fixedAllowance || ['subscription-value-ratio','effort-transfer'].includes(row.projectionBasis) || (effort && row.sampleEffort===effort)));
 }
 function planAllowanceRows(name) {
-  return data.capacity.filter(row=>row.plan===name);
+  return data.capacity.filter(row=>row.plan===name&&!row.alternativeTo);
 }
 function allowanceGap(row,effort) {
+  if(row.sampleEfforts?.length) return 'Quota sample mixes '+row.sampleEfforts.join(' / ')+' · no separate '+effort+' allowance';
   const samples=planAllowanceRows(row.plan).filter(r=>r.low>0&&(!r.historicalSnapshot||r.id==='sol')
     && frontierKey(r.workloadModel,'')===frontierKey(row.workloadModel,''));
   const efforts=chartEfforts.filter(level=>samples.some(r=>r.sampleEffort===level));
@@ -70,7 +71,8 @@ function comparisonCandidates(plan, includeResets=false) {
   const allowance=planAllowanceRows(plan.name).filter(r=>!r.historicalSnapshot||r.id==='sol'||includeResets);
   const meteredModels=plan.metered?data.capacity.filter(r=>r.plan===plan.name&&r.metered)
     .map(r=>({plan:r.plan,model:r.model,workloadModel:r.workloadModel,source:r.planSource,basis:'Pay as you go'})):[];
-  return [...allowance,...meteredModels,...listedScoreRows(plan)];
+  return [...allowance,...meteredModels,...listedScoreRows(plan)].map(row=>
+    row.sampleEfforts?.length&&$('allowEffortEstimates').checked?projectedEffortAllowance(row):row);
 }
 function comparisonRow(plan, coverage, includeResets=false, effort='High', candidates=comparisonCandidates(plan,includeResets)) {
   // Coverage is based on the selected metric, never on the size of a score or quota.
@@ -372,18 +374,21 @@ function plotScore(item, evaluation) {
   if(evaluation==='intelligence') return {score:item.intelligence,source:item.benchmark?.aaSource,cost:item.benchmark?.aaTask};
   return {score:item.benchmark?.pass,source:item.benchmark?.fcSource,cost:item.benchmark?.fcTask};
 }
+function projectedEffortAllowance(row) {
+  const transferEffort=row.sampleEffort||row.sampleEfforts.join(' / ');
+  return {...row,projectionBasis:'effort-transfer',transferEffort,sampleEffort:null,scenarioEffort:null,
+    category:'modeled',basis:'Allowance extrapolated from '+transferEffort,transferBasis:row.basis};
+}
 function scoreAllowanceCandidates(plan) {
   const rows=[...data.subscriptionProjections.filter(row=>row.plan===plan.name),...comparisonCandidates(plan)]
     .filter(row=>!plan.modelAccess?.extraUsage?.some(model=>frontierKey(model,'')===frontierKey(row.workloadModel||row.model,'')));
   if(!$('allowEffortEstimates').checked) return rows;
   // Transfer only the same model's API-valued allowance. Never transfer a score,
   // benchmark cost, model identity, incompatible rate basis or unknown allowance.
-  const transfers=rows.filter(row=>row.sampleEffort&&!row.fixedAllowance&&!row.projectionBasis
+  const transfers=rows.filter(row=>(row.sampleEffort||row.sampleEfforts?.length)&&!row.fixedAllowance&&!row.projectionBasis
     &&!row.metered&&row.taskCostComparable!==false&&row.low>0&&Number.isFinite(row.high)
     &&['observed','modeled'].includes(row.category)&&(!row.historicalSnapshot||row.id==='sol'))
-    .map(row=>({...row,projectionBasis:'effort-transfer',transferEffort:row.sampleEffort,
-      sampleEffort:null,scenarioEffort:null,category:'modeled',basis:'Allowance extrapolated from '+row.sampleEffort,
-      transferBasis:row.basis}));
+    .map(projectedEffortAllowance);
   return [...rows,...transfers];
 }
 function comparisonModels(plan) {
@@ -565,6 +570,7 @@ function plotAmounts(item,evaluation,metric,price) {
 function allowanceEffortLabel(row) {
   if(row.projectionBasis==='effort-transfer') return 'Allowance extrapolated from '+row.transferEffort+' · same-model assumption';
   if(row.projectionBasis==='subscription-value-ratio') return 'Modeled across efforts · token-mix assumption';
+  if(row.sampleEfforts?.length) return 'Mixed '+row.sampleEfforts.join(' / ')+' quota sample';
   if(row.fixedAllowance) return 'Fixed dollar allowance';
   if(row.sampleEffort) return row.sampleEffort+' effort';
   return row.valueEffortDescription||'Effort unreported';
@@ -982,7 +988,7 @@ function usageEstimateGap(item,metric) {
     return 'The subscription allowance is not quantified for this model; monthly usage cannot be estimated.';
   if(row.taskCostComparable===false) return 'The allowance and task measurements use incompatible API rates.';
   if(!allowanceMatches(row,effort)&&row.turnProjectionBasis!=='token-mix')
-    return 'Allowance measured at '+esc(row.sampleEffort||'an unspecified level')+'. Enable “Estimate across levels” in usage assumptions to extrapolate to '+esc(effort)+'.';
+    return 'Allowance measured at '+esc(row.sampleEffort||row.sampleEfforts?.join(' / ')||'an unspecified level')+'. Enable “Estimate across levels” in usage assumptions to extrapolate to '+esc(effort)+'.';
   if(metric==='turns'&&!(item?.benchmark?.turnCost>0))
     return 'No T3 turn-cost sample in this snapshot for '+esc(item?.model+' '+effort)+'. A benchmark score alone does not determine monthly turns.';
   return 'No matching usage estimate for this selection.';
@@ -1108,9 +1114,9 @@ function renderMonthlyValue(plans) {
       const range=selected&&selected.high>selected.low?'<i class="monthly-value-range" style="left:'+selected.low/max*100+'%;width:'+(selected.high-selected.low)/max*100+'%"></i>':'';
       return '<article class="monthly-value-row" style="--point-color:'+planInk(plan.name)+'"><div class="monthly-value-identity"><h4>'+providerMark(plan.name)+esc(plan.name)+'</h4><span>'+esc(planPrice(plan))+'</span></div>'
         +'<div class="monthly-value-measure"><label for="monthlyScenario'+index+'"><span class="sr">Usage scenario</span><select class="control" id="monthlyScenario'+index+'" data-monthly-plan="'+esc(plan.name)+'"'+(!options.length?' disabled':'')+'>'
-        +(options.length?options.map(option=>'<option value="'+esc(option.key)+'"'+(option===selected?' selected':'')+'>'+esc(option.label)+'</option>').join(''):'<option>Allowance not quantified</option>')+'</select></label><strong>'+esc(selected?'≈ '+budgetRange([selected.low,selected.high],money):'Unknown')+'</strong>'
+        +(options.length?options.map(option=>'<option value="'+esc(option.key)+'"'+(option===selected?' selected':'')+'>'+esc(option.label)+'</option>').join(''):'<option>Allowance not quantified</option>')+'</select></label><strong>'+esc(selected?'≈ '+budgetRange([selected.low,selected.high],formats.money):'Unknown')+'</strong>'
         +'<div class="monthly-value-track" aria-hidden="true">'+segments+range+'</div>'
-        +(selected?.mixed?'<div class="monthly-value-components">'+selected.components.map((c,i)=>'<span><i class="segment-'+i+'"></i>'+esc(c.model)+' <b>'+esc(money(c.value))+'</b></span>').join('')+'</div>':'')
+        +(selected?.mixed?'<div class="monthly-value-components">'+selected.components.map((c,i)=>'<span><i class="segment-'+i+'"></i>'+esc(c.model)+' <b>'+esc(formats.money(c.value))+'</b></span>').join('')+'</div>':'')
         +(constraint?'<p class="monthly-value-limit">'+esc(constraint.label)+'. '+(selected?.mixed?'At full use: half the weekly quota for Fable, half for Opus.':row?.reading==='own'?'100% here means all of Fable’s capped allowance; the other half of the plan is unused.':'The remaining quota can be used with other included models.')+'</p>':'')
         +(row?'<details class="monthly-value-evidence"><summary>Estimate &amp; sources</summary><p>'+esc(selected.mixed?row.mixedUsage.note:row.method||row.limitations||row.basis)+'</p><p>Amounts scale to '+Math.round(share*100)+'% of this scenario. Shared-pool scenarios split quota, not tokens or API dollars. Separate API credits are excluded.</p>'+link(row.source,'Allowance source')+(selected.mixed?'<p>Quota sample through '+esc(row.evidence.sampledOn)+'. A single-account estimate with no quantified error bound; other workloads may differ.</p>':allowanceReviewReadout(row,false))+'</details>':'<p>No quantified allowance source for this plan yet.</p>')+'</div></article>';
     }).join('')+'</div><button type="button" class="text-button rank-add">Add or remove plans +</button></section>';

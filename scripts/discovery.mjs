@@ -13,7 +13,7 @@ export function discoveryPages(data) {
     plans,
     models: data.models.filter(row=>row.input!=null && row.output!=null).map(m=>[
       m.name+' · '+m.effort, m.routeLabel+' · '+money.format(m.input)+' input and '+money.format(m.output)+' output per million tokens', m.rateSource]),
-    allowances: data.capacity.filter(r=>!r.historicalSnapshot && !r.metered && r.low!=null && r.high!=null).map(r=>[
+    allowances: data.capacity.filter(r=>!r.alternativeTo && !r.historicalSnapshot && !r.metered && r.low!=null && r.high!=null).map(r=>[
       r.plan+' · '+r.model, money.format(r.low)+(r.high!==r.low?'–'+money.format(r.high):'')+' estimated monthly API value · '+r.basis, r.source]),
     cloud: data.cloud.map(([name,plans,host,workflow,billing,terms,docs])=>[name,plans+'. '+billing,docs]),
     workload: [['Estimating an API bill','Multiply uncached input, cached input and output tokens by their respective rates per million. Add those costs across the models in your workload.','../models/']],

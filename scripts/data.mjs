@@ -122,6 +122,13 @@ export async function loadIndex() {
       source(row[citation], row.model + '/' + field);
     }
   }
+  for(const row of allowances) {
+    if(row.alternativeTo) {
+      const primary=allowances.find(r=>r.id===row.alternativeTo);
+      requireData(primary&&!primary.alternativeTo&&primary.plan===row.plan&&primary.model===row.model,row.id+': invalid alternative allowance reference');
+    }
+    if(row.sampleEfforts) requireData(!row.sampleEffort&&Array.isArray(row.sampleEfforts)&&row.sampleEfforts.length>1&&row.sampleEfforts.every(e=>typeof e==='string'&&e),row.id+': invalid mixed-effort sample');
+  }
   const capacity = allowances.map(row => {
     const plan = planFor(row.plan);
     source(row.source, row.id);
