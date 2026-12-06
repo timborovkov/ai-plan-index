@@ -22,7 +22,7 @@ function EvidenceLinks({
 }
 
 function CloudCard({ row }: { row: CloudRow }) {
-  const [title, plans, host, workflow, billing, terms, docs] = row;
+  const [title, plans, host, workflow, billing, terms, docs, about] = row;
   return (
     <details className="cloud-card">
       <summary>
@@ -40,6 +40,7 @@ function CloudCard({ row }: { row: CloudRow }) {
             links={[
               { label: "Plan terms", url: terms },
               { label: "Workflow docs", url: docs },
+              { label: "About", url: about },
             ]}
           />
         </p>

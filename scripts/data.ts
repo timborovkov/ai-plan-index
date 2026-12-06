@@ -496,6 +496,12 @@ export async function loadIndex() {
   const cloud = agents.flatMap((r) => {
     source(r.terms, r.title);
     source(r.docs, r.title);
+    if (r.about) source(r.about, r.title);
+    if (r.checked)
+      requireData(
+        /^\d{4}-\d{2}-\d{2}$/.test(r.checked) && r.checked <= index.updated,
+        r.title + ": invalid source check date",
+      );
     const names = r.plans
       .map((name) => planFor(name).name)
       .filter((name) => publishedNames.has(name));
@@ -509,7 +515,17 @@ export async function loadIndex() {
             r.billing,
             r.terms,
             r.docs,
-          ] satisfies [string, string, string, string, string, string, string],
+            r.about ?? "",
+          ] satisfies [
+            string,
+            string,
+            string,
+            string,
+            string,
+            string,
+            string,
+            string,
+          ],
         ]
       : [];
   });
