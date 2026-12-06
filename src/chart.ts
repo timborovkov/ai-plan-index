@@ -1289,14 +1289,30 @@ function scoreModelControls(
           : " · score not indexed";
       };
       const score = finite(run?.score) ? run.scoreText : "—";
-      const cost = point
+      const amounts: ValueRange | null = point
+        ? [point.low, point.high]
+        : gap?.amounts || null;
+      const allowance = point?.row || gap?.row;
+      const knownCap =
+        !amounts &&
+        allowance?.category === "published" &&
+        allowance.fixedAllowance &&
+        positive(allowance.low) &&
+        positive(allowance.high)
+          ? { ...allowance, low: allowance.low, high: allowance.high }
+          : null;
+      const cost = amounts
         ? budgetRange(
-            [point.low, point.high],
+            amounts,
             plotAxis(metric, plotEvaluations[evaluation].unit).format,
           )
-        : ["turns", "value", "tasks", "perDollar"].includes(metric)
-          ? "Usage not estimated"
-          : "Cost not estimated";
+        : metric === "turns"
+          ? "T3 turns unavailable"
+          : metric === "turnCost"
+            ? "T3 turn cost unavailable"
+            : ["value", "tasks", "perDollar"].includes(metric)
+              ? "Usage not estimated"
+              : "Cost not estimated";
       return (
         '<fieldset class="score-model-card" data-editor-plan="' +
         esc(plan.name) +
@@ -1324,19 +1340,31 @@ function scoreModelControls(
         '<div class="rank-value"><span>' +
         esc(planPrice(plan)) +
         "</span><span>" +
-        esc((point && subscriptionCost ? "≈ " : "") + cost) +
-        (point
+        esc((amounts && subscriptionCost ? "≈ " : "") + cost) +
+        (amounts
           ? subscriptionCost
             ? " / " + subscriptionCostUnit(metric)
             : metric === "turns"
               ? " turns/mo"
               : ""
           : "") +
-        (point?.row.projectionBasis &&
+        (amounts &&
+        allowance?.projectionBasis &&
         !["subscriptionCost", "turnCost", "fee", "attemptCost"].includes(metric)
           ? " · est."
           : "") +
         "</span></div>" +
+        (knownCap
+          ? '<p class="rank-known-allowance">Published model cap: ' +
+            link(
+              knownCap.source,
+              budgetRange([knownCap.low, knownCap.high], money) + "/mo",
+            ) +
+            (knownCap.provider === "OpenCode"
+              ? " at OpenCode rates.<small>Shared pool; five-hour and weekly limits apply.</small>"
+              : "") +
+            "</p>"
+          : "") +
         (scoreValuePick?.point.plan.name === plan.name
           ? valuePickButton(
               scoreValuePick.point,
@@ -3576,6 +3604,7 @@ function renderScoreFigure(
       incomplete.push({
         gapLabels,
         plan,
+        row,
         model: item?.model,
         effort: scoreEffort || level,
         scoreText,

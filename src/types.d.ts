@@ -79,6 +79,7 @@ type ScorePoint = ScoreResult &
   };
 type UnavailableScore = ScoreResult & {
   plan: PublishedPlan;
+  row?: ComparableAllowance;
   model?: string;
   effort?: string;
   scoreText: string;

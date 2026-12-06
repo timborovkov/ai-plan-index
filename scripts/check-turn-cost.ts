@@ -231,6 +231,51 @@ try {
       path: `/tmp/turn-cost-${width}.png`,
       fullPage: true,
     });
+    await page.goto(
+      "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turns&plans=OpenCode+Go+Plus",
+    );
+    const openCode = page.locator('[data-editor-plan="OpenCode Go Plus"]');
+    assert.match(await openCode.innerText(), /T3 turns unavailable/);
+    assert.match(
+      await openCode.locator(".rank-known-allowance").innerText(),
+      /Published model cap: \$120\/mo at OpenCode rates.*Shared pool/s,
+    );
+    assert.equal(
+      await openCode.locator(".rank-known-allowance a").getAttribute("href"),
+      "https://opencode.ai/console/go",
+    );
+    assert.equal(
+      await page
+        .locator('.point-toggle[data-level-model="Kimi K3.1 Pro"]')
+        .count(),
+      0,
+      "a published cap does not invent a missing T3 conversion",
+    );
+    assert(
+      (await page
+        .locator('.point-toggle[data-level-model="GPT-6 Luna"]')
+        .count()) > 0,
+    );
+    await openCode.locator(".rank-plan").click();
+    assert.match(await openCode.innerText(), /No T3 turn-cost sample/);
+    await page.locator("#plotValue").selectOption("turnCost");
+    assert.match(await openCode.innerText(), /T3 turn cost unavailable/);
+    assert.match(await openCode.innerText(), /Published model cap: \$120\/mo/);
+    await page.locator("#plotValue").selectOption("fee");
+    assert.match(
+      await openCode.locator(".rank-value").innerText(),
+      /\$40\/mo\s+\$40/,
+    );
+    assert.doesNotMatch(
+      await openCode.locator(".rank-value").innerText(),
+      /not estimated|unavailable/,
+    );
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      "known allowance fits on mobile",
+    );
     assert.deepEqual(errors, []);
     await page.close();
   }

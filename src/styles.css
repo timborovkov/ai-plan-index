@@ -1125,6 +1125,9 @@ html[data-section=compare] .comparison-intro { padding-block:22px 14px; }
 .score-card-result b { color:var(--ink); font-size:var(--text-ui); }
 .score-card-result span { color:var(--muted); }
 .score-card-gap { color:var(--muted); font-size:var(--text-caption); line-height:1.45; margin:6px 0 0; }
+.rank-known-allowance { color:var(--muted); font-size:var(--text-small); line-height:1.45; margin:8px 0 0; }
+.rank-known-allowance a { color:var(--ink); }
+.rank-known-allowance small { display:block; font-size:inherit; }
 .score-control-note { display:block; color:var(--muted); line-height:1.5; padding-top:12px; border-top:1px solid var(--rule); }
 .score-recovery { padding:18px; border:1px solid var(--rule); border-radius:8px; background:var(--surface); margin-bottom:24px; }
 .score-coverage { display:block; color:var(--muted); font-size:var(--text-caption); margin-bottom:8px; }
