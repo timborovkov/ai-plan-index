@@ -521,10 +521,48 @@
     "credit": null,
     "cloud": "—",
     "dictation": "—",
-    "models": "Kimi K3.1 Pro, GLM-5.3, DeepSeek V4.1 Flash and others",
+    "models": "Kimi K3.1 Pro, GLM-5.4, MiniMax M4, DeepSeek V4.1 Flash and others",
     "usage": "Model-specific limits in one shared pool; 5-hour, weekly, and monthly windows.",
     "extras": "",
-    "feature": "https://opencode.ai/docs/console/go/"
+    "feature": "https://opencode.ai/docs/console/go/",
+    "modelAccess": {
+      "included": [
+        "Kimi K3",
+        "Gemini 4 Argon",
+        "Qwen3.8 Max",
+        "Grok 4.7",
+        "GLM-5.4",
+        "Step 5",
+        "Qwen4 Max",
+        "Kimi K3.1 Pro",
+        "MiniMax M4",
+        "DeepSeek V4 Pro",
+        "Hy4 preview",
+        "GPT-5.6 Luna",
+        "GLM-5.3",
+        "Hy4",
+        "MiniMax M3",
+        "MiMo V2.6 Pro",
+        "Claude Haiku 5.5",
+        "MiniMax M3.1 Flash",
+        "GPT-6 Luna",
+        "Hy3",
+        "Qwen3.7 Plus",
+        "Qwen3.8 Flash",
+        "GLM-5.3 Flash",
+        "LongCat-2.5",
+        "MiMo V2.6 Flash",
+        "DeepSeek V4.1 Flash",
+        "Hy4 flash"
+      ],
+      "unavailable": [
+        "GLM-5.2",
+        "Kimi K2.7 Code"
+      ],
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-06",
+      "note": "All Go models draw on one shared pool. Caps are the published single-model monthly limits if that model is used exclusively. GLM-5.2 and Kimi K2.7 Code are no longer in the official list. Contributor and time-limited free models are listed on the source page and are not indexed as paid-cap rows."
+    }
   },
   {
     "name": "OpenCode Go Plus",
@@ -535,10 +573,48 @@
     "credit": null,
     "cloud": "—",
     "dictation": "—",
-    "models": "Kimi K3.1 Pro, GLM-5.3, DeepSeek V4.1 Flash and others",
+    "models": "Kimi K3.1 Pro, GLM-5.4, MiniMax M4, DeepSeek V4.1 Flash and others",
     "usage": "Higher shared pool. See API value for per-model allowance in USD.",
     "extras": "",
-    "feature": "https://opencode.ai/docs/console/go/"
+    "feature": "https://opencode.ai/docs/console/go/",
+    "modelAccess": {
+      "included": [
+        "Kimi K3",
+        "Gemini 4 Argon",
+        "Qwen3.8 Max",
+        "Grok 4.7",
+        "GLM-5.4",
+        "Step 5",
+        "Qwen4 Max",
+        "Kimi K3.1 Pro",
+        "MiniMax M4",
+        "DeepSeek V4 Pro",
+        "Hy4 preview",
+        "GPT-5.6 Luna",
+        "GLM-5.3",
+        "Hy4",
+        "MiniMax M3",
+        "MiMo V2.6 Pro",
+        "Claude Haiku 5.5",
+        "MiniMax M3.1 Flash",
+        "GPT-6 Luna",
+        "Hy3",
+        "Qwen3.7 Plus",
+        "Qwen3.8 Flash",
+        "GLM-5.3 Flash",
+        "LongCat-2.5",
+        "MiMo V2.6 Flash",
+        "DeepSeek V4.1 Flash",
+        "Hy4 flash"
+      ],
+      "unavailable": [
+        "GLM-5.2",
+        "Kimi K2.7 Code"
+      ],
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-06",
+      "note": "All Go models draw on one shared pool. Caps are the published single-model monthly limits if that model is used exclusively. GLM-5.2 and Kimi K2.7 Code are no longer in the official list. Contributor and time-limited free models are listed on the source page and are not indexed as paid-cap rows."
+    }
   },
   {
     "name": "DeepSeek direct API",

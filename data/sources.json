@@ -18,5 +18,7 @@
   "benchleader": "https://www.benchleader.com/coding-plans",
   "tokenusage": "https://tokenusage.dev/method",
   "comparisonMethod": "https://www.mypriors.com/benchmarks/methodology",
-  "ledger": "https://github.com/Fei-Craft/real-api-pricing/blob/main/README.md"
+  "ledger": "https://github.com/Fei-Craft/real-api-pricing/blob/main/README.md",
+  "opencodeGo": "https://opencode.ai/console/go",
+  "opencodeGoDocs": "https://opencode.ai/docs/console/go/"
 }
