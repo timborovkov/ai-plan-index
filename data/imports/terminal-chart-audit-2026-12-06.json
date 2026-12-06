@@ -1,0 +1,168 @@
+{
+  "checked": "2026-12-06",
+  "snapshot": "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz",
+  "scope": "Default premium plans, Terminal-Bench 4.1, all models and levels. 32 existing score/API-cost pairs match this snapshot; 5 GPT-6 Astra configurations previously used the separate Codex leaderboard. Added common mini-swe-agent results without removing that leaderboard. Subscription prices are derived estimates, not benchmark observations.",
+  "additions": [
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Max",
+      "fields": {
+        "fraction": 0.590909090909091,
+        "harness": "mini-swe-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 8.498119471851334
+      },
+      "observation": {
+        "sourceModelId": "2f339a97-9a0d-499a-9cb5-e0db665bfa25",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 59.09090909090911,
+        "costUsd": 8.498119471851334,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "note": "deprecated on AA",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 203649458,
+            "answer": 1540150,
+            "reasoning": 3453659,
+            "cacheableInput": 195591229
+          }
+        },
+        "variantId": "gpt-6-astra@max",
+        "observedAt": "2026-12-04"
+      }
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Xhigh",
+      "fields": {
+        "fraction": 0.601010101010101,
+        "harness": "mini-swe-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 5.855482520522051
+      },
+      "observation": {
+        "sourceModelId": "1f541ef3-913f-4eb2-9d07-0e93c7a9a5e3",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 60.1010101010101,
+        "costUsd": 5.855482520522051,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "note": "deprecated on AA",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 167415558,
+            "answer": 1138247,
+            "reasoning": 1717925,
+            "cacheableInput": 161855952
+          }
+        },
+        "variantId": "gpt-6-astra@xhigh",
+        "observedAt": "2026-12-04"
+      }
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "High",
+      "fields": {
+        "fraction": 0.545454545454545,
+        "harness": "mini-swe-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 4.0469926217499435
+      },
+      "observation": {
+        "sourceModelId": "e05a4828-0536-4876-870d-a235023f992b",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 54.5454545454545,
+        "costUsd": 4.0469926217499435,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "note": "deprecated on AA",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 107336905,
+            "answer": 1011257,
+            "reasoning": 997146,
+            "cacheableInput": 102856328
+          }
+        },
+        "variantId": "gpt-6-astra@high",
+        "observedAt": "2026-12-04"
+      }
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Medium",
+      "fields": {
+        "fraction": 0.51010101010101,
+        "harness": "mini-swe-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 4.430107637760555
+      },
+      "observation": {
+        "sourceModelId": "e97a4ef5-e817-480e-9595-12f81dc4974f",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 51.010101010101,
+        "costUsd": 4.430107637760555,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "note": "deprecated on AA",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 135858862,
+            "answer": 900795,
+            "reasoning": 1057250,
+            "cacheableInput": 131630941
+          }
+        },
+        "variantId": "gpt-6-astra@medium",
+        "observedAt": "2026-12-04"
+      }
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Low",
+      "fields": {
+        "fraction": 0.434343434343434,
+        "harness": "mini-swe-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "costPerTrial": 2.2485580260976215
+      },
+      "observation": {
+        "sourceModelId": "a3f8100d-e38f-408b-b0fa-0085dae18dc1",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 43.4343434343434,
+        "costUsd": 2.2485580260976215,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "note": "deprecated on AA",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 62966719,
+            "answer": 596838,
+            "reasoning": 384973,
+            "cacheableInput": 60203969
+          }
+        },
+        "variantId": "gpt-6-astra@low",
+        "observedAt": "2026-12-04"
+      }
+    }
+  ],
+  "example": {
+    "model": "GPT-6.1 Sol",
+    "effort": "Low",
+    "reportedScore": 30.808080808080803,
+    "reportedApiCost": 0.3829418451399688,
+    "allowanceId": "p66",
+    "allowanceUsd": 4100,
+    "planFeeUsd": 200,
+    "estimatedSubscriptionCost": 0.018680090006827747,
+    "limitations": "Medium-effort Plus allowance scaled to Pro 200 and reused at Low. Not a measured Low-effort Pro cost."
+  }
+}

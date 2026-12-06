@@ -3362,6 +3362,16 @@
     }
   },
   "Claude Pro": {
+    "modelLimits": {
+      "label": "Fable: paid usage credits only",
+      "detail": "Fable is not included in the Pro subscription allowance.",
+      "sources": [
+        [
+          "Claude model limits",
+          "https://claude.com/pricing"
+        ]
+      ]
+    },
     "hosted": {
       "label": "Claude Code web · shared quota",
       "detail": "Anthropic-hosted Claude Code runs launched on web, desktop, mobile or terminal count toward the same allowance as other Claude and Claude Code use. The hosted VM has no separate charge. Optional in-app usage credits cover eligible overage at API rates.",
@@ -3479,6 +3489,16 @@
     }
   },
   "Claude Max": {
+    "modelLimits": {
+      "label": "Fable: at most 50% of weekly quota",
+      "detail": "Fable shares the weekly pool with Opus and other models. After reaching the Fable cap, use the remaining pool with Opus or another included model. This is a quota split, not equal token counts or API value.",
+      "sources": [
+        [
+          "Claude model limits",
+          "https://claude.com/pricing"
+        ]
+      ]
+    },
     "hosted": {
       "label": "Claude Code web · shared quota",
       "detail": "Anthropic-hosted Claude Code runs launched on web, desktop, mobile or terminal count toward the same allowance as other Claude and Claude Code use. The hosted VM has no separate charge. Optional in-app usage credits cover eligible overage at API rates.",
@@ -3578,6 +3598,16 @@
     }
   },
   "Claude Ultra": {
+    "modelLimits": {
+      "label": "Fable: at most 50% of weekly quota",
+      "detail": "Fable shares the weekly pool with Opus and other models. After reaching the Fable cap, use the remaining pool with Opus or another included model. This is a quota split, not equal token counts or API value.",
+      "sources": [
+        [
+          "Claude model limits",
+          "https://claude.com/pricing"
+        ]
+      ]
+    },
     "hosted": {
       "label": "Claude Code web · shared quota",
       "detail": "Anthropic-hosted Claude Code runs launched on web, desktop, mobile or terminal count toward the same allowance as other Claude and Claude Code use. The hosted VM has no separate charge. Optional in-app usage credits cover eligible overage at API rates.",

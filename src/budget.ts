@@ -26,6 +26,7 @@ const budgetHeaders =
   document.querySelectorAll<HTMLButtonElement>("[data-budget-sort]");
 const budgetRows = data.capacity.filter(
   (row): row is CapacityRow & { price: number } =>
+    !row.alternativeTo &&
     positive(row.high) &&
     finite(row.price) &&
     (!row.historicalSnapshot || row.id === "sol"),
@@ -129,9 +130,15 @@ function budgetEffort(row: ComparableAllowance) {
   );
 }
 function budgetScenario<Row extends ComparableAllowance>(
-  row: Row,
-  effort = budgetEffort(row),
+  sourceRow: Row,
+  effort = budgetEffort(sourceRow),
 ) {
+  const row =
+    sourceRow.sampleEfforts?.length &&
+    !sourceRow.projectionBasis &&
+    $("allowEffortEstimates").checked
+      ? projectedEffortAllowance(sourceRow)
+      : sourceRow;
   const model = row.workloadModel;
   const key = effort && frontierKey(model, effort);
   const benchmark = budgetBenchmarks.get(key);

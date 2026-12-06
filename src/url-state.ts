@@ -116,6 +116,28 @@ function setupSharedState() {
     },
   );
   field(
+    "usageScenarios",
+    () => JSON.stringify([...monthlyValueChoices]),
+    (value) => {
+      let entries: unknown;
+      try {
+        entries = JSON.parse(value);
+      } catch {
+        return;
+      }
+      if (!Array.isArray(entries)) return;
+      monthlyValueChoices.clear();
+      for (const entry of entries)
+        if (
+          Array.isArray(entry) &&
+          entry.length === 2 &&
+          planByName.has(entry[0]) &&
+          typeof entry[1] === "string"
+        )
+          monthlyValueChoices.set(entry[0], entry[1]);
+    },
+  );
+  field(
     "rank",
     () => scoreRank,
     (value) => {

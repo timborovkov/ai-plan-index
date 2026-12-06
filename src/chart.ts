@@ -42,6 +42,9 @@ function frontierKey(
 const estimateCount = new Intl.NumberFormat("en-US", {
   maximumSignificantDigits: 2,
 });
+const scoreDifferenceNumber = new Intl.NumberFormat("en-US", {
+  maximumFractionDigits: 1,
+});
 const chartEfforts = [
   "Reasoning",
   "Low",
@@ -93,12 +96,13 @@ function allowanceMatches(
   row:
     | Pick<
         ComparableAllowance,
-        "fixedAllowance" | "projectionBasis" | "sampleEffort"
+        "fixedAllowance" | "projectionBasis" | "sampleEffort" | "reading"
       >
     | null
     | undefined,
   effort: string | null | undefined,
 ) {
+  if (row?.reading === "own" && /fallback/i.test(effort || "")) return false;
   return Boolean(
     row &&
       (row.fixedAllowance ||
@@ -108,9 +112,17 @@ function allowanceMatches(
   );
 }
 function planAllowanceRows(name: string) {
-  return data.capacity.filter((row) => row.plan === name);
+  return data.capacity.filter((row) => row.plan === name && !row.alternativeTo);
 }
 function allowanceGap(row: ComparableAllowance, effort: string | undefined) {
+  if (row.sampleEfforts?.length)
+    return (
+      "Quota sample mixes " +
+      row.sampleEfforts?.join(" / ") +
+      " · no separate " +
+      effort +
+      " allowance"
+    );
   const samples = planAllowanceRows(row.plan ?? "").filter(
     (r) =>
       positive(r.low) &&
@@ -141,6 +153,10 @@ const listedBenchModels = [
   ),
 ].sort((a, b) => b.length - a.length);
 function planListsModel(plan: Plan, model: string) {
+  const same = (name: string) =>
+    frontierKey(name, "") === frontierKey(model, "");
+  if (plan.modelAccess?.extraUsage?.some(same)) return false;
+  if (plan.modelAccess?.included?.some(same)) return true;
   const normalize = (text: string) => text.toLowerCase().replace(/[- ]+/g, " ");
   const canonical: Record<string, string> = {
     "Muse Wonder": "Muse Wonder 1.0",
@@ -170,10 +186,10 @@ function listedScoreRows(plan: Plan): ComparableAllowance[] {
       plan: plan.name,
       workloadModel: model,
       model,
-      source: plan.feature || plan.src,
+      source: plan.modelAccess?.source || plan.feature || plan.src,
       basis: "Plan listing · allowance unverified",
       category: "unknown",
-      listing: plan.models,
+      listing: plan.modelAccess?.note || plan.models,
     }));
 }
 
@@ -195,7 +211,16 @@ function comparisonCandidates(
           basis: "Pay as you go",
         }))
     : [];
-  return [...allowance, ...meteredModels, ...listedScoreRows(plan)];
+  const rows: ComparableAllowance[] = [
+    ...allowance,
+    ...meteredModels,
+    ...listedScoreRows(plan),
+  ];
+  return rows.map((row) =>
+    row.sampleEfforts?.length && $("allowEffortEstimates").checked
+      ? projectedEffortAllowance(row)
+      : row,
+  );
 }
 function comparisonRow(
   plan: Plan,
@@ -549,12 +574,111 @@ function toggleScoreHighlight(point: ScorePoint) {
   if (focused) {
     selectScorePoint(focused.plan.name, focused);
     previewScorePoint(focused);
-  } else {
-    hideScorePreview();
-    scoreFigure
-      .querySelector<HTMLElement>(".score-crosshair")
-      ?.setAttribute("hidden", "");
-  }
+  } else resetPointInspection();
+}
+function resetPointInspection() {
+  scoreFocus = "";
+  if (scoreSelection) selectScorePoint(scoreSelection);
+  scoreFocus = "";
+  hideScorePreview();
+}
+function comparisonCostRatio(
+  a: ValueRange | null,
+  b: ValueRange | null,
+): ValueRange | null {
+  if (
+    !a ||
+    !b ||
+    ![...a, ...b].every(Number.isFinite) ||
+    a[0] <= 0 ||
+    a[1] < a[0] ||
+    b[0] < 0 ||
+    b[1] < b[0]
+  )
+    return null;
+  const ratio: ValueRange = [b[0] / a[1], b[1] / a[0]];
+  return ratio.every(Number.isFinite) ? ratio : null;
+}
+function selectedPointComparison() {
+  const selected = [...(scoreHighlights?.keys() ?? [])].map((key) =>
+    plottedScorePoints.find((p) => scorePointKey(p) === key),
+  );
+  if (selected.length !== 2)
+    return (
+      '<p class="selection-hint">' +
+      (selected.length > 2
+        ? "Keep two points selected to see their score difference and cost ratio."
+        : "Select " +
+          (selected.length ? "one more point" : "two points") +
+          " to see the score difference and cost ratio.") +
+      "</p>"
+    );
+  const [a, b] = selected;
+  if (!a || !b)
+    return '<p class="selection-hint">Comparison unavailable: both selected points need measurements in this view.</p>';
+  const evaluation = $("plotBenchmark").value,
+    metric = $("plotValue").value;
+  const costMetric = ["attemptCost", "fee"].includes(metric)
+    ? metric
+    : "subscriptionCost";
+  const costs = (p: ScorePoint): ValueRange | null =>
+    p.metric === costMetric
+      ? [p.low, p.high]
+      : plotAmounts(
+          budgetScenario(p.row, p.effort),
+          evaluation,
+          costMetric,
+          p.plan.metered ? null : p.plan.price,
+        );
+  const ratio = comparisonCostRatio(costs(a), costs(b));
+  const delta = b.score - a.score;
+  const difference =
+    delta === 0
+      ? "0"
+      : Math.abs(delta) < 0.1
+        ? delta > 0
+          ? "+<0.1"
+          : "−<0.1"
+        : (delta > 0 ? "+" : "−") +
+          scoreDifferenceNumber.format(Math.abs(delta));
+  const unit = ["intelligence", "codingIndex"].includes(evaluation)
+    ? "points"
+    : "percentage points";
+  const ratioText = ratio
+    ? plotNumber.format(ratio[0]) +
+      (ratio[0] === ratio[1] ? "" : "–" + plotNumber.format(ratio[1])) +
+      "×"
+    : "Unavailable";
+  const label =
+    costMetric === "attemptCost"
+      ? "API cost per attempt"
+      : costMetric === "fee"
+        ? "Monthly fee"
+        : "Est. subscription cost per task";
+  const note = !ratio
+    ? "A matching cost estimate is missing, or A has zero cost; a cost ratio cannot be calculated."
+    : (costMetric === "subscriptionCost"
+        ? "Subscription costs are estimates at " +
+          Math.round(share * 100) +
+          "% allowance use. "
+        : "") +
+      (ratio[0] !== ratio[1]
+        ? "The ratio spans both cost ranges; it is not a confidence interval. "
+        : "") +
+      "Below 1× means B costs less than A; above 1× means B costs more. Differences use unrounded source values.";
+  return (
+    '<section class="point-comparison" aria-label="Selected point comparison"><h4>B compared with A</h4><dl><div><dt>Score difference</dt><dd>' +
+    esc(difference) +
+    " <small>" +
+    unit +
+    "</small></dd></div><div><dt>" +
+    label +
+    " · B / A</dt><dd>" +
+    esc(ratioText) +
+    "</dd></div></dl><p>" +
+    esc(note) +
+    "</p></section>"
+  );
 }
 function refreshScoreHighlights() {
   const visible = plottedScorePoints.filter((p) =>
@@ -596,54 +720,69 @@ function refreshScoreHighlights() {
   }
   const chips = scoreFigure.querySelector("#scoreHighlights");
   if (chips)
-    chips.innerHTML =
-      [...(scoreHighlights ?? [])]
-        .map(([key, [name, model, effort]]) => {
-          const point = plottedScorePoints.find(
-            (p) => scorePointKey(p) === key,
-          );
-          const axis = plotAxis(
-            point?.metric ?? "",
-            plotEvaluations[$("plotBenchmark").value].unit,
-          );
-          return (
-            '<div class="point-chip' +
-            (point ? "" : " is-unavailable") +
-            '" style="--point-color:' +
-            planInk(name) +
-            '"><button type="button" data-inspect-point="' +
-            esc(key) +
-            '"' +
-            (point ? "" : " disabled") +
-            '><span class="pinned-identity"><strong>' +
-            esc(model.replace(/^Claude\s+/i, "") + " " + effort) +
-            "</strong><small>" +
-            esc(name) +
-            "</small></span>" +
-            (point
-              ? '<span class="pinned-metric"><small>Score</small><strong>' +
-                esc(point.scoreText) +
-                '</strong></span><span class="pinned-metric"><small>' +
-                esc(
-                  point.metric === "subscriptionCost"
-                    ? "Est. cost / task"
-                    : point.metric === "attemptCost"
-                      ? "API / attempt"
-                      : axis.label.replace(/ \(log scale\)/, ""),
-                ) +
-                "</small><strong>" +
-                esc(budgetRange([point.low, point.high], axis.format)) +
-                "</strong></span>"
-              : '<span class="pinned-missing">Unavailable for this view</span>') +
-            '</button><button type="button" data-remove-point="' +
-            esc(key) +
-            '" aria-label="' +
-            esc("Unselect " + name + ", " + model + " " + effort) +
-            '"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button></div>'
-          );
-        })
-        .join("") ||
-      '<span class="selection-hint">Select points to compare models and levels.</span>';
+    chips.innerHTML = [...(scoreHighlights ?? [])]
+      .map(([key, [name, model, effort]], index) => {
+        const point = plottedScorePoints.find((p) => scorePointKey(p) === key);
+        const axis = plotAxis(
+          point?.metric ?? "",
+          plotEvaluations[$("plotBenchmark").value].unit,
+        );
+        return (
+          '<div class="point-chip' +
+          (point ? "" : " is-unavailable") +
+          '" style="--point-color:' +
+          planInk(name) +
+          '">' +
+          (scoreHighlights?.size === 2
+            ? '<span class="point-reference">' +
+              (index === 0 ? "A" : "B") +
+              "</span>"
+            : "") +
+          '<button type="button" data-inspect-point="' +
+          esc(key) +
+          '"' +
+          (point ? "" : " disabled") +
+          '><span class="pinned-identity"><strong>' +
+          esc(model.replace(/^Claude\s+/i, "") + " " + effort) +
+          "</strong><small>" +
+          esc(name) +
+          "</small>" +
+          (point
+            ? '<small class="pinned-evidence">' +
+              esc(pointCostEvidence(point)) +
+              '</small><small class="pinned-evidence">' +
+              esc(pointAllowanceSource(point)) +
+              "</small>"
+            : "") +
+          "</span>" +
+          (point
+            ? '<span class="pinned-metric"><small>Score</small><strong>' +
+              esc(point.scoreText) +
+              '</strong></span><span class="pinned-metric"><small>' +
+              esc(
+                point.metric === "subscriptionCost"
+                  ? "Est. cost / task"
+                  : point.metric === "attemptCost"
+                    ? "API / attempt"
+                    : axis.label.replace(/ \(log scale\)/, ""),
+              ) +
+              "</small><strong>" +
+              esc(
+                (point.metric === "subscriptionCost" ? "≈ " : "") +
+                  budgetRange([point.low, point.high], axis.format),
+              ) +
+              "</strong></span>"
+            : '<span class="pinned-missing">Unavailable for this view</span>') +
+          '</button><button type="button" data-remove-point="' +
+          esc(key) +
+          '" aria-label="' +
+          esc("Unselect " + name + ", " + model + " " + effort) +
+          '"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button></div>'
+        );
+      })
+      .join("");
+  const comparison = scoreFigure.querySelector("#scorePairComparison");
+  if (comparison) comparison.innerHTML = selectedPointComparison();
   const clear = scoreFigure.querySelector<HTMLButtonElement>(
     "#clearScoreHighlights",
   );
@@ -675,7 +814,10 @@ function previewScorePoint(point: ScorePoint) {
     "</small></span><span><strong>" +
     esc(point.scoreText) +
     "</strong><small>Score</small></span><span><strong>" +
-    esc(budgetRange([point.low, point.high], axis.format)) +
+    esc(
+      (point.metric === "subscriptionCost" ? "≈ " : "") +
+        budgetRange([point.low, point.high], axis.format),
+    ) +
     "</strong><small>" +
     esc(
       point.metric === "subscriptionCost"
@@ -685,6 +827,13 @@ function previewScorePoint(point: ScorePoint) {
           : axis.label.replace(/ \(log scale\)/, ""),
     ) +
     "</small></span>";
+  if (point.metric === "subscriptionCost")
+    peek.insertAdjacentHTML(
+      "beforeend",
+      '<small class="peek-basis">' +
+        esc(costBasisSummary(point.row)) +
+        "</small>",
+    );
   const crosshair = scoreFigure.querySelector<HTMLElement>(".score-crosshair");
   if (crosshair) {
     crosshair.hidden = false;
@@ -699,6 +848,9 @@ let scoreRank = "score";
 let scorePoints: ScorePoint[] = [];
 let scoreUnavailable: UnavailableScore[] = [];
 let scoreValuePick: ReturnType<typeof valueRecommendation<ScorePoint>> = null;
+let scoreValueCaution: ReturnType<
+  typeof reviewedValueRecommendation<ScorePoint>
+>["caution"] = null;
 const scoreChoices = new Map<string, ScoreChoice>();
 let resolvedScoreChoices = new Map<string, ScoreChoice>();
 const scoreFigure = $("scoreFigure");
@@ -799,9 +951,12 @@ function repositoryPercent(run: RepositoryRun) {
   return run.reportedPercent ?? (100 * (run.passed ?? 0)) / (run.attempts ?? 0);
 }
 function plotScore(
-  item: Pick<ScoreScenario, "model" | "effort"> & Partial<ScoreScenario>,
+  item:
+    | (Pick<ScoreScenario, "model" | "effort"> & Partial<ScoreScenario>)
+    | undefined,
   evaluation: string,
 ): ScoreResult {
+  if (!item) return {};
   if (evaluation === "codingIndex" || evaluation === "atlas") {
     const run = codingAgentRun(item);
     return run
@@ -848,18 +1003,38 @@ function plotScore(
     cost: item.benchmark?.fcTask,
   };
 }
+function projectedEffortAllowance<Row extends ComparableAllowance>(row: Row) {
+  const transferEffort = row.sampleEffort || row.sampleEfforts?.join(" / ");
+  return {
+    ...row,
+    projectionBasis: "effort-transfer" as const,
+    transferEffort,
+    sampleEffort: null,
+    scenarioEffort: null,
+    category: "modeled",
+    basis: "Allowance extrapolated from " + transferEffort,
+    transferBasis: row.basis,
+  };
+}
 function scoreAllowanceCandidates(plan: Plan): ComparableAllowance[] {
   const rows: ComparableAllowance[] = [
     ...data.subscriptionProjections.filter((row) => row.plan === plan.name),
     ...comparisonCandidates(plan),
-  ];
+  ].filter(
+    (row) =>
+      !plan.modelAccess?.extraUsage?.some(
+        (model) =>
+          frontierKey(model, "") ===
+          frontierKey(row.workloadModel || row.model, ""),
+      ),
+  );
   if (!$("allowEffortEstimates").checked) return rows;
   // Transfer only the same model's API-valued allowance. Never transfer a score,
   // benchmark cost, model identity, incompatible rate basis or unknown allowance.
   const transfers = rows
     .filter(
       (row) =>
-        row.sampleEffort &&
+        (row.sampleEffort || row.sampleEfforts?.length) &&
         !row.fixedAllowance &&
         !row.projectionBasis &&
         !row.metered &&
@@ -869,16 +1044,7 @@ function scoreAllowanceCandidates(plan: Plan): ComparableAllowance[] {
         ["observed", "modeled"].includes(row.category ?? "") &&
         (!row.historicalSnapshot || row.id === "sol"),
     )
-    .map((row) => ({
-      ...row,
-      projectionBasis: "effort-transfer" as const,
-      transferEffort: row.sampleEffort,
-      sampleEffort: null,
-      scenarioEffort: null,
-      category: "modeled",
-      basis: "Allowance extrapolated from " + row.sampleEffort,
-      transferBasis: row.basis,
-    }));
+    .map(projectedEffortAllowance);
   return [...rows, ...transfers];
 }
 function comparisonModels(plan: Plan) {
@@ -1124,7 +1290,7 @@ function scoreModelControls(
         '<div class="rank-value"><span>' +
         esc(planPrice(plan)) +
         "</span><span>" +
-        esc(cost) +
+        esc((point && subscriptionCost ? "≈ " : "") + cost) +
         (point
           ? subscriptionCost
             ? " / task"
@@ -1133,8 +1299,7 @@ function scoreModelControls(
               : ""
           : "") +
         (point?.row.projectionBasis &&
-        metric !== "fee" &&
-        metric !== "attemptCost"
+        !["subscriptionCost", "fee", "attemptCost"].includes(metric)
           ? " · est."
           : "") +
         "</span></div>" +
@@ -1153,9 +1318,9 @@ function scoreModelControls(
               "value-pick-badge",
             )
           : "") +
-        '<p class="score-inspected-point" hidden></p><div class="score-model-fields"><label for="scoreModel' +
+        '<div class="score-model-fields"><label for="scoreModel' +
         controlIndex +
-        '">Ranking model<select class="control" id="scoreModel' +
+        '">Model<select class="control" id="scoreModel' +
         controlIndex +
         '" data-model-plan="' +
         esc(plan.name) +
@@ -1173,7 +1338,7 @@ function scoreModelControls(
         "</select></label>" +
         '<label for="scoreEffort' +
         controlIndex +
-        '">Ranking level<select class="control" id="scoreEffort' +
+        '">Reasoning<select class="control" id="scoreEffort' +
         controlIndex +
         '" data-effort-plan="' +
         esc(plan.name) +
@@ -1221,7 +1386,7 @@ function scoreModelControls(
     ">Monthly fee</option></select></label>" +
     '<div class="score-key">' +
     cards +
-    '</div><button type="button" class="rank-add text-button">Add or remove plans <span aria-hidden="true">+</span></button><small class="score-control-note">Rankings use the model and level below each plan. Pin any chart points to compare them independently. Levels are provider-specific; they do not represent equal compute.</small></section>'
+    '</div><button type="button" class="rank-add text-button">Add or remove plans <span aria-hidden="true">+</span></button><small class="score-control-note">Choose a model and reasoning level for each plan.</small></section>'
   );
 }
 function layoutScoreDetails() {
@@ -1242,7 +1407,7 @@ function layoutScoreDetails() {
       main.querySelector(".score-plot > .score-x-title")
         ? "afterend"
         : "beforeend",
-      '<div class="point-selection"><div id="scoreHighlights" aria-label="Selected points"></div><button type="button" class="text-button" id="clearScoreHighlights">Clear</button></div>',
+      '<div class="point-selection"><div class="point-selection-content"><div id="scoreHighlights" aria-label="Selected points"></div><div id="scorePairComparison" role="status" aria-live="polite" aria-atomic="true"></div></div><button type="button" class="text-button" id="clearScoreHighlights">Clear</button></div>',
     );
   const area = scoreFigure.querySelector<HTMLElement>(".score-area");
   if (area)
@@ -1405,6 +1570,8 @@ function allowanceEffortLabel(row: ComparableAllowance) {
     );
   if (row.projectionBasis === "subscription-value-ratio")
     return "Modeled across efforts · token-mix assumption";
+  if (row.sampleEfforts?.length)
+    return "Mixed " + row.sampleEfforts?.join(" / ") + " quota sample";
   if (row.fixedAllowance) return "Fixed dollar allowance";
   if (row.sampleEffort) return row.sampleEffort + " effort";
   return row.valueEffortDescription || "Effort unreported";
@@ -1722,6 +1889,90 @@ function valueRecommendation<
     metric,
   };
 }
+type RecommendationPoint = PointRange & {
+  model: string;
+  plan: { name: string; price: number };
+  row?: {
+    evidence?: { blockers: string[] };
+    projectionBasis?: ComparableAllowance["projectionBasis"];
+  };
+};
+function pointEvidenceBlockers(point: Pick<RecommendationPoint, "row">) {
+  const blockers = [
+    ...(point.row?.evidence?.blockers || ["Evidence not reviewed"]),
+  ];
+  if (point.row?.projectionBasis === "effort-transfer")
+    blockers.push("Allowance extrapolated across reasoning levels");
+  if (point.row?.projectionBasis === "subscription-value-ratio")
+    blockers.push("Value ratio transferred to this benchmark");
+  return [...new Set(blockers)];
+}
+function reviewedValueRecommendation<Point extends RecommendationPoint>(
+  points: Point[],
+  metric: string,
+) {
+  const pick = valueRecommendation(points, metric);
+  if (!pick || metric === "attemptCost") return { pick, caution: null };
+  // Do not silently discard a weakly evidenced competitor and crown another.
+  const uncertain = points
+    .filter((p) => Number.isFinite(p.score) && p.score >= pick.bestScore - 3)
+    .map((point) => ({ point, reasons: pointEvidenceBlockers(point) }))
+    .filter((entry) => entry.reasons.length);
+  return uncertain.length
+    ? { pick: null, caution: uncertain }
+    : { pick, caution: null };
+}
+function allowanceReviewReadout(
+  row: ComparableAllowance | undefined,
+  benchmarkTransfer = true,
+) {
+  const evidence = row?.evidence;
+  if (!row || !evidence) return "";
+  const reasons = benchmarkTransfer
+    ? pointEvidenceBlockers({ row })
+    : evidence.blockers;
+  return (
+    '<details class="allowance-review"><summary>Allowance evidence · ' +
+    (reasons.length ? "review needed" : "documented") +
+    "</summary>" +
+    "<p>Review status as of " +
+    esc(data.updated) +
+    ".</p>" +
+    "<p>Sample date: " +
+    esc(evidence.sampledOn || "not recorded") +
+    " · Evidence reviewed: " +
+    esc(evidence.reviewedOn || "not recorded") +
+    ". A recent review does not make an old sample new.</p>" +
+    (evidence.sourceDataOn
+      ? "<p>Source record dated " +
+        esc(evidence.sourceDataOn) +
+        "; this is separate from the experiment date.</p>"
+      : "") +
+    "<p>Source plan: " +
+    esc(evidence.samplePlan || "not recorded") +
+    " · Recorded level: " +
+    esc(row.sampleEffort || row.transferEffort || "not reported") +
+    ".</p>" +
+    "<p>" +
+    esc(evidence.monthlyBasis || "Monthly conversion not documented") +
+    "</p><p>Token mix: " +
+    esc(evidence.tokenMix || "not recorded") +
+    "</p>" +
+    (evidence.uncertaintyFraction
+      ? "<p>Displayed ranges include the source’s approximate ±" +
+        Math.round(evidence.uncertaintyFraction * 100) +
+        "% measurement uncertainty. This is not a confidence interval and does not bound workload or tier-transfer error.</p>"
+      : "<p>No quantified error bound is available. A single amount is a scenario estimate, not a precise entitlement.</p>") +
+    "<ul>" +
+    [...new Set([...reasons, ...evidence.notes])]
+      .map((note) => "<li>" + esc(note) + "</li>")
+      .join("") +
+    "</ul>" +
+    "<p>" +
+    link(evidence.source, "Allowance evidence source") +
+    "</p></details>"
+  );
+}
 function isValuePick(plan: PublishedPlan, model: string, effort: string) {
   const pick = scoreValuePick?.point;
   return (
@@ -1754,8 +2005,99 @@ function valuePickButton(point: ScorePoint, label: string, className: string) {
     "</button>"
   );
 }
+// A reasoning curve must hold its allowance assumptions constant. Adjacent
+// levels from separate quota samples are separate observations, not a curve.
+function effortTrailBasis(point: ScorePoint) {
+  if (["attemptCost", "fee"].includes(point.metric)) return point.context || "";
+  return JSON.stringify([
+    point.context,
+    point.row?.id,
+    point.row?.source,
+    point.usedAllowance,
+    point.row?.transferEffort || point.row?.sampleEffort || null,
+  ]);
+}
+function pointAllowanceSource(point: ScorePoint) {
+  if (["attemptCost", "fee"].includes(point.metric) || !point.usedAllowance)
+    return "";
+  let source = "Allowance source";
+  try {
+    source = new URL(point.valueSource ?? "").hostname.replace(/^www\./, "");
+  } catch {}
+  return (
+    "≈ " +
+    budgetRange(point.usedAllowance, estimateMoney) +
+    " API value/month · " +
+    source
+  );
+}
+function costBasisSummary(row: ComparableAllowance | undefined) {
+  if (row?.projectionBasis === "effort-transfer")
+    return "Allowance reused from " + row.transferEffort + " reasoning";
+  if (row?.projectionBasis === "subscription-value-ratio")
+    return "Estimated from the subscription/API value ratio";
+  if (row?.evidence?.samplePlan && row.evidence.samplePlan !== row.plan)
+    return "Allowance scaled from " + row.evidence.samplePlan;
+  return row?.category === "observed"
+    ? "Based on a recorded usage sample"
+    : row?.fixedAllowance && row?.category === "published"
+      ? "Based on a published credit allowance"
+      : "Based on an estimated monthly allowance";
+}
+function costEvidenceSummary(points: ScorePoint[]) {
+  const usage = points[0]?.metric !== "subscriptionCost";
+  const plans = [...new Set(points.map((p) => p.plan.name))];
+  const rows = plans
+    .map((name) => {
+      const matching = points.filter((p) => p.plan.name === name);
+      const sources = [
+        ...new Map(matching.map((p) => [p.valueSource, p])).values(),
+      ];
+      const basis = [
+        ...new Set(
+          matching.map((p) =>
+            costBasisSummary(p.row).replace(
+              /from (Low|Medium|High|Xhigh|Max) reasoning/,
+              "across reasoning levels",
+            ),
+          ),
+        ),
+      ];
+      return (
+        "<li><strong>" +
+        esc(name) +
+        "</strong><span>" +
+        esc(basis.join(". ")) +
+        ".</span>" +
+        sources
+          .map((p) =>
+            link(
+              p.valueSource,
+              sources.length > 1 ? p.model + " source" : "Allowance source",
+            ),
+          )
+          .join(" · ") +
+        "</li>"
+      );
+    })
+    .join("");
+  return (
+    '<details class="value-evidence-note"><summary>About these ' +
+    (usage ? "usage" : "cost") +
+    " estimates</summary><p>" +
+    (usage
+      ? "Scores come from benchmark runs. Included usage is calculated from allowance samples and workload estimates."
+      : "Scores and API costs come from benchmark runs. Subscription costs are calculated from estimated monthly usage, so they are approximate.") +
+    "</p>" +
+    "<ul>" +
+    rows +
+    "</ul><p>No best-value recommendation: these allowance estimates are not precise enough to establish a reliable winner.</p></details>"
+  );
+}
+
 function valuePickSummary(incomplete: UnavailableScore[]) {
-  if (!scoreValuePick) return "";
+  if (!scoreValuePick)
+    return scoreValueCaution ? costEvidenceSummary(plottedScorePoints) : "";
   const { point, runner, bestScore, ratio, metric } = scoreValuePick;
   const units = {
     turns: "estimated turns",
@@ -1797,40 +2139,7 @@ function valuePickSummary(incomplete: UnavailableScore[]) {
         (incomplete.length === 1 ? " has" : "s have") +
         " incomplete measurements. This recommendation covers plotted results only.</p>"
       : "") +
-    "<p>Select the plan name to inspect this exact model, level and its source calculation.</p></details></aside>"
-  );
-}
-const frontierLabels = {
-  strong: "Strong trade-off",
-  uncertain: "Cost ranges overlap",
-  outperformed: "Stronger alternative",
-  uncompared: "One comparable plan",
-};
-function frontierReadout(point: ScorePoint) {
-  const result = point.frontier;
-  if (!result || result.state === "unavailable") return "";
-  const alternative = result.alternatives[0]?.plan.name;
-  const explanation = {
-    strong:
-      "No other selected configuration offers a strictly better combination of reported score and estimated cost within these ranges.",
-    uncertain:
-      "The cost range overlaps " +
-      alternative +
-      ", which has an equal or higher reported score. The cost ordering is unresolved.",
-    outperformed:
-      alternative +
-      " matches or beats this score without costing more across the displayed cost ranges.",
-    uncompared:
-      "Select another plan with matching score and cost evidence to compare trade-offs.",
-  }[result.state];
-  return (
-    '<div class="frontier-readout" data-frontier="' +
-    result.state +
-    '"><span class="frontier-status">' +
-    frontierLabels[result.state] +
-    "</span><p>" +
-    esc(explanation) +
-    "</p></div>"
+    "<p>Subscription value picks also require recent, documented allowance evidence for all near-top contenders, without cross-plan or cross-effort extrapolation. Select the plan name to inspect this exact model, level and its source calculation.</p></details></aside>"
   );
 }
 
@@ -1861,7 +2170,6 @@ function codingComponents(point: ScoreResult) {
 function selectScorePoint(name: string | undefined, override?: ScorePoint) {
   const point = override || scorePoints.find((p) => p.plan.name === name);
   const gap = scoreUnavailable.find((p) => p.plan.name === name);
-  const ranking = scorePoints.find((p) => p.plan.name === name);
   if (!name || (!point && !gap)) return;
   scoreSelection = name;
   for (const dot of scoreFigure.querySelectorAll<HTMLElement>(".level-point"))
@@ -1880,23 +2188,9 @@ function selectScorePoint(name: string | undefined, override?: ScorePoint) {
     card
       .querySelector(".rank-plan")
       ?.setAttribute("aria-expanded", String(active));
-    const inspected = card.querySelector<HTMLElement>(".score-inspected-point");
-    if (inspected) {
-      inspected.hidden =
-        !active ||
-        !point ||
-        scorePointKey(point) === scorePointKey(ranking || gap || point);
-      inspected.textContent =
-        inspected.hidden || !point
-          ? ""
-          : "Inspecting " +
-            point.model.replace(/^Claude\s+/i, "") +
-            " " +
-            point.effort +
-            " on the chart. Ranking configuration below is unchanged.";
-    }
   }
-  if (point) scoreFocus = scorePointKey(point);
+  if (point && scoreHighlights?.has(scorePointKey(point)))
+    scoreFocus = scorePointKey(point);
   for (const button of scoreFigure.querySelectorAll<HTMLElement>(
     ".score-key button[data-score-plan]",
   ))
@@ -1944,7 +2238,9 @@ function selectScorePoint(name: string | undefined, override?: ScorePoint) {
       "</dd></div></dl>" +
       "<span>" +
       esc(gap.workload) +
-      "</span><p>" +
+      '</span><p class="coverage-gaps">' +
+      esc(gap.gapLabels.join(" · ")) +
+      "</p><p>" +
       gap.valueFact +
       "</p>" +
       (positive(gap.apiCost)
@@ -1983,7 +2279,6 @@ function selectScorePoint(name: string | undefined, override?: ScorePoint) {
       "</dd></div><div><dt>Monthly fee</dt><dd>" +
       esc(planPrice(point.plan)) +
       "</dd></div></dl>" +
-      frontierReadout(point) +
       "<span>" +
       benchmark +
       "</span>" +
@@ -2022,6 +2317,7 @@ function selectScorePoint(name: string | undefined, override?: ScorePoint) {
       ".</p>" +
       subscriptionProjectionMethod(point.row) +
       "</details>" +
+      allowanceReviewReadout(point.row) +
       codingComponents(point) +
       selectedPlanTradeoffs(point.plan);
     return;
@@ -2070,17 +2366,16 @@ function selectScorePoint(name: string | undefined, override?: ScorePoint) {
     "<span>" +
     benchmark +
     "</span>" +
-    (point.row.projectionBasis && point.metric !== "fee"
-      ? '<div class="estimate-evidence">' +
-        esc(allowanceEvidence(point.row)) +
-        "</div>"
-      : "") +
+    '<div class="estimate-evidence">' +
+    link(point.valueSource, pointCostEvidence(point), "evidence-label") +
+    "</div>" +
     '<details class="selected-calculation"><summary>Estimate assumptions &amp; sources</summary><p>' +
     link(point.valueSource, point.amountText) +
     "</p>" +
     (point.metric === "turns" ? "<p>" + point.turnCost + "</p>" : "") +
     subscriptionProjectionMethod(point.row) +
-    "</details>";
+    "</details>" +
+    (point.metric !== "fee" ? allowanceReviewReadout(point.row) : "");
 }
 // Resolve overlapping hit areas by distance to the actual mark; keyboard
 // activation retains its exact identity. Annotations never receive pointer input.
@@ -2123,10 +2418,7 @@ scoreFigure.addEventListener("click", (event) => {
     scoreHighlights?.clear();
     scoreFocus = "";
     refreshScoreHighlights();
-    hideScorePreview();
-    scoreFigure
-      .querySelector<HTMLElement>(".score-crosshair")
-      ?.setAttribute("hidden", "");
+    resetPointInspection();
     return;
   }
   const remove = eventElement(event)?.closest<HTMLElement>(
@@ -2140,6 +2432,7 @@ scoreFigure.addEventListener("click", (event) => {
     else {
       scoreHighlights?.delete(remove.dataset.removePoint);
       refreshScoreHighlights();
+      if (!scoreHighlights?.size) resetPointInspection();
     }
     $("clearScoreHighlights").focus({ preventScroll: true });
     return;
@@ -2259,6 +2552,8 @@ function subscriptionCostGap(
   if (plan.price === 0)
     return "Free plan: $0 cannot be plotted on a logarithmic axis.";
   if (!positive(plan.price)) return "Monthly subscription fee unavailable.";
+  if (item?.row?.reading === "own" && /fallback/i.test(item.effort || ""))
+    return "The Fable-only allowance cannot price a mixed-model fallback run.";
   if (!item?.value || !(item.value[0] > 0))
     return "Subscription allowance is unquantified; cost per task is unknown.";
   if (!allowanceMatches(item.row, item.effort))
@@ -2268,6 +2563,66 @@ function subscriptionCostGap(
   if (!positive(plotScore(item, evaluation).cost))
     return "API task cost is absent from this snapshot for the selected model and effort.";
   return "No matching score, task cost and allowance at the same model and effort.";
+}
+// A benchmark result, API task cost and usable subscription allowance are
+// separate evidence. Report every missing prerequisite instead of "untested".
+function comparisonGaps(
+  plan: Plan,
+  item: ScoreScenario | undefined,
+  evaluation: string,
+  metric: string,
+) {
+  const result = plotScore(item, evaluation),
+    gaps = [];
+  if (!finite(result.score)) gaps.push("Score not indexed");
+  if (metric === "fee") {
+    if (!Number.isFinite(plan.price) || plan.metered)
+      gaps.push("Monthly fee unavailable");
+    return gaps;
+  }
+  if (
+    ["subscriptionCost", "attemptCost", "tasks", "perDollar"].includes(
+      metric,
+    ) &&
+    !positive(result.cost)
+  )
+    gaps.push("API task cost unavailable");
+  if (metric === "turns" && !positive(item?.benchmark?.turnCost))
+    gaps.push("Turn cost not indexed");
+  if (metric !== "attemptCost") {
+    if (!item?.value || !(item.value[0] > 0))
+      gaps.push("Subscription allowance unknown");
+    else if (
+      !allowanceMatches(item.row, item.effort) &&
+      !(
+        ["turns", "value"].includes(metric) &&
+        item.row.turnProjectionBasis === "token-mix"
+      )
+    )
+      gaps.push("Allowance level mismatch");
+    if (metric !== "value" && item?.row?.taskCostComparable === false)
+      gaps.push("Incompatible cost basis");
+    if (metric === "subscriptionCost" && !positive(plan.price))
+      gaps.push("Positive monthly fee required");
+  }
+  return gaps;
+}
+function pointCostEvidence(point: ScorePoint) {
+  if (point.metric === "attemptCost") return "Reported API cost";
+  if (point.metric === "fee") return "Published monthly fee";
+  const measure = point.metric === "subscriptionCost" ? "Cost" : "Usage";
+  if (point.row?.projectionBasis === "effort-transfer")
+    return (
+      measure + " estimated from " + point.row.transferEffort + " allowance"
+    );
+  if (point.row?.category === "observed" && !point.row?.projectionBasis)
+    return measure + " based on a usage sample";
+  if (point.row?.category === "published")
+    return measure + " based on published allowance";
+  return (
+    "Estimated subscription " +
+    (point.metric === "subscriptionCost" ? "cost" : "usage")
+  );
 }
 function usageEstimateGap(item: ScoreScenario | undefined, metric: string) {
   const row = item?.row,
@@ -2279,7 +2634,11 @@ function usageEstimateGap(item: ScoreScenario | undefined, metric: string) {
   if (!allowanceMatches(row, effort) && row.turnProjectionBasis !== "token-mix")
     return (
       "Allowance measured at " +
-      esc(row.sampleEffort || "an unspecified level") +
+      esc(
+        row.sampleEffort ||
+          row.sampleEfforts?.join(" / ") ||
+          "an unspecified level",
+      ) +
       ". Enable “Estimate across levels” in usage assumptions to extrapolate to " +
       esc(effort) +
       "."
@@ -2436,13 +2795,11 @@ function comparisonVariants(
         const selected =
           frontierKey(model, effort) ===
           frontierKey(choice.model, choice.effort);
-        const reason = candidates.some((r) => finite(r.result.score))
-          ? "No matching " +
-            plotAxis(
-              metric,
-              plotEvaluations[evaluation].unit,
-            ).label.toLowerCase()
-          : "No result for this benchmark";
+        const gapOptions = candidates
+          .map((r) => comparisonGaps(plan, r.item, evaluation, metric))
+          .sort((a, b) => a.length - b.length);
+        const reason =
+          gapOptions[0]?.join(" · ") || "No compatible measurement";
         levels.push(
           candidate
             ? '<button type="button" data-level-plan="' +
@@ -2513,11 +2870,37 @@ function comparisonVariants(
         );
     }
   }
+  const accessNotes = plans
+    .filter(
+      (
+        p,
+      ): p is PublishedPlan & {
+        modelAccess: NonNullable<Plan["modelAccess"]>;
+      } => p.modelAccess != null,
+    )
+    .map(
+      (p) =>
+        "<p><b>" +
+        esc(p.name) +
+        ":</b> " +
+        esc(p.modelAccess.note) +
+        " " +
+        link(p.modelAccess.source, "Access terms") +
+        " · checked " +
+        esc(p.modelAccess.checked) +
+        ".</p>",
+    )
+    .join("");
   return {
     points,
     coverage:
-      '<details class="variant-coverage"><summary>Models &amp; levels · what can be plotted</summary><p>Available levels are selectable. Missing results or estimates are listed explicitly; they are never filled in from another model.</p>' +
+      '<details class="variant-coverage"><summary>Models &amp; levels · what can be plotted</summary><p>Available levels are selectable. “Score not indexed” means this snapshot has no matching result, not that the model has never been tested. API task costs and subscription allowances are separate: a published score alone cannot establish subscription value.</p>' +
       coverage.join("") +
+      (accessNotes
+        ? '<details class="coverage-access"><summary>Plan access &amp; limitations</summary>' +
+          accessNotes +
+          "</details>"
+        : "") +
       "</details>",
   };
 }
@@ -2536,10 +2919,255 @@ function broadestBenchmark(plans: PublishedPlan[], metric: string) {
     .map((key) => ({ key, count: benchmarkPointCount(plans, key, metric) }))
     .sort((a, b) => b.count - a.count)[0].key;
 }
+// Allowance dollars describe a usage scenario, not a benchmark run. Do not
+// duplicate the same allowance once for every reasoning-level score.
+const monthlyValueChoices = new Map<string, string>();
+function monthlyValueScenarios(plan: Plan) {
+  const allowances: ComparableAllowance[] = [
+    ...planAllowanceRows(plan.name),
+    ...data.subscriptionProjections.filter((r) => r.plan === plan.name),
+  ];
+  const rows = allowances
+    .filter(
+      (r) =>
+        (!r.historicalSnapshot || r.id === "sol") &&
+        finite(r.low) &&
+        finite(r.high) &&
+        r.high > 0,
+    )
+    .sort(
+      (a, b) => comparisonEvidencePriority(a) - comparisonEvidencePriority(b),
+    );
+  const seen = new Set<string>();
+  const scenarios: {
+    key: string;
+    row: ComparableAllowance;
+    label: string;
+    low: number;
+    high: number;
+    components: { model: string; value: number }[];
+    mixed: boolean;
+  }[] = [];
+  for (const row of rows) {
+    if (!finite(row.low) || !finite(row.high)) continue;
+    const model = row.workloadModel || row.model || "";
+    const identity = frontierKey(model, row.sampleEffort || "");
+    if (seen.has(identity)) continue;
+    seen.add(identity);
+    const key = row.id || "projection:" + model;
+    scenarios.push({
+      key,
+      row,
+      label:
+        model +
+        (row.reading === "own"
+          ? " only · unused remainder"
+          : row.sampleEffort
+            ? " · " + row.sampleEffort
+            : ""),
+      low: row.low * share,
+      high: row.high * share,
+      components: [{ model, value: row.low * share }],
+      mixed: false,
+    });
+    if (row.mixedUsage) {
+      const mix = row.mixedUsage;
+      const components = mix.components.map((c) => ({
+        ...c,
+        value: c.weeklyApiValue * mix.weeksPerMonth * share,
+      }));
+      const total = components.reduce((sum, c) => sum + c.value, 0);
+      scenarios.unshift({
+        key: "mixed:" + model,
+        row,
+        label: mix.label,
+        low: total,
+        high: total,
+        components,
+        mixed: true,
+      });
+    }
+  }
+  return scenarios;
+}
+function renderMonthlyValue(plans: PublishedPlan[]) {
+  scorePoints = [];
+  scoreUnavailable = [];
+  plottedScorePoints = [];
+  scoreValuePick = null;
+  scoreValueCaution = null;
+  const rows = plans.map((plan) => {
+    const options = monthlyValueScenarios(plan);
+    const selected =
+      options.find((r) => r.key === monthlyValueChoices.get(plan.name)) ||
+      options[0];
+    return { plan, options, selected };
+  });
+  const max = Math.max(1, ...rows.map((r) => r.selected?.high || 0));
+  $("scoreFigureTitle").textContent = "Monthly API-equivalent usage";
+  $("scoreDirection").textContent =
+    "Longer bars mean more API-equivalent usage";
+  $("scoreSettingsSummary").textContent =
+    Math.round(share * 100) + "% of scenario usage";
+  $("scoreScenario").textContent = Math.round(share * 100) + "%";
+  $("scoreScenario").parentElement?.removeAttribute("hidden");
+  scoreFigure.classList.remove("subscription-cost", "log-axis");
+  scoreFigure.innerHTML =
+    '<section class="monthly-value-view" aria-labelledby="monthlyValueTitle"><div class="monthly-value-heading"><div><h3 id="monthlyValueTitle">Monthly API value</h3><p>What your included usage would cost at API rates.</p></div></div>' +
+    '<details class="monthly-value-context"><summary>How to read these estimates</summary><p>Choose a model or a shared-pool scenario for each plan. Model allowances share a plan’s limits; they cannot be added together. Reasoning levels do not create extra allowances. API-equivalent dollars are not cash credits or a measure of model quality. Longer bars mean more equivalent API spending, not necessarily a better plan.</p></details>' +
+    (!rows.length
+      ? "<p>Choose plans to compare their included usage.</p>"
+      : "") +
+    '<div class="monthly-value-rows">' +
+    rows
+      .map(({ plan, options, selected }, index) => {
+        const row = selected?.row;
+        const constraint = data.planInclusions[plan.name]?.modelLimits;
+        const segments =
+          selected?.components
+            .map(
+              (part, i) =>
+                '<i class="monthly-value-segment segment-' +
+                i +
+                '" style="width:' +
+                (part.value / max) * 100 +
+                '%"></i>',
+            )
+            .join("") || "";
+        const range =
+          selected && selected.high > selected.low
+            ? '<i class="monthly-value-range" style="left:' +
+              (selected.low / max) * 100 +
+              "%;width:" +
+              ((selected.high - selected.low) / max) * 100 +
+              '%"></i>'
+            : "";
+        return (
+          '<article class="monthly-value-row" style="--point-color:' +
+          planInk(plan.name) +
+          '"><div class="monthly-value-identity"><h4>' +
+          providerMark(plan.name) +
+          esc(plan.name) +
+          "</h4><span>" +
+          esc(planPrice(plan)) +
+          "</span></div>" +
+          '<div class="monthly-value-measure"><label for="monthlyScenario' +
+          index +
+          '"><span class="sr">Usage scenario</span><select class="control" id="monthlyScenario' +
+          index +
+          '" data-monthly-plan="' +
+          esc(plan.name) +
+          '"' +
+          (!options.length ? " disabled" : "") +
+          ">" +
+          (options.length
+            ? options
+                .map(
+                  (option) =>
+                    '<option value="' +
+                    esc(option.key) +
+                    '"' +
+                    (option === selected ? " selected" : "") +
+                    ">" +
+                    esc(option.label) +
+                    "</option>",
+                )
+                .join("")
+            : "<option>Allowance not quantified</option>") +
+          "</select></label><strong>" +
+          esc(
+            selected
+              ? "≈ " + budgetRange([selected.low, selected.high], formats.money)
+              : "Unknown",
+          ) +
+          "</strong>" +
+          '<div class="monthly-value-track" aria-hidden="true">' +
+          segments +
+          range +
+          "</div>" +
+          (selected?.mixed
+            ? '<div class="monthly-value-components">' +
+              selected.components
+                .map(
+                  (c, i) =>
+                    '<span><i class="segment-' +
+                    i +
+                    '"></i>' +
+                    esc(c.model) +
+                    " <b>" +
+                    esc(formats.money(c.value)) +
+                    "</b></span>",
+                )
+                .join("") +
+              "</div>"
+            : "") +
+          (constraint
+            ? '<p class="monthly-value-limit">' +
+              esc(constraint.label) +
+              ". " +
+              (selected?.mixed
+                ? "At full use: half the weekly quota for Fable, half for Opus."
+                : row?.reading === "own"
+                  ? "100% here means all of Fable’s capped allowance; the other half of the plan is unused."
+                  : "The remaining quota can be used with other included models.") +
+              "</p>"
+            : "") +
+          (row
+            ? '<details class="monthly-value-evidence"><summary>Estimate &amp; sources</summary><p>' +
+              esc(
+                selected.mixed
+                  ? row.mixedUsage?.note
+                  : row.method || row.limitations || row.basis,
+              ) +
+              "</p><p>Amounts scale to " +
+              Math.round(share * 100) +
+              "% of this scenario. Shared-pool scenarios split quota, not tokens or API dollars. Separate API credits are excluded.</p>" +
+              link(row.source, "Allowance source") +
+              (selected.mixed
+                ? "<p>Quota sample through " +
+                  esc(row.evidence?.sampledOn) +
+                  ". A single-account estimate with no quantified error bound; other workloads may differ.</p>"
+                : allowanceReviewReadout(row, false)) +
+              "</details>"
+            : "<p>No quantified allowance source for this plan yet.</p>") +
+          "</div></article>"
+        );
+      })
+      .join("") +
+    '</div><button type="button" class="text-button rank-add">Add or remove plans +</button></section>';
+}
+scoreFigure.addEventListener("change", (event) => {
+  const select = event.target;
+  if (!(select instanceof HTMLSelectElement)) return;
+  const name = select.dataset.monthlyPlan;
+  if (!name) return;
+  monthlyValueChoices.set(name, select.value);
+  const id = select.id;
+  renderChart();
+  document.getElementById(id)?.focus({ preventScroll: true });
+});
+
 function renderScoreFigure(
   plans: PublishedPlan[],
   workloads = new Map<string, string | undefined>(),
 ) {
+  const monthlyValue = $("plotValue").value === "value";
+  scoreFigure.classList.toggle("monthly-value", monthlyValue);
+  for (const id of [
+    "plotBenchmark",
+    "plotScale",
+    "showLevels",
+    "allowEffortEstimates",
+  ])
+    $(id).closest("label")?.toggleAttribute("hidden", monthlyValue);
+  $("allowEffortEstimates")
+    .closest("label")
+    ?.nextElementSibling?.toggleAttribute("hidden", monthlyValue);
+  if (monthlyValue) {
+    renderMonthlyValue(plans);
+    return;
+  }
+
   const evaluation = $("plotBenchmark").value;
   const definition = plotEvaluations[evaluation];
   const valuePicker = $("plotValue");
@@ -2583,14 +3211,20 @@ function renderScoreFigure(
   );
   subscriptionCost = metric === "subscriptionCost";
   $("scoreFigureTitle").textContent = subscriptionCost
-    ? "Score vs cost per task"
+    ? "Score vs estimated cost per task"
     : (
         {
           attemptCost: "Score vs API cost",
           turns: "Score vs monthly turns",
           value: "Score vs included value",
           fee: "Score vs monthly fee",
-          tasks: "Score vs monthly tasks",
+          tasks:
+            "Score vs monthly " +
+            (["intelligence", "codingIndex"].includes(evaluation)
+              ? "attempts"
+              : evaluation === "frontier"
+                ? "task equivalents"
+                : "resolved tasks"),
           perDollar: "Score vs tasks per dollar",
         } as Record<string, string>
       )[metric];
@@ -2602,7 +3236,7 @@ function renderScoreFigure(
   const usesAllowance = !["attemptCost", "fee"].includes(metric);
   $("scoreScenario").parentElement?.toggleAttribute("hidden", !usesAllowance);
   $("scoreSettingsSummary").textContent = usesAllowance
-    ? Math.round(share * 100) + "% allowance use"
+    ? Math.round(share * 100) + "% model allowance use"
     : "Usage assumptions";
   for (const option of $("plotBenchmark").options) {
     const count = comparisonCoverage(plans, option.value, metric);
@@ -2794,7 +3428,9 @@ function renderScoreFigure(
             : ["turns", "value"].includes(metric)
               ? usageEstimateGap(item, metric)
               : esc(axis.label) + " unavailable";
+      const gapLabels = comparisonGaps(plan, item, evaluation, metric);
       incomplete.push({
+        gapLabels,
         plan,
         model: item?.model,
         effort: scoreEffort || level,
@@ -2824,7 +3460,9 @@ function renderScoreFigure(
   if (scoreHighlights === null) scoreHighlights = new Map();
   for (const [key, [name]] of scoreHighlights)
     if (!plans.some((p) => p.name === name)) scoreHighlights?.delete(key);
-  scoreValuePick = valueRecommendation(scalePoints, metric);
+  const recommendation = reviewedValueRecommendation(scalePoints, metric);
+  scoreValuePick = recommendation.pick;
+  scoreValueCaution = recommendation.caution;
   $("showLevels").disabled = false;
   const allPositive =
     scalePoints.length &&
@@ -2983,14 +3621,9 @@ function renderScoreFigure(
     return;
   }
   if (subscriptionCost) {
-    tradeoffFrontier(scorePoints).forEach((result, index) => {
-      scorePoints[index].frontier = result;
+    tradeoffFrontier(scalePoints).forEach((result, index) => {
+      scalePoints[index].frontier = result;
     });
-    tradeoffFrontier(scalePoints)
-      .slice(scorePoints.length)
-      .forEach((result, index) => {
-        alternatives[index].frontier = result;
-      });
   }
   const yMax = Math.max(
     10,
@@ -3174,59 +3807,49 @@ function renderScoreFigure(
               (a, b) =>
                 levelOrder.indexOf(a.effort) - levelOrder.indexOf(b.effort),
             );
-          return (
-            '<polyline data-series="' +
-            esc(points[0].plan.name + " · " + points[0].model) +
-            '" style="stroke:' +
-            planInk(points[0].plan.name) +
-            '" points="' +
-            points
-              .map(
-                (p) =>
-                  pointX(p) +
-                  "," +
-                  (100 - ((p.score - yMin) / (yMax - yMin)) * 100),
-              )
-              .join(" ") +
-            '"/>'
-          );
+          const segments: ScorePoint[][] = [];
+          for (const point of points) {
+            const last = segments.at(-1);
+            if (
+              last &&
+              effortTrailBasis(last[last.length - 1]) ===
+                effortTrailBasis(point)
+            )
+              last.push(point);
+            else segments.push([point]);
+          }
+          return segments
+            .filter((segment) => segment.length > 1)
+            .map(
+              (segment) =>
+                '<polyline data-series="' +
+                esc(points[0].plan.name + " · " + points[0].model) +
+                '" data-levels="' +
+                esc(segment.map((p) => p.effort).join(",")) +
+                '"' +
+                (segment.some(
+                  (p) => p.row?.projectionBasis === "effort-transfer",
+                ) && !["attemptCost", "fee"].includes(metric)
+                  ? ' stroke-dasharray="4 4"'
+                  : "") +
+                ' style="stroke:' +
+                planInk(points[0].plan.name) +
+                '" points="' +
+                segment
+                  .map(
+                    (p) =>
+                      pointX(p) +
+                      "," +
+                      (100 - ((p.score - yMin) / (yMax - yMin)) * 100),
+                  )
+                  .join(" ") +
+                '"/>',
+            )
+            .join("");
         })
         .join("") +
       "</svg>"
     : "";
-  const strong = subscriptionCost
-    ? scorePoints
-        .filter((p) => p.frontier?.state === "strong")
-        .sort((a, b) => (a.x ?? 0) - (b.x ?? 0))
-    : [];
-  const uncertain = subscriptionCost
-    ? scorePoints.filter((p) => p.frontier?.state === "uncertain")
-    : [];
-  const vertices = [
-    ...new Set(strong.map((p) => p.x + "," + (100 - (p.y ?? 0)))),
-  ];
-  const frontierLine =
-    vertices.length > 1
-      ? '<svg class="frontier-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' +
-        vertices.join(" ") +
-        '"/></svg>'
-      : "";
-  const frontierLegend =
-    subscriptionCost && scorePoints.length > 1
-      ? '<div class="frontier-legend"><span><i class="frontier-strong-swatch" aria-hidden="true"></i>' +
-        strong.length +
-        " strong trade-off" +
-        (strong.length === 1 ? "" : "s") +
-        "</span>" +
-        (uncertain.length
-          ? '<span><i class="frontier-uncertain-swatch" aria-hidden="true"></i>' +
-            uncertain.length +
-            " with overlapping costs</span>"
-          : "") +
-        "<small>Among " +
-        scorePoints.length +
-        " ranking configurations</small></div>"
-      : "";
   const notes =
     (subscriptionCost ? subscriptionCostMethod() : "") +
     (evaluation === "terminal"
@@ -3331,7 +3954,6 @@ function renderScoreFigure(
     yTicks +
     ticks +
     trails +
-    frontierLine +
     (logScale
       ? logScale.ticks
           .map(
@@ -3351,11 +3973,12 @@ function renderScoreFigure(
     esc(axisLabel) +
     "</div>" +
     mobileLegend +
-    frontierLegend +
     (alternatives.length
       ? '<p class="levels-caption">' +
-        alternatives.length +
-        " other model / level results · Click points to select or unselect. Lines connect effort levels.</p>"
+        (["attemptCost", "fee"].includes(metric)
+          ? "Lines connect reasoning levels of the same model and testing setup."
+          : "Lines connect levels using the same allowance source. Dashed lines reuse an allowance across levels.") +
+        "</p>"
       : "") +
     "</div>" +
     (subscriptionCost ? scoreOnlyRail(incomplete) : "") +
@@ -3383,7 +4006,11 @@ function renderScoreFigure(
     key;
   layoutScoreDetails();
   const focused =
-    scalePoints.find((p) => scorePointKey(p) === scoreFocus) ||
+    scalePoints.find(
+      (p) =>
+        scorePointKey(p) === scoreFocus &&
+        scoreHighlights?.has(scorePointKey(p)),
+    ) ||
     scalePoints.find(
       (p) =>
         scoreHighlights?.has(scorePointKey(p)) &&

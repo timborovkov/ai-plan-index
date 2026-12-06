@@ -18,6 +18,48 @@ const standaloneHTML = standaloneHTTP
       "utf8",
     )
   : null;
+// Every coverage addition must retain its source value and matching run identity.
+const coverageImports = await Promise.all(
+  ["priors-2026-12-03-additional-coverage", "priors-2026-12-04-coverage"].map(
+    async (name) =>
+      JSON.parse(
+        await readFile(
+          new URL("../data/imports/" + name + ".json", import.meta.url),
+          "utf8",
+        ),
+      ),
+  ),
+);
+const importedData = new Map<
+  string,
+  (Record<string, unknown> & { model: string; effort: string })[]
+>();
+for (const addition of coverageImports.flatMap((report) => report.additions)) {
+  if (!importedData.has(addition.file))
+    importedData.set(
+      addition.file,
+      JSON.parse(
+        await readFile(new URL("../" + addition.file, import.meta.url), "utf8"),
+      ),
+    );
+  const row = importedData
+    .get(addition.file)
+    ?.find((r) => r.model === addition.model && r.effort === addition.effort);
+  assert(row, "imported configuration remains indexed");
+  for (const [field, value] of Object.entries(addition.fields))
+    assert.deepEqual(
+      row[field],
+      value,
+      addition.model + " " + addition.effort + " " + field,
+    );
+  assert(
+    addition.observation.sourceUrl.startsWith("https://artificialanalysis.ai/"),
+  );
+  if ("fraction" in addition.fields) {
+    assert.equal(row.fraction, addition.observation.value / 100);
+    assert.equal(row.costPerTrial, addition.observation.costUsd ?? null);
+  }
+}
 const browser = await chromium.launch(
   process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH }
@@ -45,7 +87,7 @@ try {
       );
     });
     const legacyCompare = new URL(
-      "compare/?benchmark=frontier&allowEffortEstimates=0",
+      "compare/?benchmark=frontier&allowEffortEstimates=1",
       url,
     );
     legacyCompare.searchParams.set(
@@ -330,7 +372,7 @@ try {
       );
       assert.equal(
         await page.locator("#plotBenchmark").inputValue(),
-        "terminal",
+        "frontier",
       );
       await page.locator("#plotBenchmark").selectOption("codingIndex");
       assert.match(
@@ -386,7 +428,7 @@ try {
       }
       assert.match(
         await page.locator("#scoreReadout").innerText(),
-        /Claude Ultra[\s\S]*58 pts[\s\S]*\$0.28[\s\S]*Modeled estimate/,
+        /Claude Ultra[\s\S]*58 pts[\s\S]*\$0.55[\s\S]*Modeled estimate/,
       );
       assert.equal(await page.locator(".score-crosshair").isVisible(), true);
       const calculation = page
@@ -395,7 +437,7 @@ try {
       await calculation.locator("summary").click();
       assert.match(
         await calculation.innerText(),
-        /27×[\s\S]*2026-12-05[\s\S]*token mix[\s\S]*separate weekly limit/,
+        /13.6×[\s\S]*2026-12-06[\s\S]*token mix[\s\S]*separate weekly limit/,
       );
       assert.equal(
         await calculation.locator("a").last().getAttribute("href"),
@@ -434,7 +476,7 @@ try {
         .selectOption("Xhigh");
       assert.match(
         await page.locator("#scoreReadout").innerText(),
-        /\$0.57[\s\S]*Xhigh effort/,
+        /\$1.1[\s\S]*Xhigh effort/,
       );
       await page.reload();
       await page.locator(".score-label").first().waitFor();
@@ -466,21 +508,9 @@ try {
       );
       assert(await page.locator(".estimate-evidence").isVisible());
       assert.equal(
-        await page
-          .locator(".score-dot:not(.variant-dot)[data-frontier=strong]")
-          .count(),
-        2,
-      );
-      assert.equal(
-        await page
-          .locator(".score-dot:not(.variant-dot)[data-frontier=outperformed]")
-          .count(),
-        2,
-      );
-      assert.equal(await page.locator(".frontier-line polyline").count(), 1);
-      assert.match(
-        await page.locator(".frontier-legend").innerText(),
-        /Among 4 ranking configurations/,
+        await page.locator(".frontier-line,.frontier-legend").count(),
+        0,
+        "no recommendation-like decoration on estimated costs",
       );
       assert(await page.locator(".selected-tradeoffs").isVisible());
       if (width <= 390)
@@ -575,9 +605,10 @@ try {
           await page.locator(".estimate-evidence").innerText(),
           /Modeled allowance/,
         );
-        assert.match(
-          await page.locator(".frontier-readout").innerText(),
-          /Stronger alternative[\s\S]*ChatGPT Pro 200/,
+        assert.equal(
+          await page.locator(".frontier-readout").count(),
+          0,
+          "estimated costs do not imply a recommendation",
         );
       }
       const selectedName = await page
@@ -649,7 +680,7 @@ try {
           .locator("#chart .chart-series-value")
           .first()
           .textContent()) ?? "",
-        /\$3,880/,
+        /\$3,686–\$4,074/,
       );
       await page.goto(url);
       await page.waitForFunction(
@@ -981,7 +1012,12 @@ try {
 
       // Explicit model/effort choices must survive reloads and must never fall
       // back to a different model or effort to manufacture a plotted point.
-      await page.goto(legacyCompare.href);
+      await page.goto(
+        legacyCompare.href.replace(
+          "allowEffortEstimates=1",
+          "allowEffortEstimates=0",
+        ),
+      );
       const model = (name: string) =>
         page.locator('[data-model-plan="' + name + '"]');
       const effort = (name: string) =>
@@ -1798,6 +1834,21 @@ try {
               const metric = option.value;
               $("plotValue").value = metric;
               renderScoreFigure([plan]);
+              if (metric === "value") {
+                if (
+                  scoreFigure.querySelectorAll(".monthly-value-row").length !==
+                    1 ||
+                  scoreFigure.querySelector(".score-dot")
+                )
+                  failures.push([
+                    plan.name,
+                    evaluation,
+                    metric,
+                    "invalid allowance view",
+                  ]);
+                combinations++;
+                continue;
+              }
               const price = plan.metered ? null : plan.price;
               const usable = items.filter((i) =>
                 plotAmounts(i, evaluation, metric, price)?.every(

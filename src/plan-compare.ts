@@ -11,6 +11,7 @@ const compareFields = [
   ["Cloud agent", "hosted"],
   ["Use in other tools", "portable"],
   ["Limits & overage", "limits"],
+  ["Model restrictions", "modelLimits"],
   ["Separate API billing", "api"],
   ["Included extras", "benefits"],
 ] as const;
@@ -111,6 +112,7 @@ function comparisonFeatures(plan: Plan) {
     portable: features.portable || fallbackPortable(plan),
     api: features.api || fallbackApi(plan),
     limits: features.limits,
+    modelLimits: features.modelLimits,
     overage: features.overage,
     notes: features.notes,
     benefits: features.benefits,
@@ -121,6 +123,9 @@ function selectedPlanTradeoffs(plan: Plan) {
   const features = comparisonFeatures(plan);
   const rows = (
     [
+      ...(features.modelLimits
+        ? ([["Model restriction", "modelLimits"]] as const)
+        : []),
       ["Limits", "limits"],
       ["Cloud agent", "hosted"],
       ["Other tools", "portable"],
@@ -257,7 +262,9 @@ function visibleCompareFields(
   features: ReturnType<typeof comparisonFeatures>[],
 ) {
   return compareFields.filter(
-    ([, key]) => key !== "benefits" || features.some((fact) => fact.benefits),
+    ([, key]) =>
+      !["benefits", "modelLimits"].includes(key) ||
+      features.some((fact) => fact[key]),
   );
 }
 
@@ -314,7 +321,9 @@ function renderPlanComparison() {
                   ? "Check API terms"
                   : key === "benefits"
                     ? "—"
-                    : "See plan terms") +
+                    : key === "modelLimits"
+                      ? "See provider model limits"
+                      : "See plan terms") +
                 "</span>") +
             (extra
               ? '<small class="compare-overage">' + esc(extra) + "</small>"

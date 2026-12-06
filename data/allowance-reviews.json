@@ -1,0 +1,459 @@
+[
+  {
+    "id": "sol",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-27",
+    "samplePlan": "ChatGPT Pro 100",
+    "status": "limited",
+    "source": "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz",
+    "monthlyBasis": "Four weekly allowances per month",
+    "tokenMix": "Cached and uncached probes; the source reports similar quota/API ratios for both.",
+    "issues": [
+      "Source estimates approximately 5% measurement uncertainty; workload and tier-transfer uncertainty are additional.",
+      "Scaled from a different subscription tier, not measured on this plan."
+    ],
+    "uncertaintyFraction": 0.05
+  },
+  {
+    "id": "p3",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-09-22",
+    "samplePlan": "Legacy SuperGrok",
+    "status": "needs-review",
+    "source": "https://mypriors.com/subsidies",
+    "monthlyBasis": "Full-use extrapolation; see original method",
+    "tokenMix": null,
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Legacy product sample transferred to current tiers. Recheck quota rules and conversion."
+    ]
+  },
+  {
+    "id": "p4",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-09-22",
+    "samplePlan": "Legacy SuperGrok",
+    "status": "needs-review",
+    "source": "https://mypriors.com/subsidies",
+    "monthlyBasis": "Full-use extrapolation; see original method",
+    "tokenMix": null,
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Legacy product sample transferred to current tiers. Recheck quota rules and conversion."
+    ]
+  },
+  {
+    "id": "p5",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-09-22",
+    "samplePlan": "Legacy SuperGrok",
+    "status": "needs-review",
+    "source": "https://mypriors.com/subsidies",
+    "monthlyBasis": "Full-use extrapolation; see original method",
+    "tokenMix": null,
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Legacy product sample transferred to current tiers. Recheck quota rules and conversion."
+    ]
+  },
+  {
+    "id": "p12",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-27",
+    "samplePlan": "ChatGPT Pro 100",
+    "status": "limited",
+    "source": "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz",
+    "monthlyBasis": "Four weekly allowances per month",
+    "tokenMix": "Cached and uncached probes; the source reports similar quota/API ratios for both.",
+    "issues": [
+      "Source estimates approximately 5% measurement uncertainty; workload and tier-transfer uncertainty are additional.",
+      "Scaled from a different subscription tier, not measured on this plan."
+    ],
+    "uncertaintyFraction": 0.05
+  },
+  {
+    "id": "p13",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-27",
+    "samplePlan": "ChatGPT Pro 100",
+    "status": "documented",
+    "source": "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz",
+    "monthlyBasis": "Four weekly allowances per month",
+    "tokenMix": "Cached and uncached probes; the source reports similar quota/API ratios for both.",
+    "issues": [
+      "Source estimates approximately 5% measurement uncertainty; workload and tier-transfer uncertainty are additional."
+    ],
+    "uncertaintyFraction": 0.05
+  },
+  {
+    "id": "p14",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-27",
+    "samplePlan": "ChatGPT Pro 100",
+    "status": "limited",
+    "source": "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz",
+    "monthlyBasis": "Four weekly allowances per month",
+    "tokenMix": "Cached and uncached probes; the source reports similar quota/API ratios for both.",
+    "issues": [
+      "Source estimates approximately 5% measurement uncertainty; workload and tier-transfer uncertainty are additional.",
+      "Scaled from a different subscription tier, not measured on this plan."
+    ],
+    "uncertaintyFraction": 0.05
+  },
+  {
+    "id": "p58",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": null,
+    "samplePlan": "Claude Pro",
+    "status": "limited",
+    "source": "https://www.benchleader.com/coding-plans",
+    "monthlyBasis": "Published full-use monthly estimate",
+    "tokenMix": "97% cache reads, 2.5% fresh input, 0.5% output; assumed agentic mix.",
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "The published model/effort label does not prove the quota sample used that exact reasoning setting.",
+      "Source table gives a data date; the original experiment date is not independently verified."
+    ],
+    "sourceDataOn": "2026-11-07"
+  },
+  {
+    "id": "p59",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": null,
+    "samplePlan": "ChatGPT Plus",
+    "status": "limited",
+    "source": "https://www.benchleader.com/coding-plans",
+    "monthlyBasis": "Published full-use monthly estimate",
+    "tokenMix": "97% cache reads, 2.5% fresh input, 0.5% output; assumed agentic mix.",
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "The published model/effort label does not prove the quota sample used that exact reasoning setting.",
+      "Source table gives a data date; the original experiment date is not independently verified."
+    ],
+    "sourceDataOn": "2026-11-09"
+  },
+  {
+    "id": "p60",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-20",
+    "samplePlan": "Google AI Pro",
+    "status": "limited",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round2-2026-11-20.json",
+    "monthlyBasis": "Recorded API worth / weekly quota fraction × 4 weeks",
+    "tokenMix": "Recorded fresh-input, cache-read and output counts; no normalized-token repricing.",
+    "issues": [
+      "One account; quota and workload variation remain unquantified.",
+      "Mixed High/Xhigh quota sample; per-effort projections assume the same API-equivalent pool.",
+      "Four weeks per month; calendar-month extrapolation would be about 8.7% higher."
+    ],
+    "sourceDataOn": "2026-11-20"
+  },
+  {
+    "id": "p61",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": null,
+    "samplePlan": "Google AI Pro",
+    "status": "limited",
+    "source": "https://www.benchleader.com/coding-plans",
+    "monthlyBasis": "Published full-use monthly estimate",
+    "tokenMix": "97% cache reads, 2.5% fresh input, 0.5% output; assumed agentic mix.",
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "The published model/effort label does not prove the quota sample used that exact reasoning setting.",
+      "Source table gives a data date; the original experiment date is not independently verified."
+    ],
+    "sourceDataOn": "2026-09-27"
+  },
+  {
+    "id": "p62",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-25",
+    "samplePlan": "Google AI Ultra 5×",
+    "status": "limited",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round5-2026-11-25.json",
+    "monthlyBasis": "Recorded API worth / weekly quota fraction × 4 weeks",
+    "tokenMix": "Recorded fresh-input, cache-read and output counts; no normalized-token repricing.",
+    "issues": [
+      "One account; quota and workload variation remain unquantified.",
+      "Mixed High/Xhigh quota sample; per-effort projections assume the same API-equivalent pool.",
+      "Four weeks per month; calendar-month extrapolation would be about 8.7% higher."
+    ],
+    "sourceDataOn": "2026-11-25"
+  },
+  {
+    "id": "p63",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-25",
+    "samplePlan": "Google AI Ultra 20×",
+    "status": "limited",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round4-2026-11-23.json",
+    "monthlyBasis": "Recorded API worth / weekly quota fraction × 4 weeks",
+    "tokenMix": "Recorded fresh-input, cache-read and output counts; no normalized-token repricing.",
+    "issues": [
+      "One account; quota and workload variation remain unquantified.",
+      "Mixed High/Xhigh quota sample; per-effort projections assume the same API-equivalent pool.",
+      "Four weeks per month; calendar-month extrapolation would be about 8.7% higher."
+    ],
+    "sourceDataOn": "2026-11-25"
+  },
+  {
+    "id": "p64",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-10-19",
+    "samplePlan": null,
+    "status": "limited",
+    "source": "https://www.emsi.me/tech/ai-ml/i-used-a-week-of-codex-allowance-in-three-hours-heres-what-i-found/2026-11-03/163a13",
+    "monthlyBasis": "Full-use extrapolation; see original method",
+    "tokenMix": null,
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Sample date comes from existing provenance notes; exact source calculation needs revalidation."
+    ]
+  },
+  {
+    "id": "p66",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-10-12",
+    "samplePlan": null,
+    "status": "limited",
+    "source": "https://tokenusage.dev/",
+    "monthlyBasis": "Full-use extrapolation; see original method",
+    "tokenMix": null,
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Sample date comes from existing provenance notes; exact source calculation needs revalidation."
+    ]
+  },
+  {
+    "id": "p72",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": null,
+    "samplePlan": "Claude Pro",
+    "status": "limited",
+    "source": "https://tokenusage.dev/",
+    "monthlyBasis": "365.25 / 12 / 7 weekly allowances; Max scaled 5×, Ultra 10×",
+    "tokenMix": "Recorded tokens in a ten-turn simulated coding session; mix not retained in this ledger.",
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Exact sample date is missing from this ledger.",
+      "Source method reviewed; raw API result could not be retrieved."
+    ]
+  },
+  {
+    "id": "p73",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": null,
+    "samplePlan": "Claude Pro",
+    "status": "limited",
+    "source": "https://tokenusage.dev/",
+    "monthlyBasis": "365.25 / 12 / 7 weekly allowances; Max scaled 5×, Ultra 10×",
+    "tokenMix": "Recorded tokens in a ten-turn simulated coding session; mix not retained in this ledger.",
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Exact sample date is missing from this ledger.",
+      "Source method reviewed; raw API result could not be retrieved.",
+      "Scaled from Pro; not an independent sample on this tier."
+    ]
+  },
+  {
+    "id": "p74",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-10-03",
+    "samplePlan": null,
+    "status": "limited",
+    "source": "https://www.benchleader.com/coding-plans",
+    "monthlyBasis": "Full-use extrapolation; see original method",
+    "tokenMix": null,
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Sample date comes from existing provenance notes; exact source calculation needs revalidation."
+    ]
+  },
+  {
+    "id": "p75",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": null,
+    "samplePlan": "Claude Pro",
+    "status": "limited",
+    "source": "https://tokenusage.dev/",
+    "monthlyBasis": "365.25 / 12 / 7 weekly allowances; Max scaled 5×, Ultra 10×",
+    "tokenMix": "Recorded tokens in a ten-turn simulated coding session; mix not retained in this ledger.",
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Exact sample date is missing from this ledger.",
+      "Source method reviewed; raw API result could not be retrieved.",
+      "Scaled from Pro; not an independent sample on this tier."
+    ]
+  },
+  {
+    "id": "p83",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-20",
+    "samplePlan": null,
+    "status": "limited",
+    "source": "https://www.benchleader.com/coding-plans",
+    "monthlyBasis": "Full-use extrapolation; see original method",
+    "tokenMix": null,
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Sample date comes from existing provenance notes; exact source calculation needs revalidation."
+    ]
+  },
+  {
+    "id": "p128",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-18",
+    "samplePlan": null,
+    "status": "limited",
+    "source": "https://www.mypriors.com/models/gemini-4-neon",
+    "monthlyBasis": "Full-use extrapolation; see original method",
+    "tokenMix": null,
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Sample date comes from existing provenance notes; exact source calculation needs revalidation."
+    ]
+  },
+  {
+    "id": "p129",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-18",
+    "samplePlan": null,
+    "status": "limited",
+    "source": "https://www.mypriors.com/models/gemini-4-neon",
+    "monthlyBasis": "Full-use extrapolation; see original method",
+    "tokenMix": null,
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Sample date comes from existing provenance notes; exact source calculation needs revalidation."
+    ]
+  },
+  {
+    "id": "p155",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-27",
+    "samplePlan": null,
+    "status": "limited",
+    "source": "https://www.reddit.com/r/codex/comments/1y753sp/gpt62_sols_usage_advantage_over_61_was_the/",
+    "monthlyBasis": "Full-use extrapolation; see original method",
+    "tokenMix": null,
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Sample date comes from existing provenance notes; exact source calculation needs revalidation."
+    ]
+  },
+  {
+    "id": "neon-medium-tokenusage-ultra20",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-25",
+    "samplePlan": "Google AI Ultra 20×",
+    "status": "limited",
+    "source": "https://tokenusage.dev/",
+    "monthlyBasis": "365.25 / 12 / 7 weekly allowances; lower tiers scaled 1/4 and 1/20",
+    "tokenMix": "Three ten-turn coding sessions; raw token breakdown not retained in this ledger.",
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Very small meter sample: 0.16849 percentage points of a weekly allowance.",
+      "Raw API result could not be retrieved; rounded tier totals do not support more precision."
+    ]
+  },
+  {
+    "id": "neon-medium-tokenusage-ultra5",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-25",
+    "samplePlan": "Google AI Ultra 20×",
+    "status": "limited",
+    "source": "https://tokenusage.dev/",
+    "monthlyBasis": "365.25 / 12 / 7 weekly allowances; lower tiers scaled 1/4 and 1/20",
+    "tokenMix": "Three ten-turn coding sessions; raw token breakdown not retained in this ledger.",
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Very small meter sample: 0.16849 percentage points of a weekly allowance.",
+      "Raw API result could not be retrieved; rounded tier totals do not support more precision."
+    ]
+  },
+  {
+    "id": "neon-medium-tokenusage-pro",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-25",
+    "samplePlan": "Google AI Ultra 20×",
+    "status": "limited",
+    "source": "https://tokenusage.dev/",
+    "monthlyBasis": "365.25 / 12 / 7 weekly allowances; lower tiers scaled 1/4 and 1/20",
+    "tokenMix": "Three ten-turn coding sessions; raw token breakdown not retained in this ledger.",
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Very small meter sample: 0.16849 percentage points of a weekly allowance.",
+      "Raw API result could not be retrieved; rounded tier totals do not support more precision."
+    ]
+  },
+  {
+    "id": "copilot-pro",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": null,
+    "samplePlan": "GitHub Copilot Pro",
+    "status": "documented",
+    "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+    "monthlyBasis": "Published monthly base + current Flex credits",
+    "tokenMix": "Standard-context GPT-6.2 Sol at matching published input/cache/output rates. No Fusion or automatic-selection discount.",
+    "issues": [
+      "Flex credits can change; other models and tools share this balance."
+    ]
+  },
+  {
+    "id": "copilot-pro-plus",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": null,
+    "samplePlan": "GitHub Copilot Pro+",
+    "status": "documented",
+    "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+    "monthlyBasis": "Published monthly base + current Flex credits",
+    "tokenMix": "Standard-context GPT-6.2 Sol at matching published input/cache/output rates. No Fusion or automatic-selection discount.",
+    "issues": [
+      "Flex credits can change; other models and tools share this balance."
+    ]
+  },
+  {
+    "id": "copilot-max",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": null,
+    "samplePlan": "GitHub Copilot Max",
+    "status": "documented",
+    "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+    "monthlyBasis": "Published monthly base + current Flex credits",
+    "tokenMix": "Standard-context GPT-6.2 Sol at matching published input/cache/output rates. No Fusion or automatic-selection discount.",
+    "issues": [
+      "Flex credits can change; other models and tools share this balance."
+    ]
+  },
+  {
+    "id": "projection:GPT-6.2 Astra",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-27",
+    "samplePlan": "ChatGPT Pro 100",
+    "status": "limited",
+    "source": "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz",
+    "monthlyBasis": "Source API-value ratio applied to full monthly fee",
+    "tokenMix": "See projection token mix and original source observation.",
+    "issues": [
+      "Ratio is transferred to another workload and reasoning level.",
+      "No uncertainty bound for the transferred ratio.",
+      "Current T3 mix window is 28 Nov–4 Dec; underlying quota sample is 27 Nov."
+    ]
+  },
+  {
+    "id": "projection:Fable 5.2",
+    "reviewedOn": "2026-12-06",
+    "sampledOn": "2026-11-09",
+    "samplePlan": "Claude Ultra",
+    "status": "limited",
+    "source": "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz",
+    "monthlyBasis": "Source API-value ratio applied to full monthly fee",
+    "tokenMix": "See projection token mix and original source observation.",
+    "issues": [
+      "Ratio is transferred to another workload and reasoning level.",
+      "No uncertainty bound for the transferred ratio.",
+      "Fable-only reading leaves the other half of the shared weekly pool unused."
+    ],
+    "sourceDataOn": "2026-11-11"
+  }
+]

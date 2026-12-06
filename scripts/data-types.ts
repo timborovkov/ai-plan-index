@@ -16,6 +16,13 @@ export interface Plan {
   billingUnit?: string;
   audience?: string;
   auditNote?: string;
+  modelAccess?: {
+    source: string;
+    checked: string;
+    note: string;
+    included: string[];
+    extraUsage?: string[];
+  };
 }
 
 export interface AllowanceRecord {
@@ -39,6 +46,8 @@ export interface AllowanceRecord {
   metered: boolean;
   workloadModel: string;
   sampleEffort: string | null;
+  sampleEfforts?: string[];
+  alternativeTo?: string;
   fixedAllowance: boolean;
   scenarioEffort: string | null;
   billingUnit?: string;
@@ -139,6 +148,26 @@ export interface MethodNote {
   ))[];
 }
 
+export interface MixedUsage {
+  label: string;
+  note: string;
+  weeksPerMonth: number;
+  components: { model: string; quotaShare: number; weeklyApiValue: number }[];
+}
+export interface AllowanceReview {
+  id: string;
+  reviewedOn: string;
+  sampledOn?: string | null;
+  samplePlan?: string | null;
+  status: "documented" | "limited" | "needs-review";
+  source: string;
+  sourceDataOn?: string;
+  monthlyBasis: string;
+  tokenMix?: string | null;
+  issues: string[];
+  uncertaintyFraction?: number | null;
+}
+
 export interface SourceIndex {
   index: {
     updated: string;
@@ -153,6 +182,7 @@ export interface SourceIndex {
   catalog: Plan[];
   planInclusions: Record<string, Record<string, PlanFeature>>;
   allowances: AllowanceRecord[];
+  allowanceReviews: AllowanceReview[];
   models: ModelRate[];
   credits: {
     plan: string;
@@ -185,6 +215,8 @@ export interface SourceIndex {
     sample: string;
     tokenMix: string;
     limitations: string;
+    reading?: string;
+    mixedUsage?: MixedUsage;
     plans: { plan: string; monthlyFee: number; apiValueRatio: number }[];
   }[];
   benchmarkCosts: BenchmarkCost[];

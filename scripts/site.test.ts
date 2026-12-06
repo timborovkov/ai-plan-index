@@ -12,6 +12,8 @@ async function runScript(name: string) {
 }
 
 beforeAll(() => runScript("build.ts"));
+test("allowance evidence", () => runScript("check-allowance-evidence.ts"));
+test("Priors import fixtures", () => runScript("check-priors-import.ts"));
 test(
   "static site and offline index",
   () => runScript("check-site.ts"),
@@ -20,3 +22,6 @@ test(
 test("comparison explorer", () => runScript("check-explorer.ts"), 120_000);
 test("score highlights", () => runScript("check-highlights.ts"), 120_000);
 test("value picks", () => runScript("check-value-picks.ts"), 120_000);
+test("benchmark coverage", () => runScript("check-coverage.ts"), 120_000);
+test("monthly API value", () => runScript("check-monthly-value.ts"), 120_000);
+test("chart evidence", () => runScript("check-chart-evidence.ts"), 120_000);

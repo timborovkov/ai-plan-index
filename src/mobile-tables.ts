@@ -516,6 +516,11 @@ function renderGuideCatalog() {
           '</small></td><td class="catalog-cloud">' +
           esc(hostLabel(plan.cloud)) +
           '</td><td class="catalog-terms">' +
+          (data.planInclusions[plan.name]?.modelLimits
+            ? '<p class="catalog-model-limit">' +
+              esc(data.planInclusions[plan.name].modelLimits.label) +
+              "</p>"
+            : "") +
           detail +
           "</td>" +
           '<td class="catalog-action">' +

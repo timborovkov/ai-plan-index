@@ -33,6 +33,41 @@ try {
       JSON.stringify([["Claude Pro", "Opus 5.5", "Max"]]),
     );
     await page.goto(url.href);
+    assert.equal(
+      await page.locator(".value-pick-badge").count(),
+      0,
+      "limited quota estimates cannot earn a value-pick badge",
+    );
+    assert.match(
+      await page.locator(".value-evidence-note").innerText(),
+      /About these usage estimates/,
+    );
+    await page.locator(".value-evidence-note summary").click();
+    assert.match(
+      await page.locator(".value-evidence-note").innerText(),
+      /not precise enough/,
+    );
+    await page.locator('.rank-plan[data-score-plan="Claude Pro"]').click();
+    await page.locator(".allowance-review summary").click();
+    assert.match(
+      await page.locator(".allowance-review").innerText(),
+      /2026-12-06[\s\S]*2026-11-07[\s\S]*97% cache reads/,
+    );
+    // Explicitly documented fixture isolates the ranking interactions from the
+    // live catalog's deliberately incomplete evidence. Production data is unchanged.
+    await page.evaluate(() => {
+      for (const row of [...data.capacity, ...data.subscriptionProjections])
+        row.evidence = { ...row.evidence, blockers: [], eligible: true };
+      // Synthetic fixed pool keeps this UI fixture's 5.5× comparison stable;
+      // the real mixed-effort Google sample must remain ineligible for a pick.
+      Object.assign(data.capacity.find((r) => r.id === "p60")!, {
+        low: 204,
+        high: 204,
+        fixedAllowance: true,
+        sampleEfforts: null,
+      });
+      renderChart();
+    });
     assert.equal(await page.locator(".value-pick-badge").count(), 1);
     assert.equal(
       await page.locator(".value-pick-badge").getAttribute("data-level-plan"),
@@ -143,6 +178,34 @@ try {
             [p("A", 66, 20, 20, 200), p("B", 68, 10, 10, 20)],
             "perDollar",
           ),
+          unreviewed: reviewedValueRecommendation(
+            [p("A", 66, 0.1), p("B", 68, 1)],
+            "subscriptionCost",
+          ).pick,
+          apiIgnoresQuota: reviewedValueRecommendation(
+            [p("A", 66, 0.1), p("B", 68, 1)],
+            "attemptCost",
+          ).pick?.point.plan.name,
+          weakCompetitor: reviewedValueRecommendation(
+            [
+              { ...p("A", 66, 0.1), row: { evidence: { blockers: [] } } },
+              p("B", 68, 1),
+            ],
+            "subscriptionCost",
+          ).pick,
+          crossEffort: reviewedValueRecommendation(
+            [
+              {
+                ...p("A", 66, 0.1),
+                row: {
+                  evidence: { blockers: [] },
+                  projectionBasis: "effort-transfer",
+                },
+              },
+              { ...p("B", 68, 1), row: { evidence: { blockers: [] } } },
+            ],
+            "subscriptionCost",
+          ).pick,
         };
       });
       assert.deepEqual(rules, {
@@ -159,6 +222,10 @@ try {
         unbounded: null,
         free: null,
         perDollar: "A",
+        unreviewed: null,
+        apiIgnoresQuota: "A",
+        weakCompetitor: null,
+        crossEffort: null,
       });
     }
     assert(

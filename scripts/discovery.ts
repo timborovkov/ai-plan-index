@@ -52,6 +52,7 @@ export function discoveryPages(
     allowances: data.capacity
       .filter(
         (r) =>
+          !r.alternativeTo &&
           !r.historicalSnapshot &&
           !r.metered &&
           r.low != null &&

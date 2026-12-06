@@ -18,6 +18,8 @@ declare function loadIndexData(): IndexData;
 type ComparableAllowance = Partial<CapacityRow> & {
   workloadModel: string;
   listing?: string;
+  reading?: string;
+  mixedUsage?: import("../scripts/data-types.ts").MixedUsage;
   projectionBasis?: "effort-transfer" | "subscription-value-ratio";
   transferEffort?: string | null;
   transferBasis?: string;
@@ -77,6 +79,7 @@ type UnavailableScore = ScoreResult & {
   apiCost?: number | null;
   workload: string;
   scoreFact: string;
+  gapLabels: string[];
   valueFact: string;
   amounts: ValueRange | null;
   turnCost: string | null;

@@ -351,7 +351,12 @@ function renderModelOverview() {
 
   const workloads = new Map<string, Map<string, string>>();
   for (const row of data.capacity) {
-    if (!row.workloadModel || row.historicalSnapshot || !positive(row.high))
+    if (
+      !row.workloadModel ||
+      row.alternativeTo ||
+      row.historicalSnapshot ||
+      !positive(row.high)
+    )
       continue;
     const modelId = frontierKey(row.workloadModel, "");
     const plans = workloads.get(modelId) ?? new Map<string, string>();

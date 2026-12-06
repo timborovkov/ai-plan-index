@@ -25,10 +25,10 @@ try {
       route.fulfill({ contentType: "text/html", body: html }),
     );
     await page.goto("http://explorer.invalid/compare/");
-    assert.equal(await page.locator("#plotBenchmark").inputValue(), "terminal");
+    assert.equal(await page.locator("#plotBenchmark").inputValue(), "frontier");
     assert.equal(
       await page.locator(".point-toggle").count(),
-      36,
+      37,
       "default uses the broadest cost coverage",
     );
     assert.equal(
@@ -43,7 +43,7 @@ try {
         .locator('.level-point[data-level-plan="Claude Ultra"]')
         .count(),
       9,
-      "Claude has ten plotted model/level combinations",
+      "Claude has ten single-model combinations; the mixed fallback cost is unallocated",
     );
     assert.equal(
       await page.locator(".level-point[title]").count(),
@@ -106,7 +106,7 @@ try {
       .selectOption("Xhigh");
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /\$0.57[\s\S]*Fable 5.2 · Xhigh/,
+      /\$1.1[\s\S]*Fable 5.2 · Xhigh/,
     );
     assert.equal(
       await page.evaluate(
@@ -220,7 +220,6 @@ try {
     await page.locator("#scoreOptions > summary").click();
     for (const metric of [
       "subscriptionCost",
-      "value",
       "turns",
       "attemptCost",
       "perDollar",
@@ -301,7 +300,7 @@ try {
     );
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /47 pts[\s\S]*6,800[\s\S]*Cross-effort estimate/,
+      /47 pts[\s\S]*6,400–7,100[\s\S]*Usage estimated from Low allowance/,
     );
     await page.locator("#scoreReadout .selected-calculation > summary").click();
     assert.match(

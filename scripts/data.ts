@@ -1,11 +1,16 @@
 import type { ModelRun, SourceIndex } from "./data-types.ts";
 import { readFile } from "node:fs/promises";
+import {
+  applyAllowanceReview,
+  allowanceReviewPolicy,
+} from "./allowance-audit.ts";
 
 const files = {
   index: "index",
   catalog: "plans",
   planInclusions: "plan-features",
   allowances: "allowances",
+  allowanceReviews: "allowance-reviews",
   models: "model-rates",
   credits: "credits",
   agents: "cloud-agents",
@@ -73,6 +78,7 @@ export async function loadIndex() {
     catalog,
     planInclusions,
     allowances,
+    allowanceReviews,
     models,
     credits,
     agents,
@@ -94,6 +100,42 @@ export async function loadIndex() {
   );
   unique(catalog, (r) => r.name, "plans");
   unique(allowances, (r) => r.id, "allowances");
+  unique(allowanceReviews, (r) => r.id, "allowance-reviews");
+  for (const review of allowanceReviews) {
+    requireData(
+      allowances.some((r) => r.id === review.id) ||
+        subscriptionEstimates.some(
+          (r) => "projection:" + r.model === review.id,
+        ),
+      "Unknown allowance review " + review.id,
+    );
+    source(review.source, review.id);
+    for (const date of [
+      review.reviewedOn,
+      review.sampledOn,
+      review.sourceDataOn,
+    ].filter((value) => value != null))
+      requireData(
+        /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+          new Date(date).toISOString().slice(0, 10) === date &&
+          date <= index.updated,
+        "Invalid review date " + review.id,
+      );
+    requireData(
+      review.reviewedOn &&
+        review.monthlyBasis &&
+        ["documented", "limited", "needs-review"].includes(review.status) &&
+        Array.isArray(review.issues) &&
+        (!review.sampledOn || review.sampledOn <= review.reviewedOn),
+      "Invalid allowance review " + review.id,
+    );
+    if (review.uncertaintyFraction != null)
+      requireData(
+        review.uncertaintyFraction > 0 && review.uncertaintyFraction < 1,
+        "Invalid uncertainty " + review.id,
+      );
+  }
+  const reviews = new Map(allowanceReviews.map((r) => [r.id, r]));
   unique(models, (r) => r.id, "model-rates");
   const modelEffort = (r: ModelRun) =>
     r.model
@@ -176,6 +218,24 @@ export async function loadIndex() {
   for (const plan of catalog) {
     source(plan.src, plan.name);
     if (plan.price !== null) number(plan.price, plan.name);
+    if (plan.modelAccess) {
+      source(plan.modelAccess.source, plan.name + " model access");
+      requireData(
+        /^\d{4}-\d{2}-\d{2}$/.test(plan.modelAccess.checked) &&
+          plan.modelAccess.checked <= index.updated &&
+          plan.modelAccess.note &&
+          Array.isArray(plan.modelAccess.included),
+        plan.name + ": missing model access provenance",
+      );
+      unique(
+        [
+          ...plan.modelAccess.included,
+          ...(plan.modelAccess.extraUsage || []),
+        ].map((model) => ({ model })),
+        (r) => modelEffort({ ...r, effort: "" }),
+        plan.name + " model access",
+      );
+    }
   }
   for (const [name, sections] of Object.entries(planInclusions)) {
     planFor(name);
@@ -202,6 +262,26 @@ export async function loadIndex() {
       source(row[citation], row.model + "/" + field);
     }
   }
+  for (const row of allowances) {
+    if (row.alternativeTo) {
+      const primary = allowances.find((r) => r.id === row.alternativeTo);
+      requireData(
+        primary &&
+          !primary.alternativeTo &&
+          primary.plan === row.plan &&
+          primary.model === row.model,
+        row.id + ": invalid alternative allowance reference",
+      );
+    }
+    if (row.sampleEfforts)
+      requireData(
+        !row.sampleEffort &&
+          Array.isArray(row.sampleEfforts) &&
+          row.sampleEfforts.length > 1 &&
+          row.sampleEfforts.every((e) => typeof e === "string" && e),
+        row.id + ": invalid mixed-effort sample",
+      );
+  }
   const capacity = allowances.map((row) => {
     const plan = planFor(row.plan);
     source(row.source, row.id);
@@ -210,13 +290,17 @@ export async function loadIndex() {
       number(row.high, row.id);
       requireData(row.high >= row.low, row.id + ": inverted allowance range");
     }
-    return {
-      price: plan.price,
-      cloud: plan.cloud,
-      planSource: plan.src,
-      ...row,
-      plan: plan.name,
-    };
+    return applyAllowanceReview(
+      {
+        price: plan.price,
+        cloud: plan.cloud,
+        planSource: plan.src,
+        ...row,
+        plan: plan.name,
+      },
+      reviews.get(row.id),
+      index.updated,
+    );
   });
   // These are workload-transfer assumptions, not new measurements or fixed pools.
   // Keep them separate from the allowance ledger and its historical samples.
@@ -224,6 +308,29 @@ export async function loadIndex() {
   const subscriptionProjections = subscriptionEstimates.flatMap((estimate) => {
     source(estimate.source, estimate.model);
     source(estimate.terms, estimate.model);
+    if (estimate.mixedUsage) {
+      const mix = estimate.mixedUsage;
+      requireData(
+        mix.label &&
+          mix.note &&
+          mix.weeksPerMonth > 0 &&
+          Array.isArray(mix.components) &&
+          mix.components.length > 1,
+        estimate.model + ": invalid mixed usage",
+      );
+      requireData(
+        Math.abs(mix.components.reduce((sum, c) => sum + c.quotaShare, 0) - 1) <
+          1e-9,
+        estimate.model + ": mixed quota must total 100%",
+      );
+      for (const component of mix.components)
+        requireData(
+          component.model &&
+            component.quotaShare > 0 &&
+            component.weeklyApiValue > 0,
+          estimate.model + ": invalid mixed component",
+        );
+    }
     requireData(
       /^\d{4}-\d{2}-\d{2}$/.test(estimate.checked) &&
         new Date(estimate.checked).toISOString().slice(0, 10) ===
@@ -248,21 +355,25 @@ export async function loadIndex() {
         entry.plan + ": invalid subscription value ratio",
       );
       const allowance = entry.monthlyFee * entry.apiValueRatio;
-      return {
-        ...estimate,
-        ...entry,
-        plans: undefined,
-        workloadModel: estimate.model,
-        price: plan.price,
-        planSource: plan.src,
-        category: "modeled",
-        projectionBasis: "subscription-value-ratio" as const,
-        fixedAllowance: false,
-        sampleEffort: null,
-        low: allowance,
-        high: allowance,
-        basis: "Priors · " + estimate.period,
-      };
+      return applyAllowanceReview(
+        {
+          ...estimate,
+          ...entry,
+          plans: undefined,
+          workloadModel: estimate.model,
+          price: plan.price,
+          planSource: plan.src,
+          category: "modeled",
+          projectionBasis: "subscription-value-ratio" as const,
+          fixedAllowance: false,
+          sampleEffort: null,
+          low: allowance,
+          high: allowance,
+          basis: "Priors · " + estimate.period,
+        },
+        reviews.get("projection:" + estimate.model),
+        index.updated,
+      );
     });
   });
   unique(
@@ -402,6 +513,7 @@ export async function loadIndex() {
   );
   return {
     updated: index.updated,
+    allowanceReviewPolicy,
     planAliases: index.planAliases,
     comparisons: {
       ...comparisons,
