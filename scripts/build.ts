@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir, copyFile, rename } from "node:fs/promises";
 import { Script } from "node:vm";
+import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import routes from "../src/routes.json" with { type: "json" };
 import { renderPlaceholders } from "./loading.ts";
@@ -52,7 +53,7 @@ const [
   read("analytics.ts"),
   read("budget-redirect.ts"),
   Bun.build({
-    entrypoints: [new URL("views.tsx", src).pathname],
+    entrypoints: [fileURLToPath(new URL("views.tsx", src))],
     target: "browser",
     format: "iife",
     minify: true,
