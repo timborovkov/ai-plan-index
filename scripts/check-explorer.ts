@@ -330,6 +330,44 @@ try {
       "other models still plot when selected run is missing",
     );
     assert.equal(await page.locator(".score-area").count(), 1);
+    if (width === 320) {
+      const rankUrl = new URL(
+        "http://explorer.invalid/compare/?benchmark=frontier&x=tasks&use=1",
+      );
+      rankUrl.searchParams.append("plans", "Muse Code Power");
+      rankUrl.searchParams.append("plans", "ChatGPT Pro 200");
+      rankUrl.searchParams.set(
+        "runs",
+        JSON.stringify([
+          ["Muse Code Power", "Muse Wonder Full", "Max"],
+          ["ChatGPT Pro 200", "GPT-6.1 Sol", "Medium"],
+        ]),
+      );
+      await page.goto(rankUrl.href);
+      const firstPlan = page.locator(".rank-plan").first();
+      assert.equal(
+        await firstPlan.getAttribute("data-score-plan"),
+        "Muse Code Power",
+      );
+      assert.equal(
+        await page
+          .locator('.score-label[data-score-plan="Muse Code Power"]')
+          .count(),
+        0,
+      );
+      assert.equal(
+        await page
+          .locator('.score-label[data-score-plan="ChatGPT Pro 200"]')
+          .count(),
+        1,
+      );
+      await page.locator("#scoreRank").selectOption("cost");
+      assert.equal(
+        await firstPlan.getAttribute("data-score-plan"),
+        "ChatGPT Pro 200",
+        "plans without task estimates rank after plans with estimated tasks",
+      );
+    }
     assert.deepEqual(errors, []);
     console.log(
       "Explorer verified at " +

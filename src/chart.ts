@@ -1207,12 +1207,11 @@ function scoreModelControls(
   const ranked = [...plans].sort((a, b) => {
     const x = result(a.name),
       y = result(b.name);
-    const value = (p: ScorePoint | UnavailableScore) =>
-      scoreRank === "fee"
-        ? p.plan.price
-        : scoreRank === "cost" && "low" in p
-          ? p.low
-          : p.score;
+    const value = (p: ScorePoint | UnavailableScore) => {
+      if (scoreRank === "fee") return p.plan.price;
+      if (scoreRank === "cost") return "low" in p ? p.low : undefined;
+      return p.score;
+    };
     const av = x && value(x),
       bv = y && value(y);
     return (
