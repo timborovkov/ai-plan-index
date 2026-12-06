@@ -149,7 +149,7 @@ p { text-wrap: pretty; }
 .choose-plans:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 :where(.theme-control,.choose-plans,.comparison-dock,.selection-chart-link) svg { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; inline-size: 17px; block-size: 17px; flex: none; }
 .provider-mark { display: inline-block; flex: none; object-fit: contain; inline-size: 18px; block-size: 18px; }
-[data-theme=dark] :is(.provider-openai,.provider-cursor,.provider-xai,.provider-github) { filter: invert(1) brightness(.9); }
+[data-theme=dark] :is(.provider-openai,.provider-cursor,.provider-xai,.provider-github,.provider-opencode,.provider-zai,.provider-openrouter,.provider-xiaomimimo,.provider-ollama,.provider-kimi,.provider-commandcode,.provider-zed,.provider-warp) { filter: invert(1) brightness(.9); }
 
 .top { position: sticky; inset-block-start: 0; z-index: 9; background: var(--page); border-block-end: 1px solid var(--rule); }
 .masthead { display: flex; align-items: center; gap: 18px; min-block-size: calc(var(--nav-height) - 1px); }
@@ -497,7 +497,7 @@ footer a { display: inline-flex; align-items: center; min-block-size: 38px; font
 :where(.rail-controls) .control { inline-size: auto; max-inline-size: 100%; }
 .chart-plan { font-size: var(--text-body); line-height: 1.35; }
 .chart-plan .provider-mark { padding: 0; background: transparent; border-radius: 0; inline-size: 18px; block-size: 18px; }
-[data-theme=dark] .chart-plan :is(.provider-openai,.provider-cursor,.provider-xai,.provider-github) { filter: invert(1) brightness(.9); }
+[data-theme=dark] .chart-plan :is(.provider-openai,.provider-cursor,.provider-xai,.provider-github,.provider-opencode,.provider-zai,.provider-openrouter,.provider-xiaomimimo,.provider-ollama,.provider-kimi,.provider-commandcode,.provider-zed,.provider-warp) { filter: invert(1) brightness(.9); }
 .chart-series-value { font: var(--weight-medium) 1.25rem/1.2 var(--display); letter-spacing: -.02em; }
 .chart-series-evidence a, .chart-coding-score, .chart-footer a, #scoreReadout a { color: inherit; text-decoration-color: var(--underline); }
 .chart-track { block-size: 5px; border-radius: 1px; background: var(--soft); }

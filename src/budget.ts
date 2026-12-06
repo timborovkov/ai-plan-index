@@ -322,7 +322,7 @@ function renderBudgetExplorer() {
         planByName.get(r.plan)?.cat === $("planCategory").value) &&
       (!provider || planProvider(r) === provider) &&
       (!model || budgetModelName(r) === model) &&
-      includes(query, r.plan, r.model, r.workloadModel) &&
+      includes(query, r.plan, r.provider, r.model, r.workloadModel) &&
       (!published || r.category === "published") &&
       (!hosted || r.cloud === "Hosted"),
   );
@@ -334,6 +334,10 @@ function renderBudgetExplorer() {
   };
   const covered = rows.filter((item) => finite(score(item))).length;
   rows.sort((a, b) => {
+    const relevance =
+      searchRank(query, a.row.plan, a.row.provider, a.model) -
+      searchRank(query, b.row.plan, b.row.provider, b.model);
+    if (relevance) return relevance;
     const x = score(a),
       y = score(b);
     if (finite(x) !== finite(y)) return finite(x) ? -1 : 1;

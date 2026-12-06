@@ -27,6 +27,7 @@ test(
   360_000,
 );
 test("comparison explorer", () => runScript("check-explorer.ts"), 120_000);
+test("search and provider marks", () => runScript("check-search.ts"), 120_000);
 test("score highlights", () => runScript("check-highlights.ts"), 120_000);
 test("value picks", () => runScript("check-value-picks.ts"), 120_000);
 test("benchmark coverage", () => runScript("check-coverage.ts"), 120_000);

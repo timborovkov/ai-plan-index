@@ -81,7 +81,8 @@
     "starter": [
       "Claude Pro",
       "ChatGPT Plus",
-      "Google AI Pro"
+      "Google AI Pro",
+      "Grok Premium"
     ],
     "midrange": [
       "ChatGPT Pro 100",

@@ -184,20 +184,37 @@ let modelSort: Sort<keyof ModelRate> = ["name", 1];
 let exactModel = "";
 let benchmarkSort: Sort<keyof BenchmarkCost> = ["model", 1];
 
+const providerPatterns: readonly (readonly [RegExp, string])[] = [
+  [/^(ChatGPT|OpenAI|GPT-)/i, "openai"],
+  [/^(Claude|Anthropic|Opus|Sonnet|Haiku|Fable)/i, "claude"],
+  [/^(X \/ Cursor|Cursor)/i, "cursor"],
+  [/^(xAI|Grok)/i, "xai"],
+  [/^GitHub/i, "github"],
+  [/^(Google|Gemini)/i, "google"],
+  [/^(Kimi|Moonshot)/i, "kimi"],
+  [/^OpenCode/i, "opencode"],
+  [/^MiniMax/i, "minimax"],
+  [/^Mistral/i, "mistral"],
+  [/^Qwen/i, "qwen"],
+  [/^DeepSeek/i, "deepseek"],
+  [/^(Z[.]?ai|GLM)/i, "zai"],
+  [/^(Meta|Muse)/i, "meta"],
+  [/^Poe\b/i, "poe"],
+  [/^Perplexity/i, "perplexity"],
+  [/^Devin/i, "devin"],
+  [/^Amp\b/i, "amp"],
+  [/^Kiro/i, "kiro"],
+  [/^OpenRouter/i, "openrouter"],
+  [/^(MiMo|Xiaomi)/i, "xiaomimimo"],
+  [/^Ollama/i, "ollama"],
+  [/^Venice/i, "venice"],
+  [/^Command Code/i, "commandcode"],
+  [/^Zed/i, "zed"],
+  [/^Warp/i, "warp"],
+];
 function providerMark(name: string) {
-  const provider = /^(ChatGPT|OpenAI|GPT-)/i.test(name)
-    ? "openai"
-    : /^(Claude|Anthropic|Opus)/i.test(name)
-      ? "claude"
-      : /^(X \/ Cursor|Cursor)/i.test(name)
-        ? "cursor"
-        : /^(xAI|Grok)/i.test(name)
-          ? "xai"
-          : /^(GitHub)/i.test(name)
-            ? "github"
-            : /^(Google|Gemini)/i.test(name)
-              ? "google"
-              : "";
+  const provider =
+    providerPatterns.find(([pattern]) => pattern.test(name))?.[1] || "";
   const asset = providerMarks[provider];
   return asset
     ? '<img class="provider-mark provider-' +
@@ -210,9 +227,42 @@ function providerMark(name: string) {
 
 // __ATLAS_CHART__
 function includes(query: string, ...parts: unknown[]) {
-  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const str = parts.join(" ").toLowerCase();
-  return terms.every((term) => str.includes(term));
+  const terms = searchText(query).split(" ").filter(Boolean);
+  const str = searchText(parts.join(" "));
+  const compact = str.replaceAll(" ", "");
+  return terms.every((term) => str.includes(term) || compact.includes(term));
+}
+function searchText(value: string) {
+  return value
+    .normalize("NFKD")
+    .toLowerCase()
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+function searchRank(query: string, ...identities: unknown[]) {
+  const needle = searchText(query).replaceAll(" ", "");
+  if (!needle) return 0;
+  const names = identities
+    .filter(Boolean)
+    .map((value) => searchText(String(value)).replaceAll(" ", ""));
+  if (names.some((name) => name === needle)) return 0;
+  if (names.some((name) => name.startsWith(needle))) return 1;
+  if (identities.some((name) => includes(query, name))) return 2;
+  if (includes(query, ...identities)) return 3;
+  return 4;
+}
+function rankSearch<T>(
+  rows: T[],
+  query: string,
+  identity: (row: T) => unknown[],
+) {
+  if (!query.trim()) return rows;
+  return rows
+    .map((row) => ({ row, rank: searchRank(query, ...identity(row)) }))
+    .sort((a, b) => a.rank - b.rank)
+    .map(({ row }) => row);
 }
 // __ATLAS_BUDGET__
 function formatCapacity(r: ComparableAllowance) {
@@ -491,7 +541,11 @@ function renderModels() {
     if (!prices.has(key)) prices.set(key, { ...row, efforts: new Set() });
     prices.get(key)?.efforts.add(row.effort);
   }
-  const ordered = sortRows([...prices.values()], modelSort, (r, key) => r[key]);
+  const ordered = rankSearch(
+    sortRows([...prices.values()], modelSort, (r, key) => r[key]),
+    query,
+    (r) => [r.name, r.provider],
+  );
   $("modelBody").innerHTML =
     ordered
       .map((r) => {
@@ -544,7 +598,11 @@ function renderBenchmarkCosts() {
   const filtered = data.benchmarkCosts.filter((r) =>
     includes($("benchmarkSearch").value, r.model, r.effort),
   );
-  const rows = sortRows(filtered, benchmarkSort, (r, key) => r[key]);
+  const rows = rankSearch(
+    sortRows(filtered, benchmarkSort, (r, key) => r[key]),
+    $("benchmarkSearch").value,
+    (r) => [r.model],
+  );
   const linkedCost = (
     n: number | null | undefined,
     src: string | null | undefined,
@@ -591,7 +649,9 @@ function renderCloud() {
   const rows = data.cloud.filter(([title, plans, host, workflow, billing]) =>
     includes($("cloudSearch").value, title, plans, host, workflow, billing),
   );
-  window.planIndexViews.renderCloudAgents(rows);
+  window.planIndexViews.renderCloudAgents(
+    rankSearch(rows, $("cloudSearch").value, (r) => [r[0]]),
+  );
 }
 function renderPlans() {
   renderGuideCatalog();

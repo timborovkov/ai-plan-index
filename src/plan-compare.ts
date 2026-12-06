@@ -431,11 +431,7 @@ function matchesPlanSearch(plan: Plan, query: string) {
     tools?.detail,
     ...workloads.flatMap((row) => [row.provider, row.model, row.workloadModel]),
   ];
-  const normalize = (text: string) => text.toLowerCase().replace(/[.-]/g, "");
-  return includes(
-    normalize(query),
-    normalize(fields.filter(Boolean).join(" ")),
-  );
+  return includes(query, ...fields);
 }
 
 function renderComparePicker() {
@@ -451,8 +447,12 @@ function renderComparePicker() {
   });
   const sort: Sort<"name" | "price"> =
     order === "name" ? ["name", 1] : ["price", order === "low" ? 1 : -1];
-  const plans = sortRows(available, sort, (plan, key) =>
-    key === "price" && plan.metered ? null : plan[key],
+  const plans = rankSearch(
+    sortRows(available, sort, (plan, key) =>
+      key === "price" && plan.metered ? null : plan[key],
+    ),
+    query,
+    (plan) => [plan.name],
   );
   const atLimit = comparedPlans.length >= selectionLimit;
   $("comparePickerStatus").textContent =

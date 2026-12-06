@@ -190,22 +190,20 @@ function updatePlainGuideTable(state: MobileTable) {
     [index, direction],
     (sortable) => sortableGuideCell(sortable, index, numeric),
   );
-  const ordered = [...pinned, ...browse];
-  const terms = (plain.search?.value || "")
-    .trim()
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean);
+  const query =
+    plain.search?.value ||
+    (body.id === "planBody" ? $("planSearch").value : "");
+  const ordered = rankSearch([...pinned, ...browse], query, (row) => [
+    row.querySelector(".catalog-plan-name")?.textContent ||
+      row.cells[0]?.textContent,
+  ]);
   for (const row of ordered) {
-    const matches =
-      !terms.length ||
-      row.classList.contains("is-compared") ||
-      terms.every((term) => row.textContent.toLowerCase().includes(term));
+    const matches = body.id === "planBody" || includes(query, row.textContent);
     row.hidden = !matches;
   }
   if (ordered.length) body.append(...ordered);
   plain.empty?.remove();
-  if (terms.length && ordered.every((row) => row.hidden)) {
+  if (query.trim() && ordered.every((row) => row.hidden)) {
     const row = body.insertRow();
     row.setAttribute("role", "row");
     const cell = row.insertCell();
@@ -378,6 +376,11 @@ function renderGuideCapacity() {
     .filter((row) => !pinnedNames.has(row.plan))
     .map((row) => ({ row, name: row.plan, selected: false }));
   const rows = [...pinned, ...browse];
+  rows.sort(
+    (a, b) =>
+      searchRank(query, a.name, a.row.provider, a.row.model) -
+      searchRank(query, b.name, b.row.provider, b.row.model),
+  );
   $("capacityBody").innerHTML =
     rows
       .map(({ row, name, selected }) => {
