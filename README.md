@@ -8,7 +8,7 @@ Subscription evidence follows the [allowance audit](docs/allowance-audit-2026-12
 
 ## Run locally
 
-With Bun installed, run `bun run dev` and open the printed localhost address. Edit a JSON file and reload the page to rebuild. The dev server reports invalid records during the build. Use `PORT=3001 bun run dev` to choose another port.
+Install the locked dependencies with `bun install --frozen-lockfile`. Run `bun run dev` and open the printed localhost address. Edit a JSON file and reload the page to rebuild. The dev server reports invalid records during the build. Use `PORT=3001 bun run dev` to choose another port.
 
 Each section has a static directory route, such as `/compare/`, `/plans/` or `/models/`. Plans shares a monthly budget filter between the subscription catalog and workload rankings (`/plans/?view=workloads`). Existing `/budget/` links open the rankings. Copy the address bar to share the selected plans, chart settings, filters, table sorts and workload inputs. Historical hash links still open the corresponding view.
 
@@ -45,8 +45,12 @@ After reviewing a change, update `updated` in `data/index.json` and run `bun run
 
 - `bun run build` generates the publishable website in `dist/` and the standalone file in `outputs/AI subscription value.html`. The website loads JSON, JS, CSS and fonts as separate assets. The standalone file works offline.
 - `bun run preview` serves the last build. Publish the contents of `dist/` to a static host that serves directory indexes. Canonical links, social images, the sitemap and llms.txt default to https://plans.timb.dev/. Set `SITE_URL` at build time to publish under another base URL. Each route includes a sourced reading view for visitors without JavaScript.
-- Section titles and social descriptions live in [routes.json](src/routes.json). Run `bun scripts/social-cards.mjs` with Chrome installed to regenerate the 1200 × 630 PNGs after editing the card copy or design. Shared links use the card for their section.
-- `bun install --frozen-lockfile` installs the browser test dependency. With Chrome installed, `bun run test` builds and exercises both versions. Set `CHROME_PATH=/path/to/chromium` to use an existing browser, or `CHROME_CHANNEL=chromium` to use Playwright's Chromium after running `bunx playwright install chromium`.
+- Section titles and social descriptions live in [routes.json](src/routes.json). Run `bun scripts/social-cards.ts` with Chrome installed to regenerate the 1200 × 630 PNGs after editing the card copy or design. Shared links use the card for their section.
+- With Chrome installed, `bun test` builds and exercises both versions. Set `CHROME_PATH=/path/to/chromium` to use an existing browser, or `CHROME_CHANNEL=chromium` to use Playwright's Chromium after running `bunx playwright install chromium`.
+
+- `bun lint` runs Biome lint, `bun typecheck` checks strict TypeScript, and `bun format` applies Biome formatting. `bun format:check` checks formatting.
+- `bun run react-doctor` runs a full local scan and fails on warnings. `bun run react-doctor:score` requests the official score from React Doctor’s API.
+- `bun run check` runs lint, type checking, formatting verification, data validation, React Doctor, the build, and browser tests.
 
 For managed browsers that block local file URLs, `STANDALONE_HTTP=1` runs the same standalone assertions by serving the self-contained HTML through Playwright interception with the browser offline. This verifies operation without network access; it does not verify `file://` navigation.
 
@@ -72,7 +76,7 @@ The comparison uses a result-first two-column workspace, editorial headings, war
 
 “All reasoning levels” is on by default and adds sourced alternate runs for the same selected models on the subscription-cost chart. Thin lines join levels within each plan; small points can be selected to pin that level. Their coordinates use the same score, cost, allowance and evidence rules as the primary comparison. Axis bounds include the alternates, but frontier claims still compare only the selected runs. Missing costs never receive invented coordinates. The toggle (`showLevels`) and ranking (`rank`) join model choices in shared URLs.
 
-The selected plan's costs, source calculation, index components and subscription features appear below the workspace. The existing detailed feature comparison and Included usage view remain available. `scripts/check-explorer.mjs` checks ranking, a single active editor, keyboard selection, changing levels through the chart, URL persistence and unavailable states at 320, 390, 768 and 1440 pixels. It is part of `bun run test`.
+The selected plan's costs, source calculation, index components and subscription features appear below the workspace. The existing detailed feature comparison and Included usage view remain available. `scripts/check-explorer.ts` checks ranking, a single active editor, keyboard selection, changing levels through the chart, URL persistence and unavailable states at 320, 390, 768 and 1440 pixels. It is part of `bun test`.
 
 The comparison supports linear or logarithmic axes. Auto uses a log scale when positive plotted values span at least 8×; subscription cost always uses log. Every score comparison favors the top right: cost per task, API cost, and monthly fee decrease from left to right; usage and value increase. This direction applies to linear and logarithmic scales, point ranges, and effort curves. Each scale is labeled. Pinned points have persistent labels and comparison readouts.
 

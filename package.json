@@ -4,16 +4,33 @@
   "type": "module",
   "packageManager": "bun@1.4.4",
   "scripts": {
-    "dev": "bun scripts/preview.mjs --dev",
-    "build": "bun scripts/build.mjs",
-    "check:data": "bun scripts/data.mjs",
-    "preview": "bun scripts/preview.mjs",
-    "start": "bun scripts/preview.mjs --public",
-    "test": "bun scripts/check-allowance-source-audit.mjs && bun scripts/check-allowance-evidence.mjs && bun scripts/check-priors-import.mjs && bun run build && bun scripts/check-site.mjs && bun scripts/check-explorer.mjs && bun scripts/check-highlights.mjs && bun scripts/check-value-picks.mjs && bun scripts/check-coverage.mjs && bun scripts/check-monthly-value.mjs && bun scripts/check-chart-evidence.mjs",
-    "import:priors": "bun scripts/import-priors.mjs",
-    "audit:allowances": "bun scripts/audit-allowances.mjs"
+    "dev": "bun scripts/preview.ts --dev",
+    "build": "bun scripts/build.ts",
+    "check:data": "bun scripts/data.ts",
+    "preview": "bun scripts/preview.ts",
+    "start": "bun scripts/preview.ts --public",
+    "test": "bun test",
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc --noEmit",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "react-doctor": "react-doctor . --no-telemetry",
+    "check": "bun lint && bun typecheck && bun format:check && bun run check:data && bun run react-doctor && bun test",
+    "react-doctor:score": "react-doctor . --score",
+    "import:priors": "bun scripts/import-priors.ts",
+    "audit:allowances": "bun scripts/audit-allowances.ts"
   },
   "devDependencies": {
-    "playwright": "1.65.1"
+    "@biomejs/biome": "2.6.10",
+    "@types/bun": "1.4.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.65.1",
+    "react-doctor": "0.9.23",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }
