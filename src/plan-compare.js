@@ -7,6 +7,7 @@ const compareFields = [
   ['Cloud agent','hosted'],
   ['Use in other tools','portable'],
   ['Limits & overage','limits'],
+  ['Model restrictions','modelLimits'],
   ['Separate API billing','api'],
   ['Included extras','benefits'],
 ];
@@ -66,6 +67,7 @@ function comparisonFeatures(plan) {
     portable:features.portable||fallbackPortable(plan),
     api:features.api||fallbackApi(plan),
     limits:features.limits,
+    modelLimits:features.modelLimits,
     overage:features.overage,
     notes:features.notes,
     benefits:features.benefits,
@@ -74,7 +76,7 @@ function comparisonFeatures(plan) {
 
 function selectedPlanTradeoffs(plan) {
   const features=comparisonFeatures(plan);
-  const rows=[['Limits','limits'],['Cloud agent','hosted'],['Other tools','portable']].map(([title,key])=>{
+  const rows=[...(features.modelLimits?[['Model restriction','modelLimits']]:[]),['Limits','limits'],['Cloud agent','hosted'],['Other tools','portable']].map(([title,key])=>{
     const fact=features[key];
     const extra=key==='limits'?features.overage?.label:null;
     return '<div><dt>'+esc(title)+'</dt><dd>'+esc(fact?.label||'See plan terms')
@@ -125,7 +127,7 @@ function comparePlanProfile(plan, features) {
 }
 
 function visibleCompareFields(features) {
-  return compareFields.filter(([,key])=>key!=='benefits'||features.some(fact=>fact.benefits));
+  return compareFields.filter(([,key])=>!['benefits','modelLimits'].includes(key)||features.some(fact=>fact[key]));
 }
 
 function updateComparisonScrollHint() {
@@ -152,7 +154,7 @@ function renderPlanComparison() {
       const fact=features[index][key];
       const extra=key==='limits'?features[index].overage?.label:key==='portable'?fact?.summary:null;
       const label=(fact?'<b class="compare-fact-label">'+esc(fact.label)+'</b>'
-        :'<span class="compare-unknown">'+(key==='api'?'Check API terms':key==='benefits'?'—':'See plan terms')+'</span>')
+        :'<span class="compare-unknown">'+(key==='api'?'Check API terms':key==='benefits'?'—':key==='modelLimits'?'See provider model limits':'See plan terms')+'</span>')
         +(extra?'<small class="compare-overage">'+esc(extra)+'</small>':'');
       return '<td class="compare-cell">'+label+'</td>';
     }).join('');

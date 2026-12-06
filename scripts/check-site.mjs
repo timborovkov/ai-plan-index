@@ -748,6 +748,10 @@ try {
               const metric=option.value;
               $('plotValue').value=metric;
               renderScoreFigure([plan]);
+              if(metric==='value') {
+                if(scoreFigure.querySelectorAll('.monthly-value-row').length!==1||scoreFigure.querySelector('.score-dot')) failures.push([plan.name,evaluation,metric,'invalid allowance view']);
+                combinations++; continue;
+              }
               const price=plan.metered?null:plan.price;
               const usable=items.filter(i=>plotAmounts(i,evaluation,metric,price)?.every(Number.isFinite));
               const independent=['turns','value'].includes(metric);

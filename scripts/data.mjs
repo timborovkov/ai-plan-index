@@ -137,6 +137,12 @@ export async function loadIndex() {
   const subscriptionProjections = subscriptionEstimates.flatMap(estimate => {
     source(estimate.source, estimate.model);
     source(estimate.terms, estimate.model);
+    if(estimate.mixedUsage) {
+      const mix=estimate.mixedUsage;
+      requireData(mix.label&&mix.note&&mix.weeksPerMonth>0&&Array.isArray(mix.components)&&mix.components.length>1,estimate.model+': invalid mixed usage');
+      requireData(Math.abs(mix.components.reduce((sum,c)=>sum+c.quotaShare,0)-1)<1e-9,estimate.model+': mixed quota must total 100%');
+      for(const component of mix.components) requireData(component.model&&component.quotaShare>0&&component.weeklyApiValue>0,estimate.model+': invalid mixed component');
+    }
     requireData(/^\d{4}-\d{2}-\d{2}$/.test(estimate.checked) && new Date(estimate.checked).toISOString().slice(0,10) === estimate.checked
       && estimate.checked <= index.updated && estimate.period && estimate.sample && estimate.tokenMix && estimate.limitations
       && Array.isArray(estimate.plans) && estimate.plans.length,

@@ -258,7 +258,7 @@ function renderGuideCatalog() {
       +(plan.extras?'<p>'+esc(plan.extras)+'</p>':'')+(plan.auditNote?'<p>'+esc(plan.auditNote)+'</p>':'')+'<p>'+detailLinks+'</p></details>';
     return '<tr'+(isComparedPlan(plan.name)?' class="is-compared"':'')+'><td class="name" data-sort-value="'+esc(plan.name)+'"><b class="record-primary catalog-plan-name">'+providerMark(plan.name)+planNameLink(plan.name)+'</b><small>'+esc(plan.audience||plan.cat)+'</small></td>'
       +'<td class="num" data-sort-value="'+esc(plan.metered?'':plan.price??'')+'">'+planPrice(plan)+'</td>'
-      +'<td class="catalog-value" data-sort-value="'+esc(allowance.low)+'">'+value+'<small>'+esc(scenario)+'</small></td><td class="catalog-cloud">' +esc(hostLabel(plan.cloud))+'</td><td class="catalog-terms">'+detail+'</td>'
+      +'<td class="catalog-value" data-sort-value="'+esc(allowance.low)+'">'+value+'<small>'+esc(scenario)+'</small></td><td class="catalog-cloud">' +esc(hostLabel(plan.cloud))+'</td><td class="catalog-terms">'+(data.planInclusions[plan.name]?.modelLimits?'<p class="catalog-model-limit">'+esc(data.planInclusions[plan.name].modelLimits.label)+'</p>':'')+detail+'</td>'
       +'<td class="catalog-action">'+guidePlanToggleMarkup(plan.name)+'</td></tr>';
   }).join('') || '<tr><td colspan="6" class="empty">No matching plans.</td></tr>';
   $('planCount').textContent = (exactPlan?1:filtered.length)+' matching of '+data.catalog.length+' plans.'+(pinned.length?' '+pinned.length+' compared plans pinned.':'');

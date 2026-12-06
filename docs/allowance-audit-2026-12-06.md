@@ -30,3 +30,9 @@ Weakly evidenced estimates stay visible and selectable. If they determine an app
 2. Resolve disagreement between independent samples without averaging incompatible token mixes or treating the spread as a confidence interval. For Google, $10,000 Medium and $4,183 Xhigh are different scenarios, not endpoints from one experiment.
 3. Validate Sonnet, Haiku and Google Hydrogen/Carbon samples. TokenUsage now lists estimates, but exact effort, sample dates and raw records are needed before assigning new benchmark-task coordinates. Haiku's lower-bound figure must not become an exact allowance.
 4. Review the remaining published fixed-credit plans and then the legacy/provider-specific quota samples. Record rate tables, billing surface, reset windows and promotional conditions before making them recommendation-eligible.
+
+## Shared-pool usage view
+
+The monthly API-value view now distinguishes Fable-only allocation from a mixed workflow. At full scenario use, the mixed Ultra bar allocates 50% of the shared weekly quota to Fable and the remaining 50% to Opus. Using the same archived account sample ($705/week for the Fable half, $3,421/week for a full Opus pool) and an explicit four-week month gives $2,820 + $6,842 = $9,662 of estimated API-equivalent usage. These are unequal API-dollar contributions despite equal quota shares. At 50% scenario use both components halve; this does not describe using the whole plan.
+
+This mixed scenario uses the raw weekly observations; the separate $2,720 Fable-only scenario retains the rounded 13.6× ratio projection. Neither is a guaranteed entitlement. We do not add independent full-plan estimates, include separate Platform credits, or assign the mixed workflow a single-model benchmark score. The Fable cap and Pro's paid-credit restriction are visible in the comparison matrix and plans catalog.

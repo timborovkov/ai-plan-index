@@ -705,10 +705,10 @@ function reviewedValueRecommendation(points,metric) {
     .map(point=>({point,reasons:pointEvidenceBlockers(point)})).filter(entry=>entry.reasons.length);
   return uncertain.length?{pick:null,caution:uncertain}:{pick,caution:null};
 }
-function allowanceReviewReadout(row) {
+function allowanceReviewReadout(row,benchmarkTransfer=true) {
   const evidence=row?.evidence;
   if(!evidence) return '';
-  const reasons=pointEvidenceBlockers({row});
+  const reasons=benchmarkTransfer?pointEvidenceBlockers({row}):evidence.blockers;
   return '<details class="allowance-review"><summary>Allowance evidence · '+(reasons.length?'review needed':'documented')+'</summary>'
     +'<p>Review status as of '+esc(data.updated)+'.</p>'
     +'<p>Sample date: '+esc(evidence.sampledOn||'not recorded')+' · Evidence reviewed: '+esc(evidence.reviewedOn||'not recorded')+'. A recent review does not make an old sample new.</p>'
@@ -1040,7 +1040,77 @@ function benchmarkPointCount(plans,evaluation,metric) {
 function broadestBenchmark(plans,metric) {
   return Object.keys(plotEvaluations).map(key=>({key,count:benchmarkPointCount(plans,key,metric)})).sort((a,b)=>b.count-a.count)[0].key;
 }
+// Allowance dollars describe a usage scenario, not a benchmark run. Do not
+// duplicate the same allowance once for every reasoning-level score.
+const monthlyValueChoices=new Map();
+function monthlyValueScenarios(plan) {
+  const rows=[...planAllowanceRows(plan.name),...data.subscriptionProjections.filter(r=>r.plan===plan.name)]
+    .filter(r=>(!r.historicalSnapshot||r.id==='sol')&&Number.isFinite(r.low)&&Number.isFinite(r.high)&&r.high>0)
+    .sort((a,b)=>comparisonEvidencePriority(a)-comparisonEvidencePriority(b));
+  const seen=new Set(), scenarios=[];
+  for(const row of rows) {
+    const model=row.workloadModel||row.model;
+    const identity=frontierKey(model,row.sampleEffort||'');
+    if(seen.has(identity)) continue;
+    seen.add(identity);
+    const key=row.id||'projection:'+model;
+    scenarios.push({key,row,label:model+(row.reading==='own'?' only · unused remainder':row.sampleEffort?' · '+row.sampleEffort:''),
+      low:row.low*share,high:row.high*share,components:[{model,value:row.low*share}],mixed:false});
+    if(row.mixedUsage) {
+      const mix=row.mixedUsage;
+      const components=mix.components.map(c=>({...c,value:c.weeklyApiValue*mix.weeksPerMonth*share}));
+      const total=components.reduce((sum,c)=>sum+c.value,0);
+      scenarios.unshift({key:'mixed:'+model,row,label:mix.label,low:total,high:total,components,mixed:true});
+    }
+  }
+  return scenarios;
+}
+function renderMonthlyValue(plans) {
+  scorePoints=[]; scoreUnavailable=[]; plottedScorePoints=[]; scoreValuePick=null; scoreValueCaution=null;
+  const rows=plans.map(plan=>{
+    const options=monthlyValueScenarios(plan);
+    const selected=options.find(r=>r.key===monthlyValueChoices.get(plan.name))||options[0];
+    return {plan,options,selected};
+  });
+  const max=Math.max(1,...rows.map(r=>r.selected?.high||0));
+  $('scoreFigureTitle').textContent='Monthly API-equivalent usage';
+  $('scoreDirection').textContent='Longer bars mean more API-equivalent usage';
+  $('scoreSettingsSummary').textContent=Math.round(share*100)+'% of scenario usage';
+  $('scoreScenario').textContent=Math.round(share*100)+'%';
+  $('scoreScenario').parentElement.hidden=false;
+  scoreFigure.classList.remove('subscription-cost','log-axis');
+  scoreFigure.innerHTML='<section class="monthly-value-view" aria-labelledby="monthlyValueTitle"><div class="monthly-value-heading"><div><h3 id="monthlyValueTitle">Monthly API value</h3><p>What your included usage would cost at API rates.</p></div></div>'
+    +'<details class="monthly-value-context"><summary>How to read these estimates</summary><p>Choose a model or a shared-pool scenario for each plan. Model allowances share a plan’s limits; they cannot be added together. Reasoning levels do not create extra allowances. API-equivalent dollars are not cash credits or a measure of model quality. Longer bars mean more equivalent API spending, not necessarily a better plan.</p></details>'
+    +(!rows.length?'<p>Choose plans to compare their included usage.</p>':'')+'<div class="monthly-value-rows">'+rows.map(({plan,options,selected},index)=>{
+      const row=selected?.row;
+      const constraint=data.planInclusions[plan.name]?.modelLimits;
+      const segments=selected?.components.map((part,i)=>'<i class="monthly-value-segment segment-'+i+'" style="width:'+part.value/max*100+'%"></i>').join('')||'';
+      const range=selected&&selected.high>selected.low?'<i class="monthly-value-range" style="left:'+selected.low/max*100+'%;width:'+(selected.high-selected.low)/max*100+'%"></i>':'';
+      return '<article class="monthly-value-row" style="--point-color:'+planInk(plan.name)+'"><div class="monthly-value-identity"><h4>'+providerMark(plan.name)+esc(plan.name)+'</h4><span>'+esc(planPrice(plan))+'</span></div>'
+        +'<div class="monthly-value-measure"><label for="monthlyScenario'+index+'"><span class="sr">Usage scenario</span><select class="control" id="monthlyScenario'+index+'" data-monthly-plan="'+esc(plan.name)+'"'+(!options.length?' disabled':'')+'>'
+        +(options.length?options.map(option=>'<option value="'+esc(option.key)+'"'+(option===selected?' selected':'')+'>'+esc(option.label)+'</option>').join(''):'<option>Allowance not quantified</option>')+'</select></label><strong>'+esc(selected?'≈ '+budgetRange([selected.low,selected.high],money):'Unknown')+'</strong>'
+        +'<div class="monthly-value-track" aria-hidden="true">'+segments+range+'</div>'
+        +(selected?.mixed?'<div class="monthly-value-components">'+selected.components.map((c,i)=>'<span><i class="segment-'+i+'"></i>'+esc(c.model)+' <b>'+esc(money(c.value))+'</b></span>').join('')+'</div>':'')
+        +(constraint?'<p class="monthly-value-limit">'+esc(constraint.label)+'. '+(selected?.mixed?'At full use: half the weekly quota for Fable, half for Opus.':row?.reading==='own'?'100% here means all of Fable’s capped allowance; the other half of the plan is unused.':'The remaining quota can be used with other included models.')+'</p>':'')
+        +(row?'<details class="monthly-value-evidence"><summary>Estimate &amp; sources</summary><p>'+esc(selected.mixed?row.mixedUsage.note:row.method||row.limitations||row.basis)+'</p><p>Amounts scale to '+Math.round(share*100)+'% of this scenario. Shared-pool scenarios split quota, not tokens or API dollars. Separate API credits are excluded.</p>'+link(row.source,'Allowance source')+(selected.mixed?'<p>Quota sample through '+esc(row.evidence.sampledOn)+'. A single-account estimate with no quantified error bound; other workloads may differ.</p>':allowanceReviewReadout(row,false))+'</details>':'<p>No quantified allowance source for this plan yet.</p>')+'</div></article>';
+    }).join('')+'</div><button type="button" class="text-button rank-add">Add or remove plans +</button></section>';
+}
+scoreFigure.addEventListener('change',event=>{
+  const name=event.target.dataset.monthlyPlan;
+  if(!name) return;
+  monthlyValueChoices.set(name,event.target.value);
+  const id=event.target.id;
+  renderChart();
+  $(id)?.focus({preventScroll:true});
+});
+
 function renderScoreFigure(plans, workloads=new Map()) {
+  const monthlyValue=$('plotValue').value==='value';
+  scoreFigure.classList.toggle('monthly-value',monthlyValue);
+  for(const id of ['plotBenchmark','plotScale','showLevels','allowEffortEstimates']) $(id).closest('label').hidden=monthlyValue;
+  $('allowEffortEstimates').closest('label').nextElementSibling.hidden=monthlyValue;
+  if(monthlyValue) { renderMonthlyValue(plans); return; }
+
   const evaluation=$('plotBenchmark').value;
   const definition=plotEvaluations[evaluation];
   const valuePicker=$('plotValue');
@@ -1078,7 +1148,7 @@ function renderScoreFigure(plans, workloads=new Map()) {
   $('scoreScenario').textContent=Math.round(share*100)+'%';
   const usesAllowance=!['attemptCost','fee'].includes(metric);
   $('scoreScenario').parentElement.hidden=!usesAllowance;
-  $('scoreSettingsSummary').textContent=usesAllowance?Math.round(share*100)+'% allowance use':'Usage assumptions';
+  $('scoreSettingsSummary').textContent=usesAllowance?Math.round(share*100)+'% model allowance use':'Usage assumptions';
   for(const option of $('plotBenchmark').options) {
     const count=comparisonCoverage(plans,option.value,metric);
     option.textContent=plotEvaluations[option.value].name+' · '+count+'/'+plans.length+' '+(metric==='subscriptionCost'?'cost estimates':'plans')+($('showLevels').checked?' · '+benchmarkPointCount(plans,option.value,metric)+' points':'');

@@ -120,7 +120,7 @@ try {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'pinned comparison fits at '+width);
     // Every score chart has the same visual direction, including both scale modes.
     if(width===390||width===1440) {
-      for(const metric of ['subscriptionCost','attemptCost','fee','turns','value','tasks','perDollar']) {
+      for(const metric of ['subscriptionCost','attemptCost','fee','turns','tasks','perDollar']) {
         await page.locator('#plotValue').selectOption(metric);
         for(const scale of metric==='subscriptionCost'?['log']:['linear','log']) {
           if(metric!=='subscriptionCost') await page.locator('#plotScale').selectOption(scale);

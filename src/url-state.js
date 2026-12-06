@@ -39,6 +39,12 @@ function setupSharedState() {
   });
   field('exactModel', () => exactModel, value => { exactModel = value; });
   field('allowancePlan', () => capacityPlanFilter.join('|'), value => { capacityPlanFilter = value.split('|').filter(Boolean); });
+  field('usageScenarios',()=>JSON.stringify([...monthlyValueChoices]),value=>{
+    try { value=JSON.parse(value); } catch { return; }
+    if(!Array.isArray(value)) return;
+    monthlyValueChoices.clear();
+    for(const entry of value) if(Array.isArray(entry)&&entry.length===2&&planByName.has(entry[0])&&typeof entry[1]==='string') monthlyValueChoices.set(entry[0],entry[1]);
+  });
   field('rank',()=>scoreRank,value=>{if(['score','cost','fee'].includes(value)) scoreRank=value;});
   field('point', () => scoreSelection || '', value => { scoreSelection = value; });
   field('highlights',()=>scoreHighlights===null?'':JSON.stringify([...scoreHighlights.values()]),restoreScoreHighlights);

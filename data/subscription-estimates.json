@@ -47,6 +47,23 @@
         "apiValueRatio": 13.6
       }
     ],
-    "reading": "own"
+    "reading": "own",
+    "mixedUsage": {
+      "label": "Fable + Opus · shared weekly pool",
+      "weeksPerMonth": 4,
+      "components": [
+        {
+          "model": "Fable 5.2",
+          "quotaShare": 0.5,
+          "weeklyApiValue": 705
+        },
+        {
+          "model": "Opus 5.5",
+          "quotaShare": 0.5,
+          "weeklyApiValue": 1710.5
+        }
+      ],
+      "note": "One Ultra account, through 9 Nov 2026: the Fable half supplies $705/week of API-equivalent usage; a full Opus week supplies $3,421, so the remaining half supplies $1,710.50. Four weeks per month, no resets or separate API credits. This uses the raw weekly observations, not the rounded Fable-only ratio. No mixed-workflow benchmark score or error bound is available."
+    }
   }
 ]

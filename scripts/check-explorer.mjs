@@ -85,7 +85,7 @@ try {
     assert.equal((await page.locator('.score-area').boundingBox()).y,before,'opening assumptions does not move chart');
     assert(await page.locator('#scoreScenario').isVisible(),'allowance use remains editable in popover');
     await page.locator('#scoreOptions > summary').click();
-    for(const metric of ['subscriptionCost','value','turns','attemptCost','perDollar','tasks','fee']) {
+    for(const metric of ['subscriptionCost','turns','attemptCost','perDollar','tasks','fee']) {
       await page.locator('#plotValue').selectOption(metric);
       assert(await page.locator('#showLevels').isEnabled());
       const variants=await page.locator('.level-point').evaluateAll(els=>els.map(el=>({model:el.dataset.levelModel,x:parseFloat(el.parentElement.style.left),y:parseFloat(el.parentElement.style.bottom)})));
