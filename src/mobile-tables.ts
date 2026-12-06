@@ -408,6 +408,9 @@ function renderGuideCapacity() {
           "</b></td>" +
           "<td>" +
           esc(hostLabel(row.cloud)) +
+          (planByName.get(row.plan)?.cloudNote
+            ? "<small>" + esc(planByName.get(row.plan)?.cloudNote) + "</small>"
+            : "") +
           '</td><td class="more">' +
           evidence(row) +
           alternatives +
@@ -518,6 +521,7 @@ function renderGuideCatalog() {
           esc(scenario) +
           '</small></td><td class="catalog-cloud">' +
           esc(hostLabel(plan.cloud)) +
+          (plan.cloudNote ? "<small>" + esc(plan.cloudNote) + "</small>" : "") +
           '</td><td class="catalog-terms">' +
           (data.planInclusions[plan.name]?.modelLimits
             ? '<p class="catalog-model-limit">' +

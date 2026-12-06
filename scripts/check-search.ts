@@ -94,6 +94,31 @@ try {
       .getByRole("button", { name: "Done", exact: true })
       .click();
     await page.evaluate(() => showGuideRoute("plans"));
+    await page.locator("#planCategory").selectOption("Coding + personal agent");
+    const personalPlans = await page.locator("#planBody").innerText();
+    for (const name of ["ChatGPT Plus", "Grok Premium", "Kimi Pro"])
+      assert(personalPlans.includes(name), `${name} includes a personal agent`);
+    for (const name of ["Grok Plus", "ChatGPT Go", "Muse Code", "Kimi Plus"])
+      assert(!personalPlans.includes(name), `${name} is not mislabeled`);
+    assert(
+      !(await page.locator("#planCategory").innerText()).includes(
+        "Coding + Grok",
+      ),
+    );
+    await page.locator("#planCategory").selectOption("");
+    await page.locator("#planSearch").fill("Google AI");
+    await page.locator("#planCloud").check();
+    const googlePlans = await page.locator("#planBody").innerText();
+    for (const name of [
+      "Google AI Pro",
+      "Google AI Ultra 5×",
+      "Google AI Ultra 20×",
+    ])
+      assert(googlePlans.includes(name), `${name} passes hosted filter`);
+    assert(!googlePlans.includes("Verify access"));
+    assert.match(googlePlans, /Hosted/);
+    assert.match(googlePlans, /Gradual rollout · personal accounts/);
+    await page.locator("#planCloud").uncheck();
     await page.locator("#planSearch").fill("Open Code");
     assert.match(
       await page.locator("#planBody tr").first().innerText(),

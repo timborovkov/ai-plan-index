@@ -1900,8 +1900,8 @@
       ]
     },
     "benefits": {
-      "label": "ChatGPT Work and deep research",
-      "detail": "ChatGPT Plus and Pro include Work on desktop, web and mobile, deep research, and image tools. Pro adds Dot and longer Work sessions. These features have their own limits or draw from the account’s shared allowance where applicable.",
+      "label": "Dots · ChatGPT Work and research",
+      "detail": "ChatGPT Plus and Pro include Work on desktop, web and mobile, deep research, and image tools. Plus and Pro both include Dots; Pro offers higher usage and longer Work sessions. These features have their own limits or draw from the account’s shared allowance where applicable.",
       "sources": [
         [
           "ChatGPT plan comparison",
@@ -1910,6 +1910,10 @@
         [
           "ChatGPT Pro tiers",
           "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ],
+        [
+          "Dots availability",
+          "https://chatgpt.com/dots/"
         ]
       ]
     }
@@ -2025,8 +2029,8 @@
       ]
     },
     "benefits": {
-      "label": "ChatGPT Work and deep research",
-      "detail": "ChatGPT Plus and Pro include Work on desktop, web and mobile, deep research, and image tools. Pro adds Dot and longer Work sessions. These features have their own limits or draw from the account’s shared allowance where applicable.",
+      "label": "Dots · ChatGPT Work and research",
+      "detail": "ChatGPT Plus and Pro include Work on desktop, web and mobile, deep research, and image tools. Plus and Pro both include Dots; Pro offers higher usage and longer Work sessions. These features have their own limits or draw from the account’s shared allowance where applicable.",
       "sources": [
         [
           "ChatGPT plan comparison",
@@ -2035,6 +2039,10 @@
         [
           "ChatGPT Pro tiers",
           "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ],
+        [
+          "Dots availability",
+          "https://chatgpt.com/dots/"
         ]
       ]
     }
@@ -2150,8 +2158,8 @@
       ]
     },
     "benefits": {
-      "label": "ChatGPT Work and deep research",
-      "detail": "ChatGPT Plus and Pro include Work on desktop, web and mobile, deep research, and image tools. Pro adds Dot and longer Work sessions. These features have their own limits or draw from the account’s shared allowance where applicable.",
+      "label": "Dots · ChatGPT Work and research",
+      "detail": "ChatGPT Plus and Pro include Work on desktop, web and mobile, deep research, and image tools. Plus and Pro both include Dots; Pro offers higher usage and longer Work sessions. These features have their own limits or draw from the account’s shared allowance where applicable.",
       "sources": [
         [
           "ChatGPT plan comparison",
@@ -2160,6 +2168,10 @@
         [
           "ChatGPT Pro tiers",
           "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ],
+        [
+          "Dots availability",
+          "https://chatgpt.com/dots/"
         ]
       ]
     }
@@ -2275,8 +2287,8 @@
       ]
     },
     "benefits": {
-      "label": "ChatGPT Work and deep research",
-      "detail": "ChatGPT Plus and Pro include Work on desktop, web and mobile, deep research, and image tools. Pro adds Dot and longer Work sessions. These features have their own limits or draw from the account’s shared allowance where applicable.",
+      "label": "Dots · ChatGPT Work and research",
+      "detail": "ChatGPT Plus and Pro include Work on desktop, web and mobile, deep research, and image tools. Plus and Pro both include Dots; Pro offers higher usage and longer Work sessions. These features have their own limits or draw from the account’s shared allowance where applicable.",
       "sources": [
         [
           "ChatGPT plan comparison",
@@ -2285,6 +2297,10 @@
         [
           "ChatGPT Pro tiers",
           "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
+        ],
+        [
+          "Dots availability",
+          "https://chatgpt.com/dots/"
         ]
       ]
     }
@@ -3716,8 +3732,8 @@
   },
   "Google AI Pro": {
     "hosted": {
-      "label": "Antigravity Remote · rollout",
-      "detail": "Remote Agents run in Google-hosted workspaces and roll out to personal Pro and Ultra accounts. Public Remote Agents documentation gives no separate VM rate.",
+      "label": "Antigravity Remote Agents · hosted",
+      "detail": "Google-hosted execution is included for Pro and Ultra subscribers using a personal Google Account. Access is rolling out gradually. Free, Google AI Plus and business accounts are excluded. The documentation lists no separate VM charge.",
       "sources": [
         [
           "Antigravity Remote Agents",
@@ -3817,8 +3833,8 @@
   },
   "Google AI Ultra 5×": {
     "hosted": {
-      "label": "Antigravity Remote · rollout",
-      "detail": "Remote Agents run in Google-hosted workspaces and roll out to personal Pro and Ultra accounts. Public Remote Agents documentation gives no separate VM rate.",
+      "label": "Antigravity Remote Agents · hosted",
+      "detail": "Google-hosted execution is included for Pro and Ultra subscribers using a personal Google Account. Access is rolling out gradually. Free, Google AI Plus and business accounts are excluded. The documentation lists no separate VM charge.",
       "sources": [
         [
           "Antigravity Remote Agents",
@@ -3926,8 +3942,8 @@
   },
   "Google AI Ultra 20×": {
     "hosted": {
-      "label": "Antigravity Remote · rollout",
-      "detail": "Remote Agents run in Google-hosted workspaces and roll out to personal Pro and Ultra accounts. Public Remote Agents documentation gives no separate VM rate.",
+      "label": "Antigravity Remote Agents · hosted",
+      "detail": "Google-hosted execution is included for Pro and Ultra subscribers using a personal Google Account. Access is rolling out gradually. Free, Google AI Plus and business accounts are excluded. The documentation lists no separate VM charge.",
       "sources": [
         [
           "Antigravity Remote Agents",
@@ -4289,6 +4305,16 @@
           "https://learn.chatgpt.com/docs/pricing"
         ]
       ]
+    },
+    "benefits": {
+      "label": "Dots personal assistant",
+      "detail": "Dots are included with ChatGPT Business. Availability and connected tools are subject to workspace settings.",
+      "sources": [
+        [
+          "Dots availability",
+          "https://chatgpt.com/dots/"
+        ]
+      ]
     }
   },
   "Google Antigravity Free": {
@@ -4558,7 +4584,7 @@
     },
     "benefits": {
       "label": "Voice mode and web search",
-      "detail": "Contributor mode lets Meta train on submitted content in exchange for more usage.",
+      "detail": "Contributor mode lets Meta train on submitted content in exchange for more usage. This subscription covers the Muse Code CLI, not the separate Muse personal-agent app.",
       "sources": [
         [
           "Meta subscription terms",
@@ -4614,7 +4640,7 @@
     },
     "benefits": {
       "label": "Voice mode and web search",
-      "detail": "Contributor mode lets Meta train on submitted content in exchange for more usage.",
+      "detail": "Contributor mode lets Meta train on submitted content in exchange for more usage. This subscription covers the Muse Code CLI, not the separate Muse personal-agent app.",
       "sources": [
         [
           "Meta subscription terms",
@@ -4670,7 +4696,7 @@
     },
     "benefits": {
       "label": "Voice mode and web search",
-      "detail": "Contributor mode lets Meta train on submitted content in exchange for more usage.",
+      "detail": "Contributor mode lets Meta train on submitted content in exchange for more usage. This subscription covers the Muse Code CLI, not the separate Muse personal-agent app.",
       "sources": [
         [
           "Meta subscription terms",
@@ -4726,7 +4752,7 @@
     },
     "benefits": {
       "label": "Voice mode and web search",
-      "detail": "Contributor mode lets Meta train on submitted content in exchange for more usage.",
+      "detail": "Contributor mode lets Meta train on submitted content in exchange for more usage. This subscription covers the Muse Code CLI, not the separate Muse personal-agent app.",
       "sources": [
         [
           "Meta subscription terms",

@@ -103,7 +103,7 @@
     ],
     "host": "Google-managed remote environment · gradual rollout",
     "workflow": "Attach repos to a remote project; sessions run while your machine is offline.",
-    "billing": "Personal Google Account required; confirm the feature is enabled before switching.",
+    "billing": "Included with Google AI Pro and Ultra for personal Google Accounts; gradual rollout. Not available for free, Google AI Plus or business accounts.",
     "terms": "https://one.google.com/about/google-ai-plans/",
     "docs": "https://antigravity.google/docs/remote-agents"
   },

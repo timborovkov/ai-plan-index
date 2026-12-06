@@ -6,6 +6,7 @@ export interface Plan {
   currency?: string;
   credit?: number | null;
   cloud: string;
+  cloudNote?: string;
   dictation: string;
   models: string;
   usage: string;
