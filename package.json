@@ -9,7 +9,8 @@
     "check:data": "bun scripts/data.mjs",
     "preview": "bun scripts/preview.mjs",
     "start": "bun scripts/preview.mjs --public",
-    "test": "bun run build && bun scripts/check-site.mjs && bun scripts/check-explorer.mjs && bun scripts/check-highlights.mjs && bun scripts/check-value-picks.mjs"
+    "test": "bun scripts/check-priors-import.mjs && bun run build && bun scripts/check-site.mjs && bun scripts/check-explorer.mjs && bun scripts/check-highlights.mjs && bun scripts/check-value-picks.mjs && bun scripts/check-coverage.mjs",
+    "import:priors": "bun scripts/import-priors.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.1"

@@ -2,6 +2,8 @@
 
 A static comparison of coding subscriptions. The published figures and their citations live in [data](data/). The browser UI lives in [src](src/).
 
+Benchmark updates follow the [repeatable MyPriors import workflow](data/imports/README.md). The [6 December coverage audit](data/imports/coverage-audit-2026-12-06.md) distinguishes missing scores, API task costs and subscription allowances. Run `bun run test` to regenerate the per-plan coverage report in `outputs/data-coverage-audit.json`.
+
 ## Run locally
 
 With Bun installed, run `bun run dev` and open the printed localhost address. Edit a JSON file and reload the page to rebuild. The dev server reports invalid records during the build. Use `PORT=3001 bun run dev` to choose another port.

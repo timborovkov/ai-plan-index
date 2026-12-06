@@ -86,6 +86,12 @@ export async function loadIndex() {
   for (const plan of catalog) {
     source(plan.src, plan.name);
     if (plan.price !== null) number(plan.price, plan.name);
+    if (plan.modelAccess) {
+      source(plan.modelAccess.source, plan.name + ' model access');
+      requireData(/^\d{4}-\d{2}-\d{2}$/.test(plan.modelAccess.checked) && plan.modelAccess.checked<=index.updated
+        && plan.modelAccess.note && Array.isArray(plan.modelAccess.included), plan.name + ': missing model access provenance');
+      unique([...plan.modelAccess.included,...(plan.modelAccess.extraUsage||[])].map(model=>({model})),r=>modelEffort({...r,effort:''}),plan.name+' model access');
+    }
   }
   for (const [name, sections] of Object.entries(planInclusions)) {
     planFor(name);

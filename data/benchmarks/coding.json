@@ -1301,5 +1301,175 @@
     "pass": 12.3696212121212,
     "fcTask": 2.904786306117064,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Claude Sonnet 5.5",
+    "effort": "Max",
+    "aaScore": 54.7282014953324,
+    "aaTask": 10.020621343395753,
+    "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+    "pass": 41.9350252525253,
+    "fcTask": 11.557516178959974,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Muse Wonder Full",
+    "effort": "Max",
+    "aaScore": 49.9256972111869,
+    "aaTask": null,
+    "aaSource": "https://artificialanalysis.ai/models/muse-wonder-full",
+    "pass": 37.757626262626296,
+    "fcTask": null,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Claude Sonnet 5.5",
+    "effort": "Xhigh",
+    "aaScore": 49.8735277282191,
+    "aaTask": 4.091984916321919,
+    "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5-xhigh",
+    "pass": 35.649469696969696,
+    "fcTask": 2.7144495443964427,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "MiniMax M4",
+    "effort": "Max",
+    "aaScore": 46.6982704751241,
+    "aaTask": 1.7372760684669335,
+    "aaSource": "https://artificialanalysis.ai/models/minimax-m4",
+    "pass": 32.9196212121212,
+    "fcTask": 1.695759981439394,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Muse Wonder",
+    "effort": "Max",
+    "aaScore": 43.7263377513583,
+    "aaTask": 6.9520364786062245,
+    "aaSource": "https://artificialanalysis.ai/models/muse-wonder",
+    "pass": 27.875303030303,
+    "fcTask": 5.042070372584852,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "GLM 5.4",
+    "effort": "Max",
+    "aaScore": 41.6819477980116,
+    "aaTask": 5.082486405093092,
+    "aaSource": "https://artificialanalysis.ai/models/glm-5-4",
+    "pass": 28.236919191919203,
+    "fcTask": 3.25230438250203,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Claude Sonnet 5.5",
+    "effort": "High",
+    "aaScore": 41.4835446931087,
+    "aaTask": 1.6361294399784785,
+    "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5-high",
+    "pass": 25.5275757575758,
+    "fcTask": 0.7604061971175975,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Muse Wonder",
+    "effort": "High",
+    "aaScore": 40.5266079185604,
+    "aaTask": 4.560546278670271,
+    "aaSource": "https://artificialanalysis.ai/models/muse-wonder-high",
+    "pass": 26.625227272727297,
+    "fcTask": 3.0367894786727283,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Muse Spark 1.3",
+    "effort": "Max",
+    "aaScore": 36.6172039139368,
+    "aaTask": 2.3857813858107244,
+    "aaSource": "https://artificialanalysis.ai/models/muse-spark-1-3",
+    "pass": 23.1107070707071,
+    "fcTask": 2.9163793231743935,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Muse Ember",
+    "effort": "Max",
+    "aaScore": 36.0920058571983,
+    "aaTask": 0.1359356168986363,
+    "aaSource": "https://artificialanalysis.ai/models/muse-ember",
+    "pass": 26.967601010101,
+    "fcTask": 0.09612423523006063,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Muse Ember",
+    "effort": "Xhigh",
+    "aaScore": 34.1654659114838,
+    "aaTask": 0.1162277983030469,
+    "aaSource": "https://artificialanalysis.ai/models/muse-ember-xhigh",
+    "pass": 21.974898989899,
+    "fcTask": 0.07630167588969705,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Claude Sonnet 5.5",
+    "effort": "Medium",
+    "aaScore": 30.8700572653482,
+    "aaTask": 0.7806560352024481,
+    "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5-medium",
+    "pass": 10.9708080808081,
+    "fcTask": 0.3235497567070719,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "GPT-6.1 Terra",
+    "effort": "None",
+    "aaScore": 30.465393816852,
+    "aaTask": 0.22589585897456366,
+    "aaSource": "https://artificialanalysis.ai/models/gpt-6-1-terra-non-reasoning",
+    "pass": 33.3510606060606,
+    "fcTask": 0.4253911478947272,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Claude Sonnet 5.5",
+    "effort": "Low",
+    "aaScore": 25.599199499284,
+    "aaTask": 0.5113424463897498,
+    "aaSource": "https://artificialanalysis.ai/models/claude-sonnet-5-5-low",
+    "pass": 7.1257575757575795,
+    "fcTask": 0.24950248399035893,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "DeepSeek V4.1 Flash 1017",
+    "effort": "None",
+    "aaScore": 18.5131594039446,
+    "aaTask": 0.4254202455035728,
+    "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017-non-reasoning",
+    "pass": 6.0984595959596,
+    "fcTask": 0.8724562106421885,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Qwen 3.8 27B",
+    "effort": "None",
+    "aaScore": 10.0316676028892,
+    "aaTask": 4.628748504041975,
+    "aaSource": "https://artificialanalysis.ai/models/qwen3-8-27b-non-reasoning",
+    "pass": 3.7189393939393898,
+    "fcTask": 6.783972437900891,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "None",
+    "aaScore": 9.44244373619813,
+    "aaTask": 0.07141741932294249,
+    "aaSource": "https://artificialanalysis.ai/models/gpt-6-luna-non-reasoning",
+    "pass": 1.58234848484848,
+    "fcTask": 0.12944562258154713,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
   }
 ]

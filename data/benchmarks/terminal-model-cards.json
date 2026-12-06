@@ -506,7 +506,7 @@
   {
     "model": "GPT-6 Luna",
     "effort": "Low",
-    "fraction": 0.0,
+    "fraction": 0,
     "harness": "mini-SWE-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
     "costPerTrial": 0.005448337009257048
@@ -514,7 +514,7 @@
   {
     "model": "Mistral Medium 3.5",
     "effort": "High",
-    "fraction": 0.0,
+    "fraction": 0,
     "harness": "mini-SWE-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
     "costPerTrial": 1.7048494182799916
@@ -534,5 +534,165 @@
     "harness": "mini-SWE-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
     "costPerTrial": null
+  },
+  {
+    "model": "Claude Sonnet 5.5",
+    "effort": "Max",
+    "fraction": 0.6515151515151509,
+    "costPerTrial": 12.646441608317138,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Muse Wonder Full",
+    "effort": "Max",
+    "fraction": 0.555555555555556,
+    "costPerTrial": null,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Claude Sonnet 5.5",
+    "effort": "Xhigh",
+    "fraction": 0.565656565656566,
+    "costPerTrial": 6.078427561993545,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "MiniMax M4",
+    "effort": "Max",
+    "fraction": 0.560606060606061,
+    "costPerTrial": 3.6534845757575756,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Muse Wonder",
+    "effort": "Max",
+    "fraction": 0.535353535353535,
+    "costPerTrial": 12.213200785999998,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "GLM 5.4",
+    "effort": "Max",
+    "fraction": 0.464646464646465,
+    "costPerTrial": 5.774682998530365,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Claude Sonnet 5.5",
+    "effort": "High",
+    "fraction": 0.439393939393939,
+    "costPerTrial": 2.186222717490982,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Muse Wonder",
+    "effort": "High",
+    "fraction": 0.3838383838383839,
+    "costPerTrial": 8.10012062647879,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Muse Spark 1.3",
+    "effort": "Max",
+    "fraction": 0.333333333333333,
+    "costPerTrial": 5.583529694146058,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Muse Ember",
+    "effort": "Max",
+    "fraction": 0.419191919191919,
+    "costPerTrial": 0.26582015270981807,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Claude Sonnet 5.5",
+    "effort": "Medium",
+    "fraction": 0.303030303030303,
+    "costPerTrial": 1.5781629739286833,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "GPT-6.1 Terra",
+    "effort": "None",
+    "fraction": 0.262626262626263,
+    "costPerTrial": 0.3787740291667734,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "MiMo V2.6 Pro",
+    "effort": "Default",
+    "fraction": 0.353535353535354,
+    "costPerTrial": 0.43805022384832654,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "MiMo V2.6 Flash",
+    "effort": "Default",
+    "fraction": 0.237373737373737,
+    "costPerTrial": 0.23015839490323023,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Claude Sonnet 5.5",
+    "effort": "Low",
+    "fraction": 0.20202020202020202,
+    "costPerTrial": 1.284788105923259,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "MiniMax M3",
+    "effort": "Default",
+    "fraction": 0.0202020202020202,
+    "costPerTrial": 3.0398771584794297,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "DeepSeek V4.1 Flash 1017",
+    "effort": "None",
+    "fraction": 0.0909090909090909,
+    "costPerTrial": 0.48146705866011585,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Qwen 3.8 27B",
+    "effort": "None",
+    "fraction": 0,
+    "costPerTrial": 11.54010327453022,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "None",
+    "fraction": 0.0151515151515152,
+    "costPerTrial": 0.0446207812657598,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Mistral Small 4",
+    "effort": "Default",
+    "fraction": 0,
+    "costPerTrial": 0.06240968117959705,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
   }
 ]

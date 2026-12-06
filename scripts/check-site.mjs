@@ -9,9 +9,9 @@ const file = new URL('../outputs/AI subscription value.html#compare', import.met
 const standaloneHTTP=process.env.STANDALONE_HTTP==='1';
 const standaloneHTML=standaloneHTTP?await readFile(fileURLToPath(new URL('../outputs/AI subscription value.html',import.meta.url)),'utf8'):null;
 // Every coverage addition must retain its source value and matching run identity.
-const coverageImport=JSON.parse(await readFile(new URL('../data/imports/priors-2026-12-03-additional-coverage.json',import.meta.url),'utf8'));
+const coverageImports=await Promise.all(['priors-2026-12-03-additional-coverage','priors-2026-12-04-coverage'].map(async name=>JSON.parse(await readFile(new URL('../data/imports/'+name+'.json',import.meta.url),'utf8'))));
 const importedData=new Map();
-for(const addition of coverageImport.additions) {
+for(const addition of coverageImports.flatMap(report=>report.additions)) {
   if(!importedData.has(addition.file)) importedData.set(addition.file,JSON.parse(await readFile(new URL('../'+addition.file,import.meta.url),'utf8')));
   const row=importedData.get(addition.file).find(r=>r.model===addition.model&&r.effort===addition.effort);
   assert(row,'imported configuration remains indexed');
