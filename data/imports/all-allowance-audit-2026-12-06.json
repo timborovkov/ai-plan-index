@@ -5573,6 +5573,122 @@
         "historicalSnapshot": false
       },
       "changedFields": []
+    },
+    {
+      "id": "command-max-10x-flash",
+      "plan": "Command Code Max 10×",
+      "model": "DeepSeek V4.1 Flash",
+      "status": "published-cap",
+      "finding": "Checked the DeepSeek V4.1 Flash row in the model-specific credit table (not the plan headline). Max 10× publishes a $150 standard-model limit and a separate $100 premium-model limit; these are not additive for a single-model scenario. Extra charges/rolling windows remain separate.",
+      "sources": [
+        "https://commandcode.ai/docs/plans/max",
+        "https://commandcode.ai/docs/resources/usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 150,
+        "unit": "matched-rate inference USD"
+      },
+      "before": {
+        "low": 150,
+        "high": 150,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 150,
+        "high": 150,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "command-max-10x-fable",
+      "plan": "Command Code Max 10×",
+      "model": "Claude Fable 5.2",
+      "status": "published-cap",
+      "finding": "Checked the Claude Fable 5.2 row in the model-specific credit table. Max 10× publishes a $100 premium-model limit, separate from the $150 standard-model limit. These are not additive. Extra charges/rolling windows remain separate.",
+      "sources": [
+        "https://commandcode.ai/docs/plans/max",
+        "https://commandcode.ai/docs/resources/usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 100,
+        "unit": "matched-rate inference USD"
+      },
+      "before": {
+        "low": 100,
+        "high": 100,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 100,
+        "high": 100,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "command-max-20x-flash",
+      "plan": "Command Code Max 20×",
+      "model": "DeepSeek V4.1 Flash",
+      "status": "published-cap",
+      "finding": "Checked the DeepSeek V4.1 Flash row in the model-specific credit table (not the plan headline). Max 20× publishes a $300 standard-model limit and a separate $200 premium-model limit; these are not additive for a single-model scenario. Extra charges/rolling windows remain separate.",
+      "sources": [
+        "https://commandcode.ai/docs/plans/max",
+        "https://commandcode.ai/docs/resources/usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 300,
+        "unit": "matched-rate inference USD"
+      },
+      "before": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "command-max-20x-fable",
+      "plan": "Command Code Max 20×",
+      "model": "Claude Fable 5.2",
+      "status": "published-cap",
+      "finding": "Checked the Claude Fable 5.2 row in the model-specific credit table. Max 20× publishes a $200 premium-model limit, separate from the $300 standard-model limit. These are not additive. Extra charges/rolling windows remain separate.",
+      "sources": [
+        "https://commandcode.ai/docs/plans/max",
+        "https://commandcode.ai/docs/resources/usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 200,
+        "unit": "matched-rate inference USD"
+      },
+      "before": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
     }
   ],
   "projections": [
