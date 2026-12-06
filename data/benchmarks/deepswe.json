@@ -328,6 +328,14 @@
     "costPerAttempt": 2.74934273
   },
   {
+    "model": "Claude Sonnet 5",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "passed": 238,
+    "attempts": 442,
+    "costPerAttempt": 26.39985895
+  },
+  {
     "model": "Gemini 3.7 Flash",
     "effort": "Low",
     "harness": "mini-swe-agent",
@@ -384,12 +392,28 @@
     "costPerAttempt": 5.65245772
   },
   {
+    "model": "Claude Sonnet 5",
+    "effort": "Xhigh",
+    "harness": "mini-swe-agent",
+    "passed": 224,
+    "attempts": 451,
+    "costPerAttempt": 11.89063454
+  },
+  {
     "model": "Claude Opus 4.8",
     "effort": "Medium",
     "harness": "mini-swe-agent",
     "passed": 220,
     "attempts": 452,
     "costPerAttempt": 3.4438571
+  },
+  {
+    "model": "Claude Sonnet 5",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 218,
+    "attempts": 452,
+    "costPerAttempt": 7.42556016
   },
   {
     "model": "Gemini 3.6 Flash",
@@ -440,6 +464,14 @@
     "costPerAttempt": 2.29336922
   },
   {
+    "model": "Claude Sonnet 5",
+    "effort": "Medium",
+    "harness": "mini-swe-agent",
+    "passed": 179,
+    "attempts": 450,
+    "costPerAttempt": 4.07903623
+  },
+  {
     "model": "GLM-5.2",
     "effort": "High",
     "harness": "mini-swe-agent",
@@ -470,6 +502,22 @@
     "passed": 138,
     "attempts": 452,
     "costPerAttempt": 2.81553624
+  },
+  {
+    "model": "Claude Sonnet 5",
+    "effort": "Low",
+    "harness": "mini-swe-agent",
+    "passed": 137,
+    "attempts": 449,
+    "costPerAttempt": 2.18655508
+  },
+  {
+    "model": "Claude Sonnet 4.6",
+    "effort": "High",
+    "harness": "mini-swe-agent",
+    "passed": 135,
+    "attempts": 451,
+    "costPerAttempt": 5.5223518
   },
   {
     "model": "GPT-5.5",
