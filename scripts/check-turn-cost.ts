@@ -256,6 +256,12 @@ try {
         .locator('.point-toggle[data-level-model="GPT-6 Luna"]')
         .count()) > 0,
     );
+    assert(
+      (await page
+        .locator('.point-toggle[data-level-model="GLM 5.4"]')
+        .count()) > 0,
+      "new exact-effort T3 samples reach OpenCode's chart",
+    );
     await openCode.locator(".rank-plan").click();
     assert.match(await openCode.innerText(), /No T3 turn-cost sample/);
     await page.locator("#plotValue").selectOption("turnCost");
@@ -270,6 +276,33 @@ try {
       await openCode.locator(".rank-value").innerText(),
       /not estimated|unavailable/,
     );
+    await page.locator("#plotValue").selectOption("subscriptionCost");
+    assert.doesNotMatch(
+      await openCode.locator(".rank-value").innerText(),
+      /not estimated|unavailable/,
+      "known benchmark cost and allowance calculate a cost without a matching score",
+    );
+    assert.equal(
+      await page
+        .locator('.point-toggle[data-level-model="Kimi K3.1 Pro"]')
+        .count(),
+      0,
+      "calculating the horizontal value does not invent a score",
+    );
+    await page.goto(
+      "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turnCost&plans=Claude+Pro",
+    );
+    for (const level of ["Low", "Medium", "High", "Xhigh", "Max"]) {
+      assert.equal(
+        await page
+          .locator(
+            `.point-toggle[data-level-model="Sonnet 5.5"][data-level="${level}"]`,
+          )
+          .count(),
+        1,
+        `Sonnet ${level} can be compared using its own T3 sample`,
+      );
+    }
     assert(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

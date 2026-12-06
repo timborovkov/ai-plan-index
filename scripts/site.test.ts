@@ -17,6 +17,11 @@ test("all allowance sources", () =>
   runScript("check-allowance-source-audit.ts"));
 test("Priors import fixtures", () => runScript("check-priors-import.ts"));
 test(
+  "all available calculations",
+  () => runScript("check-calculations.ts"),
+  120_000,
+);
+test(
   "static site and offline index",
   () => runScript("check-site.ts"),
   360_000,

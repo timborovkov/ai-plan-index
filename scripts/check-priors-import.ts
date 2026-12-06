@@ -99,3 +99,40 @@ assert.throws(
   /identity/,
 );
 console.log("Priors import safety and idempotence checks passed.");
+const telemetry = obs(1.25, 1.25, {
+  benchmarkId: "t3-cost-per-turn",
+  sourceUrl: "https://t3.codes",
+  details: { users: 12, turns: 200, window: "2026-11-26 to 2026-12-03" },
+});
+const t3 = run([telemetry], { ...empty, coding: imported.coding });
+assert.equal(t3.coding[0].turnCost, 1.25);
+assert.equal(t3.coding[0].pass, 0, "T3 import preserves benchmark result");
+assert.equal(t3.coding[0].fcTask, null, "T3 is not a benchmark task cost");
+assert.equal(t3.coding[0].turnSample?.turns, 200);
+assert.equal(
+  run([telemetry], { ...empty, coding: t3.coding }).additions.length,
+  0,
+);
+assert.equal(
+  run([{ ...telemetry, value: 2 }]).additions.length,
+  0,
+  "reject inconsistent costs",
+);
+assert.equal(
+  run([{ ...telemetry, details: undefined }]).additions.length,
+  0,
+  "retain sample provenance",
+);
+assert.equal(
+  run([
+    telemetry,
+    { ...telemetry, details: { ...telemetry.details, turns: 300 } },
+  ]).additions.length,
+  0,
+  "reject conflicting samples",
+);
+assert.equal(
+  run([{ ...telemetry, value: 125, costUsd: 125 }]).coding[0].turnCost,
+  125,
+  "USD telemetry is not a percent score",
+);

@@ -14,6 +14,14 @@ export interface PriorsObservation {
   costUsd?: number | null;
   sourceUrl: string;
   harness?: string | null;
+  note?: string;
+  observedAt?: string;
+  details?: {
+    users?: number;
+    turns?: number;
+    window?: string;
+    perTurn?: Record<string, number>;
+  };
 }
 export interface PriorsSnapshot {
   date?: string;
@@ -56,11 +64,13 @@ const efforts: Record<string, string> = {
   reasoning: "Reasoning",
   "non-reasoning": "Non-reasoning",
   none: "None",
+  minimal: "Minimal",
 };
 const targets = {
   "aa-intelligence-index-v5.0.2": ["aaScore", "aaTask", "aaSource"],
   "aa-frontiercode-2-0": ["pass", "fcTask", "fcSource"],
   "aa-terminalbench-v4-1": null,
+  "t3-cost-per-turn": "turnCost",
 } as const;
 const https = (value: unknown): value is string =>
   typeof value === "string" &&
@@ -136,6 +146,7 @@ export function importSnapshot(
         o.costUsd ?? null,
         o.sourceUrl,
         o.harness ?? null,
+        o.benchmarkId === "t3-cost-per-turn" ? o.details : null,
       ]);
     if (group.some((g) => signature(g.observation) !== signature(o))) {
       skipped.push({
@@ -147,7 +158,7 @@ export function importSnapshot(
     if (
       !Number.isFinite(o.value) ||
       o.value < 0 ||
-      o.value > 100 ||
+      (o.benchmarkId !== "t3-cost-per-turn" && o.value > 100) ||
       (o.costUsd != null && (!Number.isFinite(o.costUsd) || o.costUsd < 0)) ||
       !https(o.sourceUrl)
     ) {
@@ -158,7 +169,56 @@ export function importSnapshot(
       fields = targets[o.benchmarkId as BenchmarkId];
     let imported: Partial<BenchmarkCost> | Omit<TerminalRun, keyof ModelRun>;
     let file: "coding" | "terminal-model-cards";
-    if (!fields) {
+    if (fields === "turnCost") {
+      // Telemetry costs are independent of benchmark scores. Keep the exact
+      // model/effort, sample window and size; never borrow a neighboring effort.
+      if (
+        o.value <= 0 ||
+        (o.costUsd != null && o.costUsd !== o.value) ||
+        !Number.isInteger(o.details?.users) ||
+        !Number.isInteger(o.details?.turns) ||
+        (o.details?.users ?? 0) <= 0 ||
+        (o.details?.turns ?? 0) <= 0 ||
+        !o.details?.window
+      ) {
+        skipped.push({
+          ...identity,
+          reason: "Missing or inconsistent T3 sample",
+        });
+        continue;
+      }
+      const row = current.get(rowKey);
+      if (row?.turnCost != null) {
+        skipped.push({
+          ...identity,
+          reason:
+            row.turnCost === o.value
+              ? "Already indexed"
+              : "Existing T3 cost differs; review required",
+        });
+        continue;
+      }
+      imported = {
+        turnCost: o.value,
+        turnSource: o.sourceUrl,
+        turnObservedAt: o.observedAt,
+        turnSample: {
+          ...o.details,
+          note: o.note || "API list-price estimate from T3 token telemetry",
+        },
+      };
+      if (row) Object.assign(row, imported);
+      else {
+        const next = {
+          model: identity.model,
+          effort: identity.effort,
+          ...imported,
+        };
+        coding.push(next);
+        current.set(rowKey, next);
+      }
+      file = "coding";
+    } else if (!fields) {
       if (terminalKeys.has(rowKey)) {
         skipped.push({
           ...identity,
@@ -273,7 +333,7 @@ async function main() {
       .update(JSON.stringify(mapping))
       .digest("hex"),
     policy:
-      "Fill missing canonical score/cost pairs only. Preserve existing measurements and leaderboard fallbacks. No inferred allowances or plan access.",
+      "Fill missing canonical score/cost pairs and exact-effort T3 telemetry costs. Preserve existing measurements and leaderboard fallbacks. No inferred allowances or plan access.",
     additions: result.additions,
     skipped: result.skipped,
   };

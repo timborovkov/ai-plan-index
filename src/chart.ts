@@ -50,6 +50,7 @@ const scoreDifferenceNumber = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 1,
 });
 const chartEfforts = [
+  "Minimal",
   "Reasoning",
   "Low",
   "Medium",
@@ -74,6 +75,7 @@ const preferredEfforts = [
   "None",
   "Max + fallback",
   "Reasoning",
+  "Minimal",
 ];
 function closestEfforts(target: string) {
   const ordered = ["Low", "Medium", "High", "Xhigh", "Max"];
@@ -1614,7 +1616,7 @@ function plotAmounts(
   )
     return null;
   const { cost, score } = plotScore(item, evaluation);
-  if (!positive(cost) || !finite(score)) return null;
+  if (!positive(cost)) return null;
   if (metric === "subscriptionCost") {
     // A task is an attempt, not a success-weighted completion. Reverse the
     // allowance endpoints because a larger allowance means a smaller unit cost.
@@ -1629,7 +1631,10 @@ function plotAmounts(
   }
   const weight = ["intelligence", "codingIndex"].includes(evaluation)
     ? 1
-    : score / 100;
+    : finite(score)
+      ? score / 100
+      : null;
+  if (weight === null) return null;
   const tasks: ValueRange = [
     (item.value[0] * weight) / cost,
     (item.value[1] * weight) / cost,
@@ -2669,7 +2674,19 @@ function t3TurnCost(
   const cost = finite(coding?.turnCost)
     ? link(coding.turnSource, "T3 " + measure(coding.turnCost) + "/turn")
     : "T3 cost/turn unavailable";
-  return cost + " · " + esc(effort);
+  const sample = coding?.turnSample;
+  const sampleDetail =
+    sample &&
+    typeof sample.turns === "number" &&
+    typeof sample.users === "number"
+      ? " · " +
+        int.format(sample.turns) +
+        " turns / " +
+        int.format(sample.users) +
+        " users · " +
+        esc(sample.window)
+      : "";
+  return cost + " · " + esc(effort) + sampleDetail;
 }
 
 function subscriptionCostGap(

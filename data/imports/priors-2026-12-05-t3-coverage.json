@@ -1,0 +1,4234 @@
+{
+  "source": "https://github.com/adamholter/priors",
+  "snapshotUrl": "https://raw.githubusercontent.com/adamholter/priors/main/data/snapshots/latest.json.gz",
+  "snapshotDate": "2026-12-05",
+  "generatedAt": "2026-12-06T04:56:10.012Z",
+  "sha256": "354db52ca4d89fb1d28ad7da1d1e959f9cbae1f1cd431298a3591aaaa9db0caa",
+  "mappingSha256": "59d7c2d34361ed885a80c672ef48b944c5731eb17a7a2f310e35b95a431d29ed",
+  "policy": "Fill missing canonical score/cost pairs and exact-effort T3 telemetry costs. Preserve existing measurements and leaderboard fallbacks. No inferred allowances or plan access.",
+  "additions": [
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Claude Sonnet 5.5",
+      "effort": "Xhigh",
+      "fields": {
+        "turnCost": 0.7024411,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 1436,
+          "turns": 53922,
+          "perTurn": {
+            "fresh": 1846,
+            "cached": 3785241,
+            "written": 66986,
+            "output": 15276
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 53,922 turns with token counts from 1,436 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "claude-sonnet-5.5@xhigh",
+        "value": 0.7024411,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.7024411,
+        "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 53,922 turns with token counts from 1,436 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 1436,
+          "turns": 53922,
+          "perTurn": {
+            "fresh": 1846,
+            "cached": 3785241,
+            "written": 66986,
+            "output": 15276
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Claude Sonnet 5.5",
+      "effort": "Max",
+      "fields": {
+        "turnCost": 1.2189991,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 400,
+          "turns": 10921,
+          "perTurn": {
+            "fresh": 37869,
+            "cached": 5932986,
+            "written": 101753,
+            "output": 29558
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 10,921 turns with token counts from 400 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "claude-sonnet-5.5@max",
+        "value": 1.2189991,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 1.2189991,
+        "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 10,921 turns with token counts from 400 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 400,
+          "turns": 10921,
+          "perTurn": {
+            "fresh": 37869,
+            "cached": 5932986,
+            "written": 101753,
+            "output": 29558
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Claude Sonnet 5.5",
+      "effort": "Medium",
+      "fields": {
+        "turnCost": 0.2601893,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 13762,
+          "turns": 757200,
+          "perTurn": {
+            "fresh": 925,
+            "cached": 1311793,
+            "written": 32812,
+            "output": 4513
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 757,200 turns with token counts from 13,762 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "claude-sonnet-5.5@medium",
+        "value": 0.2601893,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.2601893,
+        "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 757,200 turns with token counts from 13,762 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 13762,
+          "turns": 757200,
+          "perTurn": {
+            "fresh": 925,
+            "cached": 1311793,
+            "written": 32812,
+            "output": 4513
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Claude Sonnet 5.5",
+      "effort": "High",
+      "fields": {
+        "turnCost": 0.4409387,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 9613,
+          "turns": 521331,
+          "perTurn": {
+            "fresh": 1601,
+            "cached": 2327242,
+            "written": 48861,
+            "output": 8286
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 521,331 turns with token counts from 9,613 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "claude-sonnet-5.5@high",
+        "value": 0.4409387,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.4409387,
+        "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 521,331 turns with token counts from 9,613 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 9613,
+          "turns": 521331,
+          "perTurn": {
+            "fresh": 1601,
+            "cached": 2327242,
+            "written": 48861,
+            "output": 8286
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Claude Sonnet 5.5",
+      "effort": "Low",
+      "fields": {
+        "turnCost": 0.18874390000000002,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 3493,
+          "turns": 95642,
+          "perTurn": {
+            "fresh": 135,
+            "cached": 815914,
+            "written": 30929,
+            "output": 2956
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 95,642 turns with token counts from 3,493 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "claude-sonnet-5.5@low",
+        "value": 0.18874390000000002,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.18874390000000002,
+        "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 95,642 turns with token counts from 3,493 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 3493,
+          "turns": 95642,
+          "perTurn": {
+            "fresh": 135,
+            "cached": 815914,
+            "written": 30929,
+            "output": 2956
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6 Astra",
+      "effort": "Medium",
+      "fields": {
+        "turnCost": 1.803855,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 2103,
+          "turns": 71013,
+          "perTurn": {
+            "fresh": 27214,
+            "cached": 1328815,
+            "written": 3716,
+            "output": 3129
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $10 in, $50 out per 1M) on the average turn's tokens by kind; 71,013 turns with token counts from 2,103 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "gpt-6-astra@medium",
+        "value": 1.803855,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 1.803855,
+        "note": "API list price (Artificial Analysis: $10 in, $50 out per 1M) on the average turn's tokens by kind; 71,013 turns with token counts from 2,103 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 2103,
+          "turns": 71013,
+          "perTurn": {
+            "fresh": 27214,
+            "cached": 1328815,
+            "written": 3716,
+            "output": 3129
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6 Astra",
+      "effort": "Low",
+      "fields": {
+        "turnCost": 1.3163715,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 519,
+          "turns": 9796,
+          "perTurn": {
+            "fresh": 25585,
+            "cached": 963209,
+            "written": 349,
+            "output": 1859
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $10 in, $50 out per 1M) on the average turn's tokens by kind; 9,796 turns with token counts from 519 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "gpt-6-astra@low",
+        "value": 1.3163715,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 1.3163715,
+        "note": "API list price (Artificial Analysis: $10 in, $50 out per 1M) on the average turn's tokens by kind; 9,796 turns with token counts from 519 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 519,
+          "turns": 9796,
+          "perTurn": {
+            "fresh": 25585,
+            "cached": 963209,
+            "written": 349,
+            "output": 1859
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6 Astra",
+      "effort": "Xhigh",
+      "fields": {
+        "turnCost": 4.331945,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 1782,
+          "turns": 50188,
+          "perTurn": {
+            "fresh": 92795,
+            "cached": 2806295,
+            "written": 1816,
+            "output": 11500
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $10 in, $50 out per 1M) on the average turn's tokens by kind; 50,188 turns with token counts from 1,782 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "gpt-6-astra@xhigh",
+        "value": 4.331945,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 4.331945,
+        "note": "API list price (Artificial Analysis: $10 in, $50 out per 1M) on the average turn's tokens by kind; 50,188 turns with token counts from 1,782 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 1782,
+          "turns": 50188,
+          "perTurn": {
+            "fresh": 92795,
+            "cached": 2806295,
+            "written": 1816,
+            "output": 11500
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Claude Haiku 5.5",
+      "effort": "None",
+      "fields": {
+        "turnCost": 0.011042105,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 19,
+          "turns": 61,
+          "perTurn": {
+            "fresh": 1211,
+            "cached": 612113,
+            "written": 29475,
+            "output": 2231
+          },
+          "window": "2026-11-03 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 61 turns with token counts from 19 T3 Code users, 2026-11-03 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "claude-haiku-5.5@none",
+        "value": 0.011042105,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.011042105,
+        "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 61 turns with token counts from 19 T3 Code users, 2026-11-03 to 2026-12-03",
+        "details": {
+          "users": 19,
+          "turns": 61,
+          "perTurn": {
+            "fresh": 1211,
+            "cached": 612113,
+            "written": 29475,
+            "output": 2231
+          },
+          "window": "2026-11-03 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6 Luna",
+      "effort": "None",
+      "fields": {
+        "turnCost": 0.01918671,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 10,
+          "turns": 167,
+          "perTurn": {
+            "fresh": 44778,
+            "cached": 1337941,
+            "written": 2308,
+            "output": 2082
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 167 turns with token counts from 10 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "gpt-6-luna@none",
+        "value": 0.01918671,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.01918671,
+        "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 167 turns with token counts from 10 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 10,
+          "turns": 167,
+          "perTurn": {
+            "fresh": 44778,
+            "cached": 1337941,
+            "written": 2308,
+            "output": 2082
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Grok 4.7",
+      "effort": "Max",
+      "fields": {
+        "turnCost": 1.428932,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 6,
+          "turns": 46,
+          "perTurn": {
+            "fresh": 507246,
+            "cached": 756088,
+            "written": 0,
+            "output": 6066
+          },
+          "window": "2026-11-03 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $2 in, $6 out per 1M) on the average turn's tokens by kind; 46 turns with token counts from 6 T3 Code users, 2026-11-03 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "grok-4.7@max",
+        "value": 1.428932,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 1.428932,
+        "note": "API list price (Artificial Analysis: $2 in, $6 out per 1M) on the average turn's tokens by kind; 46 turns with token counts from 6 T3 Code users, 2026-11-03 to 2026-12-03",
+        "details": {
+          "users": 6,
+          "turns": 46,
+          "perTurn": {
+            "fresh": 507246,
+            "cached": 756088,
+            "written": 0,
+            "output": 6066
+          },
+          "window": "2026-11-03 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Gemini 4 Carbon",
+      "effort": "Xhigh",
+      "fields": {
+        "turnCost": 2.9657286000000003,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 5,
+          "turns": 34,
+          "perTurn": {
+            "fresh": 488115,
+            "cached": 3712843,
+            "written": 0,
+            "output": 13535
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 34 turns with token counts from 5 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "gemini-4-carbon@xhigh",
+        "value": 2.9657286000000003,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 2.9657286000000003,
+        "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 34 turns with token counts from 5 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 5,
+          "turns": 34,
+          "perTurn": {
+            "fresh": 488115,
+            "cached": 3712843,
+            "written": 0,
+            "output": 13535
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Gemini 4 Carbon",
+      "effort": "Max",
+      "fields": {
+        "turnCost": 2.2200168,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 11,
+          "turns": 153,
+          "perTurn": {
+            "fresh": 401304,
+            "cached": 2037904,
+            "written": 0,
+            "output": 10361
+          },
+          "window": "2026-11-03 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 153 turns with token counts from 11 T3 Code users, 2026-11-03 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "gemini-4-carbon@max",
+        "value": 2.2200168,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 2.2200168,
+        "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 153 turns with token counts from 11 T3 Code users, 2026-11-03 to 2026-12-03",
+        "details": {
+          "users": 11,
+          "turns": 153,
+          "perTurn": {
+            "fresh": 401304,
+            "cached": 2037904,
+            "written": 0,
+            "output": 10361
+          },
+          "window": "2026-11-03 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Gemini 4 Argon",
+      "effort": "Max",
+      "fields": {
+        "turnCost": 0.8658954,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 7,
+          "turns": 321,
+          "perTurn": {
+            "fresh": 137839,
+            "cached": 789197,
+            "written": 0,
+            "output": 7835
+          },
+          "window": "2026-11-03 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 321 turns with token counts from 7 T3 Code users, 2026-11-03 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "gemini-4@max",
+        "value": 0.8658954,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.8658954,
+        "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 321 turns with token counts from 7 T3 Code users, 2026-11-03 to 2026-12-03",
+        "details": {
+          "users": 7,
+          "turns": 321,
+          "perTurn": {
+            "fresh": 137839,
+            "cached": 789197,
+            "written": 0,
+            "output": 7835
+          },
+          "window": "2026-11-03 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Gemini 4 Argon",
+      "effort": "Low",
+      "fields": {
+        "turnCost": 0.5366181999999999,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 13,
+          "turns": 61,
+          "perTurn": {
+            "fresh": 74653,
+            "cached": 838591,
+            "written": 6267,
+            "output": 2261
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 61 turns with token counts from 13 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "gemini-4@low",
+        "value": 0.5366181999999999,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.5366181999999999,
+        "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 61 turns with token counts from 13 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 13,
+          "turns": 61,
+          "perTurn": {
+            "fresh": 74653,
+            "cached": 838591,
+            "written": 6267,
+            "output": 2261
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Grok 4.6",
+      "effort": "Medium",
+      "fields": {
+        "turnCost": 0.66114,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 90,
+          "turns": 2147,
+          "perTurn": {
+            "fresh": 49349,
+            "cached": 1063360,
+            "written": 0,
+            "output": 5127
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $2 in, $6 out per 1M) on the average turn's tokens by kind; 2,147 turns with token counts from 90 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "grok-4.6@medium",
+        "value": 0.66114,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.66114,
+        "note": "API list price (Artificial Analysis: $2 in, $6 out per 1M) on the average turn's tokens by kind; 2,147 turns with token counts from 90 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 90,
+          "turns": 2147,
+          "perTurn": {
+            "fresh": 49349,
+            "cached": 1063360,
+            "written": 0,
+            "output": 5127
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Grok 4.6",
+      "effort": "Low",
+      "fields": {
+        "turnCost": 0.156896,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 23,
+          "turns": 654,
+          "perTurn": {
+            "fresh": 24023,
+            "cached": 205904,
+            "written": 0,
+            "output": 983
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $2 in, $6 out per 1M) on the average turn's tokens by kind; 654 turns with token counts from 23 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "grok-4.6@low",
+        "value": 0.156896,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.156896,
+        "note": "API list price (Artificial Analysis: $2 in, $6 out per 1M) on the average turn's tokens by kind; 654 turns with token counts from 23 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 23,
+          "turns": 654,
+          "perTurn": {
+            "fresh": 24023,
+            "cached": 205904,
+            "written": 0,
+            "output": 983
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Spark 1.3",
+      "effort": "Minimal",
+      "fields": {
+        "turnCost": 0.07451745,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 9,
+          "turns": 47,
+          "perTurn": {
+            "fresh": 49743,
+            "cached": 71633,
+            "written": 0,
+            "output": 375
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 47 turns with token counts from 9 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "muse-spark-1.3@minimal",
+        "value": 0.07451745,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.07451745,
+        "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 47 turns with token counts from 9 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 9,
+          "turns": 47,
+          "perTurn": {
+            "fresh": 49743,
+            "cached": 71633,
+            "written": 0,
+            "output": 375
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Spark 1.3",
+      "effort": "Xhigh",
+      "fields": {
+        "turnCost": 0.6581752,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 19,
+          "turns": 291,
+          "perTurn": {
+            "fresh": 97294,
+            "cached": 3330098,
+            "written": 0,
+            "output": 8716
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 291 turns with token counts from 19 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "muse-spark-1.3@xhigh",
+        "value": 0.6581752,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.6581752,
+        "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 291 turns with token counts from 19 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 19,
+          "turns": 291,
+          "perTurn": {
+            "fresh": 97294,
+            "cached": 3330098,
+            "written": 0,
+            "output": 8716
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Spark 1.3",
+      "effort": "High",
+      "fields": {
+        "turnCost": 1.2964676499999999,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 47,
+          "turns": 971,
+          "perTurn": {
+            "fresh": 117923,
+            "cached": 7390976,
+            "written": 0,
+            "output": 9510
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 971 turns with token counts from 47 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "muse-spark-1.3@high",
+        "value": 1.2964676499999999,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 1.2964676499999999,
+        "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 971 turns with token counts from 47 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 47,
+          "turns": 971,
+          "perTurn": {
+            "fresh": 117923,
+            "cached": 7390976,
+            "written": 0,
+            "output": 9510
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Spark 1.3",
+      "effort": "Medium",
+      "fields": {
+        "turnCost": 0.43758654999999996,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 27,
+          "turns": 238,
+          "perTurn": {
+            "fresh": 71515,
+            "cached": 2113347,
+            "written": 0,
+            "output": 7339
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 238 turns with token counts from 27 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "muse-spark-1.3@medium",
+        "value": 0.43758654999999996,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.43758654999999996,
+        "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 238 turns with token counts from 27 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 27,
+          "turns": 238,
+          "perTurn": {
+            "fresh": 71515,
+            "cached": 2113347,
+            "written": 0,
+            "output": 7339
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Spark 1.3",
+      "effort": "Max",
+      "fields": {
+        "turnCost": 1.6140837,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 22,
+          "turns": 1531,
+          "perTurn": {
+            "fresh": 143167,
+            "cached": 9151368,
+            "written": 0,
+            "output": 14687
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 1,531 turns with token counts from 22 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "muse-spark-1.3@max",
+        "value": 1.6140837,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 1.6140837,
+        "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 1,531 turns with token counts from 22 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 22,
+          "turns": 1531,
+          "perTurn": {
+            "fresh": 143167,
+            "cached": 9151368,
+            "written": 0,
+            "output": 14687
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Spark 1.3",
+      "effort": "Low",
+      "fields": {
+        "turnCost": 0.07613104999999999,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 22,
+          "turns": 71,
+          "perTurn": {
+            "fresh": 32043,
+            "cached": 220597,
+            "written": 0,
+            "output": 703
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 71 turns with token counts from 22 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "muse-spark-1.3@low",
+        "value": 0.07613104999999999,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.07613104999999999,
+        "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 71 turns with token counts from 22 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 22,
+          "turns": 71,
+          "perTurn": {
+            "fresh": 32043,
+            "cached": 220597,
+            "written": 0,
+            "output": 703
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Wonder",
+      "effort": "Minimal",
+      "fields": {
+        "turnCost": 0.32532540000000004,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 17,
+          "turns": 36,
+          "perTurn": {
+            "fresh": 76575,
+            "cached": 49727,
+            "written": 0,
+            "output": 454
+          },
+          "window": "2026-11-03 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 36 turns with token counts from 17 T3 Code users, 2026-11-03 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "aa-muse-wonder@minimal",
+        "value": 0.32532540000000004,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.32532540000000004,
+        "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 36 turns with token counts from 17 T3 Code users, 2026-11-03 to 2026-12-03",
+        "details": {
+          "users": 17,
+          "turns": 36,
+          "perTurn": {
+            "fresh": 76575,
+            "cached": 49727,
+            "written": 0,
+            "output": 454
+          },
+          "window": "2026-11-03 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Wonder",
+      "effort": "Xhigh",
+      "fields": {
+        "turnCost": 2.3695244,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 13,
+          "turns": 52,
+          "perTurn": {
+            "fresh": 304045,
+            "cached": 4820022,
+            "written": 0,
+            "output": 9467
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 52 turns with token counts from 13 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "aa-muse-wonder@xhigh",
+        "value": 2.3695244,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 2.3695244,
+        "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 52 turns with token counts from 13 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 13,
+          "turns": 52,
+          "perTurn": {
+            "fresh": 304045,
+            "cached": 4820022,
+            "written": 0,
+            "output": 9467
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Wonder",
+      "effort": "High",
+      "fields": {
+        "turnCost": 1.3712578,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 72,
+          "turns": 1082,
+          "perTurn": {
+            "fresh": 181595,
+            "cached": 2676989,
+            "written": 0,
+            "output": 5474
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 1,082 turns with token counts from 72 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "aa-muse-wonder@high",
+        "value": 1.3712578,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 1.3712578,
+        "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 1,082 turns with token counts from 72 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 72,
+          "turns": 1082,
+          "perTurn": {
+            "fresh": 181595,
+            "cached": 2676989,
+            "written": 0,
+            "output": 5474
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Wonder",
+      "effort": "Max",
+      "fields": {
+        "turnCost": 1.817945,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 8,
+          "turns": 50,
+          "perTurn": {
+            "fresh": 209611,
+            "cached": 3887405,
+            "written": 0,
+            "output": 10101
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 50 turns with token counts from 8 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "aa-muse-wonder@max",
+        "value": 1.817945,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 1.817945,
+        "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 50 turns with token counts from 8 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 8,
+          "turns": 50,
+          "perTurn": {
+            "fresh": 209611,
+            "cached": 3887405,
+            "written": 0,
+            "output": 10101
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Wonder",
+      "effort": "Medium",
+      "fields": {
+        "turnCost": 1.2968502,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 49,
+          "turns": 1092,
+          "perTurn": {
+            "fresh": 172602,
+            "cached": 2613011,
+            "written": 0,
+            "output": 4192
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 1,092 turns with token counts from 49 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "aa-muse-wonder@medium",
+        "value": 1.2968502,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 1.2968502,
+        "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 1,092 turns with token counts from 49 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 49,
+          "turns": 1092,
+          "perTurn": {
+            "fresh": 172602,
+            "cached": 2613011,
+            "written": 0,
+            "output": 4192
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Wonder",
+      "effort": "Low",
+      "fields": {
+        "turnCost": 0.5016195999999999,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 33,
+          "turns": 128,
+          "perTurn": {
+            "fresh": 74378,
+            "cached": 707738,
+            "written": 0,
+            "output": 3128
+          },
+          "window": "2026-11-03 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 128 turns with token counts from 33 T3 Code users, 2026-11-03 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "aa-muse-wonder@low",
+        "value": 0.5016195999999999,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.5016195999999999,
+        "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 128 turns with token counts from 33 T3 Code users, 2026-11-03 to 2026-12-03",
+        "details": {
+          "users": 33,
+          "turns": 128,
+          "perTurn": {
+            "fresh": 74378,
+            "cached": 707738,
+            "written": 0,
+            "output": 3128
+          },
+          "window": "2026-11-03 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GLM-5.3-Flash",
+      "effort": "Default",
+      "fields": {
+        "turnCost": 0.03853873,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 26,
+          "turns": 629,
+          "perTurn": {
+            "fresh": 15027,
+            "cached": 1123456,
+            "written": 0,
+            "output": 5162
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $0.15 in, $0.5 out per 1M) on the average turn's tokens by kind; 629 turns with token counts from 26 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "glm-5.3-flash@default",
+        "value": 0.03853873,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.03853873,
+        "note": "API list price (Artificial Analysis: $0.15 in, $0.5 out per 1M) on the average turn's tokens by kind; 629 turns with token counts from 26 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 26,
+          "turns": 629,
+          "perTurn": {
+            "fresh": 15027,
+            "cached": 1123456,
+            "written": 0,
+            "output": 5162
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Ember",
+      "effort": "Low",
+      "fields": {
+        "turnCost": 0.007126404,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 12,
+          "turns": 592,
+          "perTurn": {
+            "fresh": 61431,
+            "cached": 162326,
+            "written": 0,
+            "output": 668
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 592 turns with token counts from 12 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "aa-muse-ember@low",
+        "value": 0.007126404,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.007126404,
+        "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 592 turns with token counts from 12 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 12,
+          "turns": 592,
+          "perTurn": {
+            "fresh": 61431,
+            "cached": 162326,
+            "written": 0,
+            "output": 668
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Ember",
+      "effort": "Max",
+      "fields": {
+        "turnCost": 0.098376848,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 17,
+          "turns": 496,
+          "perTurn": {
+            "fresh": 191131,
+            "cached": 14795562,
+            "written": 0,
+            "output": 40163
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 496 turns with token counts from 17 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "aa-muse-ember@max",
+        "value": 0.098376848,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.098376848,
+        "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 496 turns with token counts from 17 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 17,
+          "turns": 496,
+          "perTurn": {
+            "fresh": 191131,
+            "cached": 14795562,
+            "written": 0,
+            "output": 40163
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Ember",
+      "effort": "Xhigh",
+      "fields": {
+        "turnCost": 0.031724368,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 10,
+          "turns": 115,
+          "perTurn": {
+            "fresh": 71801,
+            "cached": 4967942,
+            "written": 0,
+            "output": 9345
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 115 turns with token counts from 10 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "aa-muse-ember@xhigh",
+        "value": 0.031724368,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.031724368,
+        "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 115 turns with token counts from 10 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 10,
+          "turns": 115,
+          "perTurn": {
+            "fresh": 71801,
+            "cached": 4967942,
+            "written": 0,
+            "output": 9345
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Ember",
+      "effort": "Medium",
+      "fields": {
+        "turnCost": 0.010681864000000001,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 12,
+          "turns": 46,
+          "perTurn": {
+            "fresh": 50176,
+            "cached": 1015941,
+            "written": 0,
+            "output": 3201
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 46 turns with token counts from 12 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "aa-muse-ember@medium",
+        "value": 0.010681864000000001,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.010681864000000001,
+        "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 46 turns with token counts from 12 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 12,
+          "turns": 46,
+          "perTurn": {
+            "fresh": 50176,
+            "cached": 1015941,
+            "written": 0,
+            "output": 3201
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Muse Ember",
+      "effort": "High",
+      "fields": {
+        "turnCost": 0.027246408,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 17,
+          "turns": 171,
+          "perTurn": {
+            "fresh": 92720,
+            "cached": 2993102,
+            "written": 0,
+            "output": 12004
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 171 turns with token counts from 17 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "aa-muse-ember@high",
+        "value": 0.027246408,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.027246408,
+        "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 171 turns with token counts from 17 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 17,
+          "turns": 171,
+          "perTurn": {
+            "fresh": 92720,
+            "cached": 2993102,
+            "written": 0,
+            "output": 12004
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GLM-5.3",
+      "effort": "Default",
+      "fields": {
+        "turnCost": 0.8257178600000001,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 32,
+          "turns": 341,
+          "perTurn": {
+            "fresh": 43269,
+            "cached": 2720871,
+            "written": 0,
+            "output": 13117
+          },
+          "window": "2026-11-26 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $1.4 in, $4.4 out per 1M) on the average turn's tokens by kind; 341 turns with token counts from 32 T3 Code users, 2026-11-26 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "glm-5.3@default",
+        "value": 0.8257178600000001,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.8257178600000001,
+        "note": "API list price (Artificial Analysis: $1.4 in, $4.4 out per 1M) on the average turn's tokens by kind; 341 turns with token counts from 32 T3 Code users, 2026-11-26 to 2026-12-03",
+        "details": {
+          "users": 32,
+          "turns": 341,
+          "perTurn": {
+            "fresh": 43269,
+            "cached": 2720871,
+            "written": 0,
+            "output": 13117
+          },
+          "window": "2026-11-26 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GLM 5.4",
+      "effort": "High",
+      "fields": {
+        "turnCost": 0.8842972,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 9,
+          "turns": 136,
+          "perTurn": {
+            "fresh": 94458,
+            "cached": 2608300,
+            "written": 0,
+            "output": 16795
+          },
+          "window": "2026-11-03 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $1.4 in, $4.4 out per 1M) on the average turn's tokens by kind; 136 turns with token counts from 9 T3 Code users, 2026-11-03 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "glm-5.4@high",
+        "value": 0.8842972,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.8842972,
+        "note": "API list price (Artificial Analysis: $1.4 in, $4.4 out per 1M) on the average turn's tokens by kind; 136 turns with token counts from 9 T3 Code users, 2026-11-03 to 2026-12-03",
+        "details": {
+          "users": 9,
+          "turns": 136,
+          "perTurn": {
+            "fresh": 94458,
+            "cached": 2608300,
+            "written": 0,
+            "output": 16795
+          },
+          "window": "2026-11-03 to 2026-12-03"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GLM 5.4",
+      "effort": "Max",
+      "fields": {
+        "turnCost": 3.1144491800000003,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-05",
+        "turnSample": {
+          "users": 6,
+          "turns": 101,
+          "perTurn": {
+            "fresh": 251537,
+            "cached": 10205493,
+            "written": 0,
+            "output": 24743
+          },
+          "window": "2026-11-03 to 2026-12-03",
+          "note": "API list price (Artificial Analysis: $1.4 in, $4.4 out per 1M) on the average turn's tokens by kind; 101 turns with token counts from 6 T3 Code users, 2026-11-03 to 2026-12-03"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "glm-5.4@max",
+        "value": 3.1144491800000003,
+        "observedAt": "2026-12-05",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 3.1144491800000003,
+        "note": "API list price (Artificial Analysis: $1.4 in, $4.4 out per 1M) on the average turn's tokens by kind; 101 turns with token counts from 6 T3 Code users, 2026-11-03 to 2026-12-03",
+        "details": {
+          "users": 6,
+          "turns": 101,
+          "perTurn": {
+            "fresh": 251537,
+            "cached": 10205493,
+            "written": 0,
+            "output": 24743
+          },
+          "window": "2026-11-03 to 2026-12-03"
+        }
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "model": "Mistral Large 4",
+      "effort": "Default",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "mistral-large-4@default~aa-mistral-large-4-preview-34fc646a",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "Default",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "mistral-large-4@default~aa-mistral-large-4-preview-34fc646a",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "Default",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "mistral-large-4@default~aa-mistral-large-4-preview-34fc646a",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "deepseek-v4-pro-0813@max~aa-deepseek-v4-pro-83173329",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "deepseek-v4-pro-0813@max~aa-deepseek-v4-pro-83173329",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "deepseek-v4-pro-0813@max~aa-deepseek-v4-pro-83173329",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "deepseek-v4-pro-0813@high~aa-deepseek-v4-pro-high-e94c7595",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "deepseek-v4-pro-0813@high~aa-deepseek-v4-pro-high-e94c7595",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "deepseek-v4-pro-0813@high~aa-deepseek-v4-pro-high-e94c7595",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "None",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "deepseek-v4-pro-0813@none~aa-deepseek-v4-pro-non-reasoning-d4f5b250",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "None",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "deepseek-v4-pro-0813@none~aa-deepseek-v4-pro-non-reasoning-d4f5b250",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "None",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "deepseek-v4-pro-0813@none~aa-deepseek-v4-pro-non-reasoning-d4f5b250",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-fable-5.2@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-fable-5.2@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-fable-5.2@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-fable-5.2@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-fable-5.2@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-fable-5.2@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-astra@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-astra@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-astra@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-fable-5.2@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-fable-5.2@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-fable-5.2@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-astra@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-astra@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-astra@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-neon@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-neon@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-neon@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-astra@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-astra@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-astra@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-carbon@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-carbon@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-carbon@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-neon@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-neon@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-neon@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-opus-5.5@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-opus-5.5@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-opus-5.5@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-carbon@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-carbon@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-carbon@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-opus-5.5@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-opus-5.5@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-opus-5.5@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-sol@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-sol@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-sol@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-astra@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-astra@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-astra@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-astra@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-astra@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-astra@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-fable-5.2@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-fable-5.2@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-fable-5.2@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-sol@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-sol@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-sol@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-astra@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-astra@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-astra@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-neon@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-neon@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-neon@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-astra@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-astra@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-astra@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-sol@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-sol@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-sol@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-sonnet-5.5@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-sonnet-5.5@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-sonnet-5.5@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-sol@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-sol@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-sol@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-carbon@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-carbon@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-carbon@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-hydrogen@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-hydrogen@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-hydrogen@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-fable-5.2@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-fable-5.2@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-fable-5.2@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-sol@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-sol@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-sol@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-sol@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-sol@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-sol@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-opus-5.5@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-opus-5.5@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-opus-5.5@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-astra@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-astra@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-astra@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-terra@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-terra@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-terra@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-hydrogen@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-hydrogen@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-hydrogen@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-sol@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-sol@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-sol@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Muse Wonder Full",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "aa-muse-wonder-full@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Wonder Full",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "aa-muse-wonder-full@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Muse Wonder Full",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "aa-muse-wonder-full@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-sonnet-5.5@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-sonnet-5.5@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-sonnet-5.5@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-opus-5.5@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-opus-5.5@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-opus-5.5@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "MiniMax M4",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "minimax-m4@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "MiniMax M4",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "minimax-m4@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "MiniMax M4",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "minimax-m4@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-sol@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-sol@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-sol@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-astra@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-astra@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-astra@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-terra@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-terra@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-terra@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-neon@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-neon@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-neon@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "aa-muse-wonder@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "aa-muse-wonder@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "aa-muse-wonder@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-astra@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-astra@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-astra@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Qwen4-Max",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "qwen-4-max@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Qwen4-Max",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "qwen-4-max@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Qwen4-Max",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "qwen-4-max@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-terra@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-terra@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-terra@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GLM 5.4",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "glm-5.4@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GLM 5.4",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "glm-5.4@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GLM 5.4",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "glm-5.4@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-sonnet-5.5@high",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-sonnet-5.5@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-sonnet-5.5@high",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-hydrogen@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-hydrogen@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-hydrogen@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-sol@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-sol@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-sol@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "aa-muse-wonder@high",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "aa-muse-wonder@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "aa-muse-wonder@high",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-terra@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-terra@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-terra@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "muse-spark-1.3@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "muse-spark-1.3@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "muse-spark-1.3@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-haiku-5.5@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-haiku-5.5@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-haiku-5.5@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "aa-muse-ember@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "aa-muse-ember@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "aa-muse-ember@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "grok-4.7@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "grok-4.7@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "grok-4.7@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "grok-4.7@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "grok-4.7@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "grok-4.7@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-sol@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-sol@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-sol@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-opus-5.5@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-opus-5.5@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-opus-5.5@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-haiku-5.5@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-haiku-5.5@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-haiku-5.5@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "aa-muse-ember@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "aa-muse-ember@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "aa-muse-ember@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "deepseek-v4.1-flash-1017@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "deepseek-v4.1-flash-1017@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "deepseek-v4.1-flash-1017@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "glm-5.3@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "glm-5.3@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "glm-5.3@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "grok-4.7@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "grok-4.7@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "grok-4.7@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "grok-4.6@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "grok-4.6@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "grok-4.6@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-sonnet-5.5@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-sonnet-5.5@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-sonnet-5.5@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "None",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-terra@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "None",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-terra@none",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "None",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-terra@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-haiku-5.5@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-haiku-5.5@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-haiku-5.5@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "MiMo V2.6 Pro",
+      "effort": "Default",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "mimo-v2.6-pro@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "MiMo V2.6 Pro",
+      "effort": "Default",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "mimo-v2.6-pro@default",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "MiMo V2.6 Pro",
+      "effort": "Default",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "mimo-v2.6-pro@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-terra@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-terra@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-terra@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "deepseek-v4.1-flash-1017@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "deepseek-v4.1-flash-1017@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "deepseek-v4.1-flash-1017@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-luna@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-luna@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-luna@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "glm-5.3-flash@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "glm-5.3-flash@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "glm-5.3-flash@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-hydrogen@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-hydrogen@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-hydrogen@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "MiMo V2.6 Flash",
+      "effort": "Default",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "mimo-v2.6-flash@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "MiMo V2.6 Flash",
+      "effort": "Default",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "mimo-v2.6-flash@default",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "MiMo V2.6 Flash",
+      "effort": "Default",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "mimo-v2.6-flash@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "mistral-large-4@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "mistral-large-4@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "mistral-large-4@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-sonnet-5.5@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-sonnet-5.5@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-sonnet-5.5@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-haiku-5.5@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-haiku-5.5@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-haiku-5.5@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-luna@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-luna@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-luna@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "glm-5.3@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "glm-5.3@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "glm-5.3@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "mistral-large-4@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "mistral-large-4@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "mistral-large-4@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-luna@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-luna@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-luna@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "qwen-3.8-27b@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "qwen-3.8-27b@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "qwen-3.8-27b@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "MiniMax M3",
+      "effort": "Default",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "minimax-m3@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "MiniMax M3",
+      "effort": "Default",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "minimax-m3@default",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "MiniMax M3",
+      "effort": "Default",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "minimax-m3@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-haiku-5.5@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-haiku-5.5@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-haiku-5.5@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "None",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "deepseek-v4.1-flash-1017@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "None",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "deepseek-v4.1-flash-1017@none",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "None",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "deepseek-v4.1-flash-1017@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-luna@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-luna@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-luna@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "qwen-3.8-27b@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "qwen-3.8-27b@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "qwen-3.8-27b@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "kimi-k3@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "kimi-k3@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "kimi-k3@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "qwen-3.8-27b@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "qwen-3.8-27b@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "qwen-3.8-27b@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "None",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "qwen-3.8-27b@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "None",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "qwen-3.8-27b@none",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "None",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "qwen-3.8-27b@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-luna@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-luna@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-luna@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "None",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-luna@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "None",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-luna@none",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "None",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-luna@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Mistral Medium 3.5",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "mistral-medium-3.5@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Mistral Medium 3.5",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "mistral-medium-3.5@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Mistral Medium 3.5",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "mistral-medium-3.5@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Mistral Small 4",
+      "effort": "Default",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "mistral-small-4@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Mistral Small 4",
+      "effort": "Default",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "mistral-small-4@default",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Mistral Small 4",
+      "effort": "Default",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "mistral-small-4@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "grok-4.6@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "grok-4.6@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "grok-4.6@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "muse-spark-1.3@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "kimi-k3@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-opus-5.5@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-opus-5.5@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-opus-5.5@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-opus-5.5@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-opus-5.5@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-fable-5.2@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-fable-5.2@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-fable-5.2@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-fable-5.2@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-fable-5.2@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-sol@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-sol@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-sol@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-sol@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-sol@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-neon@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-neon@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-neon@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-neon@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-neon@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-astra@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-astra@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-sol@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-sol@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-sol@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-sol@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-sol@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-haiku-5.5@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-haiku-5.5@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-haiku-5.5@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-haiku-5.5@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-haiku-5.5@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-astra@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-astra@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-astra@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-astra@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-astra@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-luna@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-luna@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-luna@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-luna@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-luna@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.7@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.7@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.7@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.7@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-terra@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-terra@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-terra@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-terra@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-terra@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-hydrogen@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-hydrogen@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-hydrogen@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-hydrogen@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-carbon@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-carbon@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-carbon@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.6@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.6@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "Default",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "deepseek-v4.1-flash-1017@default",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "glm-5.3@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "glm-5.3@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "glm-5.3-flash@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "glm-5.3-flash@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "glm-5.3-flash@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "kimi-k3@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "kimi-k3@high",
+      "reason": "Existing T3 cost differs; review required"
+    }
+  ]
+}
