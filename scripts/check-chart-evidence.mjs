@@ -46,6 +46,31 @@ try {
     await page.locator('#plotValue').selectOption('attemptCost');
     await page.locator('.point-toggle[data-level-model="GPT-6.1 Sol"][data-level="Low"]').focus();await page.keyboard.press('Enter');
     assert.match(await page.locator('#scoreHighlights').innerText(),/Reported API cost/);
+    // Neon has two independent quota samples. Connecting them invents a
+    // reasoning curve; neither sample nor the original coordinates should change.
+    await page.locator('#plotValue').selectOption('tasks');
+    await page.locator('#clearScoreHighlights').click();
+    const neon=await page.evaluate(()=>plottedScorePoints.filter(p=>p.model==='Gemini 4 Neon').map(p=>({effort:p.effort,score:p.score,cost:p.apiTaskCost,allowance:p.usedAllowance[0],tasks:p.low})));
+    assert.equal(neon.length,4);
+    for(const p of neon) {
+      assert.equal(p.allowance,p.effort==='Medium'?10000:4183);
+      assert(Math.abs(p.tasks-p.allowance*p.score/100/p.cost)<1e-8);
+    }
+    const trails=page.locator('.level-trails polyline[data-series="Google AI Ultra 20× · Gemini 4 Neon"]');
+    assert.equal(await trails.count(),1);
+    assert.equal(await trails.getAttribute('data-levels'),'High,Xhigh','no bridge across the separate Medium sample');
+    assert.equal(await trails.getAttribute('stroke-dasharray'),'4 4');
+    await page.locator('.point-toggle[data-level-model="Gemini 4 Neon"][data-level="Medium"]').focus();await page.keyboard.press('Enter');
+    assert.match(await page.locator('#scoreHighlights').innerText(),/10,000 API value\/month · tokenusage.dev/);
+    await page.locator('.point-toggle[data-level-model="Gemini 4 Neon"][data-level="Low"]').focus();await page.keyboard.press('Enter');
+    assert.match(await page.locator('#scoreHighlights').innerText(),/4,200 API value\/month · benchleader.com/);
+    assert.match(await page.locator('#scoreFigureTitle').innerText(),/resolved tasks/);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.screenshot({path:`outputs/neon-evidence-${width}.png`,fullPage:true});
+    await page.locator('#plotValue').selectOption('attemptCost');
+    assert.equal(await trails.count(),1);
+    assert.equal(await trails.getAttribute('data-levels'),'Low,Medium,High,Xhigh','reported API-cost runs retain their complete curve');
+    assert.equal(await trails.getAttribute('stroke-dasharray'),null);
     await page.locator('#plotValue').selectOption('subscriptionCost');
     await page.locator('#clearScoreHighlights').click();
     await page.mouse.move(0,0);

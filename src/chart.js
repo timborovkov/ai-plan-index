@@ -282,7 +282,7 @@ function refreshScoreHighlights() {
   if(chips) chips.innerHTML=[...scoreHighlights].map(([key,[name,model,effort]],index)=>{
     const point=plottedScorePoints.find(p=>scorePointKey(p)===key);
     const axis=point&&plotAxis(point.metric,plotEvaluations[$('plotBenchmark').value].unit);
-    return '<div class="point-chip'+(point?'':' is-unavailable')+'" style="--point-color:'+planInk(name)+'">'+(scoreHighlights.size===2?'<span class="point-reference">'+(index===0?'A':'B')+'</span>':'')+'<button type="button" data-inspect-point="'+esc(key)+'"'+(point?'':' disabled')+'><span class="pinned-identity"><strong>'+esc(model.replace(/^Claude\s+/i,'')+' '+effort)+'</strong><small>'+esc(name)+'</small>'+(point?'<small class="pinned-evidence">'+esc(pointCostEvidence(point))+'</small>':'')+'</span>'+(point?'<span class="pinned-metric"><small>Score</small><strong>'+esc(point.scoreText)+'</strong></span><span class="pinned-metric"><small>'+esc(point.metric==='subscriptionCost'?'Est. cost / task':point.metric==='attemptCost'?'API / attempt':axis.label.replace(/ \(log scale\)/,''))+'</small><strong>'+esc((point.metric==='subscriptionCost'?'≈ ':'')+budgetRange([point.low,point.high],axis.format))+'</strong></span>':'<span class="pinned-missing">Unavailable for this view</span>')+'</button><button type="button" data-remove-point="'+esc(key)+'" aria-label="'+esc('Unselect '+name+', '+model+' '+effort)+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button></div>';
+    return '<div class="point-chip'+(point?'':' is-unavailable')+'" style="--point-color:'+planInk(name)+'">'+(scoreHighlights.size===2?'<span class="point-reference">'+(index===0?'A':'B')+'</span>':'')+'<button type="button" data-inspect-point="'+esc(key)+'"'+(point?'':' disabled')+'><span class="pinned-identity"><strong>'+esc(model.replace(/^Claude\s+/i,'')+' '+effort)+'</strong><small>'+esc(name)+'</small>'+(point?'<small class="pinned-evidence">'+esc(pointCostEvidence(point))+'</small><small class="pinned-evidence">'+esc(pointAllowanceSource(point))+'</small>':'')+'</span>'+(point?'<span class="pinned-metric"><small>Score</small><strong>'+esc(point.scoreText)+'</strong></span><span class="pinned-metric"><small>'+esc(point.metric==='subscriptionCost'?'Est. cost / task':point.metric==='attemptCost'?'API / attempt':axis.label.replace(/ \(log scale\)/,''))+'</small><strong>'+esc((point.metric==='subscriptionCost'?'≈ ':'')+budgetRange([point.low,point.high],axis.format))+'</strong></span>':'<span class="pinned-missing">Unavailable for this view</span>')+'</button><button type="button" data-remove-point="'+esc(key)+'" aria-label="'+esc('Unselect '+name+', '+model+' '+effort)+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button></div>';
   }).join('');
   const comparison=$('scorePairComparison');
   if(comparison) comparison.innerHTML=selectedPointComparison();
@@ -733,6 +733,19 @@ function isValuePick(plan,model,effort) {
 function valuePickButton(point,label,className) {
   return '<button type="button" class="'+className+'" aria-label="'+esc('Select '+point.plan.name+', '+point.model+' '+point.effort+' value pick')+'" data-level-plan="'+esc(point.plan.name)+'" data-level-model="'+esc(point.model.replace(/^Claude\s+/i,''))+'" data-level="'+esc(point.effort)+'">'+label+'</button>';
 }
+// A reasoning curve must hold its allowance assumptions constant. Adjacent
+// levels from separate quota samples are separate observations, not a curve.
+function effortTrailBasis(point) {
+  if(['attemptCost','fee'].includes(point.metric)) return point.context||'';
+  return JSON.stringify([point.context,point.row?.id,point.row?.source,point.usedAllowance,
+    point.row?.transferEffort||point.row?.sampleEffort||null]);
+}
+function pointAllowanceSource(point) {
+  if(['attemptCost','fee'].includes(point.metric)||!point.usedAllowance) return '';
+  let source='Allowance source';
+  try { source=new URL(point.valueSource).hostname.replace(/^www\./,''); } catch {}
+  return '≈ '+budgetRange(point.usedAllowance,estimateMoney)+' API value/month · '+source;
+}
 function costBasisSummary(row) {
   if(row?.projectionBasis==='effort-transfer') return 'Allowance reused from '+row.transferEffort+' reasoning';
   if(row?.projectionBasis==='subscription-value-ratio') return 'Estimated from the subscription/API value ratio';
@@ -1150,7 +1163,7 @@ function renderScoreFigure(plans, workloads=new Map()) {
   const metric=valuePicker.value;
   const lowerIsBetter=['subscriptionCost','attemptCost','fee'].includes(metric);
   subscriptionCost=metric==='subscriptionCost';
-  $('scoreFigureTitle').textContent=subscriptionCost?'Score vs estimated cost per task':({attemptCost:'Score vs API cost',turns:'Score vs monthly turns',value:'Score vs included value',fee:'Score vs monthly fee',tasks:'Score vs monthly tasks',perDollar:'Score vs tasks per dollar'})[metric];
+  $('scoreFigureTitle').textContent=subscriptionCost?'Score vs estimated cost per task':({attemptCost:'Score vs API cost',turns:'Score vs monthly turns',value:'Score vs included value',fee:'Score vs monthly fee',tasks:'Score vs monthly '+(['intelligence','codingIndex'].includes(evaluation)?'attempts':evaluation==='frontier'?'task equivalents':'resolved tasks'),perDollar:'Score vs tasks per dollar'})[metric];
   $('scoreDirection').innerHTML='<span class="score-better"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6m-10 0h10v10"/></svg> Top right is better</span><span>Higher score ↑ · '+(lowerIsBetter?'Lower cost':'More usage / value')+' →</span>';
   $('scoreScenario').textContent=Math.round(share*100)+'%';
   const usesAllowance=!['attemptCost','fee'].includes(metric);
@@ -1309,7 +1322,13 @@ function renderScoreFigure(plans, workloads=new Map()) {
   const levelOrder=['None','Non-reasoning','Default','Low','Medium','High','Xhigh','Max','Max + fallback'];
   const trails=alternatives.length?'<svg class="level-trails" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+[...new Set(scalePoints.map(p=>p.plan.name+'\0'+frontierKey(p.model,'')))].map(series=>{
     const points=scalePoints.filter(p=>p.plan.name+'\0'+frontierKey(p.model,'')===series).sort((a,b)=>levelOrder.indexOf(a.effort)-levelOrder.indexOf(b.effort));
-    return '<polyline data-series="'+esc(points[0].plan.name+' · '+points[0].model)+'" style="stroke:'+planInk(points[0].plan.name)+'" points="'+points.map(p=>pointX(p)+','+(100-(p.score-yMin)/(yMax-yMin)*100)).join(' ')+'"/>';
+    const segments=[];
+    for(const point of points) {
+      const last=segments.at(-1);
+      if(last&&effortTrailBasis(last.at(-1))===effortTrailBasis(point)) last.push(point);
+      else segments.push([point]);
+    }
+    return segments.filter(segment=>segment.length>1).map(segment=>'<polyline data-series="'+esc(points[0].plan.name+' · '+points[0].model)+'" data-levels="'+esc(segment.map(p=>p.effort).join(','))+'"'+(segment.some(p=>p.row?.projectionBasis==='effort-transfer')&&!['attemptCost','fee'].includes(metric)?' stroke-dasharray="4 4"':'')+' style="stroke:'+planInk(points[0].plan.name)+'" points="'+segment.map(p=>pointX(p)+','+(100-(p.score-yMin)/(yMax-yMin)*100)).join(' ')+'"/>').join('');
   }).join('')+'</svg>':'';
   const notes=(subscriptionCost?subscriptionCostMethod():'')+(evaluation==='terminal'?'<p class="score-note">'+(scalePoints.every(p=>p.context==='mini-swe-agent')
       ?'All plotted models ran in '+link('https://artificialanalysis.ai/evaluations/terminalbench-4-1','mini-swe-agent')+' at the displayed reasoning effort.'
@@ -1334,7 +1353,7 @@ function renderScoreFigure(plans, workloads=new Map()) {
   const mobileLegend='<div class="score-mobile-legend" aria-label="Chart plans">'+scorePoints.map((p,index)=>
     '<button type="button" data-score-plan="'+esc(p.plan.name)+'" style="--point-color:'+planInk(p.plan.name)+'"><b>'+(index+1)+'</b><span>'+esc(p.plan.name)+'<small>'+esc(p.model.replace(/^Claude\s+/i,'')+' '+p.effort)+'</small></span></button>').join('')+'</div>';
   scoreFigure.innerHTML='<div class="score-main"><div class="score-plot-layout'+(subscriptionCost&&incomplete.some(p=>Number.isFinite(p.score))?' has-score-only':'')+'"><div class="score-plot"><div class="score-y-title">'+link(definition.source,definition.axis+' · '+($('showLevels').checked?scalePoints.length+' model / level results':effortSummary))+'</div><div class="score-area'+(scorePoints.length>4?' many-points':'')+'">'+yTicks+ticks+trails+(logarithmic?logScale.ticks.map(t=>'<i class="score-log-grid" style="left:'+orientX(t.position)+'%" aria-hidden="true"></i>').join('')+(subscriptionCost?'<div class="score-crosshair" aria-hidden="true"></div>':''):'')+marks+'</div>'
-    +'<div class="score-x-title">'+esc(axisLabel)+'</div>'+mobileLegend+(alternatives.length?'<p class="levels-caption">Lines connect reasoning levels of the same model.</p>':'')+'</div>'+(subscriptionCost?scoreOnlyRail(incomplete):'')+'</div>'+valuePickSummary(incomplete)+variants.coverage+'<button type="button" class="text-button score-model-jump">Edit models &amp; effort ↓</button>'
+    +'<div class="score-x-title">'+esc(axisLabel)+'</div>'+mobileLegend+(alternatives.length?'<p class="levels-caption">'+(['attemptCost','fee'].includes(metric)?'Lines connect reasoning levels of the same model and testing setup.':'Lines connect levels using the same allowance source. Dashed lines reuse an allowance across levels.')+'</p>':'')+'</div>'+(subscriptionCost?scoreOnlyRail(incomplete):'')+'</div>'+valuePickSummary(incomplete)+variants.coverage+'<button type="button" class="text-button score-model-jump">Edit models &amp; effort ↓</button>'
     +'<div id="scoreReadout" aria-live="polite"></div>'+(incomplete.length?scoreRecovery(plans,evaluation,metric,false):'')
     +(missing?'<details class="missing-measurements" open><summary>'+incomplete.length+' plan'+(incomplete.length===1?'':'s')+' without a plotted estimate</summary>'+missing+'</details>':'')
     +(notes?'<details class="plot-method"><summary>Assumptions &amp; calculation</summary>'+notes+'</details>':'')+'</div>'+key;

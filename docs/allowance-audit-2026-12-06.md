@@ -42,3 +42,21 @@ This mixed scenario uses the raw weekly observations; the separate $2,720 Fable-
 The default premium comparison contained 37 plotted configurations. Checking the archived 4 December Priors snapshot found 32 matching reported score/API-cost pairs and five GPT-6 Astra results from the separate Codex leaderboard. The chart now uses available mini-swe-agent results for those five efforts, while preserving the Codex leaderboard records. See [the retained source observations](../data/imports/terminal-chart-audit-2026-12-06.json).
 
 GPT-6.1 Sol Low's reported score is 30.8081% and API cost is $0.382942 per attempt. Its approximately $0.01868 subscription cost is derived as $200 × $0.382942 / $4,100. That $4,100 allowance extrapolates a Medium-effort Plus sample to Pro 200; reusing it at Low adds another assumption. It is not a direct measurement of Low-effort Pro usage. The chart now labels subscription prices as approximate and names this transfer on hover/selection. Removing a selection clears its inspection state. Cost-overlap rings and frontier decorations no longer look like endorsements.
+
+
+### Neon reasoning curve: incompatible allowance samples
+
+The Terminal-Bench monthly-resolution curve combined Neon Medium's TokenUsage
+$10,000 API-equivalent monthly allowance with Benchleader's $4,183 Xhigh
+allowance, reused at Low and High. That made a change of quota methodology look
+like an effect of reasoning effort. The resulting estimates are roughly 868,
+1,883, 541 and 407 resolved tasks/month (Low through Xhigh), calculated as
+allowance × pass fraction ÷ reported API cost per attempt. They are not measured
+monthly task counts.
+
+The chart now connects only adjacent plotted levels sharing the same source,
+allowance record, allowance amount and testing setup. It does not bridge over a
+level with a different estimate. Transferred allowances have dashed connectors;
+selected points expose their allowance amount and source. All four original
+Neon observations remain available, and API-cost mode retains the full curve.
+No benchmark observations or allowance values were changed to smooth the shape.
