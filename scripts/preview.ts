@@ -1,5 +1,6 @@
 import routes from "../src/routes.json" with { type: "json" };
 import { fileURLToPath } from "node:url";
+import { createHash } from "node:crypto";
 
 const dist = new URL("../dist/", import.meta.url);
 const buildScript = fileURLToPath(new URL("./build.ts", import.meta.url));
@@ -26,6 +27,15 @@ for (const section of Object.keys(routes)) {
   files.add("social/" + section + ".png");
 }
 let building: Promise<unknown> | undefined;
+const assetCache = new Map<
+  string,
+  {
+    body: Uint8Array<ArrayBuffer>;
+    gzip: Uint8Array<ArrayBuffer>;
+    type: string;
+    tag: string;
+  }
+>();
 const server = Bun.serve({
   hostname: process.argv.includes("--public") ? "0.0.0.0" : "127.0.0.1",
   port: Number(process.env.PORT ?? 3000),
@@ -74,6 +84,46 @@ const server = Bun.serve({
           "Cache-Control": "no-cache",
         },
       });
+    }
+    if (/\.(?:js|css|json)$/.test(path)) {
+      let asset = !dev ? assetCache.get(path) : undefined;
+      if (!asset) {
+        const body = new Uint8Array(await file.arrayBuffer());
+        asset = {
+          body,
+          gzip: new Uint8Array(Bun.gzipSync(body)),
+          type: file.type,
+          tag: createHash("sha256").update(body).digest("hex"),
+        };
+        if (!dev) assetCache.set(path, asset);
+      }
+      const gzip = (request.headers.get("Accept-Encoding") || "")
+        .split(",")
+        .some((coding) => {
+          const [name, ...params] = coding.trim().split(";");
+          return (
+            name === "gzip" &&
+            !params.some((p) => /^q=0(?:\.0*)?$/.test(p.trim()))
+          );
+        });
+      const tag = '"' + asset.tag + (gzip ? "-gzip" : "") + '"';
+      const headers = new Headers({
+        "Content-Type": asset.type,
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        Vary: "Accept-Encoding",
+        ETag: tag,
+      });
+      if (gzip) headers.set("Content-Encoding", "gzip");
+      const tags = request.headers
+        .get("If-None-Match")
+        ?.split(",")
+        .map((v) => v.trim().replace(/^W\//, ""));
+      if (tags?.includes(tag) || tags?.includes("*"))
+        return new Response(null, { status: 304, headers });
+      return new Response(
+        request.method === "HEAD" ? null : gzip ? asset.gzip : asset.body,
+        { headers },
+      );
     }
     return new Response(file, { headers: { "Cache-Control": "no-cache" } });
   },

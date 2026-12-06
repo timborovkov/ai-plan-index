@@ -24,6 +24,7 @@ const comparisonEvidencePriority = (row: ComparableAllowance) =>
               ? 1
               : 2;
 
+const frontierModelCache = new Map<string, string>();
 function frontierKey(
   model: string | null | undefined,
   effort: string | null | undefined,
@@ -33,11 +34,13 @@ function frontierKey(
     "Muse Wonder 1.0": "Muse Wonder",
     "Muse Ember 1.0": "Muse Ember",
   };
-  return (
-    modelKey((aliases[model ?? ""] || model || "").replace(/^Claude\s+/i, "")) +
-    "/" +
-    (effort ?? "").toLowerCase()
-  );
+  const name = model ?? "";
+  let key = frontierModelCache.get(name);
+  if (key === undefined) {
+    key = modelKey((aliases[name] || name).replace(/^Claude\s+/i, ""));
+    frontierModelCache.set(name, key);
+  }
+  return key + "/" + (effort ?? "").toLowerCase();
 }
 
 const estimateCount = new Intl.NumberFormat("en-US", {
@@ -185,8 +188,11 @@ function planListsModel(plan: Plan, model: string) {
   }
   return false;
 }
+const listedScoreCache = new WeakMap<Plan, ComparableAllowance[]>();
 function listedScoreRows(plan: Plan): ComparableAllowance[] {
-  return listedBenchModels
+  const cached = listedScoreCache.get(plan);
+  if (cached) return cached;
+  const rows: ComparableAllowance[] = listedBenchModels
     .filter((model) => planListsModel(plan, model))
     .map((model) => ({
       plan: plan.name,
@@ -197,6 +203,8 @@ function listedScoreRows(plan: Plan): ComparableAllowance[] {
       category: "unknown",
       listing: plan.modelAccess?.note || plan.models,
     }));
+  listedScoreCache.set(plan, rows);
+  return rows;
 }
 
 function comparisonCandidates(
@@ -2591,6 +2599,7 @@ scoreFigure.addEventListener("click", (event) => {
     const select =
       selects.find((el) => el.dataset.modelPlan === scoreSelection) ||
       selects[0];
+    if (select) selectScorePoint(select.dataset.modelPlan);
     select?.scrollIntoView({ block: "center", behavior: "instant" });
     select?.focus({ preventScroll: true });
   }

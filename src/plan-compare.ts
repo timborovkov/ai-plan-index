@@ -7,6 +7,7 @@ const {
 const selectionLimit = 6;
 let comparedPlans = premiumComparison.filter((name) => planByName.has(name));
 let comparePickerOrigin: HTMLElement | null;
+let comparisonRenderPending = false;
 interface Window {
   onGuideSelectionChange?: () => void;
 }
@@ -33,7 +34,12 @@ function planNameLink(name: string, fallback?: string | null) {
   );
 }
 function modelKey(name: string) {
-  return name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  let key = modelKeyCache.get(name);
+  if (key === undefined) {
+    key = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+    modelKeyCache.set(name, key);
+  }
+  return key;
 }
 function modelNameLink(
   name: string,
@@ -496,11 +502,20 @@ function setComparedPlans(names: string[]) {
     return false;
   comparedPlans = next;
   renderSelectedPlans();
+  if ($("planCompareDialog").open) {
+    comparisonRenderPending = true;
+    renderComparePicker();
+    return true;
+  }
+  renderComparedPlans();
+  return true;
+}
+
+function renderComparedPlans() {
+  comparisonRenderPending = false;
   renderPlanComparison();
   syncChartWithPlans(comparedPlans);
-  if ($("planCompareDialog").open) renderComparePicker();
   window.onGuideSelectionChange?.();
-  return true;
 }
 
 function toggleComparedPlan(name: string) {
@@ -554,6 +569,10 @@ $("featuredPremium").addEventListener("click", () =>
 );
 $("compareClear").addEventListener("click", () => setComparedPlans([]));
 $("planCompareDialog").addEventListener("close", () => {
+  if (comparisonRenderPending) {
+    renderComparedPlans();
+    syncGuideURL();
+  }
   const origin = comparePickerOrigin;
   comparePickerOrigin = null;
   if (origin?.isConnected) origin.focus({ preventScroll: true });
@@ -615,4 +634,3 @@ $("planCompareGrid").addEventListener("click", (event) => {
 });
 renderSelectedPlans();
 renderPlanComparison();
-queueMicrotask(() => syncChartWithPlans(comparedPlans));

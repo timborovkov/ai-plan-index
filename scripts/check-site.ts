@@ -87,9 +87,35 @@ try {
       );
     });
     const legacyCompare = new URL(
-      "compare/?benchmark=frontier&allowEffortEstimates=1",
+      "compare/?benchmark=frontier&allowEffortEstimates=1&point=ChatGPT+Pro+200",
       url,
     );
+    for (const asset of ["app.js", "data.json", "styles.css"]) {
+      const assetURL = new URL(asset, url);
+      const compressed = await fetch(assetURL, {
+        headers: { "Accept-Encoding": "gzip" },
+      });
+      assert.equal(compressed.headers.get("content-encoding"), "gzip");
+      assert.equal(compressed.headers.get("vary"), "Accept-Encoding");
+      const etag = compressed.headers.get("etag");
+      assert(etag);
+      const body = await compressed.text();
+      assert.equal(
+        body,
+        await readFile(new URL("../dist/" + asset, import.meta.url), "utf8"),
+      );
+      const cached = await fetch(assetURL, {
+        headers: { "Accept-Encoding": "gzip", "If-None-Match": etag },
+      });
+      assert.equal(cached.status, 304, "unchanged assets need no new body");
+      assert.equal(await cached.text(), "");
+      const plain = await fetch(assetURL, {
+        headers: { "Accept-Encoding": "gzip;q=0" },
+      });
+      assert.equal(plain.headers.get("content-encoding"), null);
+      assert.equal(await plain.text(), body);
+      assert.notEqual(plain.headers.get("etag"), etag);
+    }
     legacyCompare.searchParams.set(
       "runs",
       JSON.stringify([
@@ -375,6 +401,10 @@ try {
         "frontier",
       );
       await page.locator("#plotBenchmark").selectOption("codingIndex");
+      assert(await page.locator("#scoreReadout").isHidden());
+      await page
+        .locator('.rank-plan[data-score-plan="ChatGPT Pro 200"]')
+        .click();
       assert.match(
         await page.locator("#scoreFigure").innerText(),
         /Coding Index points/,
@@ -515,7 +545,7 @@ try {
       assert(await page.locator(".selected-tradeoffs").isVisible());
       if (width <= 390)
         assert(
-          (await page.locator(".score-area").boundingBox())!.y < 560,
+          (await page.locator(".score-area").boundingBox())!.y < 640,
           "chart appears before secondary setup",
         );
       const initialCost = Number(
@@ -744,6 +774,10 @@ try {
       }
       await search.fill("");
       const additions = ["ChatGPT Pro 100", "Claude Max"];
+      const chartBeforePicking = await page
+        .locator(".score-area")
+        .elementHandle();
+      assert(chartBeforePicking);
       for (const name of additions)
         await page.locator('[data-compare-pick="' + name + '"]').click();
       assert.equal(
@@ -756,8 +790,16 @@ try {
       );
       await page.locator('[data-picker-remove="Claude Max"]').click();
       await page.locator('[data-compare-pick="Claude Max"]').click();
+      assert(
+        await chartBeforePicking.evaluate((element) => element.isConnected),
+        "picker changes must not rebuild the hidden chart",
+      );
       await page.locator("#planCompareDialog .dialog-bottom button").click();
       await page.waitForURL((url) => !url.searchParams.has("picker"));
+      assert(
+        !(await chartBeforePicking.evaluate((element) => element.isConnected)),
+        "closing the picker applies the comparison once",
+      );
       const six = [...dataset.comparisons.premium, ...additions];
       assert.deepEqual(
         await page.locator("#chart .chart-plan b").allTextContents(),
@@ -1038,6 +1080,9 @@ try {
           chartBox && editorBox && chartBox.x + chartBox.width <= editorBox.x,
           "the plot leads, with plan editing in the right rail",
         );
+        await page
+          .locator('.rank-plan[data-score-plan="ChatGPT Pro 200"]')
+          .click();
         await model("ChatGPT Pro 200").focus();
       }
       assert.equal(
@@ -1126,6 +1171,7 @@ try {
         url,
       );
       single.searchParams.set("plans", "Claude Ultra");
+      single.searchParams.set("point", "Claude Ultra");
       single.searchParams.set(
         "runs",
         JSON.stringify([["Claude Ultra", "Opus 5.5", "High"]]),
@@ -1221,6 +1267,7 @@ try {
         await page.locator("#scoreFigureTitle").innerText(),
         "Score vs API cost",
       );
+      await page.locator('.rank-plan[data-score-plan="Claude Ultra"]').click();
       assert.match(
         await page.locator("#scoreReadout").innerText(),
         /Measured API \/ attempt/,

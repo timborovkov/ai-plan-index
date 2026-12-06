@@ -5,6 +5,8 @@ for (const placeholder of document.querySelectorAll("[data-skeleton]"))
 
 const modelDb = new Map(data.models.map((r) => [r.id, r]));
 const distinct = <T>(xs: Iterable<T>) => [...new Set(xs)];
+// Model identities are immutable within a loaded data snapshot.
+const modelKeyCache = new Map<string, string>();
 const int = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -884,7 +886,6 @@ function renderRepositoryRuns() {
   refreshMobileTable("repositoryBody");
 }
 $("repositoryBenchmark").addEventListener("change", renderRepositoryRuns);
-renderRepositoryRuns();
 $("planCategory").insertAdjacentHTML(
   "beforeend",
   distinct(data.catalog.map((r) => r.cat))
@@ -892,14 +893,8 @@ $("planCategory").insertAdjacentHTML(
     .map((c) => "<option>" + esc(c) + "</option>")
     .join(""),
 );
-renderBudgetExplorer();
-renderCapacity();
 renderCredits();
-renderModels();
-renderBenchmarkCosts();
 configureMix("mixed");
-renderCloud();
-renderPlans();
 renderMethods();
 
 // __ATLAS_URL_STATE__

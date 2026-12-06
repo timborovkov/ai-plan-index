@@ -213,7 +213,17 @@ for (const [section, [title, description]] of Object.entries(routes)) {
       ' — Tim’s AI Plan Index">';
     const pane = section === "models" ? "rates" : section;
     const webPage = page(
-      '<link rel="stylesheet" href="' + base + 'styles.css">',
+      '<link rel="stylesheet" href="' +
+        base +
+        'styles.css">' +
+        '<link rel="modulepreload" href="' +
+        base +
+        'app.js">' +
+        '<link rel="preload" as="fetch" crossorigin href="' +
+        base +
+        "data.json?v=" +
+        digest +
+        '">',
       loadingScript.replace("__APP_MODULE_URL__", base + "app.js"),
       true,
     )

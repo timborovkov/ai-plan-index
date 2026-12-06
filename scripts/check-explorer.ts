@@ -73,8 +73,8 @@ try {
     assert.equal(await page.locator("#showLevels").isChecked(), false);
     assert.equal(
       await page.locator(".score-model-fields:visible").count(),
-      1,
-      "one editor at a time",
+      0,
+      "no plan editor opens until a plan is selected",
     );
     assert.match(
       await page.locator(".rank-plan").first().innerText(),
@@ -206,7 +206,7 @@ try {
     assert(await page.locator("#showLevels").isEnabled());
     assert((await page.locator(".level-point").count()) > 5);
     const before = (await page.locator(".score-area").boundingBox())!.y;
-    assert(before < 560, "chart is visible without a large settings form");
+    assert(before < 640, "chart is visible below the three budget presets");
     await page.locator("#scoreOptions > summary").click();
     assert.equal(
       (await page.locator(".score-area").boundingBox())!.y,
@@ -288,7 +288,7 @@ try {
     assert.equal(await page.locator(".level-point").count(), 0);
     assert.equal(await page.locator(".score-dot:not(.variant-dot)").count(), 4);
     await page.goto(
-      "http://explorer.invalid/compare/?benchmark=codingIndex&x=turns&plans=ChatGPT+Pro+200&runs=" +
+      "http://explorer.invalid/compare/?benchmark=codingIndex&x=turns&plans=ChatGPT+Pro+200&point=ChatGPT+Pro+200&runs=" +
         encodeURIComponent(
           JSON.stringify([["ChatGPT Pro 200", "GPT-6.2 Sol", "High"]]),
         ),

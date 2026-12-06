@@ -252,7 +252,6 @@ function syncGuideURL() {
 }
 function startGuide() {
   const legacy = location.hash.slice(1);
-  renderChart();
   serializeGuide = setupSharedState();
   if (
     !offline &&
