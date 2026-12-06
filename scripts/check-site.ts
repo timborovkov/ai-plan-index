@@ -1185,9 +1185,13 @@ try {
       assert.equal(await page.locator(".score-area").count(), 1);
       assert.equal(await page.locator(".score-label").count(), 2);
       assert.deepEqual(
-        (await page.locator(".score-label").evaluateAll((nodes) =>
-          nodes.map((node) => node.getAttribute("data-score-plan")),
-        )).sort(),
+        (
+          await page
+            .locator(".score-label")
+            .evaluateAll((nodes) =>
+              nodes.map((node) => node.getAttribute("data-score-plan")),
+            )
+        ).sort(),
         ["Claude Ultra", "Google AI Ultra 20×"],
       );
       assert.match(

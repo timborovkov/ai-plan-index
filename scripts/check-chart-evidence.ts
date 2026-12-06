@@ -298,13 +298,11 @@ try {
     assert(
       await page.evaluate(
         () =>
-          plottedScorePoints.filter((p) => p.model === "Gemini 4 Neon")
-            .length > 0 &&
+          plottedScorePoints.filter((p) => p.model === "Gemini 4 Neon").length >
+            0 &&
           plottedScorePoints
             .filter((p) => p.model === "Gemini 4 Neon")
-            .every(
-              (p) => p.row.projectionBasis === "subscription-value-ratio",
-            ),
+            .every((p) => p.row.projectionBasis === "subscription-value-ratio"),
       ),
       "with estimates off, Neon uses its sourced value-ratio rather than a relabeled mixed sample",
     );
