@@ -3,7 +3,7 @@
     "model": "Claude Fable 5.2",
     "effort": "High",
     "harness": "claude-code",
-    "passed": 367,
+    "passed": 362,
     "attempts": 500,
     "costPerAttempt": 3.78969526
   },
@@ -11,7 +11,7 @@
     "model": "Claude Haiku 5.5",
     "effort": "High",
     "harness": "claude-code",
-    "passed": 287,
+    "passed": 283,
     "attempts": 500,
     "costPerAttempt": 0.27909738
   },
@@ -19,15 +19,31 @@
     "model": "Claude Opus 5.5",
     "effort": "High",
     "harness": "claude-code",
-    "passed": 339,
+    "passed": 333,
     "attempts": 500,
     "costPerAttempt": 1.52901034
+  },
+  {
+    "model": "Claude Sonnet 5.5",
+    "effort": "High",
+    "harness": "claude-code",
+    "passed": 310,
+    "attempts": 500,
+    "costPerAttempt": 0.47391009
+  },
+  {
+    "model": "Ergo 1.0",
+    "effort": "High",
+    "harness": "strands-harness",
+    "passed": 284,
+    "attempts": 500,
+    "costPerAttempt": 0.64958492
   },
   {
     "model": "DeepSeek V4.1 Flash 1017",
     "effort": "High",
     "harness": "deepseek-harness",
-    "passed": 304,
+    "passed": 274,
     "attempts": 500,
     "costPerAttempt": 0.21955505
   },
@@ -35,7 +51,7 @@
     "model": "Gemini 4 Carbon",
     "effort": "High",
     "harness": "antigravity",
-    "passed": 363,
+    "passed": 357,
     "attempts": 500,
     "costPerAttempt": 5.18709777
   },
@@ -43,7 +59,7 @@
     "model": "Gemini 4 Hydrogen",
     "effort": "High",
     "harness": "antigravity",
-    "passed": 362,
+    "passed": 361,
     "attempts": 500,
     "costPerAttempt": 3.23715437
   },
@@ -51,7 +67,7 @@
     "model": "Gemini 4 Neon",
     "effort": "High",
     "harness": "antigravity",
-    "passed": 381,
+    "passed": 377,
     "attempts": 500,
     "costPerAttempt": 4.38026934
   },
@@ -59,7 +75,7 @@
     "model": "Muse Ember 1.0",
     "effort": "High",
     "harness": "muse-code",
-    "passed": 259,
+    "passed": 245,
     "attempts": 500,
     "costPerAttempt": 0.11375868
   },
@@ -67,7 +83,7 @@
     "model": "Muse Wonder 1.0",
     "effort": "High",
     "harness": "muse-code",
-    "passed": 293,
+    "passed": 264,
     "attempts": 500,
     "costPerAttempt": 4.59427462
   },
@@ -75,7 +91,7 @@
     "model": "MAI Code 2 Flash",
     "effort": "High",
     "harness": "copilot",
-    "passed": 250,
+    "passed": 242,
     "attempts": 500,
     "costPerAttempt": 0.06033628
   },
@@ -83,7 +99,7 @@
     "model": "GPT-6 Astra",
     "effort": "High",
     "harness": "codex",
-    "passed": 317,
+    "passed": 309,
     "attempts": 500,
     "costPerAttempt": 5.22139092
   },
@@ -91,7 +107,7 @@
     "model": "GPT-6 Luna",
     "effort": "High",
     "harness": "codex",
-    "passed": 262,
+    "passed": 261,
     "attempts": 500,
     "costPerAttempt": 0.07089545
   },
@@ -99,7 +115,7 @@
     "model": "GPT-6.1 Sol",
     "effort": "High",
     "harness": "codex",
-    "passed": 298,
+    "passed": 294,
     "attempts": 500,
     "costPerAttempt": 0.74372292
   },
@@ -107,7 +123,7 @@
     "model": "GPT-6.1 Terra",
     "effort": "High",
     "harness": "codex",
-    "passed": 352,
+    "passed": 344,
     "attempts": 500,
     "costPerAttempt": 0.46259356
   },
@@ -115,7 +131,7 @@
     "model": "GPT-6.2 Astra",
     "effort": "High",
     "harness": "codex",
-    "passed": 382,
+    "passed": 366,
     "attempts": 500,
     "costPerAttempt": 3.30963676
   },
@@ -123,7 +139,7 @@
     "model": "GPT-6.2 Sol",
     "effort": "High",
     "harness": "codex",
-    "passed": 367,
+    "passed": 360,
     "attempts": 500,
     "costPerAttempt": 1.04996478
   },
@@ -131,7 +147,7 @@
     "model": "Grok 4.7",
     "effort": "High",
     "harness": "grok-build",
-    "passed": 322,
+    "passed": 314,
     "attempts": 500,
     "costPerAttempt": 4.32064001
   }
