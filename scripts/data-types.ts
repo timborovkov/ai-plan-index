@@ -48,6 +48,8 @@ export interface AllowanceRecord {
   sampleEffort: string | null;
   sampleEfforts?: string[];
   alternativeTo?: string;
+  validFrom?: string;
+  validThrough?: string;
   fixedAllowance: boolean;
   scenarioEffort: string | null;
   billingUnit?: string;

@@ -356,7 +356,7 @@ function renderGuideCapacity() {
         : includes(query, row.plan, row.model, row.method)) &&
       (!category || category === row.category) &&
       (!hosted || row.cloud === "Hosted") &&
-      (!current || !row.historicalSnapshot),
+      (!current || (!row.historicalSnapshot && !row.inactiveAsOf)),
   );
   const ordered = sortRows(filtered, capSort, (row, key) => row[key]);
   const pinned = comparedPlans.flatMap((name) => {

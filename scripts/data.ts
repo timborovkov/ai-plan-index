@@ -263,6 +263,17 @@ export async function loadIndex() {
     }
   }
   for (const row of allowances) {
+    for (const field of ["validFrom", "validThrough"] as const)
+      if (row[field])
+        requireData(
+          /^\d{4}-\d{2}-\d{2}$/.test(row[field]) &&
+            new Date(row[field]).toISOString().slice(0, 10) === row[field],
+          row.id + ": invalid " + field,
+        );
+    requireData(
+      !row.validFrom || !row.validThrough || row.validFrom <= row.validThrough,
+      row.id + ": inverted allowance dates",
+    );
     if (row.alternativeTo) {
       const primary = allowances.find((r) => r.id === row.alternativeTo);
       requireData(
@@ -449,6 +460,7 @@ export async function loadIndex() {
         (row) =>
           !row.metered &&
           !row.historicalSnapshot &&
+          !row.inactiveAsOf &&
           ["published", "observed", "modeled", "unknown"].includes(
             row.category,
           ) &&

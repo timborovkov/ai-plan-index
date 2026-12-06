@@ -54,6 +54,7 @@ export function discoveryPages(
         (r) =>
           !r.alternativeTo &&
           !r.historicalSnapshot &&
+          !r.inactiveAsOf &&
           !r.metered &&
           r.low != null &&
           r.high != null,

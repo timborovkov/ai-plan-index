@@ -34,7 +34,7 @@
   {
     "model": "Fable 5.2",
     "source": "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz",
-    "terms": "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
+    "terms": "https://claude.com/pricing",
     "checked": "2026-12-06",
     "period": "Source allowance dated 11 Nov 2026",
     "sample": "One Ultra account; Fable-only reading of the shared weekly limit",

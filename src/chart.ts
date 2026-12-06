@@ -112,7 +112,9 @@ function allowanceMatches(
   );
 }
 function planAllowanceRows(name: string) {
-  return data.capacity.filter((row) => row.plan === name && !row.alternativeTo);
+  return data.capacity.filter(
+    (row) => row.plan === name && !row.alternativeTo && !row.inactiveAsOf,
+  );
 }
 function allowanceGap(row: ComparableAllowance, effort: string | undefined) {
   if (row.sampleEfforts?.length)
@@ -198,7 +200,10 @@ function comparisonCandidates(
   includeResets = false,
 ): ComparableAllowance[] {
   const allowance = planAllowanceRows(plan.name).filter(
-    (r) => !r.historicalSnapshot || r.id === "sol" || includeResets,
+    (r) =>
+      !r.historicalSnapshot ||
+      r.id === "sol" ||
+      (includeResets && positive(r.reset)),
   );
   const meteredModels = plan.metered
     ? data.capacity

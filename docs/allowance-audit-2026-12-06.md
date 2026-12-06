@@ -1,6 +1,8 @@
 # Subscription allowance audit — 6 December 2026
 
-The automated audit covers all **179 allowance ledger records**. Detailed provenance reviews cover **29 records and two ratio projections**, prioritizing the main comparison plans. The other 150 records remain explicitly unreviewed under the new policy; this is not a claim that their values are wrong or that their sources were rechecked today. Run `bun run audit:allowances` for the machine-readable report in `outputs/allowance-audit.json`.
+**Follow-up completed:** see the [individual source audit of all 179 records and both projections](all-allowance-audit-2026-12-06.md). The sections below preserve the earlier investigation and its subsequent corrections. A completed source audit does not automatically establish recommendation eligibility.
+
+The initial automated audit covered all **179 allowance ledger records**, with detailed provenance reviews for **29 records and two ratio projections**, prioritizing the main comparison plans. At that stage, the other 150 records had not been rechecked. Run `bun run audit:allowances` for the recommendation-evidence report in `outputs/allowance-audit.json`; the follow-up source audit has its own linked manifest.
 
 ## Corrections
 

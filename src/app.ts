@@ -238,10 +238,20 @@ function evidence(r: ComparableAllowance) {
     r.methodSource !== r.source && link(r.methodSource, "Method"),
     r.planSource !== r.source && link(r.planSource, "Plan terms"),
   );
+  const dates =
+    (r.validFrom ? "From " + r.validFrom : "") +
+    (r.validThrough ? " through " + r.validThrough : "");
   return (
     "<b>" +
     esc(r.basis) +
-    '</b><details class="inline"><summary>Scope and sources</summary><p>' +
+    "</b>" +
+    (dates
+      ? "<small>" +
+        esc(dates) +
+        (r.inactiveAsOf ? " · Not current" : "") +
+        "</small>"
+      : "") +
+    '<details class="inline"><summary>Scope and sources</summary><p>' +
     esc(r.method) +
     "</p><p>" +
     sources +
@@ -355,6 +365,7 @@ function renderModelOverview() {
       !row.workloadModel ||
       row.alternativeTo ||
       row.historicalSnapshot ||
+      row.inactiveAsOf ||
       !positive(row.high)
     )
       continue;

@@ -13,6 +13,8 @@ async function runScript(name: string) {
 
 beforeAll(() => runScript("build.ts"));
 test("allowance evidence", () => runScript("check-allowance-evidence.ts"));
+test("all allowance sources", () =>
+  runScript("check-allowance-source-audit.ts"));
 test("Priors import fixtures", () => runScript("check-priors-import.ts"));
 test(
   "static site and offline index",

@@ -6,6 +6,15 @@ const days = (date: string | null | undefined, asOf: string) =>
   date ? Math.floor((Date.parse(asOf) - Date.parse(date)) / 86400000) : null;
 type AuditRow = Partial<Omit<AllowanceRecord, "price">>;
 type Review = Partial<AllowanceReview> | null | undefined;
+export function allowanceActiveOn(
+  row: Pick<AuditRow, "validFrom" | "validThrough">,
+  asOf: string,
+) {
+  return (
+    (!row.validFrom || row.validFrom <= asOf) &&
+    (!row.validThrough || asOf <= row.validThrough)
+  );
+}
 export function auditAllowance(row: AuditRow, review: Review, asOf: string) {
   const blockers = [],
     notes = [...(review?.issues || [])];
@@ -43,6 +52,7 @@ export function auditAllowance(row: AuditRow, review: Review, asOf: string) {
     blockers.push("Incompatible API rate basis");
   if (row.historicalSnapshot && row.id !== "sol")
     blockers.push("Historical allowance");
+  if (!allowanceActiveOn(row, asOf)) blockers.push("Outside allowance dates");
   if (review?.samplePlan && review.samplePlan !== row.plan)
     blockers.push("Allowance scaled from another plan");
   if (
@@ -72,9 +82,11 @@ export function applyAllowanceReview<Row extends AuditRow>(
   review: Review,
   asOf: string,
 ): Row & {
+  inactiveAsOf: boolean;
   nominalAllowance?: [number, number];
   evidence: ReturnType<typeof auditAllowance>;
 } {
+  const inactiveAsOf = !allowanceActiveOn(row, asOf);
   const evidence = auditAllowance(row, review, asOf);
   // Keep source values in the ledger. Expand runtime scenarios only by a
   // source-reported error bound; never invent ranges for unquantified estimates.
@@ -87,11 +99,12 @@ export function applyAllowanceReview<Row extends AuditRow>(
   ) {
     return {
       ...row,
+      inactiveAsOf,
       nominalAllowance: [row.low, row.high],
       low: row.low * (1 - review.uncertaintyFraction),
       high: row.high * (1 + review.uncertaintyFraction),
       evidence,
     };
   }
-  return { ...row, evidence };
+  return { ...row, inactiveAsOf, evidence };
 }

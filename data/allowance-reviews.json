@@ -10,7 +10,8 @@
     "tokenMix": "Cached and uncached probes; the source reports similar quota/API ratios for both.",
     "issues": [
       "Source estimates approximately 5% measurement uncertainty; workload and tier-transfer uncertainty are additional.",
-      "Scaled from a different subscription tier, not measured on this plan."
+      "Scaled from a different subscription tier, not measured on this plan.",
+      "Recomputed from the pinned November 27 probe constants. Low-effort cached/uncached tests; output charging and other-tier multiples are assumptions. Source estimates about 5% measurement error, not total workload/tier uncertainty."
     ],
     "uncertaintyFraction": 0.05
   },
@@ -25,7 +26,8 @@
     "tokenMix": null,
     "issues": [
       "Uncertainty is not quantified; the point estimate is not a confidence interval.",
-      "Legacy product sample transferred to current tiers. Recheck quota rules and conversion."
+      "Legacy product sample transferred to current tiers. Recheck quota rules and conversion.",
+      "Grok tier ratios 4:15:50 still match official terms. Absolute dollars come from a September legacy SuperGrok sample, not measurements on the current tiers. The new pool is shared across Grok and Build. Cannot certify current absolute quotas."
     ]
   },
   {
@@ -39,7 +41,8 @@
     "tokenMix": null,
     "issues": [
       "Uncertainty is not quantified; the point estimate is not a confidence interval.",
-      "Legacy product sample transferred to current tiers. Recheck quota rules and conversion."
+      "Legacy product sample transferred to current tiers. Recheck quota rules and conversion.",
+      "Grok tier ratios 4:15:50 still match official terms. Absolute dollars come from a September legacy SuperGrok sample, not measurements on the current tiers. The new pool is shared across Grok and Build. Cannot certify current absolute quotas."
     ]
   },
   {
@@ -53,7 +56,8 @@
     "tokenMix": null,
     "issues": [
       "Uncertainty is not quantified; the point estimate is not a confidence interval.",
-      "Legacy product sample transferred to current tiers. Recheck quota rules and conversion."
+      "Legacy product sample transferred to current tiers. Recheck quota rules and conversion.",
+      "Grok tier ratios 4:15:50 still match official terms. Absolute dollars come from a September legacy SuperGrok sample, not measurements on the current tiers. The new pool is shared across Grok and Build. Cannot certify current absolute quotas."
     ]
   },
   {
@@ -67,7 +71,8 @@
     "tokenMix": "Cached and uncached probes; the source reports similar quota/API ratios for both.",
     "issues": [
       "Source estimates approximately 5% measurement uncertainty; workload and tier-transfer uncertainty are additional.",
-      "Scaled from a different subscription tier, not measured on this plan."
+      "Scaled from a different subscription tier, not measured on this plan.",
+      "Recomputed from the pinned November 27 probe constants. Low-effort cached/uncached tests; output charging and other-tier multiples are assumptions. Source estimates about 5% measurement error, not total workload/tier uncertainty."
     ],
     "uncertaintyFraction": 0.05
   },
@@ -81,7 +86,8 @@
     "monthlyBasis": "Four weekly allowances per month",
     "tokenMix": "Cached and uncached probes; the source reports similar quota/API ratios for both.",
     "issues": [
-      "Source estimates approximately 5% measurement uncertainty; workload and tier-transfer uncertainty are additional."
+      "Source estimates approximately 5% measurement uncertainty; workload and tier-transfer uncertainty are additional.",
+      "Recomputed from the pinned November 27 probe constants. Low-effort cached/uncached tests; output charging and other-tier multiples are assumptions. Source estimates about 5% measurement error, not total workload/tier uncertainty."
     ],
     "uncertaintyFraction": 0.05
   },
@@ -96,39 +102,37 @@
     "tokenMix": "Cached and uncached probes; the source reports similar quota/API ratios for both.",
     "issues": [
       "Source estimates approximately 5% measurement uncertainty; workload and tier-transfer uncertainty are additional.",
-      "Scaled from a different subscription tier, not measured on this plan."
+      "Scaled from a different subscription tier, not measured on this plan.",
+      "Recomputed from the pinned November 27 probe constants. Low-effort cached/uncached tests; output charging and other-tier multiples are assumptions. Source estimates about 5% measurement error, not total workload/tier uncertainty."
     ],
     "uncertaintyFraction": 0.05
   },
   {
     "id": "p58",
     "reviewedOn": "2026-12-06",
-    "sampledOn": null,
+    "sampledOn": "2026-11-07",
     "samplePlan": "Claude Pro",
     "status": "limited",
-    "source": "https://www.benchleader.com/coding-plans",
-    "monthlyBasis": "Published full-use monthly estimate",
-    "tokenMix": "97% cache reads, 2.5% fresh input, 0.5% output; assumed agentic mix.",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round1-2026-11-09.json",
+    "monthlyBasis": "Four weekly pools; percentage-point-weighted samples",
+    "tokenMix": "Published component summaries; durations of cache writes retained",
     "issues": [
-      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
-      "The published model/effort label does not prove the quota sample used that exact reasoning setting.",
-      "Source table gives a data date; the original experiment date is not independently verified."
+      "Three quota samples weighted by consumed weekly percentage points; four weeks/month. Uses $587.52/183 points, $40.481924/13.333 points, and $41.1984/12.5 points. The last sample records 1h cache writes, priced at $8/M rather than the source’s $5/M normalization. The combined sample is not a Max-effort measurement. Component token/percentage rounding and mixed accounts remain uncertain."
     ],
     "sourceDataOn": "2026-11-07"
   },
   {
     "id": "p59",
     "reviewedOn": "2026-12-06",
-    "sampledOn": null,
+    "sampledOn": "2026-11-09",
     "samplePlan": "ChatGPT Plus",
-    "status": "limited",
-    "source": "https://www.benchleader.com/coding-plans",
+    "status": "needs-review",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round1-2026-11-09.json",
     "monthlyBasis": "Published full-use monthly estimate",
     "tokenMix": "97% cache reads, 2.5% fresh input, 0.5% output; assumed agentic mix.",
     "issues": [
-      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
-      "The published model/effort label does not prove the quota sample used that exact reasoning setting.",
-      "Source table gives a data date; the original experiment date is not independently verified."
+      "The source reports a $67.94 weekly API pool ($271.76 for four weeks), but also 1.516B normalized monthly tokens; at its stated $0.197/M blend those imply $298.652. The imported $299 followed the latter. These disagree by about 10%, and the source does not establish Max effort. Retained as historical evidence; excluded from current comparisons pending raw-log reconciliation.",
+      "Two calculations in the same source disagree: 4 × $67.94 = $271.76 versus 1,516M × $0.197 = $298.652. Do not substitute either as verified. Remove false Max effort and quarantine from current comparisons."
     ],
     "sourceDataOn": "2026-11-09"
   },
@@ -151,16 +155,14 @@
   {
     "id": "p61",
     "reviewedOn": "2026-12-06",
-    "sampledOn": null,
+    "sampledOn": "2026-09-29",
     "samplePlan": "Google AI Pro",
     "status": "limited",
-    "source": "https://www.benchleader.com/coding-plans",
-    "monthlyBasis": "Published full-use monthly estimate",
-    "tokenMix": "97% cache reads, 2.5% fresh input, 0.5% output; assumed agentic mix.",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/gemini-token-mix-round1-2026-11-24.json",
+    "monthlyBasis": "Four weeks",
+    "tokenMix": "Recorded components, approximately 82.6% cached input; pooled Low/Medium samples",
     "issues": [
-      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
-      "The published model/effort label does not prove the quota sample used that exact reasoning setting.",
-      "Source table gives a data date; the original experiment date is not independently verified."
+      "Recorded API worth ($11.8626 + $204.915) divided by 175.65 consumed weekly points × 100 × four weeks. The contributing Flash sample includes Low and Medium reasoning. The former $346 repriced 3,134M already-normalized Gemini tokens with a 97% cache mix instead of their 90% source mix. No separate allowance for each reasoning level was measured."
     ],
     "sourceDataOn": "2026-09-27"
   },
@@ -200,14 +202,13 @@
     "id": "p64",
     "reviewedOn": "2026-12-06",
     "sampledOn": "2026-10-19",
-    "samplePlan": null,
+    "samplePlan": "ChatGPT Pro 200",
     "status": "limited",
     "source": "https://www.emsi.me/tech/ai-ml/i-used-a-week-of-codex-allowance-in-three-hours-heres-what-i-found/2026-11-03/163a13",
-    "monthlyBasis": "Full-use extrapolation; see original method",
-    "tokenMix": null,
+    "monthlyBasis": "365.25/12/7 weeks",
+    "tokenMix": "88.4% of input cached; about 2% output; source rounded mix",
     "issues": [
-      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
-      "Sample date comes from existing provenance notes; exact source calculation needs revalidation."
+      "19 October, GPT-6 Astra Xhigh on Pro 200. The source estimates $1,271 per full week at Standard short-context rates; × 365.25/12/7 gives the monthly run rate. It cannot reconstruct which requests exceeded 272K input, so long-context premiums are excluded. The meter ran from 3% to 90%, not a measured full month."
     ]
   },
   {
@@ -221,7 +222,8 @@
     "tokenMix": null,
     "issues": [
       "Uncertainty is not quantified; the point estimate is not a confidence interval.",
-      "Sample date comes from existing provenance notes; exact source calculation needs revalidation."
+      "Sample date comes from existing provenance notes; exact source calculation needs revalidation.",
+      "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional."
     ]
   },
   {
@@ -236,7 +238,8 @@
     "issues": [
       "Uncertainty is not quantified; the point estimate is not a confidence interval.",
       "Exact sample date is missing from this ledger.",
-      "Source method reviewed; raw API result could not be retrieved."
+      "Source method reviewed; raw API result could not be retrieved.",
+      "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional."
     ]
   },
   {
@@ -252,21 +255,21 @@
       "Uncertainty is not quantified; the point estimate is not a confidence interval.",
       "Exact sample date is missing from this ledger.",
       "Source method reviewed; raw API result could not be retrieved.",
-      "Scaled from Pro; not an independent sample on this tier."
+      "Scaled from Pro; not an independent sample on this tier.",
+      "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional."
     ]
   },
   {
     "id": "p74",
     "reviewedOn": "2026-12-06",
     "sampledOn": "2026-10-03",
-    "samplePlan": null,
+    "samplePlan": "Claude Max",
     "status": "limited",
-    "source": "https://www.benchleader.com/coding-plans",
-    "monthlyBasis": "Full-use extrapolation; see original method",
-    "tokenMix": null,
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/claude-max5x-opus55-round1-2026-10-03.json",
+    "monthlyBasis": "Four weeks",
+    "tokenMix": "Reported fresh/cache/output/1h-write components",
     "issues": [
-      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
-      "Sample date comes from existing provenance notes; exact source calculation needs revalidation."
+      "Reported 1.3B cache reads, 5.6M 1h cache writes, 23K fresh input and 3M output price to $364.892; divide by 19% weekly usage and multiply by four weeks. The former $7,224 repriced normalized Anthropic tokens with fresh-input rates. The source cannot confirm that all 19% belongs to this session; 1.3B is heavily rounded. This is not a guaranteed allowance or a statistical interval."
     ]
   },
   {
@@ -282,7 +285,8 @@
       "Uncertainty is not quantified; the point estimate is not a confidence interval.",
       "Exact sample date is missing from this ledger.",
       "Source method reviewed; raw API result could not be retrieved.",
-      "Scaled from Pro; not an independent sample on this tier."
+      "Scaled from Pro; not an independent sample on this tier.",
+      "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional."
     ]
   },
   {
@@ -296,7 +300,8 @@
     "tokenMix": null,
     "issues": [
       "Uncertainty is not quantified; the point estimate is not a confidence interval.",
-      "Sample date comes from existing provenance notes; exact source calculation needs revalidation."
+      "Sample date comes from existing provenance notes; exact source calculation needs revalidation.",
+      "The older $158 is not independent evidence: BenchLeader derives from the same underlying token dataset, and the conversion trail is unresolved. Retain as an alternative, never mix it into the active Neon effort curve."
     ]
   },
   {
@@ -338,7 +343,8 @@
     "tokenMix": null,
     "issues": [
       "Uncertainty is not quantified; the point estimate is not a confidence interval.",
-      "Sample date comes from existing provenance notes; exact source calculation needs revalidation."
+      "Sample date comes from existing provenance notes; exact source calculation needs revalidation.",
+      "Original post confirms Plus, Medium, November 26–27 post-fix repeat runs and about $53/week. ×365.25/12/7 reproduces the stored projection. Two repeats of one workload are not population evidence."
     ]
   },
   {

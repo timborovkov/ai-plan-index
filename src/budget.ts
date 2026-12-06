@@ -27,6 +27,7 @@ const budgetHeaders =
 const budgetRows = data.capacity.filter(
   (row): row is CapacityRow & { price: number } =>
     !row.alternativeTo &&
+    !row.inactiveAsOf &&
     positive(row.high) &&
     finite(row.price) &&
     (!row.historicalSnapshot || row.id === "sol"),
@@ -202,7 +203,9 @@ function renderBudgetRow(item: ReturnType<typeof budgetScenario<CapacityRow>>) {
     : "";
   const allowanceNote =
     effort && !r.sampleEffort && !r.fixedAllowance && value
-      ? " · allowance effort unreported"
+      ? r.sampleEfforts?.length
+        ? " · mixed " + r.sampleEfforts.join(" / ") + " quota estimate"
+        : " · allowance effort unreported"
       : "";
   const rate =
     money(r.price) +

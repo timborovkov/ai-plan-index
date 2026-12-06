@@ -441,7 +441,7 @@ try {
       );
       assert.equal(
         await calculation.locator("a").last().getAttribute("href"),
-        "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
+        "https://claude.com/pricing",
       );
       await page.reload();
       await claudeScore.waitFor();
@@ -1920,15 +1920,20 @@ try {
         }
         for (const row of budgetRows) {
           const item = budgetScenario(row);
-          const mixedEffortProjection =
-            Boolean(row.sampleEfforts?.length) &&
+          const mixedTransfer =
+            $("allowEffortEstimates").checked &&
+            row.sampleEfforts?.length &&
             "projectionBasis" in item.row &&
-            item.row.projectionBasis === "effort-transfer";
+            "transferEffort" in item.row &&
+            item.row.projectionBasis === "effort-transfer" &&
+            item.row.transferEffort === row.sampleEfforts.join(" / ") &&
+            item.row.workloadModel === row.workloadModel &&
+            item.row.source === row.source;
           if (
             item.tasks &&
             ((!row.fixedAllowance &&
               item.effort !== row.sampleEffort &&
-              !mixedEffortProjection) ||
+              !mixedTransfer) ||
               row.taskCostComparable === false ||
               !item.terminal?.costPerTrial)
           )
