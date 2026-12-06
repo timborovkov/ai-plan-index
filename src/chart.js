@@ -31,6 +31,7 @@ function shownRange(low, high, format) {
 }
 
 function allowanceMatches(row, effort) {
+  if(row?.reading==='own'&&/fallback/i.test(effort||'')) return false;
   return Boolean(row && (row.fixedAllowance || ['subscription-value-ratio','effort-transfer'].includes(row.projectionBasis) || (effort && row.sampleEffort===effort)));
 }
 function planAllowanceRows(name) {
@@ -310,6 +311,7 @@ let scoreRank = 'score';
 let scorePoints = [];
 let scoreUnavailable = [];
 let scoreValuePick = null;
+let scoreValueCaution = null;
 const scoreChoices = new Map();
 let resolvedScoreChoices = new Map();
 const scoreFigure = $('scoreFigure');
@@ -689,6 +691,34 @@ function valueRecommendation(points,metric) {
   if(!runner||!Number.isFinite(winner.worst)||!(runner.best>0)||winner.worst/runner.best<1.1) return null;
   return {point:winner.point,runner:runner.point,bestScore,ratio:winner.worst/runner.best,metric};
 }
+function pointEvidenceBlockers(point) {
+  const blockers=[...(point.row?.evidence?.blockers||['Evidence not reviewed'])];
+  if(point.row?.projectionBasis==='effort-transfer') blockers.push('Allowance extrapolated across reasoning levels');
+  if(point.row?.projectionBasis==='subscription-value-ratio') blockers.push('Value ratio transferred to this benchmark');
+  return [...new Set(blockers)];
+}
+function reviewedValueRecommendation(points,metric) {
+  const pick=valueRecommendation(points,metric);
+  if(!pick||metric==='attemptCost') return {pick,caution:null};
+  // Do not silently discard a weakly evidenced competitor and crown another.
+  const uncertain=points.filter(p=>Number.isFinite(p.score)&&p.score>=pick.bestScore-3)
+    .map(point=>({point,reasons:pointEvidenceBlockers(point)})).filter(entry=>entry.reasons.length);
+  return uncertain.length?{pick:null,caution:uncertain}:{pick,caution:null};
+}
+function allowanceReviewReadout(row) {
+  const evidence=row?.evidence;
+  if(!evidence) return '';
+  const reasons=pointEvidenceBlockers({row});
+  return '<details class="allowance-review"><summary>Allowance evidence · '+(reasons.length?'review needed':'documented')+'</summary>'
+    +'<p>Review status as of '+esc(data.updated)+'.</p>'
+    +'<p>Sample date: '+esc(evidence.sampledOn||'not recorded')+' · Evidence reviewed: '+esc(evidence.reviewedOn||'not recorded')+'. A recent review does not make an old sample new.</p>'
+    +(evidence.sourceDataOn?'<p>Source record dated '+esc(evidence.sourceDataOn)+'; this is separate from the experiment date.</p>':'')
+    +'<p>Source plan: '+esc(evidence.samplePlan||'not recorded')+' · Recorded level: '+esc(row.sampleEffort||row.transferEffort||'not reported')+'.</p>'
+    +'<p>'+esc(evidence.monthlyBasis||'Monthly conversion not documented')+'</p><p>Token mix: '+esc(evidence.tokenMix||'not recorded')+'</p>'
+    +(evidence.uncertaintyFraction?'<p>Displayed ranges include the source’s approximate ±'+Math.round(evidence.uncertaintyFraction*100)+'% measurement uncertainty. This is not a confidence interval and does not bound workload or tier-transfer error.</p>':'<p>No quantified error bound is available. A single amount is a scenario estimate, not a precise entitlement.</p>')
+    +'<ul>'+[...new Set([...reasons,...evidence.notes])].map(note=>'<li>'+esc(note)+'</li>').join('')+'</ul>'
+    +'<p>'+link(evidence.source,'Allowance evidence source')+'</p></details>';
+}
 function isValuePick(plan,model,effort) {
   const pick=scoreValuePick?.point;
   return pick?.plan.name===plan.name&&frontierKey(pick.model,pick.effort)===frontierKey(model,effort);
@@ -697,7 +727,7 @@ function valuePickButton(point,label,className) {
   return '<button type="button" class="'+className+'" aria-label="'+esc('Select '+point.plan.name+', '+point.model+' '+point.effort+' value pick')+'" data-level-plan="'+esc(point.plan.name)+'" data-level-model="'+esc(point.model.replace(/^Claude\s+/i,''))+'" data-level="'+esc(point.effort)+'">'+label+'</button>';
 }
 function valuePickSummary(incomplete) {
-  if(!scoreValuePick) return '';
+  if(!scoreValuePick) return scoreValueCaution?'<aside class="value-evidence-note"><strong>No value pick · allowance evidence needs review</strong><p>The apparent lead depends on limited or extrapolated allowance data. All estimates remain on the chart.</p><details><summary>Why no recommendation?</summary><ul>'+[...new Set(scoreValueCaution.map(({point,reasons})=>point.plan.name+': '+reasons.join('; ')))].map(reason=>'<li>'+esc(reason)+'</li>').join('')+'</ul><p>Subscription recommendations require reviewed evidence for every near-top contender. Reviews expire after '+data.allowanceReviewPolicy.reviewDays+' days; quota samples need rechecking after '+data.allowanceReviewPolicy.sampleDays+' days. These are editorial review thresholds, not expiry dates for the data. API-cost comparisons do not use subscription evidence.</p></details></aside>':'';
   const {point,runner,bestScore,ratio,metric}=scoreValuePick;
   const units={turns:'estimated turns',tasks:'estimated benchmark tasks',perDollar:'estimated benchmark tasks',value:'API-equivalent allowance',subscriptionCost:'estimated task attempts',attemptCost:'API task attempts'}[metric];
   const gap=Number((bestScore-point.score).toFixed(1));
@@ -707,7 +737,7 @@ function valuePickSummary(incomplete) {
     +'<p class="value-advantage"><b>≈ '+ratio.toFixed(1)+'×</b><span>'+esc(units)+' per dollar versus '+esc(runner.plan.name)+'.</span></p>'
     +'<details><summary>How this pick is chosen</summary><p>Among the models and levels currently plotted, keep results within 3 score points of the highest score. Pick a plan only if its value per dollar is at least 10% better than every other qualifying plan, comparing its least favorable estimate with competitors’ most favorable estimates. Ties and overlapping ranges produce no pick.</p><p>Monthly usage is divided by the plan fee; cost-per-task and per-dollar axes already include that normalization. This is a rule of thumb, not a measured overall ranking. Usage assumptions and benchmark choice can change the result. Different agents or provider-specific reasoning levels may not be directly equivalent.</p>'
     +(incomplete.length?'<p>'+incomplete.length+' selected plan'+(incomplete.length===1?' has':'s have')+' incomplete measurements. This recommendation covers plotted results only.</p>':'')
-    +'<p>Select the plan name to inspect this exact model, level and its source calculation.</p></details></aside>';
+    +'<p>Subscription value picks also require recent, documented allowance evidence for all near-top contenders, without cross-plan or cross-effort extrapolation. Select the plan name to inspect this exact model, level and its source calculation.</p></details></aside>';
 }
 const frontierLabels={strong:'Strong trade-off',uncertain:'Cost ranges overlap',outperformed:'Stronger alternative',uncompared:'One comparable plan'};
 function frontierReadout(point) {
@@ -779,7 +809,7 @@ function selectScorePoint(name, override) {
       +'<p>'+link(point.valueSource,budgetRange(point.usedAllowance,money)+' usable API-equivalent allowance')+' at '+Math.round(share*100)+'% use ÷ '+link(point.source,taskCostMoney(point.apiTaskCost)+' measured API cost per attempt')+'.</p>'
       +'<p>'+esc(point.row.basis||'Allowance estimate')+' · '+esc(allowanceEffortLabel(point.row))+(point.tierNote?' · '+esc(point.tierNote):'')+'.</p>'
       +subscriptionProjectionMethod(point.row)+'</details>'
-      +codingComponents(point)+selectedPlanTradeoffs(point.plan);
+      +allowanceReviewReadout(point.row)+codingComponents(point)+selectedPlanTradeoffs(point.plan);
     return;
   }
   if(point.metric==='attemptCost') {
@@ -793,7 +823,7 @@ function selectScorePoint(name, override) {
     +'<dl class="score-facts"><div><dt>Benchmark score</dt><dd>'+link(point.source,point.scoreText)+'</dd></div><div><dt>'+esc(plotAxis(point.metric,plotEvaluations[$('plotBenchmark').value].unit).label)+'</dt><dd>'+esc(budgetRange([point.low,point.high],plotAxis(point.metric,plotEvaluations[$('plotBenchmark').value].unit).format))+'</dd></div><div><dt>Monthly fee</dt><dd>'+esc(planPrice(point.plan))+'</dd></div></dl>'
     +'<span>'+benchmark+'</span>'
     +'<div class="estimate-evidence">'+link(point.valueSource,pointCostEvidence(point),'evidence-label')+'</div>'
-    +'<details class="selected-calculation"><summary>Estimate assumptions &amp; sources</summary><p>'+link(point.valueSource,point.amountText)+'</p>'+(point.metric==='turns'?'<p>'+point.turnCost+'</p>':'')+subscriptionProjectionMethod(point.row)+'</details>';
+    +'<details class="selected-calculation"><summary>Estimate assumptions &amp; sources</summary><p>'+link(point.valueSource,point.amountText)+'</p>'+(point.metric==='turns'?'<p>'+point.turnCost+'</p>':'')+subscriptionProjectionMethod(point.row)+'</details>'+(point.metric!=='fee'?allowanceReviewReadout(point.row):'');
 
 }
 // Resolve overlapping hit areas by distance to the actual mark; keyboard
@@ -891,6 +921,7 @@ function subscriptionCostGap(plan,item,evaluation) {
   if(plan.metered) return 'Metered API billing; no monthly subscription fee.';
   if(plan.price===0) return 'Free plan: $0 cannot be plotted on a logarithmic axis.';
   if(!(plan.price>0)) return 'Monthly subscription fee unavailable.';
+  if(item?.row?.reading==='own'&&/fallback/i.test(item.effort||'')) return 'The Fable-only allowance cannot price a mixed-model fallback run.';
   if(!item?.value || !(item.value[0]>0)) return 'Subscription allowance is unquantified; cost per task is unknown.';
   if(!allowanceMatches(item.row,item.effort)) return link(item.row.source,allowanceGap(item.row,item.effort));
   if(item.row.taskCostComparable===false) return 'Allowance and benchmark use incompatible API rates.';
@@ -1127,7 +1158,9 @@ function renderScoreFigure(plans, workloads=new Map()) {
   plottedScorePoints=scalePoints;
   if(scoreHighlights===null) scoreHighlights=new Map();
   for(const [key,[name]] of scoreHighlights) if(!plans.some(p=>p.name===name)) scoreHighlights.delete(key);
-  scoreValuePick=valueRecommendation(scalePoints,metric);
+  const recommendation=reviewedValueRecommendation(scalePoints,metric);
+  scoreValuePick=recommendation.pick;
+  scoreValueCaution=recommendation.caution;
   $('showLevels').disabled=false;
   const allPositive=scalePoints.length&&scalePoints.every(p=>p.low>0&&p.high>0);
   const spread=allPositive?Math.max(...scalePoints.map(p=>p.high))/Math.min(...scalePoints.map(p=>p.low)):1;

@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises';
+import {applyAllowanceReview,allowanceReviewPolicy} from './allowance-audit.mjs';
 
 const files = {
-  index: 'index', catalog: 'plans', planInclusions: 'plan-features', allowances: 'allowances',
+  index: 'index', catalog: 'plans', planInclusions: 'plan-features', allowances: 'allowances', allowanceReviews:'allowance-reviews',
   models: 'model-rates', credits: 'credits', agents: 'cloud-agents', sources: 'sources',
   methodology: 'methodology', subscriptionEstimates: 'subscription-estimates', benchmarkCosts: 'benchmarks/coding', codingAgentIndex: 'benchmarks/coding-agent-index',
   leaderboard: 'benchmarks/terminal-leaderboard', aaTerminalRuns: 'benchmarks/terminal-model-cards',
@@ -36,12 +37,22 @@ export async function loadIndex() {
     try { return [key, JSON.parse(await readFile(url, 'utf8'))]; }
     catch (error) { throw new Error(name + '.json: ' + error.message); }
   }));
-  const { index, catalog, planInclusions, allowances, models, credits, agents, sources, methodology,
+  const { index, catalog, planInclusions, allowances, allowanceReviews, models, credits, agents, sources, methodology,
     benchmarkCosts, codingAgentIndex, subscriptionEstimates, leaderboard, aaTerminalRuns, additionalRuns, ramp, deepswe } = Object.fromEntries(entries);
   requireData(/^\d{4}-\d{2}-\d{2}$/.test(index.updated)
     && new Date(index.updated).toISOString().slice(0, 10) === index.updated, 'Invalid snapshot date');
   unique(catalog, r => r.name, 'plans');
   unique(allowances, r => r.id, 'allowances');
+  unique(allowanceReviews,r=>r.id,'allowance-reviews');
+  for(const review of allowanceReviews) {
+    requireData(allowances.some(r=>r.id===review.id)||subscriptionEstimates.some(r=>'projection:'+r.model===review.id),'Unknown allowance review '+review.id);
+    source(review.source,review.id);
+    for(const date of [review.reviewedOn,review.sampledOn,review.sourceDataOn].filter(Boolean)) requireData(/^\d{4}-\d{2}-\d{2}$/.test(date)&&new Date(date).toISOString().slice(0,10)===date&&date<=index.updated,'Invalid review date '+review.id);
+    requireData(review.reviewedOn&&review.monthlyBasis&&['documented','limited','needs-review'].includes(review.status)&&Array.isArray(review.issues)
+      &&(!review.sampledOn||review.sampledOn<=review.reviewedOn),'Invalid allowance review '+review.id);
+    if(review.uncertaintyFraction!=null) requireData(review.uncertaintyFraction>0&&review.uncertaintyFraction<1,'Invalid uncertainty '+review.id);
+  }
+  const reviews=new Map(allowanceReviews.map(r=>[r.id,r]));
   unique(models, r => r.id, 'model-rates');
   const modelEffort = r => r.model.toLowerCase().replace(/^claude /, '').replace(/[^a-z0-9]/g, '') + '/' + r.effort.toLowerCase();
   unique(benchmarkCosts, modelEffort, 'benchmarks/coding');
@@ -118,7 +129,7 @@ export async function loadIndex() {
       number(row.low, row.id); number(row.high, row.id);
       requireData(row.high >= row.low, row.id + ': inverted allowance range');
     }
-    return { price: plan.price, cloud: plan.cloud, planSource: plan.src, ...row, plan: plan.name };
+    return applyAllowanceReview({ price: plan.price, cloud: plan.cloud, planSource: plan.src, ...row, plan: plan.name },reviews.get(row.id),index.updated);
   });
   // These are workload-transfer assumptions, not new measurements or fixed pools.
   // Keep them separate from the allowance ledger and its historical samples.
@@ -137,10 +148,10 @@ export async function loadIndex() {
       requireData(Number.isFinite(entry.apiValueRatio) && entry.apiValueRatio > 0,
         entry.plan + ': invalid subscription value ratio');
       const allowance = entry.monthlyFee * entry.apiValueRatio;
-      return {...estimate, ...entry, plans: undefined, workloadModel: estimate.model,
+      return applyAllowanceReview({...estimate, ...entry, plans: undefined, workloadModel: estimate.model,
         price: plan.price, planSource: plan.src, category: 'modeled',
         projectionBasis: 'subscription-value-ratio', fixedAllowance: false, sampleEffort: null,
-        low: allowance, high: allowance, basis: 'Priors · ' + estimate.period};
+        low: allowance, high: allowance, basis: 'Priors · ' + estimate.period},reviews.get('projection:'+estimate.model),index.updated);
     });
   });
   unique(subscriptionProjections, r => r.plan + '/' + r.model, 'subscription-estimates');
@@ -190,7 +201,7 @@ export async function loadIndex() {
     [key, names.map(name => planFor(name).name).filter(name => publishedNames.has(name))]));
   const presets = Object.fromEntries(Object.entries(index.presets).map(([key, ids]) =>
     [key, ids.filter(id => publishedIds.has(id))]));
-  return { updated: index.updated, planAliases: index.planAliases, comparisons, capacity: publishedCapacity, catalog: publishedCatalog,
+  return { updated: index.updated, allowanceReviewPolicy, planAliases: index.planAliases, comparisons, capacity: publishedCapacity, catalog: publishedCatalog,
     planInclusions: Object.fromEntries(Object.entries(planInclusions).filter(([name]) => publishedNames.has(name))),
     models, openRouterSlugs: index.openRouterSlugs, credits: publishedCredits, cloud, sources, methodology,
     subscriptionProjections: subscriptionProjections.filter(row => publishedNames.has(row.plan)),

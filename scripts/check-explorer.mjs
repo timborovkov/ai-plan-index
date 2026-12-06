@@ -13,9 +13,9 @@ try {
     await page.route('http://explorer.invalid/**',route=>route.fulfill({contentType:'text/html',body:html}));
     await page.goto('http://explorer.invalid/compare/');
     assert.equal(await page.locator('#plotBenchmark').inputValue(),'frontier');
-    assert.equal(await page.locator('.point-toggle').count(),38,'default uses the broadest cost coverage');
+    assert.equal(await page.locator('.point-toggle').count(),37,'default uses the broadest cost coverage');
     assert.equal(await page.locator('.level-point[data-level-plan="Google AI Ultra 20×"]').count(),3,'Google has four plotted levels including the selected point');
-    assert.equal(await page.locator('.level-point[data-level-plan="Claude Ultra"]').count(),10,'Claude has eleven plotted model/level combinations');
+    assert.equal(await page.locator('.level-point[data-level-plan="Claude Ultra"]').count(),9,'Claude has ten single-model combinations; the mixed fallback cost is unallocated');
     assert.equal(await page.locator('.level-point[title]').count(),0,'no duplicate browser-native hover tooltip');
     await page.locator('#plotBenchmark').selectOption('codingIndex');
     assert.equal(await page.locator('.rank-plan').count(),4);
@@ -41,7 +41,7 @@ try {
     await page.mouse.move(0,0);
     assert.equal(await page.locator('.score-label-text:visible').count(),0,'opening a plan editor does not select chart points');
     await page.locator('[data-effort-plan="Claude Ultra"]').selectOption('Xhigh');
-    assert.match(await page.locator('#scoreReadout').innerText(),/\$0.57[\s\S]*Fable 5.2 · Xhigh/);
+    assert.match(await page.locator('#scoreReadout').innerText(),/\$1.1[\s\S]*Fable 5.2 · Xhigh/);
     assert.equal(await page.evaluate(()=>document.activeElement.dataset.effortPlan),'Claude Ultra','focus survives re-ranking');
     await page.locator('#showLevels').check();
     assert(await page.locator('.level-point').count()>5);
@@ -112,7 +112,7 @@ try {
     assert.equal(await page.locator('.score-dot:not(.variant-dot)').count(),4);
     await page.goto('http://explorer.invalid/compare/?benchmark=codingIndex&x=turns&plans=ChatGPT+Pro+200&runs='+encodeURIComponent(JSON.stringify([['ChatGPT Pro 200','GPT-6.2 Sol','High']])));
     assert.equal(await page.locator('.score-dot:not(.variant-dot)').count(),1,'same-model cross-effort estimate is disclosed and plotted');
-    assert.match(await page.locator('#scoreReadout').innerText(),/47 pts[\s\S]*6,800[\s\S]*Cross-effort estimate/);
+    assert.match(await page.locator('#scoreReadout').innerText(),/47 pts[\s\S]*6,400–7,100[\s\S]*Cross-effort estimate/);
     await page.locator('#scoreReadout .selected-calculation > summary').click();
     assert.match(await page.locator('#scoreReadout').innerText(),/Low allowance[\s\S]*same API-equivalent value/);
     await page.locator('#scoreOptions > summary').click();

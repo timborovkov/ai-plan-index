@@ -153,11 +153,11 @@ try {
         assert.equal(await legend.getAttribute('aria-pressed'),'true');
         assert((await legend.boundingBox()).height>=44);
       }
-      assert.match(await page.locator('#scoreReadout').innerText(),/Claude Ultra[\s\S]*58 pts[\s\S]*\$0.28[\s\S]*Modeled estimate/);
+      assert.match(await page.locator('#scoreReadout').innerText(),/Claude Ultra[\s\S]*58 pts[\s\S]*\$0.55[\s\S]*Modeled estimate/);
       assert.equal(await page.locator('.score-crosshair').isVisible(),true);
       const calculation=page.locator('.selected-calculation').filter({hasText:'Calculation & sources for this plan'});
       await calculation.locator('summary').click();
-      assert.match(await calculation.innerText(),/27×[\s\S]*2026-12-05[\s\S]*token mix[\s\S]*separate weekly limit/);
+      assert.match(await calculation.innerText(),/13.6×[\s\S]*2026-12-06[\s\S]*token mix[\s\S]*separate weekly limit/);
       assert.equal(await calculation.locator('a').last().getAttribute('href'),'https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan');
       await page.reload();
       await claudeScore.waitFor();
@@ -172,7 +172,7 @@ try {
       assert.equal(await page.locator('.score-recovery').count(),0);
       assert.equal(await page.locator('.score-without-cost').count(),0);
       await page.locator('[data-effort-plan="Claude Ultra"]').selectOption('Xhigh');
-      assert.match(await page.locator('#scoreReadout').innerText(),/\$0.57[\s\S]*Xhigh effort/);
+      assert.match(await page.locator('#scoreReadout').innerText(),/\$1.1[\s\S]*Xhigh effort/);
       await page.reload();
       await page.locator('.score-label').first().waitFor();
       assert.equal(await page.locator('[data-effort-plan="Claude Ultra"]').inputValue(),'Xhigh');
@@ -261,7 +261,7 @@ try {
       await page.goto(new URL('compare/?x=multiple',url).href);
       await page.waitForURL(u=>u.searchParams.get('x')==='value');
       assert.equal(await page.locator('#plotValue').inputValue(),'value');
-      assert.match(await page.locator('#chart .chart-series-value').first().textContent(),/\$3,880/);
+      assert.match(await page.locator('#chart .chart-series-value').first().textContent(),/\$3,686–\$4,074/);
       await page.goto(url);
       for (const colorScheme of ['dark','light']) {
         await page.emulateMedia({colorScheme});

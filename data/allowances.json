@@ -40,7 +40,7 @@
     "methodSource": "https://learn.chatgpt.com/docs/pricing",
     "resetSource": "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex",
     "high": 3880,
-    "category": "observed",
+    "category": "modeled",
     "historicalSnapshot": true,
     "metered": false,
     "workloadModel": "GPT-6.2 Sol",

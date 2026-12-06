@@ -12,6 +12,16 @@ try {
     ['Claude Pro','ChatGPT Plus','Google AI Pro'].forEach(name=>url.searchParams.append('plans',name));
     url.searchParams.set('runs',JSON.stringify([['Claude Pro','Opus 5.5','Max']]));
     await page.goto(url.href);
+    assert.equal(await page.locator('.value-pick-badge').count(),0,'limited quota estimates cannot earn a value-pick badge');
+    assert.match(await page.locator('.value-evidence-note').innerText(),/allowance evidence needs review/);
+    await page.locator('.value-evidence-note summary').click();
+    assert.match(await page.locator('.value-evidence-note').innerText(),/Uncertainty unquantified/);
+    await page.locator('.rank-plan[data-score-plan="Claude Pro"]').click();
+    await page.locator('.allowance-review summary').click();
+    assert.match(await page.locator('.allowance-review').innerText(),/2026-12-06[\s\S]*2026-11-07[\s\S]*97% cache reads/);
+    // Explicitly documented fixture isolates the ranking interactions from the
+    // live catalog's deliberately incomplete evidence. Production data is unchanged.
+    await page.evaluate(()=>{for(const row of [...data.capacity,...data.subscriptionProjections]) row.evidence={...row.evidence,blockers:[],eligible:true};renderChart();});
     assert.equal(await page.locator('.value-pick-badge').count(),1);
     assert.equal(await page.locator('.value-pick-badge').getAttribute('data-level-plan'),'Claude Pro');
     assert.match(await page.locator('.value-insight').innerText(),/Claude Pro[\s\S]*2 score points[\s\S]*5\.5×[\s\S]*estimated turns per dollar versus Google AI Pro/);
@@ -50,9 +60,13 @@ try {
           unbounded:pick([p('A',66,100,Infinity),p('B',68,100)]),
           free:pick([p('A',66,500,500,0),p('B',68,100)]),
           perDollar:pick([p('A',66,20,20,200),p('B',68,10,10,20)],'perDollar'),
+          unreviewed:reviewedValueRecommendation([p('A',66,.1),p('B',68,1)],'subscriptionCost').pick,
+          apiIgnoresQuota:reviewedValueRecommendation([p('A',66,.1),p('B',68,1)],'attemptCost').pick?.point.plan.name,
+          weakCompetitor:reviewedValueRecommendation([{...p('A',66,.1),row:{evidence:{blockers:[]}}},p('B',68,1)],'subscriptionCost').pick,
+          crossEffort:reviewedValueRecommendation([{...p('A',66,.1),row:{evidence:{blockers:[]},projectionBasis:'effort-transfer'}},{...p('B',68,1),row:{evidence:{blockers:[]}}}],'subscriptionCost').pick,
         };
       });
-      assert.deepEqual(rules,{nearTop:'Claude',normalizedFee:'Affordable',reversedCost:'Cheap',api:'Cheap',tied:null,overlapping:null,tinyLead:null,qualityGap:null,onePlan:null,invalid:null,unbounded:null,free:null,perDollar:'A'});
+      assert.deepEqual(rules,{nearTop:'Claude',normalizedFee:'Affordable',reversedCost:'Cheap',api:'Cheap',tied:null,overlapping:null,tinyLead:null,qualityGap:null,onePlan:null,invalid:null,unbounded:null,free:null,perDollar:'A',unreviewed:null,apiIgnoresQuota:'A',weakCompetitor:null,crossEffort:null});
     }
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no mobile overflow');
     assert.deepEqual(errors,[]);

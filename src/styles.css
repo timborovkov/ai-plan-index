@@ -1362,6 +1362,10 @@ html[data-section=compare] .comparison-intro { padding-block:28px 8px; }
 .variant-coverage > p { color:var(--muted); margin:0 0 12px; }
 .coverage-access > summary { min-height:44px; padding:12px 0; cursor:pointer; }
 .coverage-access p { color:var(--muted); }
+.value-evidence-note { border-top:1px solid var(--rule); padding:16px 0; font-size:var(--text-small); }
+.value-evidence-note p, .value-evidence-note li { color:var(--muted); }
+.value-evidence-note summary, .allowance-review summary { min-height:44px; padding:12px 0; cursor:pointer; }
+.value-evidence-note ul, .allowance-review ul { padding-left:20px; overflow-wrap:anywhere; }
 .variant-coverage-row { display:grid; grid-template-columns:minmax(110px,1fr) 2fr; gap:12px; padding:12px 0; border-top:1px solid var(--rule); }
 .variant-coverage-row strong { font-weight: var(--weight-medium); }
 .variant-coverage-row small { display:block; color:var(--muted); font-size:var(--text-small); font-weight: var(--weight-regular); margin-top:3px; }

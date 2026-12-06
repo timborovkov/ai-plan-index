@@ -1,0 +1,150 @@
+{
+  "snapshotDate": "2026-12-04",
+  "sha256": "e58eb5533ba3005080e126dffb67b651e5fc0a96c5bc178496405c9f9892227e",
+  "checked": "2026-12-06",
+  "observations": [
+    {
+      "benchmarkId": "subscription-token-price",
+      "value": 0.051462904911180773,
+      "sourceUrl": "https://developers.openai.com/codex/pricing",
+      "note": "ChatGPT Pro 10x, $100/month; high confidence; biggest subsidy of 5 plans; Measured for Priors on 27 November 2026, after OpenAI fixed GPT-6.2's launch billing (26 November): on a ChatGPT Pro 10x account, one percent of the weekly limit took $3.83 of GPT-6.2 Astra or $4.86 of GPT-6.2 Sol at API prices, uncached or cached alike (cache reads count at OpenAI's published credit rates). That is about as many tokens as Real API Pricing measured for GPT-6 Astra, and about two thirds of what it measured for GPT-6.1 Sol. Four weeks a month. Each figure is good to about 5%.",
+      "details": {
+        "plan": "ChatGPT Pro 10x",
+        "feeUsd": 100,
+        "confidence": "high",
+        "mix": {
+          "cache": 0.97,
+          "input": 0.025,
+          "output": 0.005
+        },
+        "dataDate": "2026-11-27",
+        "listPrice": {
+          "cached": 0.4,
+          "input": 8,
+          "output": 40
+        },
+        "plans": [
+          {
+            "plan": "ChatGPT Pro 500",
+            "feeUsd": 500,
+            "usdPerMtok": 0.051462904911180773,
+            "confidence": "medium"
+          },
+          {
+            "plan": "ChatGPT Pro 20x",
+            "feeUsd": 200,
+            "usdPerMtok": 0.051462904911180773,
+            "confidence": "medium"
+          },
+          {
+            "plan": "ChatGPT Pro 10x",
+            "feeUsd": 100,
+            "usdPerMtok": 0.051462904911180773,
+            "confidence": "high"
+          },
+          {
+            "plan": "ChatGPT Plus",
+            "feeUsd": 20,
+            "usdPerMtok": 0.10292580982236155,
+            "confidence": "medium"
+          },
+          {
+            "plan": "Devin Max",
+            "feeUsd": 200,
+            "usdPerMtok": 0.38956865653194916,
+            "confidence": "medium"
+          }
+        ]
+      },
+      "variantId": "gpt-6.2-astra@max",
+      "observedAt": "2026-12-04"
+    },
+    {
+      "benchmarkId": "subscription-token-price",
+      "value": 0.010142092257001648,
+      "sourceUrl": "https://developers.openai.com/codex/pricing",
+      "note": "ChatGPT Pro 10x, $100/month; high confidence; biggest subsidy of 5 plans; Measured for Priors on 27 November 2026, after OpenAI fixed GPT-6.2's launch billing (26 November): on a ChatGPT Pro 10x account, one percent of the weekly limit took $3.83 of GPT-6.2 Astra or $4.86 of GPT-6.2 Sol at API prices, uncached or cached alike (cache reads count at OpenAI's published credit rates). That is about as many tokens as Real API Pricing measured for GPT-6 Astra, and about two thirds of what it measured for GPT-6.1 Sol. Four weeks a month. Each figure is good to about 5%.",
+      "details": {
+        "plan": "ChatGPT Pro 10x",
+        "feeUsd": 100,
+        "confidence": "high",
+        "mix": {
+          "cache": 0.97,
+          "input": 0.025,
+          "output": 0.005
+        },
+        "dataDate": "2026-11-27",
+        "listPrice": {
+          "cached": 0.1,
+          "input": 2,
+          "output": 10
+        },
+        "plans": [
+          {
+            "plan": "ChatGPT Pro 500",
+            "feeUsd": 500,
+            "usdPerMtok": 0.010142092257001648,
+            "confidence": "medium"
+          },
+          {
+            "plan": "ChatGPT Pro 20x",
+            "feeUsd": 200,
+            "usdPerMtok": 0.010142092257001648,
+            "confidence": "medium"
+          },
+          {
+            "plan": "ChatGPT Pro 10x",
+            "feeUsd": 100,
+            "usdPerMtok": 0.010142092257001648,
+            "confidence": "high"
+          },
+          {
+            "plan": "ChatGPT Plus",
+            "feeUsd": 20,
+            "usdPerMtok": 0.020284184514003295,
+            "confidence": "medium"
+          },
+          {
+            "plan": "Devin Max",
+            "feeUsd": 200,
+            "usdPerMtok": 0.0588147484699209,
+            "confidence": "medium"
+          }
+        ]
+      },
+      "variantId": "gpt-6.2-sol@max",
+      "observedAt": "2026-12-04"
+    },
+    {
+      "benchmarkId": "subscription-token-price",
+      "value": 0.0367281045,
+      "sourceUrl": "https://x.com/theo/status/2119960608816988596",
+      "note": "Claude Ultra, $200/month: Measured on one Max 20x (now Ultra) account, 1.1M requests through November 9, 2026. Fable 5.2 stops at half the weekly limit. 1% of the week buys $14.1 of Fable 5.2 at API prices and $34.2 of Opus 5.5, so a Fable dollar uses 2.4 times as much of the shared limit: 2.4 times Opus 5.5's share of API price, the default. Counting only the Fable a plan can buy ($705 a week in its half, against $3,421 for a full week of Opus 5.5) gives 4.9 times, the other reading. Real API Pricing's first sample (Claude Pro, November 9) gives 2.5 and 5.1 times. A second Ultra account read 1.8 and 3.6 times, but it applied a banked Fable reset in its window, which made Fable look cheaper per point of the week, so it is not evidence for the rate.",
+      "details": {
+        "plan": "Claude Ultra",
+        "feeUsd": 200,
+        "confidence": "medium",
+        "ratio": 0.0367281045,
+        "readings": [
+          {
+            "id": "shared",
+            "name": "Shared limit",
+            "ratio": 0.0367281045,
+            "note": "A Fable dollar priced at what it burns of the weekly limit it shares with Opus ($14.1 of Fable vs $34.2 of Opus per 1% of the week): 2.4x Opus' rate. Fable stops at half the limit."
+          },
+          {
+            "id": "own",
+            "name": "Fable only",
+            "ratio": 0.07344231914893616,
+            "note": "Only the Fable a plan can buy: Fable stops at half the weekly limit, priced as if the other half went unused ($705 of Fable vs $3,421 of Opus a week): 4.9x Opus' rate."
+          }
+        ],
+        "source": "https://x.com/theo/status/2119960608816988596",
+        "dataDate": "2026-11-11",
+        "plans": []
+      },
+      "variantId": "claude-fable-5.2@max",
+      "observedAt": "2026-12-04"
+    }
+  ]
+}
