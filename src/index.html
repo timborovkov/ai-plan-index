@@ -63,6 +63,7 @@ __STYLE_ENTRY__
     <div class="intro-tools">
       <div class="comparison-presets" role="group" aria-label="Compare popular coding plans by budget">
         <button type="button" id="featuredStarter" aria-label="Plans around $20 per month" aria-pressed="false">≈ $20</button>
+        <button type="button" id="featuredMidrange" aria-label="Plans around $100 per month" aria-pressed="false">≈ $100</button>
         <button type="button" id="featuredPremium" aria-label="Plans around $200 per month" aria-pressed="true">≈ $200</button>
       </div>
       <button type="button" class="choose-plans" id="chooseFeatured" aria-haspopup="dialog"><span class="choose-label">Choose </span>plans <span aria-hidden="true">+</span></button>
@@ -254,7 +255,7 @@ __STYLE_ENTRY__
     <p>Select up to six plans.</p>
     <div id="compareSelectedList" class="compare-selected-list" aria-label="Selected plans"><!--loading:chips--></div>
     <div class="filters compare-picker-filters"><input class="control search" type="search" id="compareSearch" placeholder="Search plans, models or tools" aria-label="Search comparison plans"><select id="compareSort" class="control" aria-label="Sort available plans"><option value="name">Name</option><option value="low">Fee, low to high</option><option value="high">Fee, high to low</option></select><label class="check"><input type="checkbox" id="compareHosted"> Cloud agents</label></div>
-    <div class="dialog-presets compare-presets"><button type="button" class="text-button" id="compareStarter" aria-label="Compare plans around $20">Around $20</button><button type="button" class="text-button" id="comparePremium" aria-label="Compare plans around $200">Around $200</button><button type="button" class="text-button" id="compareClear" aria-label="Clear selection">Clear</button></div>
+    <div class="dialog-presets compare-presets"><button type="button" class="text-button" id="compareStarter" aria-label="Compare plans around $20">Around $20</button><button type="button" class="text-button" id="compareMidrange" aria-label="Compare plans around $100">Around $100</button><button type="button" class="text-button" id="comparePremium" aria-label="Compare plans around $200">Around $200</button><button type="button" class="text-button" id="compareClear" aria-label="Clear selection">Clear</button></div>
   </div>
   <div class="dialog-list" id="comparePickerRows"><!--loading:picker--></div>
   <form method="dialog" class="dialog-bottom"><span id="comparePickerStatus" class="count-note" aria-live="polite"></span><button class="text-button" autofocus>Done</button></form>

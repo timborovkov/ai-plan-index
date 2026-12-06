@@ -83,6 +83,12 @@
       "ChatGPT Plus",
       "Google AI Pro"
     ],
+    "midrange": [
+      "ChatGPT Pro 100",
+      "Grok Super",
+      "Google AI Ultra 5×",
+      "Claude Max"
+    ],
     "premium": [
       "ChatGPT Pro 200",
       "Grok Ultra",

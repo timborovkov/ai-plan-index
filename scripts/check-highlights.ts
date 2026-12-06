@@ -36,6 +36,12 @@ try {
       "fresh comparison has no preselected points",
     );
     assert.equal(await page.locator(".point-chip").count(), 0);
+    assert(await page.locator("#scoreReadout").isHidden());
+    assert.equal(
+      await page.locator('.rank-plan[aria-expanded="true"]').count(),
+      0,
+      "fresh comparison must not promote the first plan",
+    );
     await astra("High").focus();
     await page.keyboard.press("Enter");
     assert(
@@ -190,6 +196,8 @@ try {
     assert.equal(await astra("High").getAttribute("aria-pressed"), "true");
     await page.locator("#clearScoreHighlights").click();
     assert.equal(await page.locator(".score-dot.active").count(), 0);
+    assert(await page.locator("#scoreReadout").isHidden());
+    assert.equal(await page.evaluate(() => scoreSelection), "");
     assert.equal(
       await page.locator(".point-comparison").count(),
       0,
@@ -201,6 +209,7 @@ try {
       0,
       "explicit clear survives reload",
     );
+    assert(await page.locator("#scoreReadout").isHidden());
     await astra("Medium").focus();
     await page.keyboard.press("Enter");
     assert.equal(await page.locator(".score-dot.active").count(), 1);

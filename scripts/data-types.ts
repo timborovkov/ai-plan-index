@@ -192,6 +192,7 @@ export interface SourceIndex {
     presets: Record<string, string[]>;
     comparisons: Record<string, string[]> & {
       starter: string[];
+      midrange: string[];
       premium: string[];
     };
   };

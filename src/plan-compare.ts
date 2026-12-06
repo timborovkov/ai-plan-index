@@ -1,6 +1,9 @@
 const planByName = new Map(data.catalog.map((plan) => [plan.name, plan]));
-const { starter: starterComparison, premium: premiumComparison } =
-  data.comparisons;
+const {
+  starter: starterComparison,
+  midrange: midrangeComparison,
+  premium: premiumComparison,
+} = data.comparisons;
 const selectionLimit = 6;
 let comparedPlans = premiumComparison.filter((name) => planByName.has(name));
 let comparePickerOrigin: HTMLElement | null;
@@ -359,6 +362,7 @@ function renderPlanComparison() {
 function renderSelectedPlans() {
   for (const [id, preset] of [
     ["featuredStarter", starterComparison],
+    ["featuredMidrange", midrangeComparison],
     ["featuredPremium", premiumComparison],
   ] as const) {
     $(id).setAttribute(
@@ -538,6 +542,12 @@ $("featuredStarter").addEventListener("click", () =>
 );
 $("comparePremium").addEventListener("click", () =>
   setComparedPlans(premiumComparison),
+);
+$("compareMidrange").addEventListener("click", () =>
+  setComparedPlans(midrangeComparison),
+);
+$("featuredMidrange").addEventListener("click", () =>
+  setComparedPlans(midrangeComparison),
 );
 $("featuredPremium").addEventListener("click", () =>
   setComparedPlans(premiumComparison),

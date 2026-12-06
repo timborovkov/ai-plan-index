@@ -314,6 +314,7 @@ function setupSharedState() {
     if (value !== null) f.write(value);
   }
   if (!params.has("highlights")) scoreHighlights = null;
+  if (!params.has("point")) scoreSelection = "";
   if (!params.has("focus")) scoreFocus = "";
   share = Number($("useShare").value) / 100;
   usageIncludesResets = $("useTaskResets").checked;

@@ -557,6 +557,7 @@ export async function loadIndex() {
     comparisons: {
       ...comparisons,
       starter: comparisons.starter,
+      midrange: comparisons.midrange,
       premium: comparisons.premium,
     },
     capacity: publishedCapacity,

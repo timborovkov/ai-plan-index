@@ -6,6 +6,7 @@ type WorkspaceElements = Record<"clearScoreHighlights", HTMLButtonElement> &
   Record<
     | "copyPageLink"
     | "featuredStarter"
+    | "featuredMidrange"
     | "featuredPremium"
     | "chooseFeatured"
     | "openPlanCompare"
@@ -21,6 +22,7 @@ type WorkspaceElements = Record<"clearScoreHighlights", HTMLButtonElement> &
     | "openScenario"
     | "openDockPicker"
     | "compareStarter"
+    | "compareMidrange"
     | "comparePremium"
     | "compareClear",
     HTMLButtonElement

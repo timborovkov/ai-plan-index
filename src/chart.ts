@@ -587,8 +587,20 @@ function toggleScoreHighlight(point: ScorePoint) {
 }
 function resetPointInspection() {
   scoreFocus = "";
-  if (scoreSelection) selectScorePoint(scoreSelection);
-  scoreFocus = "";
+  scoreSelection = "";
+  $("scoreReadout").innerHTML = "";
+  highlightComparedPlan(null);
+  for (const card of scoreFigure.querySelectorAll("[data-editor-plan]")) {
+    card.classList.remove("is-active");
+    card.querySelector(".rank-plan")?.setAttribute("aria-expanded", "false");
+  }
+  for (const dot of scoreFigure.querySelectorAll(".level-point"))
+    dot.classList.remove("is-active");
+  for (const button of scoreFigure.querySelectorAll(
+    ".score-key button[data-score-plan], .score-mobile-legend button, .score-without-cost button",
+  ))
+    button.setAttribute("aria-pressed", "false");
+  scoreFigure.querySelector(".score-crosshair")?.setAttribute("hidden", "");
   hideScorePreview();
 }
 function comparisonCostRatio(
@@ -3736,11 +3748,9 @@ function renderScoreFigure(
       "</div>" +
       scoreModelControls(plans, subscriptionCost, incomplete);
     layoutScoreDetails();
-    selectScorePoint(
-      incomplete.some((p) => p.plan.name === scoreSelection)
-        ? scoreSelection
-        : incomplete.find((p) => finite(p.score))?.plan.name,
-    );
+    if (incomplete.some((p) => p.plan.name === scoreSelection))
+      selectScorePoint(scoreSelection);
+    else resetPointInspection();
     return;
   }
   if (subscriptionCost) {
@@ -4142,17 +4152,11 @@ function renderScoreFigure(
         p.plan.name === scoreSelection,
     ) ||
     scalePoints.find((p) => scoreHighlights?.has(scorePointKey(p))) ||
-    scorePoints.find((p) => p.plan.name === scoreSelection) ||
-    scorePoints[0];
+    scorePoints.find((p) => p.plan.name === scoreSelection);
   if (focused) selectScorePoint(focused.plan.name, focused);
   else if (incomplete.some((p) => p.plan.name === scoreSelection))
     selectScorePoint(scoreSelection);
-  else {
-    hideScorePreview();
-    scoreFigure
-      .querySelector<HTMLElement>(".score-crosshair")
-      ?.setAttribute("hidden", "");
-  }
+  else resetPointInspection();
   positionScoreLabels();
 }
 
