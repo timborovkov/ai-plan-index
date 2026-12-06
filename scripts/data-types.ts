@@ -220,6 +220,8 @@ export interface SourceIndex {
     billing: string;
     terms: string;
     docs: string;
+    about?: string;
+    checked?: string;
   }[];
   sources: Record<string, string>;
   methodology: MethodNote[];
