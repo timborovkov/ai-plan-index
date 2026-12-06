@@ -28,15 +28,15 @@ try {
     assert.equal(await page.locator("#plotBenchmark").inputValue(), "frontier");
     assert.equal(
       await page.locator(".point-toggle").count(),
-      37,
+      44,
       "default uses the broadest cost coverage",
     );
     assert.equal(
       await page
         .locator('.level-point[data-level-plan="Google AI Ultra 20×"]')
         .count(),
-      3,
-      "Google has four plotted levels including the selected point",
+      10,
+      "Google has eleven model/level results including the selected point",
     );
     assert.equal(
       await page

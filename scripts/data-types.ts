@@ -22,6 +22,7 @@ export interface Plan {
     note: string;
     included: string[];
     extraUsage?: string[];
+    unavailable?: string[];
   };
 }
 
@@ -120,6 +121,7 @@ export interface PlanFeature {
   detail: string;
   sources: [label: string, url: string][];
   summary?: string;
+  monthlyNote?: string;
 }
 
 export interface ModelRate {
@@ -170,6 +172,18 @@ export interface AllowanceReview {
   uncertaintyFraction?: number | null;
 }
 
+export interface SharedAllowanceRule {
+  id: string;
+  plan: string;
+  anchorId: string;
+  anchorModel: string;
+  models: string[];
+  checked: string;
+  poolSource: string;
+  methodSource: string;
+  assumption: string;
+}
+
 export interface SourceIndex {
   index: {
     updated: string;
@@ -184,6 +198,7 @@ export interface SourceIndex {
   catalog: Plan[];
   planInclusions: Record<string, Record<string, PlanFeature>>;
   allowances: AllowanceRecord[];
+  sharedAllowances: SharedAllowanceRule[];
   allowanceReviews: AllowanceReview[];
   models: ModelRate[];
   credits: {

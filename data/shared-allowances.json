@@ -1,0 +1,44 @@
+[
+  {
+    "id": "google-gemini:p60",
+    "plan": "Google AI Pro",
+    "anchorId": "p60",
+    "anchorModel": "Gemini 4 Neon",
+    "models": [
+      "Gemini 4 Hydrogen",
+      "Gemini 4 Carbon"
+    ],
+    "checked": "2026-12-06",
+    "poolSource": "https://antigravity.google/docs/plans/",
+    "methodSource": "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+    "assumption": "Use the same API-equivalent allowance as the same-plan Neon quota sample. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for each model. Spending this quota on one Gemini model leaves less for the others."
+  },
+  {
+    "id": "google-gemini:p62",
+    "plan": "Google AI Ultra 5×",
+    "anchorId": "p62",
+    "anchorModel": "Gemini 4 Neon",
+    "models": [
+      "Gemini 4 Hydrogen",
+      "Gemini 4 Carbon"
+    ],
+    "checked": "2026-12-06",
+    "poolSource": "https://antigravity.google/docs/plans/",
+    "methodSource": "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+    "assumption": "Use the same API-equivalent allowance as the same-plan Neon quota sample. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for each model. Spending this quota on one Gemini model leaves less for the others."
+  },
+  {
+    "id": "google-gemini:p63",
+    "plan": "Google AI Ultra 20×",
+    "anchorId": "p63",
+    "anchorModel": "Gemini 4 Neon",
+    "models": [
+      "Gemini 4 Hydrogen",
+      "Gemini 4 Carbon"
+    ],
+    "checked": "2026-12-06",
+    "poolSource": "https://antigravity.google/docs/plans/",
+    "methodSource": "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+    "assumption": "Use the same API-equivalent allowance as the same-plan Neon quota sample. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for each model. Spending this quota on one Gemini model leaves less for the others."
+  }
+]

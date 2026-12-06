@@ -1,0 +1,277 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { chromium } from "playwright";
+import { loadIndex } from "./data.ts";
+import { sharedAllowanceProjections } from "./shared-allowances.ts";
+const read = async (path: string) =>
+  JSON.parse(
+    await readFile(
+      new URL("../data/" + path + ".json", import.meta.url),
+      "utf8",
+    ),
+  );
+const data = await loadIndex(),
+  rules = (await read(
+    "shared-allowances",
+  )) as import("./data-types.ts").SharedAllowanceRule[],
+  audit = await read("imports/google-model-audit-2026-12-06");
+assert.equal(audit.decisions.length, 21);
+assert.equal(
+  new Set(
+    audit.decisions.map(
+      (r: { plan: string; model: string }) => r.plan + "/" + r.model,
+    ),
+  ).size,
+  21,
+);
+assert.equal(data.sharedPoolProjections.length, 6);
+assert.equal(
+  data.capacity.filter((r) => "projectionBasis" in r).length,
+  0,
+  "projections never become independent measurements",
+);
+for (const rule of rules) {
+  const anchor = data.capacity.find((r) => r.id === rule.anchorId)!;
+  assert.deepEqual(rule.models, ["Gemini 4 Hydrogen", "Gemini 4 Carbon"]);
+  const plan = data.catalog.find((p) => p.name === rule.plan)!;
+  assert.deepEqual(plan.modelAccess!.unavailable, [
+    "Gemini 4 Argon",
+    "Gemini 3.8 Flash",
+  ]);
+  for (const row of data.sharedPoolProjections.filter(
+    (r) => r.poolId === rule.id,
+  )) {
+    assert.equal(row.low, anchor.low);
+    assert.equal(row.high, anchor.high);
+    assert.equal(row.source, anchor.source);
+    assert.equal(row.plan, anchor.plan);
+    assert.equal(row.sampleEffort, null);
+    assert.equal(row.fixedAllowance, false);
+    assert.equal(row.evidence.eligible, false);
+    assert(
+      row.evidence.blockers.includes("Allowance transferred across models"),
+    );
+  }
+}
+for (const patch of [
+  { anchorId: "p61" },
+  { plan: "Claude Ultra" },
+  { models: ["Gemini 4 Argon"] },
+  { models: ["Gemini 4 Hydrogen", "Gemini 4 Hydrogen"] },
+  { methodSource: "http://invalid.test" },
+]) {
+  assert.throws(() =>
+    sharedAllowanceProjections(
+      [{ ...rules[0], ...patch }],
+      data.capacity,
+      data.catalog,
+      data.updated,
+    ),
+  );
+}
+for (const patch of [
+  { historicalSnapshot: true },
+  { alternativeTo: "other" },
+  { inactiveAsOf: true },
+  { taskCostComparable: false },
+  { high: Infinity },
+  { projectionBasis: "shared-pool" },
+]) {
+  const capacity = data.capacity.map((r) =>
+    r.id === rules[0].anchorId ? { ...r, ...patch } : r,
+  );
+  assert.throws(() =>
+    sharedAllowanceProjections(
+      [rules[0]],
+      capacity,
+      data.catalog,
+      data.updated,
+    ),
+  );
+}
+assert(data.capacity.find((r) => r.id === "p61")!.historicalSnapshot);
+const html = await readFile(
+  new URL("../outputs/AI subscription value.html", import.meta.url),
+  "utf8",
+);
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_PATH || "/usr/bin/chromium",
+});
+try {
+  for (const width of [320, 390, 1440]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 1000 },
+      colorScheme: "dark",
+    });
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.route("http://google-audit.invalid/**", (r) =>
+      r.fulfill({ contentType: "text/html", body: html }),
+    );
+    await page.goto(
+      "http://google-audit.invalid/compare/?benchmark=frontier&plans=Google+AI+Ultra+20%C3%97",
+    );
+    const points = await page.evaluate(() =>
+      plottedScorePoints.map((p) => ({
+        model: p.model,
+        effort: p.effort,
+        low: p.low,
+        api: p.apiTaskCost,
+        allowance: p.usedAllowance![0],
+        projection: p.row.projectionBasis,
+        blockers: pointEvidenceBlockers(p),
+      })),
+    );
+    assert.equal(points.length, 11);
+    for (const model of ["Gemini 4 Hydrogen", "Gemini 4 Carbon"]) {
+      const targets = points.filter((p) => p.model === model);
+      assert.equal(targets.length, model.endsWith("Hydrogen") ? 4 : 3);
+      for (const p of targets) {
+        assert.equal(p.projection, "shared-pool");
+        assert.equal(
+          p.api,
+          data.benchmarkCosts.find(
+            (r) => r.model === model && r.effort === p.effort,
+          )!.fcTask,
+          "benchmark cost belongs to the plotted model/level",
+        );
+        assert.equal(p.allowance, (683.172576 / 0.39) * 4);
+        assert(
+          Math.abs(p.low - (199.99 * p.api!) / p.allowance) < 1e-9,
+          "use this model/level API cost against one shared allowance",
+        );
+        assert(p.blockers.includes("Allowance transferred across models"));
+      }
+    }
+    const carbon = page.locator(
+      '.point-toggle[data-level-model="Gemini 4 Carbon"][data-level="High"]',
+    );
+    await carbon.focus();
+    await page.keyboard.press("Enter");
+    assert.match(
+      await page.locator("#scoreHighlights").innerText(),
+      /Cost estimated from the shared Gemini quota/,
+    );
+    await page
+      .locator("#scoreReadout .selected-calculation > summary")
+      .first()
+      .click();
+    assert.match(
+      await page.locator("#scoreReadout").innerText(),
+      /Shared-quota estimate[\s\S]*equal quota consumption per API dollar/,
+    );
+    assert.equal(
+      await page
+        .locator(
+          '#scoreReadout a[href="https://antigravity.google/docs/plans/"]',
+        )
+        .count(),
+      1,
+    );
+    await page.screenshot({
+      path: "outputs/google-chart-" + width + ".png",
+      fullPage: true,
+    });
+    await page.reload();
+    assert.equal(await carbon.getAttribute("aria-pressed"), "true");
+    await page.locator("#scoreOptions > summary").click();
+    await page.locator("#allowEffortEstimates").uncheck();
+    assert.equal(
+      await page.locator(".point-toggle").count(),
+      0,
+      "mixed samples and shared-model projections require estimates",
+    );
+    assert(
+      await page.evaluate(() =>
+        comparisonModels(planByName.get("Google AI Ultra 20×")!).includes(
+          "Gemini 4 Carbon",
+        ),
+      ),
+      "disabling estimates does not erase model access",
+    );
+    await page.locator("#plotValue").selectOption("attemptCost");
+    assert.equal(
+      await carbon.count(),
+      1,
+      "measured API costs remain available",
+    );
+    assert(
+      await page.evaluate(
+        () =>
+          !comparisonModels(planByName.get("Google AI Ultra 20×")!).some((m) =>
+            /Argon|3\.8 Flash/.test(m),
+          ),
+      ),
+    );
+    // Paid Pro includes Carbon; no old Flash pool or Claude cross-pool reuse.
+    await page.goto(
+      "http://google-audit.invalid/compare/?benchmark=frontier&plans=Google+AI+Pro",
+    );
+    assert.equal(await carbon.count(), 1);
+    assert(
+      await page.evaluate(
+        () =>
+          !comparisonCandidates(planByName.get("Google AI Pro")!).some(
+            (r) => r.id === "p61",
+          ),
+      ),
+    );
+    assert.equal(
+      await page.locator('.point-toggle[data-level-model="Opus 5.5"]').count(),
+      0,
+    );
+    assert(
+      await page.evaluate(() =>
+        comparisonModels(planByName.get("Google AI Pro")!).includes("Opus 5.5"),
+      ),
+    );
+    await page.locator("#plotValue").selectOption("value");
+    assert.equal(await page.locator(".monthly-value-row").count(), 1);
+    assert.match(
+      await page.locator(".comparison-table").innerText(),
+      /Gemini models share one quota/,
+    );
+    assert.doesNotMatch(
+      await page.locator(".monthly-value-limit").innerText(),
+      /Fable|remaining quota/,
+    );
+    const select = page.locator('[data-monthly-plan="Google AI Pro"]');
+    assert.equal(
+      await select.locator("option").count(),
+      3,
+      "one alternative scenario per current Gemini model",
+    );
+    await select.selectOption("shared:p60:Gemini 4 Carbon");
+    assert.match(
+      await page.locator(".monthly-value-measure strong").innerText(),
+      /342/,
+    );
+    assert.equal(
+      await page.locator(".monthly-value-segment").count(),
+      1,
+      "the pool is not tripled by three models",
+    );
+    await page.locator(".monthly-value-evidence summary").first().click();
+    assert.match(
+      await page.locator(".monthly-value-evidence").innerText(),
+      /leaves less for the others/,
+    );
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      "no mobile overflow at " + width,
+    );
+    await page.screenshot({
+      path: "outputs/google-audit-" + width + ".png",
+      fullPage: true,
+    });
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
+  console.log(
+    "Google audit: 21 access decisions, six shared-quota projections, exclusions, sources, strict mode and mobile checks passed.",
+  );
+} finally {
+  await browser.close();
+}

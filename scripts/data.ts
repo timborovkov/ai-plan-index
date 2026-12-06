@@ -1,3 +1,4 @@
+import { sharedAllowanceProjections } from "./shared-allowances.ts";
 import type { ModelRun, SourceIndex } from "./data-types.ts";
 import { readFile } from "node:fs/promises";
 import {
@@ -17,6 +18,7 @@ const files = {
   sources: "sources",
   methodology: "methodology",
   subscriptionEstimates: "subscription-estimates",
+  sharedAllowances: "shared-allowances",
   benchmarkCosts: "benchmarks/coding",
   codingAgentIndex: "benchmarks/coding-agent-index",
   leaderboard: "benchmarks/terminal-leaderboard",
@@ -87,6 +89,7 @@ export async function loadIndex() {
     benchmarkCosts,
     codingAgentIndex,
     subscriptionEstimates,
+    sharedAllowances,
     leaderboard,
     aaTerminalRuns,
     additionalRuns,
@@ -231,6 +234,7 @@ export async function loadIndex() {
         [
           ...plan.modelAccess.included,
           ...(plan.modelAccess.extraUsage || []),
+          ...(plan.modelAccess.unavailable || []),
         ].map((model) => ({ model })),
         (r) => modelEffort({ ...r, effort: "" }),
         plan.name + " model access",
@@ -392,6 +396,13 @@ export async function loadIndex() {
     (r) => r.plan + "/" + r.model,
     "subscription-estimates",
   );
+  unique(sharedAllowances, (r) => r.id, "shared-allowances");
+  const sharedPoolProjections = sharedAllowanceProjections(
+    sharedAllowances,
+    capacity,
+    catalog,
+    index.updated,
+  );
   for (const preset of Object.values(index.presets)) {
     for (const id of preset)
       requireData(
@@ -533,6 +544,9 @@ export async function loadIndex() {
       premium: comparisons.premium,
     },
     capacity: publishedCapacity,
+    sharedPoolProjections: sharedPoolProjections.filter((row) =>
+      publishedNames.has(row.plan),
+    ),
     catalog: publishedCatalog,
     planInclusions: Object.fromEntries(
       Object.entries(planInclusions).filter(([name]) =>

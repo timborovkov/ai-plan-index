@@ -24,7 +24,7 @@ for (const run of data.aaTerminalRuns)
   terminalByEffort.set(frontierKey(run.model, run.effort), run);
 const budgetHeaders =
   document.querySelectorAll<HTMLButtonElement>("[data-budget-sort]");
-const budgetRows = data.capacity.filter(
+const budgetRows = [...data.capacity, ...data.sharedPoolProjections].filter(
   (row): row is CapacityRow & { price: number } =>
     !row.alternativeTo &&
     !row.inactiveAsOf &&
@@ -203,9 +203,11 @@ function renderBudgetRow(item: ReturnType<typeof budgetScenario<CapacityRow>>) {
     : "";
   const allowanceNote =
     effort && !r.sampleEffort && !r.fixedAllowance && value
-      ? r.sampleEfforts?.length
-        ? " · mixed " + r.sampleEfforts.join(" / ") + " quota estimate"
-        : " · allowance effort unreported"
+      ? "projectionBasis" in r && r.projectionBasis === "shared-pool"
+        ? " · shared-quota estimate"
+        : r.sampleEfforts?.length
+          ? " · mixed " + r.sampleEfforts.join(" / ") + " quota estimate"
+          : " · allowance effort unreported"
       : "";
   const rate =
     money(r.price) +

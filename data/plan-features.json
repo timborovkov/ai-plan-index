@@ -3790,6 +3790,21 @@
           "https://developers.google.com/profile/help/benefits?hl=en"
         ]
       ]
+    },
+    "modelLimits": {
+      "label": "Gemini models share one quota",
+      "detail": "Neon, Hydrogen and Carbon consume the shared Gemini allowance in Antigravity. Their usage estimates cannot be added together. Claude models have a separate quota; its amount is not quantified here. Current consumer access excludes Argon and 3.8 Flash.",
+      "monthlyNote": "Each model scenario uses the same Gemini pool; these amounts are alternatives, not extra allowances.",
+      "sources": [
+        [
+          "Antigravity model access",
+          "https://antigravity.google/docs/models/"
+        ],
+        [
+          "Shared Gemini quota",
+          "https://antigravity.google/docs/plans/"
+        ]
+      ]
     }
   },
   "Google AI Ultra 5×": {
@@ -3884,6 +3899,21 @@
           "https://developers.google.com/profile/help/benefits?hl=en"
         ]
       ]
+    },
+    "modelLimits": {
+      "label": "Gemini models share one quota",
+      "detail": "Neon, Hydrogen and Carbon consume the shared Gemini allowance in Antigravity. Their usage estimates cannot be added together. Claude models have a separate quota; its amount is not quantified here. Current consumer access excludes Argon and 3.8 Flash.",
+      "monthlyNote": "Each model scenario uses the same Gemini pool; these amounts are alternatives, not extra allowances.",
+      "sources": [
+        [
+          "Antigravity model access",
+          "https://antigravity.google/docs/models/"
+        ],
+        [
+          "Shared Gemini quota",
+          "https://antigravity.google/docs/plans/"
+        ]
+      ]
     }
   },
   "Google AI Ultra 20×": {
@@ -3976,6 +4006,21 @@
         [
           "Developer Program credit terms",
           "https://developers.google.com/profile/help/benefits?hl=en"
+        ]
+      ]
+    },
+    "modelLimits": {
+      "label": "Gemini models share one quota",
+      "detail": "Neon, Hydrogen and Carbon consume the shared Gemini allowance in Antigravity. Their usage estimates cannot be added together. Claude models have a separate quota; its amount is not quantified here. Current consumer access excludes Argon and 3.8 Flash.",
+      "monthlyNote": "Each model scenario uses the same Gemini pool; these amounts are alternatives, not extra allowances.",
+      "sources": [
+        [
+          "Antigravity model access",
+          "https://antigravity.google/docs/models/"
+        ],
+        [
+          "Shared Gemini quota",
+          "https://antigravity.google/docs/plans/"
         ]
       ]
     }

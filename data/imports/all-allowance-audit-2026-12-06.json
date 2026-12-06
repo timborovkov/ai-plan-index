@@ -1932,10 +1932,11 @@
       "plan": "Google AI Pro",
       "model": "Gemini 3.8 Flash",
       "status": "corrected",
-      "finding": "Same normalization error as Neon. Recover the original API worth, not normalized tokens multiplied by a different blend. Source uses introductory API rates through 31 December; this is not a conversion at future full rates.",
+      "finding": "Same normalization error as Neon. Recover the original API worth, not normalized tokens multiplied by a different blend. Source uses introductory API rates through 31 December; this is not a conversion at future full rates. Follow-up model availability audit: current Antigravity model table restricts 3.8 Flash to Enterprise. Preserve the corrected historical calculation, but exclude it from current consumer-plan comparisons.",
       "sources": [
         "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/gemini-token-mix-round1-2026-11-24.json",
-        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/community-issues-round1-2026-09-29.json"
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/community-issues-round1-2026-09-29.json",
+        "https://antigravity.google/docs/models/"
       ],
       "calculation": {
         "kind": "weighted-quota",
@@ -1959,7 +1960,7 @@
         "low": 493.65807002561917,
         "high": 493.65807002561917,
         "sampleEffort": null,
-        "historicalSnapshot": false
+        "historicalSnapshot": true
       },
       "changedFields": [
         "basis",
@@ -1969,7 +1970,8 @@
         "sampleEffort",
         "sampleEfforts",
         "scenarioEffort",
-        "source"
+        "source",
+        "historicalSnapshot"
       ]
     },
     {

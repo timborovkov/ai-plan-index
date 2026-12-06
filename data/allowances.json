@@ -1178,7 +1178,7 @@
     "high": 493.65807002561917,
     "basis": "Pooled quota samples · mixed reasoning",
     "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/gemini-token-mix-round1-2026-11-24.json",
-    "method": "Recorded API worth ($11.8626 + $204.915) divided by 175.65 consumed weekly points × 100 × four weeks. The contributing Flash sample includes Low and Medium reasoning. The former $346 repriced 3,134M already-normalized Gemini tokens with a 97% cache mix instead of their 90% source mix. No separate allowance for each reasoning level was measured. API valuation uses the source’s introductory prices ($0.75 fresh / $0.075 cached / $3.75 output per million), stated through 31 December 2026; recheck before using later prices.",
+    "method": "Recorded API worth ($11.8626 + $204.915) divided by 175.65 consumed weekly points × 100 × four weeks. The contributing Flash sample includes Low and Medium reasoning. The former $346 repriced 3,134M already-normalized Gemini tokens with a 97% cache mix instead of their 90% source mix. No separate allowance for each reasoning level was measured. API valuation uses the source’s introductory prices ($0.75 fresh / $0.075 cached / $3.75 output per million), stated through 31 December 2026; recheck before using later prices. Availability audit 6 December: the current Antigravity model table lists 3.8 Flash as Enterprise-only. Retained as historical consumer quota evidence; excluded from current Pro comparisons.",
     "methodSource": "https://www.benchleader.com/coding-plans",
     "category": "modeled",
     "metered": false,
@@ -1191,7 +1191,8 @@
     "sampleEfforts": [
       "Low",
       "Medium"
-    ]
+    ],
+    "historicalSnapshot": true
   },
   {
     "plan": "Google AI Ultra 5×",

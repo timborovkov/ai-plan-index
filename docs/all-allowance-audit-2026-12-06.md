@@ -252,3 +252,5 @@ Amounts are the ledger's nominal values, before any explicitly source-reported m
 - unquantified: 19
 - filled: 1
 - alternative: 5
+
+Follow-up: the [Google model coverage audit](google-model-audit-2026-12-06.md) also checks missing model mappings. It retires p61 from current consumer comparisons based on the current Antigravity access table, while preserving its corrected historical arithmetic.

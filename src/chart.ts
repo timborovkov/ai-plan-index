@@ -9,7 +9,8 @@ const usageEvidenceLabels = {
 };
 const usageTickPositions = [0, 25, 50, 75, 100];
 const comparisonEvidencePriority = (row: ComparableAllowance) =>
-  row.projectionBasis === "effort-transfer"
+  row.projectionBasis === "effort-transfer" ||
+  row.projectionBasis === "shared-pool"
     ? 5
     : row.projectionBasis === "subscription-value-ratio"
       ? 1.5
@@ -102,6 +103,8 @@ function allowanceMatches(
     | undefined,
   effort: string | null | undefined,
 ) {
+  if (row?.projectionBasis === "shared-pool")
+    return $("allowEffortEstimates").checked;
   if (row?.reading === "own" && /fallback/i.test(effort || "")) return false;
   return Boolean(
     row &&
@@ -112,7 +115,7 @@ function allowanceMatches(
   );
 }
 function planAllowanceRows(name: string) {
-  return data.capacity.filter(
+  return [...data.capacity, ...data.sharedPoolProjections].filter(
     (row) => row.plan === name && !row.alternativeTo && !row.inactiveAsOf,
   );
 }
@@ -157,6 +160,7 @@ const listedBenchModels = [
 function planListsModel(plan: Plan, model: string) {
   const same = (name: string) =>
     frontierKey(name, "") === frontierKey(model, "");
+  if (plan.modelAccess?.unavailable?.some(same)) return false;
   if (plan.modelAccess?.extraUsage?.some(same)) return false;
   if (plan.modelAccess?.included?.some(same)) return true;
   const normalize = (text: string) => text.toLowerCase().replace(/[- ]+/g, " ");
@@ -1566,6 +1570,8 @@ function plotAmounts(
   return positive(price) ? [tasks[0] / price, tasks[1] / price] : null;
 }
 function allowanceEffortLabel(row: ComparableAllowance) {
+  if (row.projectionBasis === "shared-pool")
+    return "Shared Gemini quota · estimated from Neon";
   if (row.projectionBasis === "effort-transfer")
     return (
       "Allowance extrapolated from " +
@@ -1775,6 +1781,7 @@ new ResizeObserver(positionScoreLabels).observe(scoreFigure);
 document.fonts.ready.then(positionScoreLabels);
 
 function allowanceEvidence(row: ComparableAllowance | undefined) {
+  if (row?.projectionBasis === "shared-pool") return "Shared-pool estimate";
   if (row?.projectionBasis === "effort-transfer")
     return "Cross-effort estimate";
   if (row?.projectionBasis === "subscription-value-ratio")
@@ -1905,6 +1912,8 @@ function pointEvidenceBlockers(point: Pick<RecommendationPoint, "row">) {
   const blockers = [
     ...(point.row?.evidence?.blockers || ["Evidence not reviewed"]),
   ];
+  if (point.row?.projectionBasis === "shared-pool")
+    blockers.push("Allowance transferred across models");
   if (point.row?.projectionBasis === "effort-transfer")
     blockers.push("Allowance extrapolated across reasoning levels");
   if (point.row?.projectionBasis === "subscription-value-ratio")
@@ -2036,6 +2045,8 @@ function pointAllowanceSource(point: ScorePoint) {
   );
 }
 function costBasisSummary(row: ComparableAllowance | undefined) {
+  if (row?.projectionBasis === "shared-pool")
+    return "Shared Gemini quota estimated from Neon";
   if (row?.projectionBasis === "effort-transfer")
     return "Allowance reused from " + row.transferEffort + " reasoning";
   if (row?.projectionBasis === "subscription-value-ratio")
@@ -2615,6 +2626,8 @@ function pointCostEvidence(point: ScorePoint) {
   if (point.metric === "attemptCost") return "Reported API cost";
   if (point.metric === "fee") return "Published monthly fee";
   const measure = point.metric === "subscriptionCost" ? "Cost" : "Usage";
+  if (point.row?.projectionBasis === "shared-pool")
+    return measure + " estimated from the shared Gemini quota";
   if (point.row?.projectionBasis === "effort-transfer")
     return (
       measure + " estimated from " + point.row.transferEffort + " allowance"
@@ -2643,7 +2656,7 @@ function usageEstimateGap(item: ScoreScenario | undefined, metric: string) {
           row.sampleEfforts?.join(" / ") ||
           "an unspecified level",
       ) +
-      ". Enable “Estimate across levels” in usage assumptions to extrapolate to " +
+      ". Enable “Include quota estimates” in usage assumptions to extrapolate to " +
       esc(effort) +
       "."
     );
@@ -2669,6 +2682,22 @@ function subscriptionCostMethod() {
 }
 
 function subscriptionProjectionMethod(row: ComparableAllowance) {
+  if (row.projectionBasis === "shared-pool")
+    return (
+      "<p><b>Shared-quota estimate, not a measured " +
+      esc(row.workloadModel) +
+      " allowance.</b> " +
+      esc(row.method) +
+      "</p>" +
+      "<p>" +
+      link(row.source, "Same-plan Neon quota sample") +
+      " · " +
+      link(row.poolSource, "Google shared-quota terms") +
+      " · " +
+      link(row.methodSource, "Priors debit-rate assumption") +
+      "</p>" +
+      "<p>Scores and API task costs use this exact model and reasoning level. Turn off “Include quota estimates” to require matched allowance evidence.</p>"
+    );
   if (row.projectionBasis === "effort-transfer")
     return (
       "<p><b>Estimated across reasoning levels, not measured at this level.</b> We reuse the " +
@@ -2687,7 +2716,7 @@ function subscriptionProjectionMethod(row: ComparableAllowance) {
       esc(row.method || "") +
       "</p>" +
       "<p>This assumes the subscription provides the same API-equivalent value at different reasoning levels. Caching, output length and provider quota rules can change the result. The benchmark score and API cost are never transferred from another level or model.</p>" +
-      "<p>Turn off “Estimate across levels” in usage assumptions to require matched allowance evidence.</p>"
+      "<p>Turn off “Include quota estimates” in usage assumptions to require matched allowance evidence.</p>"
     );
 
   if (row.projectionBasis !== "subscription-value-ratio") return "";
@@ -2964,11 +2993,13 @@ function monthlyValueScenarios(plan: Plan) {
       row,
       label:
         model +
-        (row.reading === "own"
-          ? " only · unused remainder"
-          : row.sampleEffort
-            ? " · " + row.sampleEffort
-            : ""),
+        (row.projectionBasis === "shared-pool"
+          ? " · shared-quota estimate"
+          : row.reading === "own"
+            ? " only · unused remainder"
+            : row.sampleEffort
+              ? " · " + row.sampleEffort
+              : ""),
       low: row.low * share,
       high: row.high * share,
       components: [{ model, value: row.low * share }],
@@ -3109,11 +3140,13 @@ function renderMonthlyValue(plans: PublishedPlan[]) {
             ? '<p class="monthly-value-limit">' +
               esc(constraint.label) +
               ". " +
-              (selected?.mixed
-                ? "At full use: half the weekly quota for Fable, half for Opus."
-                : row?.reading === "own"
-                  ? "100% here means all of Fable’s capped allowance; the other half of the plan is unused."
-                  : "The remaining quota can be used with other included models.") +
+              (constraint.monthlyNote
+                ? esc(constraint.monthlyNote)
+                : selected?.mixed
+                  ? "At full use: half the weekly quota for Fable, half for Opus."
+                  : row?.reading === "own"
+                    ? "100% here means all of Fable’s capped allowance; the other half of the plan is unused."
+                    : "The remaining quota can be used with other included models.") +
               "</p>"
             : "") +
           (row
@@ -3127,6 +3160,13 @@ function renderMonthlyValue(plans: PublishedPlan[]) {
               Math.round(share * 100) +
               "% of this scenario. Shared-pool scenarios split quota, not tokens or API dollars. Separate API credits are excluded.</p>" +
               link(row.source, "Allowance source") +
+              (row.projectionBasis === "shared-pool"
+                ? "<p>" +
+                  link(row.poolSource, "Shared-quota terms") +
+                  " · " +
+                  link(row.methodSource, "Debit-rate assumption") +
+                  "</p>"
+                : "") +
               (selected.mixed
                 ? "<p>Quota sample through " +
                   esc(row.evidence?.sampledOn) +
@@ -3832,7 +3872,9 @@ function renderScoreFigure(
                 esc(segment.map((p) => p.effort).join(",")) +
                 '"' +
                 (segment.some(
-                  (p) => p.row?.projectionBasis === "effort-transfer",
+                  (p) =>
+                    p.row?.projectionBasis === "effort-transfer" ||
+                    p.row?.projectionBasis === "shared-pool",
                 ) && !["attemptCost", "fee"].includes(metric)
                   ? ' stroke-dasharray="4 4"'
                   : "") +

@@ -63,6 +63,7 @@ try {
     // Explicitly documented fixture isolates the ranking interactions from the
     // live catalog's deliberately incomplete evidence. Production data is unchanged.
     await page.evaluate(() => {
+      data.sharedPoolProjections = []; // isolate the fixed-quota interaction fixture
       for (const row of [...data.capacity, ...data.subscriptionProjections])
         row.evidence = { ...row.evidence, blockers: [], eligible: true };
       // Synthetic fixed pool keeps this UI fixture's 5.5× comparison stable;

@@ -1933,7 +1933,19 @@ try {
             item.tasks &&
             ((!row.fixedAllowance &&
               item.effort !== row.sampleEffort &&
-              !mixedTransfer) ||
+              !mixedTransfer &&
+              !(
+                "anchorId" in row &&
+                "projectionBasis" in row &&
+                row.projectionBasis === "shared-pool" &&
+                $("allowEffortEstimates").checked &&
+                data.capacity.some(
+                  (a) =>
+                    a.id === row.anchorId &&
+                    a.plan === row.plan &&
+                    a.low === row.low,
+                )
+              )) ||
               row.taskCostComparable === false ||
               !item.terminal?.costPerTrial)
           )

@@ -58,7 +58,16 @@ try {
       page
         .locator(".score-area button[data-point-key]")
         .filter({ hasText: model });
-    await point("Sonnet 5.5 High").click();
+    // The same benchmark has identical API coordinates through both plans.
+    // Tap the visible mark so the chart's nearest-point handler resolves it;
+    // requiring one covered DOM button to receive the pointer is artificial.
+    const sonnetMark = page.locator(
+      '.point-toggle[data-level-plan="Claude Pro"][data-level-model="Sonnet 5.5"][data-level="High"]',
+    );
+    await sonnetMark.scrollIntoViewIfNeeded();
+    const mark = await sonnetMark.boundingBox();
+    assert(mark);
+    await page.mouse.click(mark.x + mark.width / 2, mark.y + mark.height / 2);
     assert.match(
       await page.locator("#scoreHighlights").innerText(),
       /Reported API cost/,
@@ -77,7 +86,8 @@ try {
     await page.locator(".variant-coverage > summary").click();
     const sonnet = page
       .locator(".variant-coverage-row")
-      .filter({ has: page.locator("strong", { hasText: "Sonnet 5.5" }) });
+      .filter({ has: page.locator("strong", { hasText: "Sonnet 5.5" }) })
+      .first();
     assert.match(await sonnet.innerText(), /Subscription allowance unknown/);
     const wonder = page
       .locator(".variant-coverage-row")

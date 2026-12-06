@@ -1,0 +1,334 @@
+{
+  "checked": "2026-12-06",
+  "scope": "Seven named model families on each of the three paid Google AI plans in this catalog (21 plan/model checks). Antigravity coding access is distinct from Gemini app access. Free/Plus and Enterprise are not priced here. Orchestrator is a multi-model workflow, not a single-model benchmark.",
+  "sources": {
+    "availability": "https://antigravity.google/docs/models/",
+    "pool": "https://antigravity.google/docs/plans/",
+    "debitAssumptions": "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+    "oldArgonLaunch": "https://antigravity.google/blog/gemini-4-argon-in-google-antigravity/",
+    "oldArgonSample": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/gemini-argon-round1-2026-10-16.json",
+    "carbonCrossCheck": "https://www.mypriors.com/models/gemini-4-carbon",
+    "carbonPricingRecord": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/gemini-4-carbon-api-pricing-2026-11-11.json"
+  },
+  "decisions": [
+    {
+      "plan": "Google AI Pro",
+      "model": "Gemini 4 Neon",
+      "decision": "same-plan quota sample",
+      "anchorId": "p60",
+      "monthlyApiValue": 341.9588432432432,
+      "anchorSource": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round2-2026-11-20.json",
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Max",
+        "Medium",
+        "Xhigh"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Pro",
+      "model": "Gemini 4 Hydrogen",
+      "decision": "shared-pool projection",
+      "anchorId": "p60",
+      "monthlyApiValue": 341.9588432432432,
+      "anchorSource": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round2-2026-11-20.json",
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Medium",
+        "Xhigh"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Pro",
+      "model": "Gemini 4 Carbon",
+      "decision": "shared-pool projection",
+      "anchorId": "p60",
+      "monthlyApiValue": 341.9588432432432,
+      "anchorSource": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round2-2026-11-20.json",
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Pro",
+      "model": "Gemini 4 Argon",
+      "decision": "excluded: current docs Enterprise-only",
+      "anchorId": null,
+      "monthlyApiValue": null,
+      "anchorSource": null,
+      "benchmarkEfforts": [
+        "High",
+        "Medium"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Pro",
+      "model": "Gemini 3.8 Flash",
+      "decision": "excluded: current docs Enterprise-only",
+      "anchorId": null,
+      "monthlyApiValue": null,
+      "anchorSource": null,
+      "benchmarkEfforts": [],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Pro",
+      "model": "Opus 5.5",
+      "decision": "included access; separate Claude allowance unquantified",
+      "anchorId": null,
+      "monthlyApiValue": null,
+      "anchorSource": null,
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Max",
+        "Medium",
+        "Xhigh"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Pro",
+      "model": "Sonnet 5.5",
+      "decision": "included access; separate Claude allowance unquantified",
+      "anchorId": null,
+      "monthlyApiValue": null,
+      "anchorSource": null,
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Max",
+        "Medium",
+        "Xhigh"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Ultra 5×",
+      "model": "Gemini 4 Neon",
+      "decision": "same-plan quota sample",
+      "anchorId": "p62",
+      "monthlyApiValue": 2131.5084444444446,
+      "anchorSource": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round5-2026-11-25.json",
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Max",
+        "Medium",
+        "Xhigh"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Ultra 5×",
+      "model": "Gemini 4 Hydrogen",
+      "decision": "shared-pool projection",
+      "anchorId": "p62",
+      "monthlyApiValue": 2131.5084444444446,
+      "anchorSource": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round5-2026-11-25.json",
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Medium",
+        "Xhigh"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Ultra 5×",
+      "model": "Gemini 4 Carbon",
+      "decision": "shared-pool projection",
+      "anchorId": "p62",
+      "monthlyApiValue": 2131.5084444444446,
+      "anchorSource": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round5-2026-11-25.json",
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Ultra 5×",
+      "model": "Gemini 4 Argon",
+      "decision": "excluded: current docs Enterprise-only",
+      "anchorId": null,
+      "monthlyApiValue": null,
+      "anchorSource": null,
+      "benchmarkEfforts": [
+        "High",
+        "Medium"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Ultra 5×",
+      "model": "Gemini 3.8 Flash",
+      "decision": "excluded: current docs Enterprise-only",
+      "anchorId": null,
+      "monthlyApiValue": null,
+      "anchorSource": null,
+      "benchmarkEfforts": [],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Ultra 5×",
+      "model": "Opus 5.5",
+      "decision": "included access; separate Claude allowance unquantified",
+      "anchorId": null,
+      "monthlyApiValue": null,
+      "anchorSource": null,
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Max",
+        "Medium",
+        "Xhigh"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Ultra 5×",
+      "model": "Sonnet 5.5",
+      "decision": "included access; separate Claude allowance unquantified",
+      "anchorId": null,
+      "monthlyApiValue": null,
+      "anchorSource": null,
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Max",
+        "Medium",
+        "Xhigh"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Ultra 20×",
+      "model": "Gemini 4 Neon",
+      "decision": "same-plan quota sample",
+      "anchorId": "p63",
+      "monthlyApiValue": 7006.8982153846155,
+      "anchorSource": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round4-2026-11-23.json",
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Max",
+        "Medium",
+        "Xhigh"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Ultra 20×",
+      "model": "Gemini 4 Hydrogen",
+      "decision": "shared-pool projection",
+      "anchorId": "p63",
+      "monthlyApiValue": 7006.8982153846155,
+      "anchorSource": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round4-2026-11-23.json",
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Medium",
+        "Xhigh"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Ultra 20×",
+      "model": "Gemini 4 Carbon",
+      "decision": "shared-pool projection",
+      "anchorId": "p63",
+      "monthlyApiValue": 7006.8982153846155,
+      "anchorSource": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round4-2026-11-23.json",
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Ultra 20×",
+      "model": "Gemini 4 Argon",
+      "decision": "excluded: current docs Enterprise-only",
+      "anchorId": null,
+      "monthlyApiValue": null,
+      "anchorSource": null,
+      "benchmarkEfforts": [
+        "High",
+        "Medium"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Ultra 20×",
+      "model": "Gemini 3.8 Flash",
+      "decision": "excluded: current docs Enterprise-only",
+      "anchorId": null,
+      "monthlyApiValue": null,
+      "anchorSource": null,
+      "benchmarkEfforts": [],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Ultra 20×",
+      "model": "Opus 5.5",
+      "decision": "included access; separate Claude allowance unquantified",
+      "anchorId": null,
+      "monthlyApiValue": null,
+      "anchorSource": null,
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Max",
+        "Medium",
+        "Xhigh"
+      ],
+      "recommendationEligible": false
+    },
+    {
+      "plan": "Google AI Ultra 20×",
+      "model": "Sonnet 5.5",
+      "decision": "included access; separate Claude allowance unquantified",
+      "anchorId": null,
+      "monthlyApiValue": null,
+      "anchorSource": null,
+      "benchmarkEfforts": [
+        "High",
+        "Low",
+        "Max",
+        "Medium",
+        "Xhigh"
+      ],
+      "recommendationEligible": false
+    }
+  ],
+  "limitations": [
+    "Official pool membership does not prove equal API-dollar debits. The Hydrogen/Carbon estimates assume this explicitly.",
+    "Priors reports five Hydrogen runs at 0.165–0.166% of the weekly quota per API dollar versus three Flash runs at 0.167%. Its Carbon equivalence remains an assumption. These summaries are not independently reproduced account experiments.",
+    "Existing same-plan Neon samples anchor the amounts; the Flash Pro allowance is not scaled to other tiers. Each pool is consumed once, not once per model.",
+    "Current access docs conflict with the October Argon launch and November Priors comments. The current explicit model table takes precedence; no retirement date is inferred.",
+    "Old Argon sample: one third-party panel, inferred token/pool binding and introductory API rates. $1.0645 / 0.151 × 4 = $28.1986755 per four weeks, not a current consumer entitlement.",
+    "Hydrogen/Carbon token telemetry without a quota-meter delta cannot establish an independent allowance. Carbon on Devin is a different product and is not a Google quota.",
+    "Published benchmark scores and task costs are reused without modifying them; missing benchmark costs remain missing.",
+    "Carbon introductory API prices ended November 30. This audit found no independent paired Carbon quota measurement after that change; the current Priors page still labels its quota mapping assumed."
+  ],
+  "crossCheck": {
+    "source": "https://www.mypriors.com/models/gemini-4-carbon",
+    "reportedApiValueRatios": {
+      "Google AI Pro": 17,
+      "Google AI Ultra 5×": 17,
+      "Google AI Ultra 20×": 35
+    },
+    "status": "Priors explicitly labels Carbon subscription values assumed. Pro and Ultra 20× agree approximately with our same-plan sample anchors. Ultra 5× differs: its displayed 17× versus our raw sample’s 21.3×. We retain the reproducible same-plan sample, disclose the disagreement, and do not award a value recommendation."
+  }
+}

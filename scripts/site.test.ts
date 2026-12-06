@@ -26,4 +26,9 @@ test("score highlights", () => runScript("check-highlights.ts"), 120_000);
 test("value picks", () => runScript("check-value-picks.ts"), 120_000);
 test("benchmark coverage", () => runScript("check-coverage.ts"), 120_000);
 test("monthly API value", () => runScript("check-monthly-value.ts"), 120_000);
+test(
+  "Google model coverage",
+  () => runScript("check-google-coverage.ts"),
+  120_000,
+);
 test("chart evidence", () => runScript("check-chart-evidence.ts"), 120_000);

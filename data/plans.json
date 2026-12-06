@@ -217,19 +217,26 @@
     "credit": null,
     "cloud": "Verify",
     "dictation": "—",
-    "models": "Gemini 4 Hydrogen, Gemini 4 Neon; access and limits vary by product and region",
+    "models": "Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
     "usage": "Expanded limits; $10 Google Cloud credits.",
     "extras": "5 TB, Flow, NotebookLM. Remote Agents are rolling out to personal accounts.",
     "feature": "https://antigravity.google/docs/remote-agents",
     "modelAccess": {
       "included": [
+        "Gemini 4 Neon",
         "Gemini 4 Hydrogen",
-        "Gemini 4 Neon"
+        "Gemini 4 Carbon",
+        "Opus 5.5",
+        "Sonnet 5.5"
       ],
       "extraUsage": [],
-      "source": "https://gemini.google/us/subscriptions/?hl=en",
+      "unavailable": [
+        "Gemini 4 Argon",
+        "Gemini 3.8 Flash"
+      ],
+      "source": "https://antigravity.google/docs/models/",
       "checked": "2026-12-06",
-      "note": "Inherits lower-tier access. Availability, limits and reasoning controls differ by product and region. An allowance measured on Neon is not transferred to Hydrogen or Carbon."
+      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Claude models have a separate, unquantified quota. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
     }
   },
   {
@@ -241,20 +248,26 @@
     "credit": null,
     "cloud": "Verify",
     "dictation": "—",
-    "models": "Gemini 4 Hydrogen, Gemini 4 Neon, Gemini 4 Carbon; access and limits vary by product and region",
+    "models": "Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
     "usage": "Higher Antigravity and Gemini usage; $40 Google Cloud credits.",
     "extras": "20 TB, higher Flow limits. Remote Agents are rolling out.",
     "feature": "https://antigravity.google/docs/remote-agents",
     "modelAccess": {
       "included": [
-        "Gemini 4 Hydrogen",
         "Gemini 4 Neon",
-        "Gemini 4 Carbon"
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Carbon",
+        "Opus 5.5",
+        "Sonnet 5.5"
       ],
       "extraUsage": [],
-      "source": "https://gemini.google/us/subscriptions/?hl=en",
+      "unavailable": [
+        "Gemini 4 Argon",
+        "Gemini 3.8 Flash"
+      ],
+      "source": "https://antigravity.google/docs/models/",
       "checked": "2026-12-06",
-      "note": "Inherits lower-tier access. Availability, limits and reasoning controls differ by product and region. An allowance measured on Neon is not transferred to Hydrogen or Carbon."
+      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Claude models have a separate, unquantified quota. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
     }
   },
   {
@@ -266,20 +279,26 @@
     "credit": null,
     "cloud": "Verify",
     "dictation": "—",
-    "models": "Gemini 4 Hydrogen, Gemini 4 Neon, Gemini 4 Carbon; access and limits vary by product and region",
+    "models": "Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
     "usage": "Highest Antigravity agent limits among the listed Google AI plans. Check regional availability.",
     "extras": "30 TB and $100 Google Cloud credits. Remote Agents are rolling out.",
     "feature": "https://antigravity.google/docs/remote-agents",
     "modelAccess": {
       "included": [
-        "Gemini 4 Hydrogen",
         "Gemini 4 Neon",
-        "Gemini 4 Carbon"
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Carbon",
+        "Opus 5.5",
+        "Sonnet 5.5"
       ],
       "extraUsage": [],
-      "source": "https://gemini.google/us/subscriptions/?hl=en",
+      "unavailable": [
+        "Gemini 4 Argon",
+        "Gemini 3.8 Flash"
+      ],
+      "source": "https://antigravity.google/docs/models/",
       "checked": "2026-12-06",
-      "note": "Inherits lower-tier access. Availability, limits and reasoning controls differ by product and region. An allowance measured on Neon is not transferred to Hydrogen or Carbon."
+      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Claude models have a separate, unquantified quota. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
     }
   },
   {

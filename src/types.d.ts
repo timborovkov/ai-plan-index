@@ -20,7 +20,14 @@ type ComparableAllowance = Partial<CapacityRow> & {
   listing?: string;
   reading?: string;
   mixedUsage?: import("../scripts/data-types.ts").MixedUsage;
-  projectionBasis?: "effort-transfer" | "subscription-value-ratio";
+  projectionBasis?:
+    | "effort-transfer"
+    | "subscription-value-ratio"
+    | "shared-pool";
+  anchorId?: string;
+  anchorModel?: string;
+  poolId?: string;
+  poolSource?: string;
   transferEffort?: string | null;
   transferBasis?: string;
   apiValueRatio?: number;
