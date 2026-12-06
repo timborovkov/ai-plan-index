@@ -307,15 +307,18 @@ try {
       await page.locator(".score-crosshair").isHidden(),
       "empty plot space clears the hover guides",
     );
-    // The preceding pointer selection may already have focused this button.
-    // Move focus away so this step actually tests a new keyboard focus event.
-    await page.locator("#clearScoreHighlights").focus();
-    await opusLow.focus();
-    assert(
-      await page.locator("#scorePeek").isVisible(),
-      "keyboard focus reveals the same details",
-    );
-    await page.locator("#clearScoreHighlights").focus();
+    // Test focus separately from the pointer events triggered by scrolling.
+    const focusWithoutScrolling = (locator: Locator) =>
+      locator.evaluate((element) => {
+        if (!(element instanceof HTMLElement))
+          throw new Error("Expected a chart button");
+        element.focus({ preventScroll: true });
+      });
+    const clear = page.locator("#clearScoreHighlights");
+    await focusWithoutScrolling(clear);
+    await focusWithoutScrolling(opusLow);
+    await page.locator("#scorePeek").waitFor({ state: "visible" });
+    await focusWithoutScrolling(clear);
     assert(
       await page.locator("#scorePeek").isHidden(),
       "moving keyboard focus clears details",

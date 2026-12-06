@@ -1919,10 +1919,16 @@ try {
           }
         }
         for (const row of budgetRows) {
-          const item = budgetScenario(row!);
+          const item = budgetScenario(row);
+          const mixedEffortProjection =
+            Boolean(row.sampleEfforts?.length) &&
+            "projectionBasis" in item.row &&
+            item.row.projectionBasis === "effort-transfer";
           if (
             item.tasks &&
-            ((!row.fixedAllowance && item.effort !== row.sampleEffort) ||
+            ((!row.fixedAllowance &&
+              item.effort !== row.sampleEffort &&
+              !mixedEffortProjection) ||
               row.taskCostComparable === false ||
               !item.terminal?.costPerTrial)
           )

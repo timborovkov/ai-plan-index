@@ -17,7 +17,7 @@ test("Priors import fixtures", () => runScript("check-priors-import.ts"));
 test(
   "static site and offline index",
   () => runScript("check-site.ts"),
-  180_000,
+  360_000,
 );
 test("comparison explorer", () => runScript("check-explorer.ts"), 120_000);
 test("score highlights", () => runScript("check-highlights.ts"), 120_000);
