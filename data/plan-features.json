@@ -190,11 +190,15 @@
     },
     "api": {
       "label": "Go inference endpoint",
-      "detail": "The Go endpoint serves eligible models from the shared subscription allowance. Optional Extra Usage consumes the separate Console balance after a limit is reached.",
+      "detail": "The Go endpoint serves eligible models from the shared subscription allowance. Optional Extra Usage consumes the separate Console balance after a limit is reached. Monthly caps are model-specific and published on the Console Go page.",
       "sources": [
         [
           "OpenCode Go usage",
           "https://opencode.ai/docs/console/go/"
+        ],
+        [
+          "OpenCode Go model limits",
+          "https://opencode.ai/console/go"
         ]
       ]
     }
@@ -230,11 +234,15 @@
     },
     "api": {
       "label": "Go inference endpoint",
-      "detail": "The Go endpoint serves eligible models from the shared subscription allowance. Optional Extra Usage consumes the separate Console balance after a limit is reached.",
+      "detail": "The Go Plus endpoint serves the same eligible models from a higher shared subscription allowance. Optional Extra Usage consumes the separate Console balance after a limit is reached. Monthly caps are model-specific and published on the Console Go page.",
       "sources": [
         [
           "OpenCode Go usage",
           "https://opencode.ai/docs/console/go/"
+        ],
+        [
+          "OpenCode Go model limits",
+          "https://opencode.ai/console/go"
         ]
       ]
     }
