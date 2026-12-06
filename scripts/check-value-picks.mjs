@@ -18,7 +18,8 @@ try {
     assert.match(await page.locator('.value-evidence-note').innerText(),/not precise enough/);
     await page.locator('.rank-plan[data-score-plan="Claude Pro"]').click();
     await page.locator('.allowance-review summary').click();
-    assert.match(await page.locator('.allowance-review').innerText(),/2026-12-06[\s\S]*2026-11-07[\s\S]*97% cache reads/);
+    assert.match(await page.locator('.allowance-review').innerText(),/2026-12-06[\s\S]*Sample date: not recorded[\s\S]*Recorded level: Medium/);
+    assert.equal(await page.evaluate(()=>data.capacity.find(r=>r.id==='p58').sampleEffort),null,'pooled Opus observations must not masquerade as a Max measurement');
     // Explicitly documented fixture isolates the ranking interactions from the
     // live catalog's deliberately incomplete evidence. Production data is unchanged.
     await page.evaluate(()=>{
@@ -26,6 +27,9 @@ try {
       // Synthetic fixed pool keeps this UI fixture's 5.5× comparison stable;
       // the real mixed-effort Google sample must remain ineligible for a pick.
       Object.assign(data.capacity.find(r=>r.id==='p60'),{low:204,high:204,fixedAllowance:true,sampleEfforts:null});
+      // Give this interaction fixture a synthetic, explicitly Max-only quota.
+      // The real pooled Opus record has no single measured effort.
+      Object.assign(data.capacity.find(r=>r.id==='p58'),{low:1200,high:1200,sampleEffort:'Max',scenarioEffort:'Max'});
       renderChart();
     });
     assert.equal(await page.locator('.value-pick-badge').count(),1);

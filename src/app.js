@@ -71,7 +71,8 @@ function sortRows(rows, sort, value) {
 }
 function evidence(r) {
   const sources=withLinks(link(r.source,'Evidence'),r.methodSource!==r.source && link(r.methodSource,'Method'),r.planSource!==r.source && link(r.planSource,'Plan terms'));
-  return '<b>'+esc(r.basis)+'</b><details class="inline"><summary>Scope and sources</summary><p>'+esc(r.method)+'</p><p>'+sources+'</p></details>';
+  const dates=(r.validFrom?'From '+r.validFrom:'')+(r.validThrough?' through '+r.validThrough:'');
+  return '<b>'+esc(r.basis)+'</b>'+(dates?'<small>'+esc(dates)+(r.inactiveAsOf?' · Not current':'')+'</small>':'')+'<details class="inline"><summary>Scope and sources</summary><p>'+esc(r.method)+'</p><p>'+sources+'</p></details>';
 }
 function updateSortAria(attr,sort) {
   for(const button of document.querySelectorAll('button['+attr+']')) {
@@ -115,7 +116,7 @@ function renderModelOverview() {
 
   const workloads=new Map();
   for (const row of data.capacity) {
-    if (!row.workloadModel || row.alternativeTo || row.historicalSnapshot || !(row.high>0)) continue;
+    if (!row.workloadModel || row.alternativeTo || row.historicalSnapshot || row.inactiveAsOf || !(row.high>0)) continue;
     const modelId=frontierKey(row.workloadModel,'');
     if (!workloads.has(modelId)) workloads.set(modelId,new Map());
     const plans=workloads.get(modelId);

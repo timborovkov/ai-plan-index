@@ -5,7 +5,7 @@ const terminalByEffort = new Map(data.terminalTrials.map(([name,effort,harness,s
 // Prefer a common harness for comparisons. Retain leaderboard coverage for other efforts.
 for(const run of data.aaTerminalRuns) terminalByEffort.set(frontierKey(run.model,run.effort),run);
 const budgetHeaders = document.querySelectorAll('[data-budget-sort]');
-const budgetRows=data.capacity.filter(row=>!row.alternativeTo&&row.high>0&&Number.isFinite(row.price)&&(!row.historicalSnapshot||row.id==='sol'));
+const budgetRows=data.capacity.filter(row=>!row.alternativeTo&&!row.inactiveAsOf&&row.high>0&&Number.isFinite(row.price)&&(!row.historicalSnapshot||row.id==='sol'));
 const planProvider=row=>row.plan.startsWith('Grok ')?'Grok':row.provider==='Devin'?'Cognition':row.provider;
 function budgetModelName(row) {
   return row.workloadModel
@@ -88,7 +88,8 @@ function renderBudgetRow(item) {
   const dollars=budgetRange(value,formats.money);
   const estimates=budgetRange(tasks,n=>n>0&&n<1?'&lt;1':int.format(n));
   const effortNote=effort?' · '+effort+(r.sampleEffort?' effort':' benchmark'):'';
-  const allowanceNote=effort&&!r.sampleEffort&&!r.fixedAllowance&&value?' · allowance effort unreported':'';
+  const allowanceNote=effort&&!r.sampleEffort&&!r.fixedAllowance&&value
+    ?r.sampleEfforts?.length?' · mixed '+r.sampleEfforts.join(' / ')+' quota estimate':' · allowance effort unreported':'';
   const rate=money(r.price)+(r.metered?' top-up':(r.billingUnit||planByName.get(r.plan)?.billingUnit)==='seat'?'/seat/mo':'/mo');
   const rates=data.models.some(entry=>includes(model,entry.name))?'<a href="#tokenPanel" data-budget-rates="'+esc(model)+'">Token rates</a>':'';
   const evidence=withLinks(rates,link(r.source,'Allowance evidence'),r.methodSource!==r.source&&link(r.methodSource,'Method'),r.planSource!==r.source&&link(r.planSource,'Plan terms'));

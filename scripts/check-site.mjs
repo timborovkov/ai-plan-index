@@ -158,7 +158,7 @@ try {
       const calculation=page.locator('.selected-calculation').filter({hasText:'Calculation & sources for this plan'});
       await calculation.locator('summary').click();
       assert.match(await calculation.innerText(),/13.6×[\s\S]*2026-12-06[\s\S]*token mix[\s\S]*separate weekly limit/);
-      assert.equal(await calculation.locator('a').last().getAttribute('href'),'https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan');
+      assert.equal(await calculation.locator('a').last().getAttribute('href'),'https://claude.com/pricing');
       await page.reload();
       await claudeScore.waitFor();
       assert.equal(await claudeScore.getAttribute('aria-pressed'),'true');
@@ -771,7 +771,10 @@ try {
         }
         for(const row of budgetRows) {
           const item=budgetScenario(row);
-          if(item.tasks && (!row.fixedAllowance && item.effort!==row.sampleEffort || row.taskCostComparable===false || !item.terminal?.costPerTrial))
+          const mixedTransfer=$('allowEffortEstimates').checked&&row.sampleEfforts?.length
+            &&item.row.projectionBasis==='effort-transfer'&&item.row.transferEffort===row.sampleEfforts.join(' / ')
+            &&item.row.workloadModel===row.workloadModel&&item.row.source===row.source;
+          if(item.tasks && (!row.fixedAllowance && item.effort!==row.sampleEffort && !mixedTransfer || row.taskCostComparable===false || !item.terminal?.costPerTrial))
             failures.push([row.plan,row.model,'unmatched budget projection']);
         }
         if(data.updated==='2026-11-30') {

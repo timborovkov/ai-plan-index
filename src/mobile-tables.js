@@ -210,7 +210,7 @@ function renderGuideCapacity() {
   const hosted = $('capCloud').checked;
   const category = $('capType').value;
   const filtered = data.capacity.filter(row => (capacityPlanFilter.length ? capacityPlanFilter.includes(row.plan) : includes(query, row.plan, row.model, row.method))
-    && (!category || category === row.category) && (!hosted || row.cloud === 'Hosted') && (!current || !row.historicalSnapshot));
+    && (!category || category === row.category) && (!hosted || row.cloud === 'Hosted') && (!current || (!row.historicalSnapshot&&!row.inactiveAsOf)));
   const ordered = sortRows(filtered, capSort, (row, key) => row[key]);
   const pinned = comparedPlans.flatMap(name => {
     const plan = planByName.get(name);

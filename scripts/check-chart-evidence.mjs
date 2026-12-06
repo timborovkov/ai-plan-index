@@ -17,6 +17,10 @@ try {
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.route('http://evidence.invalid/**',r=>r.fulfill({contentType:'text/html',body:html}));
     await page.goto('http://evidence.invalid/compare/?benchmark=terminal&focus=');
+    assert.deepEqual(await page.evaluate(()=>planAllowanceRows('Z.ai Coding Lite').filter(r=>r.workloadModel==='GLM-5.3 Flash').map(r=>r.id)),['p51'],'only the current Flash promotion feeds comparisons');
+    assert(await page.evaluate(()=>!budgetRows.some(r=>r.inactiveAsOf)),'future/expired prices excluded from workload rankings');
+    assert(await page.evaluate(()=>comparisonCandidates(planByName.get('OpenCode Go')).every(r=>!['p25','p27'].includes(r.id))),'retired models cannot supply current allowances');
+    assert(await page.evaluate(()=>comparisonCandidates(planByName.get('ChatGPT Plus'),true).every(r=>r.id!=='p59')),'showing historical resets cannot restore a conflicting quota record');
     assert.equal(await page.locator('.score-dot.active').count(),0,'no automatic highlighted points');
     assert.equal(await page.evaluate(()=>scoreFocus),'','default readout is not an inspected/pinned point');
     assert.equal(await page.locator('.frontier-legend,.frontier-line').count(),0);

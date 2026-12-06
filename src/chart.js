@@ -35,7 +35,7 @@ function allowanceMatches(row, effort) {
   return Boolean(row && (row.fixedAllowance || ['subscription-value-ratio','effort-transfer'].includes(row.projectionBasis) || (effort && row.sampleEffort===effort)));
 }
 function planAllowanceRows(name) {
-  return data.capacity.filter(row=>row.plan===name&&!row.alternativeTo);
+  return data.capacity.filter(row=>row.plan===name&&!row.alternativeTo&&!row.inactiveAsOf);
 }
 function allowanceGap(row,effort) {
   if(row.sampleEfforts?.length) return 'Quota sample mixes '+row.sampleEfforts.join(' / ')+' · no separate '+effort+' allowance';
@@ -68,7 +68,7 @@ function listedScoreRows(plan) {
 }
 
 function comparisonCandidates(plan, includeResets=false) {
-  const allowance=planAllowanceRows(plan.name).filter(r=>!r.historicalSnapshot||r.id==='sol'||includeResets);
+  const allowance=planAllowanceRows(plan.name).filter(r=>!r.historicalSnapshot||r.id==='sol'||(includeResets&&r.reset>0));
   const meteredModels=plan.metered?data.capacity.filter(r=>r.plan===plan.name&&r.metered)
     .map(r=>({plan:r.plan,model:r.model,workloadModel:r.workloadModel,source:r.planSource,basis:'Pay as you go'})):[];
   return [...allowance,...meteredModels,...listedScoreRows(plan)].map(row=>

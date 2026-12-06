@@ -1,0 +1,5596 @@
+{
+  "checked": "2026-12-06",
+  "scope": "Every existing allowance row and both subscription projection records. Source agreement is distinguished from independent measurement validation.",
+  "limitations": "Public source pages and published sample summaries were checked; private account logs were not independently replayed. Unknown and conflicting evidence is retained explicitly. Model benchmark scores were not re-audited in this allowance audit.",
+  "rows": [
+    {
+      "id": "opus",
+      "plan": "Claude Ultra",
+      "model": "Opus 5.5",
+      "status": "historical",
+      "finding": "Already excluded historical records retained unchanged. Old plan/sample conditions, model routing, preview discounts or prior source conversions do not establish current model-specific quotas.",
+      "sources": [
+        "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv",
+        "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
+      ],
+      "before": {
+        "low": 13210,
+        "high": 13210,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "after": {
+        "low": 13210,
+        "high": 13210,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": []
+    },
+    {
+      "id": "sol",
+      "plan": "ChatGPT Pro 200",
+      "model": "GPT-6.2 Sol",
+      "status": "source-limited",
+      "finding": "Recomputed from the pinned November 27 probe constants. Low-effort cached/uncached tests; output charging and other-tier multiples are assumptions. Source estimates about 5% measurement error, not total workload/tier uncertainty.",
+      "sources": [
+        "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+        "https://learn.chatgpt.com/docs/pricing"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 4.856,
+        "factor": 800,
+        "tolerance": 5
+      },
+      "before": {
+        "low": 3880,
+        "high": 3880,
+        "sampleEffort": "Low",
+        "historicalSnapshot": true
+      },
+      "after": {
+        "low": 3880,
+        "high": 3880,
+        "sampleEffort": "Low",
+        "historicalSnapshot": true
+      },
+      "changedFields": []
+    },
+    {
+      "id": "neon",
+      "plan": "Google AI Ultra",
+      "model": "Gemini 4 Neon",
+      "status": "historical",
+      "finding": "Already excluded historical records retained unchanged. Old plan/sample conditions, model routing, preview discounts or prior source conversions do not establish current model-specific quotas.",
+      "sources": [
+        "https://www.mypriors.com/models/gemini-4-neon",
+        "https://one.google.com/about/google-ai-plans/"
+      ],
+      "before": {
+        "low": 9610,
+        "high": 9610,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "after": {
+        "low": 9610,
+        "high": 9610,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p3",
+      "plan": "Grok Ultra",
+      "model": "Grok 4.7",
+      "status": "source-limited",
+      "finding": "Grok tier ratios 4:15:50 still match official terms. Absolute dollars come from a September legacy SuperGrok sample, not measurements on the current tiers. The new pool is shared across Grok and Build. Cannot certify current absolute quotas.",
+      "sources": [
+        "https://docs.grok.com/build/agents-window/models-and-pricing",
+        "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz"
+      ],
+      "before": {
+        "low": 4040,
+        "high": 4040,
+        "sampleEffort": "Xhigh",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 4040,
+        "high": 4040,
+        "sampleEffort": "Xhigh",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p4",
+      "plan": "Grok Super",
+      "model": "Grok 4.7",
+      "status": "source-limited",
+      "finding": "Grok tier ratios 4:15:50 still match official terms. Absolute dollars come from a September legacy SuperGrok sample, not measurements on the current tiers. The new pool is shared across Grok and Build. Cannot certify current absolute quotas.",
+      "sources": [
+        "https://docs.grok.com/build/agents-window/models-and-pricing",
+        "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz"
+      ],
+      "before": {
+        "low": 1212,
+        "high": 1212,
+        "sampleEffort": "Xhigh",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1212,
+        "high": 1212,
+        "sampleEffort": "Xhigh",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p5",
+      "plan": "Grok Premium",
+      "model": "Grok 4.7",
+      "status": "source-limited",
+      "finding": "Grok tier ratios 4:15:50 still match official terms. Absolute dollars come from a September legacy SuperGrok sample, not measurements on the current tiers. The new pool is shared across Grok and Build. Cannot certify current absolute quotas.",
+      "sources": [
+        "https://docs.grok.com/build/agents-window/models-and-pricing",
+        "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz"
+      ],
+      "before": {
+        "low": 323,
+        "high": 323,
+        "sampleEffort": "Xhigh",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 323,
+        "high": 323,
+        "sampleEffort": "Xhigh",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p6",
+      "plan": "Factory Max",
+      "model": "Grok 4.7",
+      "status": "source-limited",
+      "finding": "Factory Grok is transferred from the Opus sample via multipliers (current Grok 0.8×, Opus 1.6×), not directly measured. Standard token normalization and the assumed 30-day/weekly ratio remain unverified for current accounts.",
+      "sources": [
+        "https://docs.factory.com/models",
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/droid-model-multipliers-2026-09-29.json",
+        "https://docs.factory.com/pricing/individuals"
+      ],
+      "before": {
+        "low": 2854,
+        "high": 2854,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 2854,
+        "high": 2854,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p7",
+      "plan": "Factory Max",
+      "model": "Opus 5.5",
+      "status": "source-limited",
+      "finding": "The $42.338706 recorded API worth / 8% × two weekly pools reproduces $1,058.47 within rounding. High/Xhigh mixed sample. Two weekly pools per 30 days is a community assumption, not a published entitlement.",
+      "sources": [
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/droid-opus55-max-round1-2026-09-29.json",
+        "https://docs.factory.com/pricing/individuals"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 42.338172799999995,
+        "factor": 25.0,
+        "tolerance": 0.1
+      },
+      "before": {
+        "low": 1058.45,
+        "high": 1058.45,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1058.45,
+        "high": 1058.45,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "sampleEfforts"
+      ]
+    },
+    {
+      "id": "p8",
+      "plan": "Factory Pro",
+      "model": "Opus 5.5",
+      "status": "source-limited",
+      "finding": "Original $45/week × two weeks = $90. A newer October community summary implies $15.57/7% = about $222/month but lacks synchronized end readings and original logs. Neither the new number nor a universal two-week month is independently established; preserve the conflict in the audit.",
+      "sources": [
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/droid-pro-opus55-community-round1-2026-09-29.json",
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/droid-pro-opus55-community-round3-2026-11-09.json",
+        "https://docs.factory.com/pricing/individuals"
+      ],
+      "before": {
+        "low": 90,
+        "high": 90,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 90,
+        "high": 90,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p9",
+      "plan": "Devin Max",
+      "model": "GPT-6.2 Sol",
+      "status": "source-limited",
+      "finding": "Recomputed the source’s fitted dollars per weekly percentage point × 100 × 4.35 weeks. Only one or two percentage-point drops per model, mostly uncached prompts; output and cache-heavy workloads are not established. Lowest effort is not mapped to a named setting unless documented.",
+      "sources": [
+        "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+        "https://devin.ai/pricing"
+      ],
+      "calculation": {
+        "kind": "scaled-range",
+        "base": [
+          1.37,
+          1.71
+        ],
+        "factor": 435,
+        "tolerance": 1
+      },
+      "before": {
+        "low": 596,
+        "high": 744,
+        "sampleEffort": "Low",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 596,
+        "high": 744,
+        "sampleEffort": "Low",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p10",
+      "plan": "Devin Pro",
+      "model": "Opus 5.5",
+      "status": "source-limited",
+      "finding": "Recomputed $8.582476 / 28% × four weeks. The source prices all uncached input as five-minute cache writes; that is an assumption because the token export does not separate writes. High effort and zero-to-28% quota attribution are recorded.",
+      "sources": [
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/devin-pro-opus55-round1-2026-11-01.json",
+        "https://devin.ai/pricing"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 8.582476,
+        "factor": 14.285714285714285,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": 122.61,
+        "high": 122.61,
+        "sampleEffort": "High",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 122.61,
+        "high": 122.61,
+        "sampleEffort": "High",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p11",
+      "plan": "Mistral Vibe Pro",
+      "model": "Mistral Medium 3.5",
+      "status": "source-limited",
+      "finding": "The $300 Vibe pool is an account report reproduced in Priors source code. Official Mistral pricing does not publish an absolute Vibe pool. Keep it distinct from the separate API grant; no automatic transfer to Large 4 or other models.",
+      "sources": [
+        "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+        "https://mistral.ai/pricing/"
+      ],
+      "before": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p12",
+      "plan": "ChatGPT Pro 200",
+      "model": "GPT-6.2 Astra",
+      "status": "source-limited",
+      "finding": "Recomputed from the pinned November 27 probe constants. Low-effort cached/uncached tests; output charging and other-tier multiples are assumptions. Source estimates about 5% measurement error, not total workload/tier uncertainty.",
+      "sources": [
+        "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+        "https://learn.chatgpt.com/docs/pricing"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 3.8280000000000003,
+        "factor": 800,
+        "tolerance": 1
+      },
+      "before": {
+        "low": 3062,
+        "high": 3062,
+        "sampleEffort": "Low",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 3062,
+        "high": 3062,
+        "sampleEffort": "Low",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p13",
+      "plan": "ChatGPT Pro 100",
+      "model": "GPT-6.2 Sol",
+      "status": "source-limited",
+      "finding": "Recomputed from the pinned November 27 probe constants. Low-effort cached/uncached tests; output charging and other-tier multiples are assumptions. Source estimates about 5% measurement error, not total workload/tier uncertainty.",
+      "sources": [
+        "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+        "https://learn.chatgpt.com/docs/pricing"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 4.856,
+        "factor": 400,
+        "tolerance": 1
+      },
+      "before": {
+        "low": 1942.4,
+        "high": 1942.4,
+        "sampleEffort": "Low",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1942.4,
+        "high": 1942.4,
+        "sampleEffort": "Low",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p14",
+      "plan": "ChatGPT Pro 500",
+      "model": "GPT-6.2 Sol",
+      "status": "source-limited",
+      "finding": "Recomputed from the pinned November 27 probe constants. Low-effort cached/uncached tests; output charging and other-tier multiples are assumptions. Source estimates about 5% measurement error, not total workload/tier uncertainty.",
+      "sources": [
+        "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+        "https://learn.chatgpt.com/docs/pricing"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 4.856,
+        "factor": 2000,
+        "tolerance": 1
+      },
+      "before": {
+        "low": 9712,
+        "high": 9712,
+        "sampleEffort": "Low",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 9712,
+        "high": 9712,
+        "sampleEffort": "Low",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p15",
+      "plan": "OpenCode Go",
+      "model": "Kimi K3",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 15,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p16",
+      "plan": "OpenCode Go Plus",
+      "model": "Kimi K3",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p17",
+      "plan": "OpenCode Go",
+      "model": "Grok 4.7",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 15,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p18",
+      "plan": "OpenCode Go Plus",
+      "model": "Grok 4.7",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p19",
+      "plan": "OpenCode Go",
+      "model": "Gemini 4 Argon",
+      "status": "corrected",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 15,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 30,
+        "high": 30,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "high",
+        "low"
+      ]
+    },
+    {
+      "id": "p20",
+      "plan": "OpenCode Go Plus",
+      "model": "Gemini 4 Argon",
+      "status": "corrected",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 120,
+        "high": 120,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "high",
+        "low"
+      ]
+    },
+    {
+      "id": "p21",
+      "plan": "OpenCode Go",
+      "model": "Qwen3.8 Max",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 15,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p22",
+      "plan": "OpenCode Go Plus",
+      "model": "Qwen3.8 Max",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p23",
+      "plan": "OpenCode Go",
+      "model": "Qwen4 Max",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 15,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p24",
+      "plan": "OpenCode Go Plus",
+      "model": "Qwen4 Max",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p25",
+      "plan": "OpenCode Go",
+      "model": "GLM-5.2",
+      "status": "retired",
+      "finding": "GLM-5.2 and Kimi K2.7 Code are absent from the current Go list. Do not carry their old caps into current comparisons.",
+      "sources": [
+        "https://opencode.ai/console/go"
+      ],
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": [
+        "basis",
+        "historicalSnapshot",
+        "method"
+      ]
+    },
+    {
+      "id": "p26",
+      "plan": "OpenCode Go Plus",
+      "model": "GLM-5.2",
+      "status": "retired",
+      "finding": "GLM-5.2 and Kimi K2.7 Code are absent from the current Go list. Do not carry their old caps into current comparisons.",
+      "sources": [
+        "https://opencode.ai/console/go"
+      ],
+      "before": {
+        "low": 180,
+        "high": 180,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 180,
+        "high": 180,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": [
+        "basis",
+        "historicalSnapshot",
+        "method"
+      ]
+    },
+    {
+      "id": "p27",
+      "plan": "OpenCode Go",
+      "model": "Kimi K2.7 Code",
+      "status": "retired",
+      "finding": "GLM-5.2 and Kimi K2.7 Code are absent from the current Go list. Do not carry their old caps into current comparisons.",
+      "sources": [
+        "https://opencode.ai/console/go"
+      ],
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": [
+        "basis",
+        "historicalSnapshot",
+        "method"
+      ]
+    },
+    {
+      "id": "p28",
+      "plan": "OpenCode Go Plus",
+      "model": "Kimi K2.7 Code",
+      "status": "retired",
+      "finding": "GLM-5.2 and Kimi K2.7 Code are absent from the current Go list. Do not carry their old caps into current comparisons.",
+      "sources": [
+        "https://opencode.ai/console/go"
+      ],
+      "before": {
+        "low": 180,
+        "high": 180,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 180,
+        "high": 180,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": [
+        "basis",
+        "historicalSnapshot",
+        "method"
+      ]
+    },
+    {
+      "id": "p29",
+      "plan": "OpenCode Go",
+      "model": "DeepSeek V4 Pro",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 15,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p30",
+      "plan": "OpenCode Go Plus",
+      "model": "DeepSeek V4 Pro",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p31",
+      "plan": "OpenCode Go",
+      "model": "GPT-5.6 Luna",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 15,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p32",
+      "plan": "OpenCode Go Plus",
+      "model": "GPT-5.6 Luna",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p33",
+      "plan": "OpenCode Go",
+      "model": "GPT-6 Luna",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 15,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p34",
+      "plan": "OpenCode Go Plus",
+      "model": "GPT-6 Luna",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p35",
+      "plan": "OpenCode Go",
+      "model": "MiniMax M3",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p36",
+      "plan": "OpenCode Go Plus",
+      "model": "MiniMax M3",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 180,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 180,
+        "high": 180,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 180,
+        "high": 180,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p37",
+      "plan": "OpenCode Go",
+      "model": "MiniMax M3.1 Flash",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p38",
+      "plan": "OpenCode Go Plus",
+      "model": "MiniMax M3.1 Flash",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 80,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 80,
+        "high": 80,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 80,
+        "high": 80,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p39",
+      "plan": "OpenCode Go",
+      "model": "GLM-5.3 Flash",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p40",
+      "plan": "OpenCode Go Plus",
+      "model": "GLM-5.3 Flash",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 180,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 180,
+        "high": 180,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 180,
+        "high": 180,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p41",
+      "plan": "OpenCode Go",
+      "model": "Qwen3.8 Flash",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 30,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 30,
+        "high": 30,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 30,
+        "high": 30,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p42",
+      "plan": "OpenCode Go Plus",
+      "model": "Qwen3.8 Flash",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 90,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 90,
+        "high": 90,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 90,
+        "high": 90,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p43",
+      "plan": "OpenCode Go",
+      "model": "Hy4",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p44",
+      "plan": "OpenCode Go Plus",
+      "model": "Hy4",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 240,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 240,
+        "high": 240,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 240,
+        "high": 240,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p45",
+      "plan": "OpenCode Go",
+      "model": "MiMo V2.6 Flash",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p46",
+      "plan": "OpenCode Go Plus",
+      "model": "MiMo V2.6 Flash",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 120,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 120,
+        "high": 120,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 120,
+        "high": 120,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p47",
+      "plan": "OpenCode Go",
+      "model": "Claude Haiku 5.5",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 15,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p48",
+      "plan": "OpenCode Go Plus",
+      "model": "Claude Haiku 5.5",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p49",
+      "plan": "Z.ai Coding Lite",
+      "model": "GLM-5.3",
+      "status": "recomputed",
+      "finding": "Recomputed from credits, model-specific debit coefficients and direct API prices. 4.35 weeks/month is a stated projection. The 2× range is peak/off-peak, not a confidence interval. Flash promotional and regular periods must not be competing current allowances.",
+      "sources": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 10000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          6.9,
+          1.7,
+          24
+        ],
+        "apiRates": [
+          1.4,
+          0.26,
+          4.4
+        ],
+        "offPeakFactor": 0.5
+      },
+      "before": {
+        "low": 69,
+        "high": 138,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 69,
+        "high": 138,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p50",
+      "plan": "Z.ai Coding Lite",
+      "model": "GLM-5.3 Flash",
+      "status": "recomputed",
+      "finding": "Recomputed from credits, model-specific debit coefficients and direct API prices. 4.35 weeks/month is a stated projection. The 2× range is peak/off-peak, not a confidence interval. Flash promotional and regular periods must not be competing current allowances.",
+      "sources": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 10000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          2.3,
+          0.56,
+          8
+        ],
+        "apiRates": [
+          0.15,
+          0.03,
+          0.5
+        ],
+        "offPeakFactor": 0.5
+      },
+      "before": {
+        "low": 24,
+        "high": 48,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 24,
+        "high": 48,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "validFrom"
+      ]
+    },
+    {
+      "id": "p51",
+      "plan": "Z.ai Coding Lite",
+      "model": "GLM-5.3 Flash through Dec 24",
+      "status": "recomputed",
+      "finding": "Recomputed from credits, model-specific debit coefficients and direct API prices. 4.35 weeks/month is a stated projection. The 2× range is peak/off-peak, not a confidence interval. Flash promotional and regular periods must not be competing current allowances.",
+      "sources": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 10000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          1.15,
+          0.28,
+          4
+        ],
+        "apiRates": [
+          0.15,
+          0.03,
+          0.5
+        ],
+        "offPeakFactor": 0.5
+      },
+      "before": {
+        "low": 48,
+        "high": 96,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 48,
+        "high": 96,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "validFrom",
+        "validThrough"
+      ]
+    },
+    {
+      "id": "p52",
+      "plan": "Z.ai Coding Pro",
+      "model": "GLM-5.3",
+      "status": "recomputed",
+      "finding": "Recomputed from credits, model-specific debit coefficients and direct API prices. 4.35 weeks/month is a stated projection. The 2× range is peak/off-peak, not a confidence interval. Flash promotional and regular periods must not be competing current allowances.",
+      "sources": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 60000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          6.9,
+          1.7,
+          24
+        ],
+        "apiRates": [
+          1.4,
+          0.26,
+          4.4
+        ],
+        "offPeakFactor": 0.5
+      },
+      "before": {
+        "low": 415,
+        "high": 831,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 415,
+        "high": 831,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p53",
+      "plan": "Z.ai Coding Pro",
+      "model": "GLM-5.3 Flash",
+      "status": "recomputed",
+      "finding": "Recomputed from credits, model-specific debit coefficients and direct API prices. 4.35 weeks/month is a stated projection. The 2× range is peak/off-peak, not a confidence interval. Flash promotional and regular periods must not be competing current allowances.",
+      "sources": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 60000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          2.3,
+          0.56,
+          8
+        ],
+        "apiRates": [
+          0.15,
+          0.03,
+          0.5
+        ],
+        "offPeakFactor": 0.5
+      },
+      "before": {
+        "low": 144,
+        "high": 288,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 144,
+        "high": 288,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "validFrom"
+      ]
+    },
+    {
+      "id": "p54",
+      "plan": "Z.ai Coding Pro",
+      "model": "GLM-5.3 Flash through Dec 24",
+      "status": "recomputed",
+      "finding": "Recomputed from credits, model-specific debit coefficients and direct API prices. 4.35 weeks/month is a stated projection. The 2× range is peak/off-peak, not a confidence interval. Flash promotional and regular periods must not be competing current allowances.",
+      "sources": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 60000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          1.15,
+          0.28,
+          4
+        ],
+        "apiRates": [
+          0.15,
+          0.03,
+          0.5
+        ],
+        "offPeakFactor": 0.5
+      },
+      "before": {
+        "low": 288,
+        "high": 576,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 288,
+        "high": 576,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "validFrom",
+        "validThrough"
+      ]
+    },
+    {
+      "id": "p55",
+      "plan": "Z.ai Coding Max",
+      "model": "GLM-5.3",
+      "status": "recomputed",
+      "finding": "Recomputed from credits, model-specific debit coefficients and direct API prices. 4.35 weeks/month is a stated projection. The 2× range is peak/off-peak, not a confidence interval. Flash promotional and regular periods must not be competing current allowances.",
+      "sources": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 140000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          6.9,
+          1.7,
+          24
+        ],
+        "apiRates": [
+          1.4,
+          0.26,
+          4.4
+        ],
+        "offPeakFactor": 0.5
+      },
+      "before": {
+        "low": 969,
+        "high": 1939,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 969,
+        "high": 1939,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p56",
+      "plan": "Z.ai Coding Max",
+      "model": "GLM-5.3 Flash",
+      "status": "recomputed",
+      "finding": "Recomputed from credits, model-specific debit coefficients and direct API prices. 4.35 weeks/month is a stated projection. The 2× range is peak/off-peak, not a confidence interval. Flash promotional and regular periods must not be competing current allowances.",
+      "sources": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 140000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          2.3,
+          0.56,
+          8
+        ],
+        "apiRates": [
+          0.15,
+          0.03,
+          0.5
+        ],
+        "offPeakFactor": 0.5
+      },
+      "before": {
+        "low": 336,
+        "high": 672,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 336,
+        "high": 672,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "validFrom"
+      ]
+    },
+    {
+      "id": "p57",
+      "plan": "Z.ai Coding Max",
+      "model": "GLM-5.3 Flash through Dec 24",
+      "status": "recomputed",
+      "finding": "Recomputed from credits, model-specific debit coefficients and direct API prices. 4.35 weeks/month is a stated projection. The 2× range is peak/off-peak, not a confidence interval. Flash promotional and regular periods must not be competing current allowances. Corrected the rounded upper bound from $1,343 to $1,344.",
+      "sources": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 140000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          1.15,
+          0.28,
+          4
+        ],
+        "apiRates": [
+          0.15,
+          0.03,
+          0.5
+        ],
+        "offPeakFactor": 0.5
+      },
+      "before": {
+        "low": 672,
+        "high": 1343,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 672,
+        "high": 1344,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "validFrom",
+        "validThrough",
+        "high"
+      ]
+    },
+    {
+      "id": "p58",
+      "plan": "Claude Pro",
+      "model": "Opus 5.5",
+      "status": "corrected",
+      "finding": "Removed the false Max-effort attribution. Repriced the documented 1h writes, then pooled API dollars and quota points directly; no 97%-fresh-input repricing of normalized Anthropic tokens.",
+      "sources": [
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round1-2026-11-09.json"
+      ],
+      "calculation": {
+        "kind": "weighted-quota",
+        "apiWorth": [
+          587.52,
+          40.481924,
+          41.1984
+        ],
+        "weeklyPoints": [
+          183,
+          13.333,
+          12.5
+        ],
+        "weeksPerMonth": 4
+      },
+      "before": {
+        "low": 1200,
+        "high": 1200,
+        "sampleEffort": "Max",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1281.7903760421007,
+        "high": 1281.7903760421007,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "basis",
+        "high",
+        "low",
+        "method",
+        "model",
+        "sampleEffort",
+        "scenarioEffort",
+        "source",
+        "methodSource"
+      ]
+    },
+    {
+      "id": "p59",
+      "plan": "ChatGPT Plus",
+      "model": "GPT-6.1 Sol",
+      "status": "unresolved",
+      "finding": "Two calculations in the same source disagree: 4 × $67.94 = $271.76 versus 1,516M × $0.197 = $298.652. Do not substitute either as verified. Remove false Max effort and quarantine from current comparisons.",
+      "sources": [
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round1-2026-11-09.json"
+      ],
+      "before": {
+        "low": 299,
+        "high": 299,
+        "sampleEffort": "Max",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 299,
+        "high": 299,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": [
+        "basis",
+        "historicalSnapshot",
+        "method",
+        "model",
+        "sampleEffort",
+        "scenarioEffort",
+        "source"
+      ]
+    },
+    {
+      "id": "p60",
+      "plan": "Google AI Pro",
+      "model": "Gemini 4 Neon",
+      "status": "recomputed",
+      "finding": "Previously corrected directly from original API worth and weekly percentage points; mixed High/Xhigh, four weeks/month. Rechecked the saved pinned sample audit. No effort-specific quota is claimed.",
+      "sources": [
+        "https://github.com/timborovkov/ai-plan-index/blob/main/data/imports/neon-allowance-audit-2026-12-06.json"
+      ],
+      "before": {
+        "low": 341.9588432432432,
+        "high": 341.9588432432432,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 341.9588432432432,
+        "high": 341.9588432432432,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p61",
+      "plan": "Google AI Pro",
+      "model": "Gemini 3.8 Flash",
+      "status": "corrected",
+      "finding": "Same normalization error as Neon. Recover the original API worth, not normalized tokens multiplied by a different blend. Source uses introductory API rates through 31 December; this is not a conversion at future full rates.",
+      "sources": [
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/gemini-token-mix-round1-2026-11-24.json",
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/community-issues-round1-2026-09-29.json"
+      ],
+      "calculation": {
+        "kind": "weighted-quota",
+        "apiWorth": [
+          11.8626,
+          204.915
+        ],
+        "weeklyPoints": [
+          9.88,
+          165.77
+        ],
+        "weeksPerMonth": 4
+      },
+      "before": {
+        "low": 346,
+        "high": 346,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 493.65807002561917,
+        "high": 493.65807002561917,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "basis",
+        "high",
+        "low",
+        "method",
+        "sampleEffort",
+        "sampleEfforts",
+        "scenarioEffort",
+        "source"
+      ]
+    },
+    {
+      "id": "p62",
+      "plan": "Google AI Ultra 5×",
+      "model": "Gemini 4 Neon",
+      "status": "recomputed",
+      "finding": "Previously corrected directly from original API worth and weekly percentage points; mixed High/Xhigh, four weeks/month. Rechecked the saved pinned sample audit. No effort-specific quota is claimed.",
+      "sources": [
+        "https://github.com/timborovkov/ai-plan-index/blob/main/data/imports/neon-allowance-audit-2026-12-06.json"
+      ],
+      "before": {
+        "low": 2131.5084444444446,
+        "high": 2131.5084444444446,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 2131.5084444444446,
+        "high": 2131.5084444444446,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p63",
+      "plan": "Google AI Ultra 20×",
+      "model": "Gemini 4 Neon",
+      "status": "recomputed",
+      "finding": "Previously corrected directly from original API worth and weekly percentage points; mixed High/Xhigh, four weeks/month. Rechecked the saved pinned sample audit. No effort-specific quota is claimed.",
+      "sources": [
+        "https://github.com/timborovkov/ai-plan-index/blob/main/data/imports/neon-allowance-audit-2026-12-06.json"
+      ],
+      "before": {
+        "low": 7006.8982153846155,
+        "high": 7006.8982153846155,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 7006.8982153846155,
+        "high": 7006.8982153846155,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p64",
+      "plan": "ChatGPT Pro 200",
+      "model": "GPT-6 Astra",
+      "status": "clarified",
+      "finding": "Source explicitly identifies Xhigh. $1,271 × calendar-average weeks reproduces the stored value. Per-request context lengths are absent; retain as a limited short-context scenario.",
+      "sources": [
+        "https://www.emsi.me/tech/ai-ml/i-used-a-week-of-codex-allowance-in-three-hours-heres-what-i-found/2026-11-03/163a13"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 1271,
+        "factor": 4.348214285714286
+      },
+      "before": {
+        "low": 5526.580357142857,
+        "high": 5526.580357142857,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 5526.580357142857,
+        "high": 5526.580357142857,
+        "sampleEffort": "Xhigh",
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "method",
+        "sampleEffort",
+        "scenarioEffort"
+      ]
+    },
+    {
+      "id": "p65",
+      "plan": "ChatGPT Pro 200",
+      "model": "GPT-6 Astra",
+      "status": "source-limited",
+      "finding": "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional.",
+      "sources": [
+        "https://tokenusage.dev/",
+        "https://tokenusage.dev/method"
+      ],
+      "before": {
+        "low": 6200,
+        "high": 6200,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 6200,
+        "high": 6200,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p66",
+      "plan": "ChatGPT Pro 200",
+      "model": "GPT-6.1 Sol",
+      "status": "source-limited",
+      "finding": "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional.",
+      "sources": [
+        "https://tokenusage.dev/",
+        "https://tokenusage.dev/method"
+      ],
+      "before": {
+        "low": 4100,
+        "high": 4100,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 4100,
+        "high": 4100,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p67",
+      "plan": "ChatGPT Pro 100",
+      "model": "GPT-6.1 Sol",
+      "status": "source-limited",
+      "finding": "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional.",
+      "sources": [
+        "https://tokenusage.dev/",
+        "https://tokenusage.dev/method"
+      ],
+      "before": {
+        "low": 2000,
+        "high": 2000,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 2000,
+        "high": 2000,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p68",
+      "plan": "ChatGPT Pro 100",
+      "model": "GPT-6 Astra",
+      "status": "source-limited",
+      "finding": "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional.",
+      "sources": [
+        "https://tokenusage.dev/",
+        "https://tokenusage.dev/method"
+      ],
+      "before": {
+        "low": 3100,
+        "high": 3100,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 3100,
+        "high": 3100,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p69",
+      "plan": "ChatGPT Pro 100",
+      "model": "GPT-6 Luna",
+      "status": "source-limited",
+      "finding": "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional.",
+      "sources": [
+        "https://tokenusage.dev/",
+        "https://tokenusage.dev/method"
+      ],
+      "before": {
+        "low": 1600,
+        "high": 1600,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1600,
+        "high": 1600,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p70",
+      "plan": "ChatGPT Pro 500",
+      "model": "GPT-6.1 Sol",
+      "status": "source-limited",
+      "finding": "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional.",
+      "sources": [
+        "https://tokenusage.dev/",
+        "https://tokenusage.dev/method"
+      ],
+      "before": {
+        "low": 10000,
+        "high": 10000,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 10000,
+        "high": 10000,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p71",
+      "plan": "ChatGPT Plus",
+      "model": "GPT-6.1 Sol",
+      "status": "source-limited",
+      "finding": "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional.",
+      "sources": [
+        "https://tokenusage.dev/",
+        "https://tokenusage.dev/method"
+      ],
+      "before": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p72",
+      "plan": "Claude Pro",
+      "model": "Opus 5.5",
+      "status": "source-limited",
+      "finding": "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional.",
+      "sources": [
+        "https://tokenusage.dev/",
+        "https://tokenusage.dev/method"
+      ],
+      "before": {
+        "low": 990,
+        "high": 990,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 990,
+        "high": 990,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p73",
+      "plan": "Claude Max",
+      "model": "Opus 5.5",
+      "status": "source-limited",
+      "finding": "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional.",
+      "sources": [
+        "https://tokenusage.dev/",
+        "https://tokenusage.dev/method"
+      ],
+      "before": {
+        "low": 4900,
+        "high": 4900,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 4900,
+        "high": 4900,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p74",
+      "plan": "Claude Max",
+      "model": "Opus 5.5",
+      "status": "corrected",
+      "finding": "Recomputed with the actual 1h cache-write price. Preserve the unresolved session-to-meter attribution; do not turn the source’s narrow rounding range into a total uncertainty interval.",
+      "sources": [
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/claude-max5x-opus55-round1-2026-10-03.json"
+      ],
+      "calculation": {
+        "kind": "token-quota",
+        "tokens": [
+          23000,
+          1300000000,
+          3000000,
+          5600000
+        ],
+        "apiRates": [
+          4,
+          0.2,
+          20,
+          8
+        ],
+        "weeklyFraction": 0.19,
+        "weeksPerMonth": 4
+      },
+      "before": {
+        "low": 7224,
+        "high": 7224,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 7681.936842105263,
+        "high": 7681.936842105263,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "basis",
+        "high",
+        "low",
+        "method",
+        "source"
+      ]
+    },
+    {
+      "id": "p75",
+      "plan": "Claude Ultra",
+      "model": "Opus 5.5",
+      "status": "source-limited",
+      "finding": "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional.",
+      "sources": [
+        "https://tokenusage.dev/",
+        "https://tokenusage.dev/method"
+      ],
+      "before": {
+        "low": 9900,
+        "high": 9900,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 9900,
+        "high": 9900,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p76",
+      "plan": "Kimi Plus",
+      "model": "K2.8 Preview + K3",
+      "status": "source-limited",
+      "finding": "Original summary totals $35.30 K2.8 Preview + $3.27 K3 = $38.57 at a reported monthly cap. Mixed-model old-plan result cannot price current K3.1 Pro. Do not infer a K3.1 allowance from it.",
+      "sources": [
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/kimi-code-plus19-monthly-x-2026-11-08.json",
+        "https://www.kimi.ai/help/kimi-code/benefits"
+      ],
+      "before": {
+        "low": 38.57,
+        "high": 38.57,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 38.57,
+        "high": 38.57,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p77",
+      "plan": "OpenCode Go",
+      "model": "Kimi K3.1 Pro",
+      "status": "corrected",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "high",
+        "low"
+      ]
+    },
+    {
+      "id": "p78",
+      "plan": "OpenCode Go Plus",
+      "model": "Kimi K3.1 Pro",
+      "status": "corrected",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 120,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 120,
+        "high": 120,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "high",
+        "low"
+      ]
+    },
+    {
+      "id": "p79",
+      "plan": "OpenCode Go",
+      "model": "DeepSeek V4.1 Flash",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 100,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 100,
+        "high": 100,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 100,
+        "high": 100,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p80",
+      "plan": "OpenCode Go Plus",
+      "model": "DeepSeek V4.1 Flash",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 200,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p81",
+      "plan": "OpenCode Go",
+      "model": "GLM-5.3",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 200,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p82",
+      "plan": "OpenCode Go Plus",
+      "model": "GLM-5.3",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 400,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 400,
+        "high": 400,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 400,
+        "high": 400,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p83",
+      "plan": "Google AI Pro",
+      "model": "Gemini 4 Neon",
+      "status": "unresolved",
+      "finding": "The older $158 is not independent evidence: BenchLeader derives from the same underlying token dataset, and the conversion trail is unresolved. Retain as an alternative, never mix it into the active Neon effort curve.",
+      "sources": [
+        "https://www.benchleader.com/coding-plans",
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/gemini-token-mix-round1-2026-11-24.json"
+      ],
+      "before": {
+        "low": 158,
+        "high": 158,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 158,
+        "high": 158,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "basis",
+        "method"
+      ]
+    },
+    {
+      "id": "p84",
+      "plan": "Grok Premium",
+      "model": "Third-party models",
+      "status": "published-cap",
+      "finding": "Official Grok terms explicitly exclude third-party models from the included weekly pool; zero means not included, not free inference.",
+      "sources": [
+        "https://docs.grok.com/build/agents-window/models-and-pricing"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 0,
+        "unit": "included third-party API dollars"
+      },
+      "before": {
+        "low": 0,
+        "high": 0,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 0,
+        "high": 0,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p85",
+      "plan": "Grok Super",
+      "model": "Third-party models",
+      "status": "published-cap",
+      "finding": "Official Grok terms explicitly exclude third-party models from the included weekly pool; zero means not included, not free inference.",
+      "sources": [
+        "https://docs.grok.com/build/agents-window/models-and-pricing"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 0,
+        "unit": "included third-party API dollars"
+      },
+      "before": {
+        "low": 0,
+        "high": 0,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 0,
+        "high": 0,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p86",
+      "plan": "Grok Ultra",
+      "model": "Third-party models",
+      "status": "published-cap",
+      "finding": "Official Grok terms explicitly exclude third-party models from the included weekly pool; zero means not included, not free inference.",
+      "sources": [
+        "https://docs.grok.com/build/agents-window/models-and-pricing"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 0,
+        "unit": "included third-party API dollars"
+      },
+      "before": {
+        "low": 0,
+        "high": 0,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 0,
+        "high": 0,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p87",
+      "plan": "Grok Ultra",
+      "model": "Grok and Composer",
+      "status": "unquantified",
+      "finding": "Current shared Grok/Composer weekly pool has published relative tier multiples, not an absolute API-dollar entitlement.",
+      "sources": [
+        "https://docs.grok.com/build/agents-window/models-and-pricing"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p88",
+      "plan": "Z.ai Coding Lite",
+      "model": "GLM-5.4",
+      "status": "filled",
+      "finding": "Recomputed from credits, model-specific debit coefficients and direct API prices. 4.35 weeks/month is a stated projection. The 2× range is peak/off-peak, not a confidence interval. Flash promotional and regular periods must not be competing current allowances.",
+      "sources": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 10000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          4.6,
+          1.1,
+          16
+        ],
+        "apiRates": [
+          1.4,
+          0.26,
+          4.4
+        ],
+        "offPeakFactor": 0.5
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 106.57844690966718,
+        "high": 213.15689381933436,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "basis",
+        "category",
+        "high",
+        "low",
+        "method",
+        "methodSource",
+        "source",
+        "turnProjectionBasis"
+      ]
+    },
+    {
+      "id": "p89",
+      "plan": "Devin Pro",
+      "model": "Hosted Devin",
+      "status": "unquantified",
+      "finding": "Devin publishes reset windows and relative capacity but no numeric hosted-agent API-dollar pool. Desktop samples are not proof of hosted capacity.",
+      "sources": [
+        "https://devin.ai/pricing"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p90",
+      "plan": "Factory Pro",
+      "model": "Cloud Droid",
+      "status": "unquantified",
+      "finding": "Factory describes three rolling windows and shared Standard usage. Missions require extra usage enabled; no separate absolute hosted pool is published.",
+      "sources": [
+        "https://docs.factory.com/pricing/individuals"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p91",
+      "plan": "Synthetic Go",
+      "model": "DeepSeek V4.1 Flash, Kimi K3.1 Pro, GLM and other models",
+      "status": "unquantified",
+      "finding": "Checked all four tiers. One regenerating weekly pool and model-specific discounts; public example token counts omit a reproducible token mix and selected-tier state. They cannot safely become API dollars or benchmark-task quotas.",
+      "sources": [
+        "https://synthetic.new/pricing",
+        "https://synthetic.new/rate-limits"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p92",
+      "plan": "Synthetic Standard",
+      "model": "DeepSeek V4.1 Flash, Kimi K3.1 Pro, GLM and other models",
+      "status": "unquantified",
+      "finding": "Checked all four tiers. One regenerating weekly pool and model-specific discounts; public example token counts omit a reproducible token mix and selected-tier state. They cannot safely become API dollars or benchmark-task quotas.",
+      "sources": [
+        "https://synthetic.new/pricing",
+        "https://synthetic.new/rate-limits"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p93",
+      "plan": "Synthetic Big",
+      "model": "DeepSeek V4.1 Flash, Kimi K3.1 Pro, GLM and other models",
+      "status": "unquantified",
+      "finding": "Checked all four tiers. One regenerating weekly pool and model-specific discounts; public example token counts omit a reproducible token mix and selected-tier state. They cannot safely become API dollars or benchmark-task quotas.",
+      "sources": [
+        "https://synthetic.new/pricing",
+        "https://synthetic.new/rate-limits"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p94",
+      "plan": "Synthetic Bigger",
+      "model": "DeepSeek V4.1 Flash, Kimi K3.1 Pro, GLM and other models",
+      "status": "unquantified",
+      "finding": "Checked all four tiers. One regenerating weekly pool and model-specific discounts; public example token counts omit a reproducible token mix and selected-tier state. They cannot safely become API dollars or benchmark-task quotas.",
+      "sources": [
+        "https://synthetic.new/pricing",
+        "https://synthetic.new/rate-limits"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p95",
+      "plan": "MiniMax M Plan Go",
+      "model": "MiniMax M3.1 Flash",
+      "status": "unquantified",
+      "finding": "Rechecked current M Plan rules rather than the ended launch-offer page. Relative limits alone do not establish API dollars.",
+      "sources": [
+        "https://platform.minimax.io/docs/m-plan/intro"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "method",
+        "source"
+      ]
+    },
+    {
+      "id": "p96",
+      "plan": "MiniMax M Plan Explore",
+      "model": "MiniMax M3.1 Flash",
+      "status": "unquantified",
+      "finding": "Rechecked current M Plan rules rather than the ended launch-offer page. Relative limits alone do not establish API dollars.",
+      "sources": [
+        "https://platform.minimax.io/docs/m-plan/intro"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "method",
+        "source"
+      ]
+    },
+    {
+      "id": "p97",
+      "plan": "MiniMax M Plan Build",
+      "model": "MiniMax M3.1 Flash",
+      "status": "unquantified",
+      "finding": "Rechecked current M Plan rules rather than the ended launch-offer page. Relative limits alone do not establish API dollars.",
+      "sources": [
+        "https://platform.minimax.io/docs/m-plan/intro"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "method",
+        "source"
+      ]
+    },
+    {
+      "id": "p98",
+      "plan": "Kimi Plus",
+      "model": "Kimi K3.1 Pro",
+      "status": "unquantified",
+      "finding": "Checked current international Kimi membership. New plans have monthly and five-hour limits; the weekly limit remains on legacy plans only. No absolute public K3.1 Pro token/API-dollar cap.",
+      "sources": [
+        "https://www.kimi.ai/help/kimi-code/benefits"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p99",
+      "plan": "Kimi Pro",
+      "model": "Kimi K3.1 Pro",
+      "status": "unquantified",
+      "finding": "Checked current international Kimi membership. New plans have monthly and five-hour limits; the weekly limit remains on legacy plans only. No absolute public K3.1 Pro token/API-dollar cap.",
+      "sources": [
+        "https://www.kimi.ai/help/kimi-code/benefits"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p100",
+      "plan": "Kimi Max",
+      "model": "Kimi K3.1 Pro",
+      "status": "unquantified",
+      "finding": "Checked current international Kimi membership. New plans have monthly and five-hour limits; the weekly limit remains on legacy plans only. No absolute public K3.1 Pro token/API-dollar cap.",
+      "sources": [
+        "https://www.kimi.ai/help/kimi-code/benefits"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p101",
+      "plan": "Kimi Ultra",
+      "model": "Kimi K3.1 Pro",
+      "status": "unquantified",
+      "finding": "Checked current international Kimi membership. New plans have monthly and five-hour limits; the weekly limit remains on legacy plans only. No absolute public K3.1 Pro token/API-dollar cap.",
+      "sources": [
+        "https://www.kimi.ai/help/kimi-code/benefits"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p102",
+      "plan": "DeepSeek direct API",
+      "model": "DeepSeek V4.1 Flash",
+      "status": "published-cap",
+      "finding": "Explicit $10 pay-as-you-go comparison budget, not a subscription grant. Direct API rates match; off-peak halves token prices, not the dollar budget.",
+      "sources": [
+        "https://api-docs.deepseek.com/quick_start/pricing/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 10,
+        "unit": "chosen metered USD budget"
+      },
+      "before": {
+        "low": 10,
+        "high": 10,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 10,
+        "high": 10,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p103",
+      "plan": "Command Code Go",
+      "model": "DeepSeek V4.1 Flash",
+      "status": "published-cap",
+      "finding": "Checked the DeepSeek V4.1 Flash row in the model-specific credit table (not the plan headline). These are shared-use ceilings, not additive credits per model. Extra charges/rolling windows remain separate.",
+      "sources": [
+        "https://commandcode.ai/docs/plans/go",
+        "https://commandcode.ai/docs/resources/usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 10,
+        "unit": "matched-rate inference USD"
+      },
+      "before": {
+        "low": 10,
+        "high": 10,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 10,
+        "high": 10,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p104",
+      "plan": "Command Code GOAT",
+      "model": "DeepSeek V4.1 Flash",
+      "status": "published-cap",
+      "finding": "Checked the DeepSeek V4.1 Flash row in the model-specific credit table (not the plan headline). These are shared-use ceilings, not additive credits per model. Extra charges/rolling windows remain separate.",
+      "sources": [
+        "https://commandcode.ai/docs/plans/goat",
+        "https://commandcode.ai/docs/resources/usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 100,
+        "unit": "matched-rate inference USD"
+      },
+      "before": {
+        "low": 100,
+        "high": 100,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 100,
+        "high": 100,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p105",
+      "plan": "Command Code Pro",
+      "model": "DeepSeek V4.1 Flash",
+      "status": "published-cap",
+      "finding": "Checked the DeepSeek V4.1 Flash row in the model-specific credit table (not the plan headline). These are shared-use ceilings, not additive credits per model. Extra charges/rolling windows remain separate.",
+      "sources": [
+        "https://commandcode.ai/docs/plans/pro",
+        "https://commandcode.ai/docs/resources/usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 110,
+        "unit": "matched-rate inference USD"
+      },
+      "before": {
+        "low": 110,
+        "high": 110,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 110,
+        "high": 110,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p106",
+      "plan": "DeepRelay Base",
+      "model": "DeepSeek V4.1 Flash",
+      "status": "recomputed",
+      "finding": "Checked separate input/output caps, model debit multiplier and 5× Plus scaling. Cached input consumes quota in full. At this mix input is binding; unused output capacity is not added as if it were spendable input. DeepSeek range is API peak/off-peak valuation, not more subscription tokens.",
+      "sources": [
+        "https://deeprelay.ai/pricing",
+        "https://api-docs.deepseek.com/quick_start/pricing/"
+      ],
+      "calculation": {
+        "kind": "token-caps",
+        "inputCap": 500000000.0,
+        "outputCap": 50000000.0,
+        "debitFactor": 1,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "apiRates": [
+          0.3,
+          0.006,
+          1.2
+        ],
+        "priceFactors": [
+          0.5,
+          1
+        ]
+      },
+      "before": {
+        "low": 4.85,
+        "high": 9.71,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 4.85,
+        "high": 9.71,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p107",
+      "plan": "DeepRelay Base",
+      "model": "Kimi K3.1 Pro",
+      "status": "recomputed",
+      "finding": "Checked separate input/output caps, model debit multiplier and 5× Plus scaling. Cached input consumes quota in full. At this mix input is binding; unused output capacity is not added as if it were spendable input. DeepSeek range is API peak/off-peak valuation, not more subscription tokens.",
+      "sources": [
+        "https://deeprelay.ai/pricing",
+        "https://www.kimi.ai/resources/kimi-k3-1-pro-pricing"
+      ],
+      "calculation": {
+        "kind": "token-caps",
+        "inputCap": 500000000.0,
+        "outputCap": 50000000.0,
+        "debitFactor": 30,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "apiRates": [
+          2,
+          0.2,
+          10
+        ],
+        "priceFactors": [
+          1,
+          1
+        ]
+      },
+      "before": {
+        "low": 4.92,
+        "high": 4.92,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 4.92,
+        "high": 4.92,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p108",
+      "plan": "DeepRelay Base",
+      "model": "GLM-5.3 Flash",
+      "status": "recomputed",
+      "finding": "Checked separate input/output caps, model debit multiplier and 5× Plus scaling. Cached input consumes quota in full. At this mix input is binding; unused output capacity is not added as if it were spendable input. DeepSeek range is API peak/off-peak valuation, not more subscription tokens.",
+      "sources": [
+        "https://deeprelay.ai/pricing",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "token-caps",
+        "inputCap": 500000000.0,
+        "outputCap": 50000000.0,
+        "debitFactor": 1.75,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "apiRates": [
+          0.15,
+          0.03,
+          0.5
+        ],
+        "priceFactors": [
+          1,
+          1
+        ]
+      },
+      "before": {
+        "low": 10.15,
+        "high": 10.15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 10.15,
+        "high": 10.15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p109",
+      "plan": "DeepRelay Plus",
+      "model": "DeepSeek V4.1 Flash",
+      "status": "recomputed",
+      "finding": "Checked separate input/output caps, model debit multiplier and 5× Plus scaling. Cached input consumes quota in full. At this mix input is binding; unused output capacity is not added as if it were spendable input. DeepSeek range is API peak/off-peak valuation, not more subscription tokens.",
+      "sources": [
+        "https://deeprelay.ai/pricing",
+        "https://api-docs.deepseek.com/quick_start/pricing/"
+      ],
+      "calculation": {
+        "kind": "token-caps",
+        "inputCap": 2500000000.0,
+        "outputCap": 250000000.0,
+        "debitFactor": 1,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "apiRates": [
+          0.3,
+          0.006,
+          1.2
+        ],
+        "priceFactors": [
+          0.5,
+          1
+        ]
+      },
+      "before": {
+        "low": 24.27,
+        "high": 48.54,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 24.27,
+        "high": 48.54,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p110",
+      "plan": "DeepRelay Plus",
+      "model": "Kimi K3.1 Pro",
+      "status": "recomputed",
+      "finding": "Checked separate input/output caps, model debit multiplier and 5× Plus scaling. Cached input consumes quota in full. At this mix input is binding; unused output capacity is not added as if it were spendable input. DeepSeek range is API peak/off-peak valuation, not more subscription tokens.",
+      "sources": [
+        "https://deeprelay.ai/pricing",
+        "https://www.kimi.ai/resources/kimi-k3-1-pro-pricing"
+      ],
+      "calculation": {
+        "kind": "token-caps",
+        "inputCap": 2500000000.0,
+        "outputCap": 250000000.0,
+        "debitFactor": 30,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "apiRates": [
+          2,
+          0.2,
+          10
+        ],
+        "priceFactors": [
+          1,
+          1
+        ]
+      },
+      "before": {
+        "low": 24.62,
+        "high": 24.62,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 24.62,
+        "high": 24.62,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p111",
+      "plan": "DeepRelay Plus",
+      "model": "GLM-5.3 Flash",
+      "status": "recomputed",
+      "finding": "Checked separate input/output caps, model debit multiplier and 5× Plus scaling. Cached input consumes quota in full. At this mix input is binding; unused output capacity is not added as if it were spendable input. DeepSeek range is API peak/off-peak valuation, not more subscription tokens.",
+      "sources": [
+        "https://deeprelay.ai/pricing",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "token-caps",
+        "inputCap": 2500000000.0,
+        "outputCap": 250000000.0,
+        "debitFactor": 1.75,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "apiRates": [
+          0.15,
+          0.03,
+          0.5
+        ],
+        "priceFactors": [
+          1,
+          1
+        ]
+      },
+      "before": {
+        "low": 50.75,
+        "high": 50.75,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 50.75,
+        "high": 50.75,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p112",
+      "plan": "Mistral Vibe Pro",
+      "model": "DeepSeek V4.1 Flash",
+      "status": "historical",
+      "finding": "Already excluded historical records retained unchanged. Old plan/sample conditions, model routing, preview discounts or prior source conversions do not establish current model-specific quotas.",
+      "sources": [
+        "https://www.teapaw.org/yuhasbeentaken/status/2123398659093995885",
+        "https://docs.mistral.ai/inference/pricing"
+      ],
+      "before": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "after": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p113",
+      "plan": "Mistral Vibe Pro",
+      "model": "GLM-5.3 Flash",
+      "status": "historical",
+      "finding": "Already excluded historical records retained unchanged. Old plan/sample conditions, model routing, preview discounts or prior source conversions do not establish current model-specific quotas.",
+      "sources": [
+        "https://mypriors.com/subsidies",
+        "https://docs.mistral.ai/inference/pricing"
+      ],
+      "before": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "after": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p114",
+      "plan": "Mistral Vibe Pro",
+      "model": "Mistral Large 4",
+      "status": "historical",
+      "finding": "Already excluded historical records retained unchanged. Old plan/sample conditions, model routing, preview discounts or prior source conversions do not establish current model-specific quotas.",
+      "sources": [
+        "https://mypriors.com/subsidies",
+        "https://docs.mistral.ai/inference/pricing"
+      ],
+      "before": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "after": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p115",
+      "plan": "MiMo Token Plan Lite",
+      "model": "MiMo V2.6 Pro",
+      "status": "recomputed",
+      "finding": "Recomputed each tier/model separately from 4.1B/11B/38B/82B monthly credits. Published USD rates avoid an invented exchange rate. Nighttime 0.8× debit increases capacity 1.25×; Pro and Flash share the balance.",
+      "sources": [
+        "https://mimo.mi.com/docs/en-US/price/token-plan",
+        "https://mimo.mi.com/docs/en-US/price/pay-as-you-go"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 4100000000.0,
+        "periodsPerMonth": 1,
+        "tokensPerCreditUnit": 1,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          300,
+          2.5,
+          600
+        ],
+        "apiRates": [
+          0.435,
+          0.0036,
+          0.87
+        ],
+        "offPeakFactor": 0.8
+      },
+      "before": {
+        "low": 5.94,
+        "high": 7.42,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 5.94,
+        "high": 7.42,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "methodSource"
+      ]
+    },
+    {
+      "id": "p116",
+      "plan": "MiMo Token Plan Lite",
+      "model": "MiMo V2.6 Flash",
+      "status": "recomputed",
+      "finding": "Recomputed each tier/model separately from 4.1B/11B/38B/82B monthly credits. Published USD rates avoid an invented exchange rate. Nighttime 0.8× debit increases capacity 1.25×; Pro and Flash share the balance.",
+      "sources": [
+        "https://mimo.mi.com/docs/en-US/price/token-plan",
+        "https://mimo.mi.com/docs/en-US/price/pay-as-you-go"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 4100000000.0,
+        "periodsPerMonth": 1,
+        "tokensPerCreditUnit": 1,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          100,
+          2,
+          200
+        ],
+        "apiRates": [
+          0.14,
+          0.0028,
+          0.28
+        ],
+        "offPeakFactor": 0.8
+      },
+      "before": {
+        "low": 5.74,
+        "high": 7.18,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 5.74,
+        "high": 7.18,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "methodSource"
+      ]
+    },
+    {
+      "id": "p117",
+      "plan": "MiMo Token Plan Standard",
+      "model": "MiMo V2.6 Pro",
+      "status": "recomputed",
+      "finding": "Recomputed each tier/model separately from 4.1B/11B/38B/82B monthly credits. Published USD rates avoid an invented exchange rate. Nighttime 0.8× debit increases capacity 1.25×; Pro and Flash share the balance.",
+      "sources": [
+        "https://mimo.mi.com/docs/en-US/price/token-plan",
+        "https://mimo.mi.com/docs/en-US/price/pay-as-you-go"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 11000000000.0,
+        "periodsPerMonth": 1,
+        "tokensPerCreditUnit": 1,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          300,
+          2.5,
+          600
+        ],
+        "apiRates": [
+          0.435,
+          0.0036,
+          0.87
+        ],
+        "offPeakFactor": 0.8
+      },
+      "before": {
+        "low": 15.93,
+        "high": 19.91,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15.93,
+        "high": 19.91,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "methodSource"
+      ]
+    },
+    {
+      "id": "p118",
+      "plan": "MiMo Token Plan Standard",
+      "model": "MiMo V2.6 Flash",
+      "status": "recomputed",
+      "finding": "Recomputed each tier/model separately from 4.1B/11B/38B/82B monthly credits. Published USD rates avoid an invented exchange rate. Nighttime 0.8× debit increases capacity 1.25×; Pro and Flash share the balance.",
+      "sources": [
+        "https://mimo.mi.com/docs/en-US/price/token-plan",
+        "https://mimo.mi.com/docs/en-US/price/pay-as-you-go"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 11000000000.0,
+        "periodsPerMonth": 1,
+        "tokensPerCreditUnit": 1,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          100,
+          2,
+          200
+        ],
+        "apiRates": [
+          0.14,
+          0.0028,
+          0.28
+        ],
+        "offPeakFactor": 0.8
+      },
+      "before": {
+        "low": 15.4,
+        "high": 19.25,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15.4,
+        "high": 19.25,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "methodSource"
+      ]
+    },
+    {
+      "id": "p119",
+      "plan": "MiMo Token Plan Pro",
+      "model": "MiMo V2.6 Pro",
+      "status": "recomputed",
+      "finding": "Recomputed each tier/model separately from 4.1B/11B/38B/82B monthly credits. Published USD rates avoid an invented exchange rate. Nighttime 0.8× debit increases capacity 1.25×; Pro and Flash share the balance.",
+      "sources": [
+        "https://mimo.mi.com/docs/en-US/price/token-plan",
+        "https://mimo.mi.com/docs/en-US/price/pay-as-you-go"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 38000000000.0,
+        "periodsPerMonth": 1,
+        "tokensPerCreditUnit": 1,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          300,
+          2.5,
+          600
+        ],
+        "apiRates": [
+          0.435,
+          0.0036,
+          0.87
+        ],
+        "offPeakFactor": 0.8
+      },
+      "before": {
+        "low": 55.03,
+        "high": 68.79,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 55.03,
+        "high": 68.79,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "methodSource"
+      ]
+    },
+    {
+      "id": "p120",
+      "plan": "MiMo Token Plan Pro",
+      "model": "MiMo V2.6 Flash",
+      "status": "recomputed",
+      "finding": "Recomputed each tier/model separately from 4.1B/11B/38B/82B monthly credits. Published USD rates avoid an invented exchange rate. Nighttime 0.8× debit increases capacity 1.25×; Pro and Flash share the balance.",
+      "sources": [
+        "https://mimo.mi.com/docs/en-US/price/token-plan",
+        "https://mimo.mi.com/docs/en-US/price/pay-as-you-go"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 38000000000.0,
+        "periodsPerMonth": 1,
+        "tokensPerCreditUnit": 1,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          100,
+          2,
+          200
+        ],
+        "apiRates": [
+          0.14,
+          0.0028,
+          0.28
+        ],
+        "offPeakFactor": 0.8
+      },
+      "before": {
+        "low": 53.2,
+        "high": 66.5,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 53.2,
+        "high": 66.5,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "methodSource"
+      ]
+    },
+    {
+      "id": "p121",
+      "plan": "MiMo Token Plan Max",
+      "model": "MiMo V2.6 Pro",
+      "status": "recomputed",
+      "finding": "Recomputed each tier/model separately from 4.1B/11B/38B/82B monthly credits. Published USD rates avoid an invented exchange rate. Nighttime 0.8× debit increases capacity 1.25×; Pro and Flash share the balance.",
+      "sources": [
+        "https://mimo.mi.com/docs/en-US/price/token-plan",
+        "https://mimo.mi.com/docs/en-US/price/pay-as-you-go"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 82000000000.0,
+        "periodsPerMonth": 1,
+        "tokensPerCreditUnit": 1,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          300,
+          2.5,
+          600
+        ],
+        "apiRates": [
+          0.435,
+          0.0036,
+          0.87
+        ],
+        "offPeakFactor": 0.8
+      },
+      "before": {
+        "low": 118.75,
+        "high": 148.43,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 118.75,
+        "high": 148.43,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "methodSource"
+      ]
+    },
+    {
+      "id": "p122",
+      "plan": "MiMo Token Plan Max",
+      "model": "MiMo V2.6 Flash",
+      "status": "recomputed",
+      "finding": "Recomputed each tier/model separately from 4.1B/11B/38B/82B monthly credits. Published USD rates avoid an invented exchange rate. Nighttime 0.8× debit increases capacity 1.25×; Pro and Flash share the balance.",
+      "sources": [
+        "https://mimo.mi.com/docs/en-US/price/token-plan",
+        "https://mimo.mi.com/docs/en-US/price/pay-as-you-go"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 82000000000.0,
+        "periodsPerMonth": 1,
+        "tokensPerCreditUnit": 1,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          100,
+          2,
+          200
+        ],
+        "apiRates": [
+          0.14,
+          0.0028,
+          0.28
+        ],
+        "offPeakFactor": 0.8
+      },
+      "before": {
+        "low": 114.8,
+        "high": 143.5,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 114.8,
+        "high": 143.5,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "methodSource"
+      ]
+    },
+    {
+      "id": "p123",
+      "plan": "Devin Max",
+      "model": "Opus 5.5",
+      "status": "source-limited",
+      "finding": "Recomputed the source’s fitted dollars per weekly percentage point × 100 × 4.35 weeks. Only one or two percentage-point drops per model, mostly uncached prompts; output and cache-heavy workloads are not established. Lowest effort is not mapped to a named setting unless documented.",
+      "sources": [
+        "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+        "https://devin.ai/pricing"
+      ],
+      "calculation": {
+        "kind": "scaled-range",
+        "base": [
+          1.24,
+          1.26
+        ],
+        "factor": 435,
+        "tolerance": 1
+      },
+      "before": {
+        "low": 539,
+        "high": 548,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 539,
+        "high": 548,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p124",
+      "plan": "Devin Max",
+      "model": "Fable 5.2",
+      "status": "source-limited",
+      "finding": "Recomputed the source’s fitted dollars per weekly percentage point × 100 × 4.35 weeks. Only one or two percentage-point drops per model, mostly uncached prompts; output and cache-heavy workloads are not established. Lowest effort is not mapped to a named setting unless documented.",
+      "sources": [
+        "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+        "https://devin.ai/pricing"
+      ],
+      "calculation": {
+        "kind": "scaled-range",
+        "base": [
+          0.92,
+          1.38
+        ],
+        "factor": 435,
+        "tolerance": 1
+      },
+      "before": {
+        "low": 400,
+        "high": 600,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 400,
+        "high": 600,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p125",
+      "plan": "Devin Max",
+      "model": "GPT-6.2 Astra",
+      "status": "source-limited",
+      "finding": "Recomputed the source’s fitted dollars per weekly percentage point × 100 × 4.35 weeks. Only one or two percentage-point drops per model, mostly uncached prompts; output and cache-heavy workloads are not established. Lowest effort is not mapped to a named setting unless documented.",
+      "sources": [
+        "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+        "https://devin.ai/pricing"
+      ],
+      "calculation": {
+        "kind": "scaled-range",
+        "base": [
+          0.7,
+          1.16
+        ],
+        "factor": 435,
+        "tolerance": 1
+      },
+      "before": {
+        "low": 305,
+        "high": 505,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 305,
+        "high": 505,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p126",
+      "plan": "Devin Max",
+      "model": "Gemini 4 Neon",
+      "status": "source-limited",
+      "finding": "Recomputed the source’s fitted dollars per weekly percentage point × 100 × 4.35 weeks. Only one or two percentage-point drops per model, mostly uncached prompts; output and cache-heavy workloads are not established. Lowest effort is not mapped to a named setting unless documented.",
+      "sources": [
+        "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+        "https://devin.ai/pricing"
+      ],
+      "calculation": {
+        "kind": "scaled-range",
+        "base": [
+          0.93,
+          1.08
+        ],
+        "factor": 435,
+        "tolerance": 1
+      },
+      "before": {
+        "low": 405,
+        "high": 470,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 405,
+        "high": 470,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p127",
+      "plan": "Devin Max",
+      "model": "GPT-6.1 Terra",
+      "status": "source-limited",
+      "finding": "Recomputed the source’s fitted dollars per weekly percentage point × 100 × 4.35 weeks. Only one or two percentage-point drops per model, mostly uncached prompts; output and cache-heavy workloads are not established. Lowest effort is not mapped to a named setting unless documented.",
+      "sources": [
+        "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+        "https://devin.ai/pricing"
+      ],
+      "calculation": {
+        "kind": "scaled-range",
+        "base": [
+          0.86,
+          1.29
+        ],
+        "factor": 435,
+        "tolerance": 1
+      },
+      "before": {
+        "low": 374,
+        "high": 561,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 374,
+        "high": 561,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p128",
+      "plan": "Google AI Pro",
+      "model": "Gemini 4 Neon",
+      "status": "alternative",
+      "finding": "Priors snapshot documents very small probe samples and tier scaling. These are genuine conflicting estimates, not new effort-specific allowances. Retained separately from the larger quota-meter samples.",
+      "sources": [
+        "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz"
+      ],
+      "before": {
+        "low": 411,
+        "high": 420,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 411,
+        "high": 420,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p129",
+      "plan": "Google AI Ultra 5×",
+      "model": "Gemini 4 Neon",
+      "status": "alternative",
+      "finding": "Priors snapshot documents very small probe samples and tier scaling. These are genuine conflicting estimates, not new effort-specific allowances. Retained separately from the larger quota-meter samples.",
+      "sources": [
+        "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz"
+      ],
+      "before": {
+        "low": 2402,
+        "high": 2402,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 2402,
+        "high": 2402,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p130",
+      "plan": "Qwen Token Plan Standard",
+      "model": "Qwen4-Max",
+      "status": "historical",
+      "finding": "Already excluded historical records retained unchanged. Old plan/sample conditions, model routing, preview discounts or prior source conversions do not establish current model-specific quotas.",
+      "sources": [
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
+        "https://x.com/SSHCodes/status/2123184045572096137"
+      ],
+      "before": {
+        "low": 87.76,
+        "high": 87.76,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "after": {
+        "low": 87.76,
+        "high": 87.76,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p131",
+      "plan": "Claude Ultra",
+      "model": "Fable 5.2",
+      "status": "historical",
+      "finding": "Already excluded historical records retained unchanged. Old plan/sample conditions, model routing, preview discounts or prior source conversions do not establish current model-specific quotas.",
+      "sources": [
+        "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
+        "https://www.mypriors.com/models/claude-fable-5.2"
+      ],
+      "before": {
+        "low": 2820,
+        "high": 2820,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "after": {
+        "low": 2820,
+        "high": 2820,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p132",
+      "plan": "OpenCode Go Teams",
+      "model": "DeepSeek V4.1 Flash",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 105,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 105,
+        "high": 105,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 105,
+        "high": 105,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p133",
+      "plan": "OpenCode Go Teams",
+      "model": "DeepSeek V4 Pro",
+      "status": "published-cap",
+      "finding": "Checked this model and tier in the official table. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. Existing incompatible-rate flags are retained; verifying a cap does not verify benchmark cost equivalence.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p134",
+      "plan": "Kiro Pro",
+      "model": "Kiro model picker",
+      "status": "unquantified",
+      "finding": "Official 1,000/2,000/5,000/10,000 monthly credits confirmed. The $0.04 top-up price and relative model multipliers do not define an absolute token-to-credit conversion. No invented API equivalence.",
+      "sources": [
+        "https://kiro.dev/pricing/",
+        "https://kiro.dev/docs/models/available-models/"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p135",
+      "plan": "Kiro Pro+",
+      "model": "Kiro model picker",
+      "status": "unquantified",
+      "finding": "Official 1,000/2,000/5,000/10,000 monthly credits confirmed. The $0.04 top-up price and relative model multipliers do not define an absolute token-to-credit conversion. No invented API equivalence.",
+      "sources": [
+        "https://kiro.dev/pricing/",
+        "https://kiro.dev/docs/models/available-models/"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p136",
+      "plan": "Kiro Pro Max",
+      "model": "Kiro model picker",
+      "status": "unquantified",
+      "finding": "Official 1,000/2,000/5,000/10,000 monthly credits confirmed. The $0.04 top-up price and relative model multipliers do not define an absolute token-to-credit conversion. No invented API equivalence.",
+      "sources": [
+        "https://kiro.dev/pricing/",
+        "https://kiro.dev/docs/models/available-models/"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p137",
+      "plan": "Kiro Power",
+      "model": "Kiro model picker",
+      "status": "unquantified",
+      "finding": "Official 1,000/2,000/5,000/10,000 monthly credits confirmed. The $0.04 top-up price and relative model multipliers do not define an absolute token-to-credit conversion. No invented API equivalence.",
+      "sources": [
+        "https://kiro.dev/pricing/",
+        "https://kiro.dev/docs/models/available-models/"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p138",
+      "plan": "Ollama Pro",
+      "model": "Kimi K3.1 Pro",
+      "status": "published-cap",
+      "finding": "Checked the model is offered, its input/cache/output rates and the $60 Pro/$300 Max balance. Shared monthly credits; count once, exclude top-ups and off-peak token bonuses from nominal dollars.",
+      "sources": [
+        "https://ollama.com/pricing",
+        "https://platform.kimi.ai/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "matched-rate cloud inference USD"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p139",
+      "plan": "Ollama Pro",
+      "model": "GLM-5.3",
+      "status": "published-cap",
+      "finding": "Checked the model is offered, its input/cache/output rates and the $60 Pro/$300 Max balance. Shared monthly credits; count once, exclude top-ups and off-peak token bonuses from nominal dollars.",
+      "sources": [
+        "https://ollama.com/pricing",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "matched-rate cloud inference USD"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p140",
+      "plan": "Ollama Pro",
+      "model": "GLM-5.3 Flash",
+      "status": "published-cap",
+      "finding": "Checked the model is offered, its input/cache/output rates and the $60 Pro/$300 Max balance. Shared monthly credits; count once, exclude top-ups and off-peak token bonuses from nominal dollars.",
+      "sources": [
+        "https://ollama.com/pricing",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "matched-rate cloud inference USD"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p141",
+      "plan": "Ollama Pro",
+      "model": "MiniMax M3.1 Flash",
+      "status": "published-cap",
+      "finding": "Checked the model is offered, its input/cache/output rates and the $60 Pro/$300 Max balance. Shared monthly credits; count once, exclude top-ups and off-peak token bonuses from nominal dollars.",
+      "sources": [
+        "https://ollama.com/pricing",
+        "https://platform.minimax.io/docs/pricing/overview"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "matched-rate cloud inference USD"
+      },
+      "before": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p142",
+      "plan": "Ollama Max",
+      "model": "Kimi K3.1 Pro",
+      "status": "published-cap",
+      "finding": "Checked the model is offered, its input/cache/output rates and the $60 Pro/$300 Max balance. Shared monthly credits; count once, exclude top-ups and off-peak token bonuses from nominal dollars.",
+      "sources": [
+        "https://ollama.com/pricing",
+        "https://platform.kimi.ai/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 300,
+        "unit": "matched-rate cloud inference USD"
+      },
+      "before": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p143",
+      "plan": "Ollama Max",
+      "model": "GLM-5.3",
+      "status": "published-cap",
+      "finding": "Checked the model is offered, its input/cache/output rates and the $60 Pro/$300 Max balance. Shared monthly credits; count once, exclude top-ups and off-peak token bonuses from nominal dollars.",
+      "sources": [
+        "https://ollama.com/pricing",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 300,
+        "unit": "matched-rate cloud inference USD"
+      },
+      "before": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p144",
+      "plan": "Ollama Max",
+      "model": "GLM-5.3 Flash",
+      "status": "published-cap",
+      "finding": "Checked the model is offered, its input/cache/output rates and the $60 Pro/$300 Max balance. Shared monthly credits; count once, exclude top-ups and off-peak token bonuses from nominal dollars.",
+      "sources": [
+        "https://ollama.com/pricing",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 300,
+        "unit": "matched-rate cloud inference USD"
+      },
+      "before": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p145",
+      "plan": "Ollama Max",
+      "model": "MiniMax M3.1 Flash",
+      "status": "published-cap",
+      "finding": "Checked the model is offered, its input/cache/output rates and the $60 Pro/$300 Max balance. Shared monthly credits; count once, exclude top-ups and off-peak token bonuses from nominal dollars.",
+      "sources": [
+        "https://ollama.com/pricing",
+        "https://platform.minimax.io/docs/pricing/overview"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 300,
+        "unit": "matched-rate cloud inference USD"
+      },
+      "before": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p146",
+      "plan": "Warp Build",
+      "model": "GPT-6.2 Sol High",
+      "status": "published-cap",
+      "finding": "Model and named High setting are offered. Build $20, Max $200, Business $20 per seat at API rates. Existing scenario correctly restricts the budget to local inference; hosted compute, agent time and tools can consume the shared balance.",
+      "sources": [
+        "https://www.warp.dev/pricing?product=warp",
+        "https://docs.warp.dev/agents/inference/model-choice/",
+        "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "local inference-only USD scenario"
+      },
+      "before": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p147",
+      "plan": "Warp Build",
+      "model": "GPT-6.2 Astra High",
+      "status": "published-cap",
+      "finding": "Model and named High setting are offered. Build $20, Max $200, Business $20 per seat at API rates. Existing scenario correctly restricts the budget to local inference; hosted compute, agent time and tools can consume the shared balance.",
+      "sources": [
+        "https://www.warp.dev/pricing?product=warp",
+        "https://docs.warp.dev/agents/inference/model-choice/",
+        "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "local inference-only USD scenario"
+      },
+      "before": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p148",
+      "plan": "Warp Build",
+      "model": "Grok 4.7 High",
+      "status": "published-cap",
+      "finding": "Model and named High setting are offered. Build $20, Max $200, Business $20 per seat at API rates. Existing scenario correctly restricts the budget to local inference; hosted compute, agent time and tools can consume the shared balance.",
+      "sources": [
+        "https://www.warp.dev/pricing?product=warp",
+        "https://docs.warp.dev/agents/inference/model-choice/",
+        "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "local inference-only USD scenario"
+      },
+      "before": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p149",
+      "plan": "Warp Max",
+      "model": "GPT-6.2 Sol High",
+      "status": "published-cap",
+      "finding": "Model and named High setting are offered. Build $20, Max $200, Business $20 per seat at API rates. Existing scenario correctly restricts the budget to local inference; hosted compute, agent time and tools can consume the shared balance.",
+      "sources": [
+        "https://www.warp.dev/pricing?product=warp",
+        "https://docs.warp.dev/agents/inference/model-choice/",
+        "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 200,
+        "unit": "local inference-only USD scenario"
+      },
+      "before": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p150",
+      "plan": "Warp Max",
+      "model": "GPT-6.2 Astra High",
+      "status": "published-cap",
+      "finding": "Model and named High setting are offered. Build $20, Max $200, Business $20 per seat at API rates. Existing scenario correctly restricts the budget to local inference; hosted compute, agent time and tools can consume the shared balance.",
+      "sources": [
+        "https://www.warp.dev/pricing?product=warp",
+        "https://docs.warp.dev/agents/inference/model-choice/",
+        "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 200,
+        "unit": "local inference-only USD scenario"
+      },
+      "before": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p151",
+      "plan": "Warp Max",
+      "model": "Grok 4.7 High",
+      "status": "published-cap",
+      "finding": "Model and named High setting are offered. Build $20, Max $200, Business $20 per seat at API rates. Existing scenario correctly restricts the budget to local inference; hosted compute, agent time and tools can consume the shared balance.",
+      "sources": [
+        "https://www.warp.dev/pricing?product=warp",
+        "https://docs.warp.dev/agents/inference/model-choice/",
+        "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 200,
+        "unit": "local inference-only USD scenario"
+      },
+      "before": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p152",
+      "plan": "Warp Business",
+      "model": "GPT-6.2 Sol High",
+      "status": "published-cap",
+      "finding": "Model and named High setting are offered. Build $20, Max $200, Business $20 per seat at API rates. Existing scenario correctly restricts the budget to local inference; hosted compute, agent time and tools can consume the shared balance.",
+      "sources": [
+        "https://www.warp.dev/pricing?product=warp",
+        "https://docs.warp.dev/agents/inference/model-choice/",
+        "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "local inference-only USD scenario"
+      },
+      "before": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p153",
+      "plan": "Warp Business",
+      "model": "GPT-6.2 Astra High",
+      "status": "published-cap",
+      "finding": "Model and named High setting are offered. Build $20, Max $200, Business $20 per seat at API rates. Existing scenario correctly restricts the budget to local inference; hosted compute, agent time and tools can consume the shared balance.",
+      "sources": [
+        "https://www.warp.dev/pricing?product=warp",
+        "https://docs.warp.dev/agents/inference/model-choice/",
+        "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "local inference-only USD scenario"
+      },
+      "before": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p154",
+      "plan": "Warp Business",
+      "model": "Grok 4.7 High",
+      "status": "published-cap",
+      "finding": "Model and named High setting are offered. Build $20, Max $200, Business $20 per seat at API rates. Existing scenario correctly restricts the budget to local inference; hosted compute, agent time and tools can consume the shared balance.",
+      "sources": [
+        "https://www.warp.dev/pricing?product=warp",
+        "https://docs.warp.dev/agents/inference/model-choice/",
+        "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "local inference-only USD scenario"
+      },
+      "before": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p155",
+      "plan": "ChatGPT Plus",
+      "model": "GPT-6.2 Sol",
+      "status": "source-limited",
+      "finding": "Original post confirms Plus, Medium, November 26–27 post-fix repeat runs and about $53/week. ×365.25/12/7 reproduces the stored projection. Two repeats of one workload are not population evidence.",
+      "sources": [
+        "https://www.reddit.com/r/codex/comments/1y753sp/gpt62_sols_usage_advantage_over_61_was_the/"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 53,
+        "factor": 4.348214285714286
+      },
+      "before": {
+        "low": 230.45535714285714,
+        "high": 230.45535714285714,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 230.45535714285714,
+        "high": 230.45535714285714,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "neon-medium-tokenusage-ultra20",
+      "plan": "Google AI Ultra 20×",
+      "model": "Gemini 4 Neon",
+      "status": "alternative",
+      "finding": "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional.",
+      "sources": [
+        "https://tokenusage.dev/",
+        "https://tokenusage.dev/method"
+      ],
+      "before": {
+        "low": 10000,
+        "high": 10000,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 10000,
+        "high": 10000,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "neon-medium-tokenusage-ultra5",
+      "plan": "Google AI Ultra 5×",
+      "model": "Gemini 4 Neon",
+      "status": "alternative",
+      "finding": "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional.",
+      "sources": [
+        "https://tokenusage.dev/",
+        "https://tokenusage.dev/method"
+      ],
+      "before": {
+        "low": 2600,
+        "high": 2600,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 2600,
+        "high": 2600,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "neon-medium-tokenusage-pro",
+      "plan": "Google AI Pro",
+      "model": "Gemini 4 Neon",
+      "status": "alternative",
+      "finding": "Matches the coding homepage card. Method prices recorded token categories including cache writes and uses 365.25/12/7 weeks; higher tiers are projections. Raw run JSON could not be retrieved, so this is source agreement, not an independently verified quota. Keep the declared Medium attribution provisional.",
+      "sources": [
+        "https://tokenusage.dev/",
+        "https://tokenusage.dev/method"
+      ],
+      "before": {
+        "low": 520,
+        "high": 520,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 520,
+        "high": 520,
+        "sampleEffort": "Medium",
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "muse-code-everyday-muse-spark-1-3-contributor",
+      "plan": "Muse Code Everyday",
+      "model": "Muse Spark 1.3 Contributor",
+      "status": "source-limited",
+      "finding": "Recomputed the original weekly Contributor sample with Contributor API rates; never substitute the much higher Standard prices. Current tier multiples confirmed. September quota may be stale; larger tiers are extrapolations, not observations.",
+      "sources": [
+        "https://www.reddit.com/r/opencode/comments/1w7o67y/muse_spark_13_contributor_muse_code_headless/",
+        "https://dev.meta.ai/docs/pricing-rate-limits",
+        "https://dev.meta.ai/docs/muse-code/subscriptions"
+      ],
+      "calculation": {
+        "kind": "token-quota",
+        "tokens": [
+          5076824,
+          73406313,
+          270409
+        ],
+        "apiRates": [
+          0.1,
+          0.002,
+          0.2
+        ],
+        "weeklyFraction": 1,
+        "weeksPerMonth": 4.33,
+        "tolerance": 0.02
+      },
+      "before": {
+        "low": 3.07,
+        "high": 3.07,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 3.07,
+        "high": 3.07,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "muse-code-high-muse-spark-1-3-contributor",
+      "plan": "Muse Code High",
+      "model": "Muse Spark 1.3 Contributor",
+      "status": "source-limited",
+      "finding": "Recomputed the original weekly Contributor sample with Contributor API rates; never substitute the much higher Standard prices. Current tier multiples confirmed. September quota may be stale; larger tiers are extrapolations, not observations.",
+      "sources": [
+        "https://www.reddit.com/r/opencode/comments/1w7o67y/muse_spark_13_contributor_muse_code_headless/",
+        "https://dev.meta.ai/docs/pricing-rate-limits",
+        "https://dev.meta.ai/docs/muse-code/subscriptions"
+      ],
+      "calculation": {
+        "kind": "token-quota",
+        "tokens": [
+          5076824,
+          73406313,
+          270409
+        ],
+        "apiRates": [
+          0.1,
+          0.002,
+          0.2
+        ],
+        "weeklyFraction": 1,
+        "weeksPerMonth": 21.65,
+        "tolerance": 0.02
+      },
+      "before": {
+        "low": 15.34,
+        "high": 15.34,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15.34,
+        "high": 15.34,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "muse-code-power-muse-spark-1-3-contributor",
+      "plan": "Muse Code Power",
+      "model": "Muse Spark 1.3 Contributor",
+      "status": "source-limited",
+      "finding": "Recomputed the original weekly Contributor sample with Contributor API rates; never substitute the much higher Standard prices. Current tier multiples confirmed. September quota may be stale; larger tiers are extrapolations, not observations.",
+      "sources": [
+        "https://www.reddit.com/r/opencode/comments/1w7o67y/muse_spark_13_contributor_muse_code_headless/",
+        "https://dev.meta.ai/docs/pricing-rate-limits",
+        "https://dev.meta.ai/docs/muse-code/subscriptions"
+      ],
+      "calculation": {
+        "kind": "token-quota",
+        "tokens": [
+          5076824,
+          73406313,
+          270409
+        ],
+        "apiRates": [
+          0.1,
+          0.002,
+          0.2
+        ],
+        "weeklyFraction": 1,
+        "weeksPerMonth": 86.6,
+        "tolerance": 0.02
+      },
+      "before": {
+        "low": 61.36,
+        "high": 61.36,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 61.36,
+        "high": 61.36,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "muse-code-maximum-muse-spark-1-3-contributor",
+      "plan": "Muse Code Maximum",
+      "model": "Muse Spark 1.3 Contributor",
+      "status": "source-limited",
+      "finding": "Recomputed the original weekly Contributor sample with Contributor API rates; never substitute the much higher Standard prices. Current tier multiples confirmed. September quota may be stale; larger tiers are extrapolations, not observations.",
+      "sources": [
+        "https://www.reddit.com/r/opencode/comments/1w7o67y/muse_spark_13_contributor_muse_code_headless/",
+        "https://dev.meta.ai/docs/pricing-rate-limits",
+        "https://dev.meta.ai/docs/muse-code/subscriptions"
+      ],
+      "calculation": {
+        "kind": "token-quota",
+        "tokens": [
+          5076824,
+          73406313,
+          270409
+        ],
+        "apiRates": [
+          0.1,
+          0.002,
+          0.2
+        ],
+        "weeklyFraction": 1,
+        "weeksPerMonth": 346.4,
+        "tolerance": 0.02
+      },
+      "before": {
+        "low": 245.45,
+        "high": 245.45,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 245.45,
+        "high": 245.45,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "qwen-token-plan-lite-qwen3-7-plus",
+      "plan": "Qwen Token Plan Lite",
+      "model": "Qwen3.7 Plus",
+      "status": "source-limited",
+      "finding": "Recomputed each current credit cap using the July 287,680-input-token/172.75-credit probe. The experiment bills a mainland-based credit schedule; the valuation explicitly uses international discounted API prices, not a universal credit/USD exchange. Almost no output and no cache: unsuitable as a measured coding allowance. Current per-model burn rate remains unverified.",
+      "sources": [
+        "https://github.com/oliver-mee/alibaba-token-plan-wiki/blob/main/data/credit-rate-experiment.md",
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview",
+        "https://docs.qwencloud.com/developer-guides/getting-started/model-prices"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 0.0015986848046309694,
+        "factor": 20000,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": 31.97,
+        "high": 31.97,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 31.97,
+        "high": 31.97,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "qwen-token-plan-essential-qwen3-7-plus",
+      "plan": "Qwen Token Plan Essential",
+      "model": "Qwen3.7 Plus",
+      "status": "source-limited",
+      "finding": "Recomputed each current credit cap using the July 287,680-input-token/172.75-credit probe. The experiment bills a mainland-based credit schedule; the valuation explicitly uses international discounted API prices, not a universal credit/USD exchange. Almost no output and no cache: unsuitable as a measured coding allowance. Current per-model burn rate remains unverified.",
+      "sources": [
+        "https://github.com/oliver-mee/alibaba-token-plan-wiki/blob/main/data/credit-rate-experiment.md",
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview",
+        "https://docs.qwencloud.com/developer-guides/getting-started/model-prices"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 0.0015986848046309694,
+        "factor": 45000,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": 71.94,
+        "high": 71.94,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 71.94,
+        "high": 71.94,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "qwen-token-plan-standard-qwen3-7-plus",
+      "plan": "Qwen Token Plan Standard",
+      "model": "Qwen3.7 Plus",
+      "status": "source-limited",
+      "finding": "Recomputed each current credit cap using the July 287,680-input-token/172.75-credit probe. The experiment bills a mainland-based credit schedule; the valuation explicitly uses international discounted API prices, not a universal credit/USD exchange. Almost no output and no cache: unsuitable as a measured coding allowance. Current per-model burn rate remains unverified.",
+      "sources": [
+        "https://github.com/oliver-mee/alibaba-token-plan-wiki/blob/main/data/credit-rate-experiment.md",
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview",
+        "https://docs.qwencloud.com/developer-guides/getting-started/model-prices"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 0.0015986848046309694,
+        "factor": 80000,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": 127.9,
+        "high": 127.9,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 127.9,
+        "high": 127.9,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "qwen-token-plan-pro-qwen3-7-plus",
+      "plan": "Qwen Token Plan Pro",
+      "model": "Qwen3.7 Plus",
+      "status": "source-limited",
+      "finding": "Recomputed each current credit cap using the July 287,680-input-token/172.75-credit probe. The experiment bills a mainland-based credit schedule; the valuation explicitly uses international discounted API prices, not a universal credit/USD exchange. Almost no output and no cache: unsuitable as a measured coding allowance. Current per-model burn rate remains unverified.",
+      "sources": [
+        "https://github.com/oliver-mee/alibaba-token-plan-wiki/blob/main/data/credit-rate-experiment.md",
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview",
+        "https://docs.qwencloud.com/developer-guides/getting-started/model-prices"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 0.0015986848046309694,
+        "factor": 200000,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": 319.74,
+        "high": 319.74,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 319.74,
+        "high": 319.74,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "qwen-token-plan-team-standard-qwen3-7-plus",
+      "plan": "Qwen Token Plan Team Standard",
+      "model": "Qwen3.7 Plus",
+      "status": "source-limited",
+      "finding": "Recomputed each current credit cap using the July 287,680-input-token/172.75-credit probe. The experiment bills a mainland-based credit schedule; the valuation explicitly uses international discounted API prices, not a universal credit/USD exchange. Almost no output and no cache: unsuitable as a measured coding allowance. Current per-model burn rate remains unverified.",
+      "sources": [
+        "https://github.com/oliver-mee/alibaba-token-plan-wiki/blob/main/data/credit-rate-experiment.md",
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview",
+        "https://docs.qwencloud.com/developer-guides/getting-started/model-prices"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 0.0015986848046309694,
+        "factor": 25000,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": 39.97,
+        "high": 39.97,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 39.97,
+        "high": 39.97,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "qwen-token-plan-team-pro-qwen3-7-plus",
+      "plan": "Qwen Token Plan Team Pro",
+      "model": "Qwen3.7 Plus",
+      "status": "source-limited",
+      "finding": "Recomputed each current credit cap using the July 287,680-input-token/172.75-credit probe. The experiment bills a mainland-based credit schedule; the valuation explicitly uses international discounted API prices, not a universal credit/USD exchange. Almost no output and no cache: unsuitable as a measured coding allowance. Current per-model burn rate remains unverified.",
+      "sources": [
+        "https://github.com/oliver-mee/alibaba-token-plan-wiki/blob/main/data/credit-rate-experiment.md",
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview",
+        "https://docs.qwencloud.com/developer-guides/getting-started/model-prices"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 0.0015986848046309694,
+        "factor": 100000,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": 159.87,
+        "high": 159.87,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 159.87,
+        "high": 159.87,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "qwen-token-plan-team-max-qwen3-7-plus",
+      "plan": "Qwen Token Plan Team Max",
+      "model": "Qwen3.7 Plus",
+      "status": "source-limited",
+      "finding": "Recomputed each current credit cap using the July 287,680-input-token/172.75-credit probe. The experiment bills a mainland-based credit schedule; the valuation explicitly uses international discounted API prices, not a universal credit/USD exchange. Almost no output and no cache: unsuitable as a measured coding allowance. Current per-model burn rate remains unverified.",
+      "sources": [
+        "https://github.com/oliver-mee/alibaba-token-plan-wiki/blob/main/data/credit-rate-experiment.md",
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview",
+        "https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview",
+        "https://docs.qwencloud.com/developer-guides/getting-started/model-prices"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 0.0015986848046309694,
+        "factor": 250000,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": 399.68,
+        "high": 399.68,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 399.68,
+        "high": 399.68,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "z-ai-coding-team-standard-glm-5-3",
+      "plan": "Z.ai Coding Team Standard",
+      "model": "GLM-5.3",
+      "status": "recomputed",
+      "finding": "Recomputed from credits, model-specific debit coefficients and direct API prices. 4.35 weeks/month is a stated projection. The 2× range is peak/off-peak, not a confidence interval. Flash promotional and regular periods must not be competing current allowances.",
+      "sources": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/guides/overview/pricing",
+        "https://docs.z.ai/devpack/teamplan.md"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 66000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          6.9,
+          1.7,
+          24
+        ],
+        "apiRates": [
+          1.4,
+          0.26,
+          4.4
+        ],
+        "offPeakFactor": 0.5
+      },
+      "before": {
+        "low": 457.23,
+        "high": 914.46,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 457.23,
+        "high": 914.46,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "z-ai-coding-team-premium-glm-5-3",
+      "plan": "Z.ai Coding Team Premium",
+      "model": "GLM-5.3",
+      "status": "recomputed",
+      "finding": "Recomputed from credits, model-specific debit coefficients and direct API prices. 4.35 weeks/month is a stated projection. The 2× range is peak/off-peak, not a confidence interval. Flash promotional and regular periods must not be competing current allowances.",
+      "sources": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/guides/overview/pricing",
+        "https://docs.z.ai/devpack/teamplan.md"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 155000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          6.9,
+          1.7,
+          24
+        ],
+        "apiRates": [
+          1.4,
+          0.26,
+          4.4
+        ],
+        "offPeakFactor": 0.5
+      },
+      "before": {
+        "low": 1073.8,
+        "high": 2147.6,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1073.8,
+        "high": 2147.6,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "copilot-pro",
+      "plan": "GitHub Copilot Pro",
+      "model": "GPT-6.2 Sol",
+      "status": "published-cap",
+      "finding": "Checked recurring credits and GPT-6.2 Sol standard-context input/cache/write/output rates. One shared pool; no welcome grants or banked balance. Copilot Flex is variable, not guaranteed perpetual capacity.",
+      "sources": [
+        "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+        "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 15,
+        "unit": "matched-rate inference USD"
+      },
+      "before": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15,
+        "high": 15,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "copilot-pro-plus",
+      "plan": "GitHub Copilot Pro+",
+      "model": "GPT-6.2 Sol",
+      "status": "published-cap",
+      "finding": "Checked recurring credits and GPT-6.2 Sol standard-context input/cache/write/output rates. One shared pool; no welcome grants or banked balance. Copilot Flex is variable, not guaranteed perpetual capacity.",
+      "sources": [
+        "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+        "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 70,
+        "unit": "matched-rate inference USD"
+      },
+      "before": {
+        "low": 70,
+        "high": 70,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 70,
+        "high": 70,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "copilot-max",
+      "plan": "GitHub Copilot Max",
+      "model": "GPT-6.2 Sol",
+      "status": "published-cap",
+      "finding": "Checked recurring credits and GPT-6.2 Sol standard-context input/cache/write/output rates. One shared pool; no welcome grants or banked balance. Copilot Flex is variable, not guaranteed perpetual capacity.",
+      "sources": [
+        "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing",
+        "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 200,
+        "unit": "matched-rate inference USD"
+      },
+      "before": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 200,
+        "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "zed-pro",
+      "plan": "Zed Pro",
+      "model": "GPT-6.1 Sol",
+      "status": "recomputed",
+      "finding": "Published $5 included balance at provider rates plus 10% buys $5/1.10 in API-equivalent tokens. Trial credit and paid overage excluded.",
+      "sources": [
+        "https://zed.dev/docs/account/plans-and-pricing",
+        "https://zed.dev/docs/account/zed-hosted-models"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 5,
+        "factor": 0.9090909090909091,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": 4.55,
+        "high": 4.55,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 4.55,
+        "high": 4.55,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "venice-pro-plus",
+      "plan": "Venice Pro Plus",
+      "model": "GPT-6.2 Sol",
+      "status": "published-cap",
+      "finding": "Checked recurring credits and GPT-6.2 Sol standard-context input/cache/write/output rates. One shared pool; no welcome grants or banked balance. Copilot Flex is variable, not guaranteed perpetual capacity.",
+      "sources": [
+        "https://venice.ai/venice-api",
+        "https://docs.venice.ai/pricing"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 75,
+        "unit": "matched-rate inference USD"
+      },
+      "before": {
+        "low": 75,
+        "high": 75,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 75,
+        "high": 75,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "venice-max",
+      "plan": "Venice Max",
+      "model": "GPT-6.2 Sol",
+      "status": "published-cap",
+      "finding": "Checked recurring credits and GPT-6.2 Sol standard-context input/cache/write/output rates. One shared pool; no welcome grants or banked balance. Copilot Flex is variable, not guaranteed perpetual capacity.",
+      "sources": [
+        "https://venice.ai/venice-api",
+        "https://docs.venice.ai/pricing"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 225,
+        "unit": "matched-rate inference USD"
+      },
+      "before": {
+        "low": 225,
+        "high": 225,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 225,
+        "high": 225,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "mistral-large4-access",
+      "plan": "Mistral Vibe Pro",
+      "model": "Mistral Large 4",
+      "status": "unquantified",
+      "finding": "Official CLI configuration confirms Large 4 access/default. It does not establish this model’s absolute Vibe subscription allowance; do not copy the Medium 3.5 account-reported $300 across.",
+      "sources": [
+        "https://docs.mistral.ai/vibe/code/cli/configuration",
+        "https://mistral.ai/pricing/"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    }
+  ],
+  "projections": [
+    {
+      "model": "GPT-6.2 Astra",
+      "status": "source-limited",
+      "finding": "Current Priors model page matches the 7.7× Plus / 15× Pro values. One-app T3 Code population, Nov 28–Dec 4; source token mix is explicit. Rounded ratios are not a universal quota and raw user logs were not replayed.",
+      "sources": [
+        "https://www.mypriors.com/models/gpt-6.2-astra"
+      ]
+    },
+    {
+      "model": "Fable 5.2",
+      "status": "source-limited",
+      "finding": "Pinned snapshot supports 13.6× Fable-only allocation and the alternative mixed Fable/Opus pool. $705/week Fable plus $1,710.50/week Opus ×4 = $9,662 total, not $2,720 plus a full Opus allowance. The current official pricing comparison explicitly limits Fable to 50% of weekly usage on Max and Ultra; the API-dollar amounts come from the dated sample, not a published dollar quota.",
+      "sources": [
+        "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
+        "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
+        "https://claude.com/pricing"
+      ]
+    }
+  ]
+}

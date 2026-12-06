@@ -123,6 +123,8 @@ export async function loadIndex() {
     }
   }
   for(const row of allowances) {
+    for(const field of ['validFrom','validThrough']) if(row[field]) requireData(/^\d{4}-\d{2}-\d{2}$/.test(row[field]) && new Date(row[field]).toISOString().slice(0,10)===row[field],row.id+': invalid '+field);
+    requireData(!row.validFrom||!row.validThrough||row.validFrom<=row.validThrough,row.id+': inverted allowance dates');
     if(row.alternativeTo) {
       const primary=allowances.find(r=>r.id===row.alternativeTo);
       requireData(primary&&!primary.alternativeTo&&primary.plan===row.plan&&primary.model===row.model,row.id+': invalid alternative allowance reference');
@@ -194,7 +196,7 @@ export async function loadIndex() {
   // Retain current included-usage records with unknown caps; chart estimates
   // still require positive, compatible model/effort-specific evidence.
   const includedNames = new Set(capacity.filter(row =>
-    !row.metered && !row.historicalSnapshot && ['published','observed','modeled','unknown'].includes(row.category) && row.method?.trim() && row.model?.trim()
+    !row.metered && !row.historicalSnapshot && !row.inactiveAsOf && ['published','observed','modeled','unknown'].includes(row.category) && row.method?.trim() && row.model?.trim()
   ).map(row => row.plan));
   const publishedCatalog = catalog.filter(plan => !plan.metered && Number.isFinite(plan.price) && plan.price > 0 && includedNames.has(plan.name));
   const publishedNames = new Set(publishedCatalog.map(plan => plan.name));
