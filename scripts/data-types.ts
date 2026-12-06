@@ -1,0 +1,209 @@
+export interface Plan {
+  name: string;
+  cat: string;
+  price: number | null;
+  src: string;
+  currency?: string;
+  credit?: number | null;
+  cloud: string;
+  dictation: string;
+  models: string;
+  usage: string;
+  extras: string;
+  feature?: string | null;
+  checkout?: string;
+  metered?: boolean;
+  billingUnit?: string;
+  audience?: string;
+  auditNote?: string;
+}
+
+export interface AllowanceRecord {
+  id: string;
+  plan: string;
+  model: string;
+  provider: string;
+  price?: number;
+  low: number | null;
+  high: number | null;
+  reset?: number;
+  resets?: number;
+  cacheShare?: number;
+  basis: string;
+  method: string;
+  source: string;
+  methodSource?: string | null;
+  resetSource?: string;
+  category: string;
+  historicalSnapshot?: boolean;
+  metered: boolean;
+  workloadModel: string;
+  sampleEffort: string | null;
+  fixedAllowance: boolean;
+  scenarioEffort: string | null;
+  billingUnit?: string;
+  planSource?: string;
+  valueEffortDescription?: string;
+  taskCostComparable?: boolean;
+  turnProjectionBasis?: string;
+  tierNote?: string | null;
+  cloud?: string;
+  display?: string;
+  units?: number;
+  modelSource?: string;
+}
+
+export interface ModelRun {
+  model: string;
+  effort: string;
+}
+
+export interface BenchmarkCost extends ModelRun {
+  turnCost?: number | null;
+  turnSource?: string | null;
+  fcTask?: number | null;
+  pass?: number | null;
+  fcSource?: string | null;
+  aaTask?: number | null;
+  aaSource?: string | null;
+  sampleNote?: string;
+  aaScore?: number | null;
+  turnObservedAt?: string;
+  turnSample?: Record<string, unknown>;
+}
+
+export interface CodingAgentRun extends ModelRun {
+  harness: string;
+  settings: string;
+  score: number;
+  components: { frontier: number; terminal: number; atlas: number };
+  costPerTask: number | null;
+  source: string;
+  checked: string;
+  precision: string;
+}
+
+export interface TerminalRun extends ModelRun {
+  fraction: number;
+  harness: string;
+  source: string;
+  costPerTrial: number | null;
+  solved?: number;
+  trials?: number;
+  cost?: number;
+}
+
+export interface RepositoryRun extends ModelRun {
+  harness?: string;
+  passed?: number;
+  attempts?: number;
+  costPerAttempt: number | null;
+  publisher?: string;
+  source?: string;
+  reportedPercent?: number;
+  samples?: number;
+}
+
+export interface PlanFeature {
+  label: string;
+  detail: string;
+  sources: [label: string, url: string][];
+  summary?: string;
+}
+
+export interface ModelRate {
+  id: string;
+  name: string;
+  effort: string;
+  provider: string;
+  routeLabel?: string;
+  input: number | null;
+  cache: number | null;
+  output: number | null;
+  rateSource: string;
+  ratesNote: string;
+  aa?: number | null;
+  aaSource?: string | null;
+  arena?: number | null;
+  arenaSource?: string | null;
+  routeKind: string;
+  routerSlug: string | null;
+}
+
+export interface MethodNote {
+  title: string;
+  text: string;
+  links: ({ label: string } & (
+    | { source: string; url?: never }
+    | { url: string; source?: never }
+  ))[];
+}
+
+export interface SourceIndex {
+  index: {
+    updated: string;
+    planAliases: Record<string, string>;
+    openRouterSlugs: Record<string, string>;
+    presets: Record<string, string[]>;
+    comparisons: Record<string, string[]> & {
+      starter: string[];
+      premium: string[];
+    };
+  };
+  catalog: Plan[];
+  planInclusions: Record<string, Record<string, PlanFeature>>;
+  allowances: AllowanceRecord[];
+  models: ModelRate[];
+  credits: {
+    plan: string;
+    value: number;
+    kind: string;
+    method: string;
+    source: string;
+    display?: string;
+    units?: number;
+    unitRate?: number;
+    methodSource?: string;
+  }[];
+  agents: {
+    title: string;
+    plans: string[];
+    host: string;
+    workflow: string;
+    billing: string;
+    terms: string;
+    docs: string;
+  }[];
+  sources: Record<string, string>;
+  methodology: MethodNote[];
+  subscriptionEstimates: {
+    model: string;
+    source: string;
+    terms: string;
+    checked: string;
+    period: string;
+    sample: string;
+    tokenMix: string;
+    limitations: string;
+    plans: { plan: string; monthlyFee: number; apiValueRatio: number }[];
+  }[];
+  benchmarkCosts: BenchmarkCost[];
+  codingAgentIndex: CodingAgentRun[];
+  leaderboard: (ModelRun & {
+    harness: string;
+    solved: number;
+    trials: number;
+    cost: number;
+    displayModel?: string;
+    displayHarness?: string;
+  })[];
+  aaTerminalRuns: TerminalRun[];
+  additionalRuns: {
+    model: string;
+    harness: string;
+    score: number;
+    source: string;
+  }[];
+  ramp: RepositoryRun[];
+  deepswe: RepositoryRun[];
+}

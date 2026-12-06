@@ -1,15 +1,20 @@
 // Regenerate the route previews when their titles or the visual identity change.
-import { chromium } from 'playwright';
-import { readFile, mkdir } from 'node:fs/promises';
-import routes from '../src/routes.json' with {type:'json'};
+import { chromium } from "playwright";
+import { readFile, mkdir } from "node:fs/promises";
+import routes from "../src/routes.json" with { type: "json" };
 
-const root=new URL('../src/',import.meta.url);
-const font=(await readFile(new URL('fonts/ui.woff2',root))).toString('base64');
-const browser=await chromium.launch({channel:'chrome'});
+const root = new URL("../src/", import.meta.url);
+const font = (await readFile(new URL("fonts/ui.woff2", root))).toString(
+  "base64",
+);
+const browser = await chromium.launch({ channel: "chrome" });
 try {
-  const page=await browser.newPage({viewport:{width:1200,height:630},deviceScaleFactor:1});
-  await mkdir(new URL('social/',root),{recursive:true});
-  for(const [route,[title,description]] of Object.entries(routes)) {
+  const page = await browser.newPage({
+    viewport: { width: 1200, height: 630 },
+    deviceScaleFactor: 1,
+  });
+  await mkdir(new URL("social/", root), { recursive: true });
+  for (const [route, [title, description]] of Object.entries(routes)) {
     await page.setContent(`<style>
       @font-face{font-family:Geist;src:url(data:font/woff2;base64,${font});font-weight:100 900}
       *{box-sizing:border-box}body{margin:0;padding:58px 64px;background:#111113;color:#fafafa;font:24px Geist}
@@ -22,7 +27,11 @@ try {
       .signature i:nth-child(2){height:66%;color:#87adff}.signature i:last-child{height:100%;color:#ff9a74}
     </style><header><span class="mark"><i></i><i></i><i></i></span>Tim’s AI Plan Index</header><h1>${title}</h1><p>${description}</p>
     <footer>By Tim Borovkov</footer><div class="signature" aria-hidden="true"><i></i><i></i><i></i></div>`);
-    await page.evaluate(()=>document.fonts.ready);
-    await page.screenshot({path:new URL('social/'+route+'.png',root).pathname});
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({
+      path: new URL("social/" + route + ".png", root).pathname,
+    });
   }
-} finally {await browser.close();}
+} finally {
+  await browser.close();
+}

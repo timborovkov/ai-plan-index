@@ -1,41 +1,11 @@
 <!doctype html>
-<html lang="en" data-section="__SECTION__" data-root="__ROOT__">
+<html lang="en" data-section="__SECTION__" data-root="__ROOT__"__LOAD_STATE__>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" id="themeColor" content="#fafafa">
-<script>
-const guideTheme = (() => {
-  const key = 'ai-subscriptions-theme';
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
-  let preference = 'system';
-  try {
-    const stored = localStorage.getItem(key);
-    if (stored === 'light' || stored === 'dark') preference = stored;
-  } catch {}
-
-  function apply() {
-    const dark = preference === 'system' ? system.matches : preference === 'dark';
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    document.getElementById('themeColor').content = dark ? '#0a0a0a' : '#fafafa';
-  }
-
-  apply();
-  system.addEventListener('change', apply);
-  return {
-    get preference() { return preference; },
-    set(value) {
-      preference = value;
-      try {
-        if (value === 'system') localStorage.removeItem(key);
-        else localStorage.setItem(key, value);
-      } catch {}
-      apply();
-    },
-  };
-})();
-</script>
+__THEME_ENTRY__
 <title>Tim's AI Plan Index</title>
 <meta name="description" content="Compare AI coding subscriptions by price, model allowances, API rates, benchmark costs, and hosted or external agent access.">
 <meta name="author" content="Tim Borovkov">
@@ -85,7 +55,7 @@ __STYLE_ENTRY__
   </div>
 </header>
 <div id="loadStatus" class="sr" role="status"></div>
-<div class="shell load-error" id="loadError" hidden role="alert"><h2>Plan data couldn’t load</h2><p>Try loading this page again.</p><button type="button" class="text-button" onclick="location.reload()">Retry</button></div>
+<div class="shell load-error" id="loadError" hidden role="alert"><h2>Plan data couldn’t load</h2><p>Try loading this page again.</p><button type="button" class="text-button" id="loadRetry">Retry</button></div>
 <main class="shell workspace">
   <noscript><p class="noscript">Enable JavaScript to compare plans and explore the data.</p></noscript>
   <section id="guideIntro" class="comparison-intro" aria-labelledby="guideTitle">
@@ -290,19 +260,7 @@ __STYLE_ENTRY__
   <form method="dialog" class="dialog-bottom"><span id="comparePickerStatus" class="count-note" aria-live="polite"></span><button class="text-button" autofocus>Done</button></form>
 </dialog>
 <dialog id="scenarioDialog" aria-labelledby="scenarioTitle"><div class="dialog-top"><h2 id="scenarioTitle">Expected allowance use</h2><p>Choose the share of each plan’s allowance you expect to use. Each plan keeps its full monthly fee.</p><input type="range" min="1" max="100" value="100" id="useShare" aria-label="Allowance used"><output for="useShare" id="shareValue">100%</output><br><label class="check"><input id="useTaskResets" type="checkbox"> Include historical resets in task and turn estimates</label></div><form method="dialog" class="dialog-bottom"><span></span><button class="text-button">Done</button></form></dialog>
-<script>
-const themeButtons = Array.from(document.getElementById('themeControl').querySelectorAll('[data-theme-option]'));
-function updateThemeButtons() {
-  for(const button of themeButtons) button.setAttribute('aria-pressed',String(button.dataset.themeOption===guideTheme.preference));
-}
-document.getElementById('themeControl').addEventListener('click',event=>{
-  const option=event.target.closest('[data-theme-option]')?.dataset.themeOption;
-  if(!option) return;
-  guideTheme.set(option);
-  updateThemeButtons();
-});
-updateThemeButtons();
-</script>
+__THEME_CONTROLS_ENTRY__
 __APP_ENTRY__
 </body>
 </html>

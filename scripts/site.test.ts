@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { beforeAll, test } from "bun:test";
+
+async function runScript(name: string) {
+  const path = fileURLToPath(new URL(name, import.meta.url));
+  const child = Bun.spawn([process.execPath, path], {
+    stdout: "inherit",
+    stderr: "inherit",
+  });
+  assert.equal(await child.exited, 0, `${name} failed`);
+}
+
+beforeAll(() => runScript("build.ts"));
+test(
+  "static site and offline index",
+  () => runScript("check-site.ts"),
+  180_000,
+);
+test("comparison explorer", () => runScript("check-explorer.ts"), 120_000);
+test("score highlights", () => runScript("check-highlights.ts"), 120_000);
+test("value picks", () => runScript("check-value-picks.ts"), 120_000);
