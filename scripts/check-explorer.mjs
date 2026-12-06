@@ -112,7 +112,7 @@ try {
     assert.equal(await page.locator('.score-dot:not(.variant-dot)').count(),4);
     await page.goto('http://explorer.invalid/compare/?benchmark=codingIndex&x=turns&plans=ChatGPT+Pro+200&runs='+encodeURIComponent(JSON.stringify([['ChatGPT Pro 200','GPT-6.2 Sol','High']])));
     assert.equal(await page.locator('.score-dot:not(.variant-dot)').count(),1,'same-model cross-effort estimate is disclosed and plotted');
-    assert.match(await page.locator('#scoreReadout').innerText(),/47 pts[\s\S]*6,400–7,100[\s\S]*Cross-effort estimate/);
+    assert.match(await page.locator('#scoreReadout').innerText(),/47 pts[\s\S]*6,400–7,100[\s\S]*Usage estimated from Low allowance/);
     await page.locator('#scoreReadout .selected-calculation > summary').click();
     assert.match(await page.locator('#scoreReadout').innerText(),/Low allowance[\s\S]*same API-equivalent value/);
     await page.locator('#scoreOptions > summary').click();

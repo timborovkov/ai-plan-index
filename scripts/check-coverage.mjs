@@ -20,7 +20,7 @@ try {
     assert(access['Qwen Token Plan Lite'].includes('GLM 5.4'));
     const point=model=>page.locator('.score-area button[data-point-key]').filter({hasText:model});
     await point('Sonnet 5.5 High').click();
-    assert.match(await page.locator('#scoreHighlights').innerText(),/Measured API cost/);
+    assert.match(await page.locator('#scoreHighlights').innerText(),/Reported API cost/);
     await point('Muse Wonder High').click();
     assert.match(await page.locator('#scorePairComparison').innerText(),/B compared with A/);
     await page.locator('#plotValue').selectOption('subscriptionCost');

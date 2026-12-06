@@ -13,9 +13,9 @@ try {
     url.searchParams.set('runs',JSON.stringify([['Claude Pro','Opus 5.5','Max']]));
     await page.goto(url.href);
     assert.equal(await page.locator('.value-pick-badge').count(),0,'limited quota estimates cannot earn a value-pick badge');
-    assert.match(await page.locator('.value-evidence-note').innerText(),/allowance evidence needs review/);
+    assert.match(await page.locator('.value-evidence-note').innerText(),/About these usage estimates/);
     await page.locator('.value-evidence-note summary').click();
-    assert.match(await page.locator('.value-evidence-note').innerText(),/Uncertainty unquantified/);
+    assert.match(await page.locator('.value-evidence-note').innerText(),/not precise enough/);
     await page.locator('.rank-plan[data-score-plan="Claude Pro"]').click();
     await page.locator('.allowance-review summary').click();
     assert.match(await page.locator('.allowance-review').innerText(),/2026-12-06[\s\S]*2026-11-07[\s\S]*97% cache reads/);

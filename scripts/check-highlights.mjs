@@ -105,7 +105,7 @@ try {
     const pinned=page.locator('.point-chip').filter({hasText:'Opus 5.5 Low'});
     assert.match(await pinned.innerText(),/Claude Ultra[\s\S]*31.3%[\s\S]*\$0.042/,'pinned rows expose score, cost and plan together');
     assert.match(await page.locator('#scorePairComparison').innerText(),/\+1.5\s+percentage points/,'points from different plans compare on the same benchmark');
-    assert.match(await page.locator('[data-editor-plan="Google AI Ultra 20×"] .score-inspected-point').innerText(),/Gemini 4 Neon Low/,'sidebar distinguishes the inspected run from its ranking configuration');
+    assert(await page.locator('[data-editor-plan="Google AI Ultra 20×"] .score-inspected-point').isHidden(),'selected point details stay with the pinned points');
     // Hover must end when leaving a dot, even while staying within scoreFigure.
     await page.mouse.move(opusCenter.x,opusCenter.y);
     assert.match(await page.locator('#scorePeek').innerText(),/Opus 5.5 Low/);

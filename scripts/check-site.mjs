@@ -187,10 +187,7 @@ try {
       await page.locator('.score-area').waitFor();
       assert(!(await page.locator('#scoreOptions').evaluate(el=>el.open)),'secondary settings start collapsed');
       assert(await page.locator('.estimate-evidence').isVisible());
-      assert.equal(await page.locator('.score-dot:not(.variant-dot)[data-frontier=strong]').count(),2);
-      assert.equal(await page.locator('.score-dot:not(.variant-dot)[data-frontier=outperformed]').count(),2);
-      assert.equal(await page.locator('.frontier-line polyline').count(),1);
-      assert.match(await page.locator('.frontier-legend').innerText(),/Among 4 ranking configurations/);
+      assert.equal(await page.locator('.frontier-line,.frontier-legend').count(),0,'no recommendation-like decoration on estimated costs');
       assert(await page.locator('.selected-tradeoffs').isVisible());
       if(width<=390) assert((await page.locator('.score-area').boundingBox()).y<560,'chart appears before secondary setup');
       const initialCost=Number((await page.locator('.score-facts dd').nth(1).innerText()).replace(/[≈$,\s]/g,''));
@@ -232,7 +229,7 @@ try {
         assert.match(await page.locator('.selected-tradeoffs').innerText(),/Claude Code web/);
         assert.match(await page.locator('.comparison-table thead .selected-plan-column').innerText(),/Claude Ultra/);
         assert.match(await page.locator('.estimate-evidence').innerText(),/Modeled allowance/);
-        assert.match(await page.locator('.frontier-readout').innerText(),/Stronger alternative[\s\S]*ChatGPT Pro 200/);
+        assert.equal(await page.locator('.frontier-readout').count(),0,'estimated costs do not imply a recommendation');
       }
       const selectedName=await page.locator('#scoreReadout > strong').textContent();
       await page.reload();

@@ -694,5 +694,45 @@
     "costPerTrial": 0.06240968117959705,
     "harness": "mini-SWE-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "Max",
+    "fraction": 0.590909090909091,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 8.498119471851334
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "Xhigh",
+    "fraction": 0.601010101010101,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 5.855482520522051
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "High",
+    "fraction": 0.545454545454545,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 4.0469926217499435
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "Medium",
+    "fraction": 0.51010101010101,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 4.430107637760555
+  },
+  {
+    "model": "GPT-6 Astra",
+    "effort": "Low",
+    "fraction": 0.434343434343434,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 2.2485580260976215
   }
 ]
