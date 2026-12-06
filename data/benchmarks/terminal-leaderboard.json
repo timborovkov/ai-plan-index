@@ -38,6 +38,14 @@
     "displayHarness": "Antigravity harness"
   },
   {
+    "model": "Sonnet 5.5",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 211,
+    "trials": 330,
+    "cost": 7333.64
+  },
+  {
     "model": "GPT-6.2 Astra",
     "effort": "max",
     "harness": "Codex",
@@ -232,12 +240,28 @@
     "cost": 3191.59
   },
   {
+    "model": "Qwen4 Max",
+    "effort": "xhigh",
+    "harness": "mini-swe-agent",
+    "solved": 149,
+    "trials": 330,
+    "cost": 1286.52
+  },
+  {
     "model": "Fable 5",
     "effort": "max",
     "harness": "Claude Code",
     "solved": 148,
     "trials": 330,
     "cost": 7265.01
+  },
+  {
+    "model": "GLM 5.4",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 146,
+    "trials": 330,
+    "cost": 1517.82
   },
   {
     "model": "Fable 5.1",
@@ -326,6 +350,14 @@
     "solved": 115,
     "trials": 330,
     "cost": 2393.88
+  },
+  {
+    "model": "Amazon Ergo 1.0",
+    "effort": "max",
+    "harness": "mini-swe-agent",
+    "solved": 112,
+    "trials": 330,
+    "cost": 1708.88
   },
   {
     "model": "Muse Ember",
@@ -470,6 +502,14 @@
     "solved": 41,
     "trials": 330,
     "cost": 2094.11
+  },
+  {
+    "model": "Sonnet 5",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 40,
+    "trials": 330,
+    "cost": 9603.86
   },
   {
     "model": "Hy4 Flash",
