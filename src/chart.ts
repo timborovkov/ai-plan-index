@@ -627,18 +627,24 @@ function selectedPointComparison() {
     return '<p class="selection-hint">Comparison unavailable: both selected points need measurements in this view.</p>';
   const evaluation = $("plotBenchmark").value,
     metric = $("plotValue").value;
-  const costMetric = ["attemptCost", "fee"].includes(metric)
+  const costMetric = ["attemptCost", "fee", "turnCost"].includes(metric)
     ? metric
-    : "subscriptionCost";
+    : metric === "turns"
+      ? "turnCost"
+      : "subscriptionCost";
   const costs = (p: ScorePoint): ValueRange | null =>
     p.metric === costMetric
       ? [p.low, p.high]
-      : plotAmounts(
-          budgetScenario(p.row, p.effort),
-          evaluation,
-          costMetric,
-          p.plan.metered ? null : p.plan.price,
-        );
+      : p.metric === "turns" && costMetric === "turnCost"
+        ? positive(p.low) && positive(p.high) && positive(p.plan.price)
+          ? [p.plan.price / p.high, p.plan.price / p.low]
+          : null
+        : plotAmounts(
+            budgetScenario(p.row, p.effort),
+            evaluation,
+            costMetric,
+            p.plan.metered ? null : p.plan.price,
+          );
   const ratio = comparisonCostRatio(costs(a), costs(b));
   const delta = b.score - a.score;
   const difference =
@@ -663,10 +669,10 @@ function selectedPointComparison() {
       ? "API cost per attempt"
       : costMetric === "fee"
         ? "Monthly fee"
-        : "Est. subscription cost per task";
+        : "Est. subscription cost per " + subscriptionCostUnit(costMetric);
   const note = !ratio
     ? "A matching cost estimate is missing, or A has zero cost; a cost ratio cannot be calculated."
-    : (costMetric === "subscriptionCost"
+    : (isSubscriptionCost(costMetric)
         ? "Subscription costs are estimates at " +
           Math.round(share * 100) +
           "% allowance use. "
@@ -769,15 +775,15 @@ function refreshScoreHighlights() {
               esc(point.scoreText) +
               '</strong></span><span class="pinned-metric"><small>' +
               esc(
-                point.metric === "subscriptionCost"
-                  ? "Est. cost / task"
+                isSubscriptionCost(point.metric)
+                  ? "Est. cost / " + subscriptionCostUnit(point.metric)
                   : point.metric === "attemptCost"
                     ? "API / attempt"
                     : axis.label.replace(/ \(log scale\)/, ""),
               ) +
               "</small><strong>" +
               esc(
-                (point.metric === "subscriptionCost" ? "≈ " : "") +
+                (isSubscriptionCost(point.metric) ? "≈ " : "") +
                   budgetRange([point.low, point.high], axis.format),
               ) +
               "</strong></span>"
@@ -824,19 +830,19 @@ function previewScorePoint(point: ScorePoint) {
     esc(point.scoreText) +
     "</strong><small>Score</small></span><span><strong>" +
     esc(
-      (point.metric === "subscriptionCost" ? "≈ " : "") +
+      (isSubscriptionCost(point.metric) ? "≈ " : "") +
         budgetRange([point.low, point.high], axis.format),
     ) +
     "</strong><small>" +
     esc(
-      point.metric === "subscriptionCost"
-        ? "Estimated / task"
+      isSubscriptionCost(point.metric)
+        ? "Estimated / " + subscriptionCostUnit(point.metric)
         : point.metric === "attemptCost"
           ? "API / attempt"
           : axis.label.replace(/ \(log scale\)/, ""),
     ) +
     "</small></span>";
-  if (point.metric === "subscriptionCost")
+  if (isSubscriptionCost(point.metric))
     peek.insertAdjacentHTML(
       "beforeend",
       '<small class="peek-basis">' +
@@ -1301,13 +1307,13 @@ function scoreModelControls(
         esc((point && subscriptionCost ? "≈ " : "") + cost) +
         (point
           ? subscriptionCost
-            ? " / task"
+            ? " / " + subscriptionCostUnit(metric)
             : metric === "turns"
               ? " turns/mo"
               : ""
           : "") +
         (point?.row.projectionBasis &&
-        !["subscriptionCost", "fee", "attemptCost"].includes(metric)
+        !["subscriptionCost", "turnCost", "fee", "attemptCost"].includes(metric)
           ? " · est."
           : "") +
         "</span></div>" +
@@ -1387,7 +1393,7 @@ function scoreModelControls(
     esc(
       plotAxis(metric, plotEvaluations[evaluation].unit)
         .label.replace(/^Estimated /, "")
-        .replace("subscription $ / task attempt (log scale)", "cost per task"),
+        .replace(/^subscription \$ \/ (.+) \(log scale\)$/, "Cost per $1"),
     ) +
     '</option><option value="fee"' +
     (scoreRank === "fee" ? " selected" : "") +
@@ -1523,15 +1529,29 @@ scoreFigure.addEventListener("change", (event) => {
 });
 type PlotInput = Pick<ScoreScenario, "model" | "effort" | "row" | "value"> &
   Partial<ScoreScenario>;
+function isSubscriptionCost(metric: string) {
+  return metric === "subscriptionCost" || metric === "turnCost";
+}
+function subscriptionCostUnit(metric: string) {
+  return metric === "turnCost" ? "T3 turn" : "benchmark task";
+}
 function plotAmounts(
   item: PlotInput,
   evaluation: string,
   metric: string,
   price: number | null,
 ): ValueRange | null {
-  if (metric === "turns") {
+  if (metric === "turns" || metric === "turnCost") {
     const estimate = monthlyTurnEstimate(item.row, item.benchmark, item.effort);
-    return estimate ? [estimate[0], estimate[1]] : null;
+    if (metric === "turns") return estimate ? [estimate[0], estimate[1]] : null;
+    if (
+      !positive(price) ||
+      !finite(price) ||
+      !estimate?.slice(0, 2).every((n) => finite(n) && n > 0)
+    )
+      return null;
+    const costs: ValueRange = [price / estimate[1], price / estimate[0]];
+    return costs.every((n) => finite(n) && n > 0) ? costs : null;
   }
   if (metric === "attemptCost") {
     const { cost } = plotScore(item, evaluation);
@@ -1645,9 +1665,12 @@ function plotAxis(
   metric: string,
   unit: string,
 ): { label: string; format: (n: number) => string } {
-  if (metric === "subscriptionCost")
+  if (isSubscriptionCost(metric))
     return {
-      label: "Estimated subscription $ / task attempt (log scale)",
+      label:
+        "Estimated subscription $ / " +
+        subscriptionCostUnit(metric) +
+        " (log scale)",
       format: estimateMoney,
     };
   if (metric === "turns")
@@ -1857,7 +1880,9 @@ function valueRecommendation<
   if (new Set(valid.map((p) => p.plan.name)).size < 2) return null;
   const bestScore = Math.max(...valid.map((p) => p.score));
   const eligible = valid.filter((p) => p.score >= bestScore - 3);
-  const lowerCost = ["subscriptionCost", "attemptCost"].includes(metric);
+  const lowerCost = ["subscriptionCost", "turnCost", "attemptCost"].includes(
+    metric,
+  );
   const alreadyPerDollar = metric === "perDollar";
   if (
     !lowerCost &&
@@ -2060,7 +2085,7 @@ function costBasisSummary(row: ComparableAllowance | undefined) {
       : "Based on an estimated monthly allowance";
 }
 function costEvidenceSummary(points: ScorePoint[]) {
-  const usage = points[0]?.metric !== "subscriptionCost";
+  const usage = !isSubscriptionCost(points[0]?.metric ?? "");
   const plans = [...new Set(points.map((p) => p.plan.name))];
   const rows = plans
     .map((name) => {
@@ -2102,7 +2127,9 @@ function costEvidenceSummary(points: ScorePoint[]) {
     " estimates</summary><p>" +
     (usage
       ? "Scores come from benchmark runs. Included usage is calculated from allowance samples and workload estimates."
-      : "Scores and API costs come from benchmark runs. Subscription costs are calculated from estimated monthly usage, so they are approximate.") +
+      : points[0]?.metric === "turnCost"
+        ? "Scores come from the selected benchmark. T3 turn costs use average T3 Code turn costs and estimated subscription allowances."
+        : "Scores and API costs come from benchmark runs. Subscription costs are calculated from estimated monthly usage, so they are approximate.") +
     "</p>" +
     "<ul>" +
     rows +
@@ -2119,7 +2146,8 @@ function valuePickSummary(incomplete: UnavailableScore[]) {
     tasks: "estimated benchmark tasks",
     perDollar: "estimated benchmark tasks",
     value: "API-equivalent allowance",
-    subscriptionCost: "estimated task attempts",
+    subscriptionCost: "estimated benchmark task attempts",
+    turnCost: "estimated T3 turns",
     attemptCost: "API task attempts",
   }[metric];
   const gap = Number((bestScore - point.score).toFixed(1));
@@ -2242,8 +2270,8 @@ function selectScorePoint(name: string | undefined, override?: ScorePoint) {
       (finite(gap.score) ? link(gap.source, gap.scoreText) : "Not indexed") +
       "</dd></div><div><dt>" +
       esc(
-        gap.metric === "subscriptionCost"
-          ? "Subscription / task"
+        isSubscriptionCost(gap.metric)
+          ? "Subscription / " + subscriptionCostUnit(gap.metric)
           : gap.metric === "attemptCost"
             ? "API / attempt"
             : "Selected measure",
@@ -2289,7 +2317,7 @@ function selectScorePoint(name: string | undefined, override?: ScorePoint) {
       "</strong>" +
       '<dl class="score-facts"><div><dt>Benchmark score</dt><dd>' +
       link(point.source, point.scoreText) +
-      '</dd></div><div><dt>Est. subscription / task</dt><dd><span class="estimate-sign" aria-label="approximately">≈ </span>' +
+      '</dd></div><div><dt>Est. subscription / benchmark task</dt><dd><span class="estimate-sign" aria-label="approximately">≈ </span>' +
       esc(budgetRange([point.low, point.high], estimateMoney)) +
       "</dd></div><div><dt>Monthly fee</dt><dd>" +
       esc(planPrice(point.plan)) +
@@ -2334,6 +2362,41 @@ function selectScorePoint(name: string | undefined, override?: ScorePoint) {
       "</details>" +
       allowanceReviewReadout(point.row) +
       codingComponents(point) +
+      selectedPlanTradeoffs(point.plan);
+    return;
+  }
+  if (point.metric === "turnCost") {
+    const turns = [point.plan.price / point.high, point.plan.price / point.low];
+    $("scoreReadout").innerHTML =
+      "<strong>" +
+      providerMark(point.plan.name) +
+      esc(point.plan.name) +
+      '</strong><dl class="score-facts"><div><dt>Benchmark score</dt><dd>' +
+      link(point.source, point.scoreText) +
+      "</dd></div><div><dt>Est. subscription / T3 turn</dt><dd>≈ " +
+      esc(budgetRange([point.low, point.high], estimateMoney)) +
+      "</dd></div><div><dt>Monthly fee</dt><dd>" +
+      esc(planPrice(point.plan)) +
+      "</dd></div></dl><span>" +
+      benchmark +
+      '</span><details class="selected-calculation"><summary>Calculation &amp; sources for this plan</summary><p>' +
+      link(point.plan.src, planPrice(point.plan)) +
+      " ÷ " +
+      esc(budgetRange(turns, estimateCount.format)) +
+      " estimated T3 turns/month = " +
+      esc(budgetRange([point.low, point.high], taskCostMoney)) +
+      " per T3 turn.</p><p>" +
+      (point.turnCost || "") +
+      "</p><p>" +
+      link(point.valueSource, allowanceEvidence(point.row)) +
+      " · " +
+      Math.round(share * 100) +
+      "% model allowance use. " +
+      esc(point.row.basis || "") +
+      "</p>" +
+      subscriptionProjectionMethod(point.row) +
+      "</details>" +
+      allowanceReviewReadout(point.row) +
       selectedPlanTradeoffs(point.plan);
     return;
   }
@@ -2387,7 +2450,9 @@ function selectScorePoint(name: string | undefined, override?: ScorePoint) {
     '<details class="selected-calculation"><summary>Estimate assumptions &amp; sources</summary><p>' +
     link(point.valueSource, point.amountText) +
     "</p>" +
-    (point.metric === "turns" ? "<p>" + point.turnCost + "</p>" : "") +
+    (["turns", "turnCost"].includes(point.metric)
+      ? "<p>" + point.turnCost + "</p>"
+      : "") +
     subscriptionProjectionMethod(point.row) +
     "</details>" +
     (point.metric !== "fee" ? allowanceReviewReadout(point.row) : "");
@@ -2602,7 +2667,10 @@ function comparisonGaps(
     !positive(result.cost)
   )
     gaps.push("API task cost unavailable");
-  if (metric === "turns" && !positive(item?.benchmark?.turnCost))
+  if (
+    ["turns", "turnCost"].includes(metric) &&
+    !positive(item?.benchmark?.turnCost)
+  )
     gaps.push("Turn cost not indexed");
   if (metric !== "attemptCost") {
     if (!item?.value || !(item.value[0] > 0))
@@ -2610,14 +2678,14 @@ function comparisonGaps(
     else if (
       !allowanceMatches(item.row, item.effort) &&
       !(
-        ["turns", "value"].includes(metric) &&
+        ["turns", "turnCost", "value"].includes(metric) &&
         item.row.turnProjectionBasis === "token-mix"
       )
     )
       gaps.push("Allowance level mismatch");
     if (metric !== "value" && item?.row?.taskCostComparable === false)
       gaps.push("Incompatible cost basis");
-    if (metric === "subscriptionCost" && !positive(plan.price))
+    if (isSubscriptionCost(metric) && !positive(plan.price))
       gaps.push("Positive monthly fee required");
   }
   return gaps;
@@ -2625,7 +2693,7 @@ function comparisonGaps(
 function pointCostEvidence(point: ScorePoint) {
   if (point.metric === "attemptCost") return "Reported API cost";
   if (point.metric === "fee") return "Published monthly fee";
-  const measure = point.metric === "subscriptionCost" ? "Cost" : "Usage";
+  const measure = isSubscriptionCost(point.metric) ? "Cost" : "Usage";
   if (point.row?.projectionBasis === "shared-pool")
     return measure + " estimated from the shared Gemini quota";
   if (point.row?.projectionBasis === "effort-transfer")
@@ -2638,7 +2706,7 @@ function pointCostEvidence(point: ScorePoint) {
     return measure + " based on published allowance";
   return (
     "Estimated subscription " +
-    (point.metric === "subscriptionCost" ? "cost" : "usage")
+    (isSubscriptionCost(point.metric) ? "cost" : "usage")
   );
 }
 function usageEstimateGap(item: ScoreScenario | undefined, metric: string) {
@@ -2660,7 +2728,10 @@ function usageEstimateGap(item: ScoreScenario | undefined, metric: string) {
       esc(effort) +
       "."
     );
-  if (metric === "turns" && !positive(item?.benchmark?.turnCost))
+  if (
+    ["turns", "turnCost"].includes(metric) &&
+    !positive(item?.benchmark?.turnCost)
+  )
     return (
       "No T3 turn-cost sample in this snapshot for " +
       esc(item?.model + " " + effort) +
@@ -2668,13 +2739,16 @@ function usageEstimateGap(item: ScoreScenario | undefined, metric: string) {
     );
   return "No matching usage estimate for this selection.";
 }
-function subscriptionCostMethod() {
+function subscriptionCostMethod(metric = "subscriptionCost") {
+  if (metric === "turnCost")
+    return '<p class="score-note"><b>T3 turn = one coding turn in the T3 Code dataset.</b> A benchmark task can take several turns. The score uses the selected benchmark; the turn cost uses the selected model and reasoning level’s T3 Code sample.</p><p class="score-note">Monthly T3 turns = usable monthly API-equivalent allowance ÷ average T3 API cost per turn. Estimated subscription cost per T3 turn = monthly plan fee ÷ monthly T3 turns. The full fee is paid even when only part of the model allowance is used. Changing the score benchmark does not change this calculation for the same model, reasoning level and allowance source.</p><p class="score-note">Quota estimates and shared-pool assumptions are inherited from the selected allowance source. These are estimated coding-turn costs, not a guaranteed message quota. Costs decrease from left to right on a log scale; ranges reflect allowance uncertainty. Select a point for its calculation and sources.</p>';
+
   return (
     '<p class="score-note">The initial benchmark is chosen for the most plottable results across your selected plans and axis. Explicit benchmark choices in shared links stay fixed. ' +
     link(codingIndexSource, "AA Coding Agent Index v2.1") +
     " is also available; it equally weights FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA. It uses published scores, without filling missing results. Reference agent and fallback settings are shown for each run. Imported comparison tables report whole-point scores and costs rounded to cents (checked 5 Dec 2026).</p>" +
     '<p class="score-note"><b>Task = one benchmark attempt.</b> A task is not a chat turn or a guaranteed successful completion. Coding Agent Index uses the published average API task cost across its three benchmarks. Intelligence Index uses its weighted average task cost. Scores retain the selected benchmark’s units; index points are not success percentages.</p>' +
-    '<p class="score-note">Monthly attempts = usable monthly API-equivalent allowance ÷ measured API cost per attempt. Subscription cost per task = monthly plan fee ÷ monthly attempts. The full fee is paid even when you use only part of the allowance.</p>' +
+    '<p class="score-note">Monthly attempts = usable monthly API-equivalent allowance ÷ measured API cost per attempt. Subscription cost per benchmark task = monthly plan fee ÷ monthly attempts. The full fee is paid even when you use only part of the allowance.</p>' +
     '<p class="score-note">Scores and API task costs match the selected model, effort and agent. Allowance samples require the same effort; fixed dollar pools can cover any measured effort. Explicitly labeled modeled estimates transfer a sourced subscription/API value ratio to the selected run. That assumes a comparable token mix and billing behavior across efforts, not a measured quota at each effort. All usable allowance is assigned to this model; overages, separate API grants, historical resets and tax are excluded. Rate limits may prevent full use.</p>' +
     '<p class="score-note"><b>Trade-off frontier:</b> among the plotted plans, a strong trade-off has no potentially better combination of cost and reported score within these ranges. A stronger alternative must remain no more expensive across the full cost ranges, with a strict advantage in score or cost. Overlapping or touching cost ranges that leave the ordering unresolved are labeled separately. Exact ties are retained. The dotted line joins strong trade-offs; it does not imply intermediate plans. Reported scores are treated as given; cost ranges are not statistical confidence intervals. Access, limits and evidence quality still matter.</p>' +
     '<p class="score-note">Costs decrease from left to right, so the top right is better. The cost axis is logarithmic: equal distance means the same cost ratio. Ranges reflect allowance uncertainty; dots use the geometric midpoint. Missing or zero costs stay off the log axis. Open a plan’s calculation for its sources.</p>'
@@ -2817,7 +2891,7 @@ function comparisonVariants(
               finite(r.result.score) &&
               r.amounts?.every(
                 (n) =>
-                  finite(n) && (metric === "subscriptionCost" ? n > 0 : n >= 0),
+                  finite(n) && (isSubscriptionCost(metric) ? n > 0 : n >= 0),
               ),
           )
           .sort(
@@ -3216,7 +3290,7 @@ function renderScoreFigure(
   const definition = plotEvaluations[evaluation];
   const valuePicker = $("plotValue");
   const options = [...valuePicker.options];
-  let subscriptionCost = valuePicker.value === "subscriptionCost";
+  let subscriptionCost = isSubscriptionCost(valuePicker.value);
   const enabled = new Set();
   type Run = {
     item: ScoreScenario;
@@ -3250,12 +3324,15 @@ function renderScoreFigure(
   for (const option of options) option.disabled = false;
   valuePicker.disabled = false;
   const metric = valuePicker.value;
-  const lowerIsBetter = ["subscriptionCost", "attemptCost", "fee"].includes(
-    metric,
-  );
-  subscriptionCost = metric === "subscriptionCost";
+  const lowerIsBetter = [
+    "subscriptionCost",
+    "turnCost",
+    "attemptCost",
+    "fee",
+  ].includes(metric);
+  subscriptionCost = isSubscriptionCost(metric);
   $("scoreFigureTitle").textContent = subscriptionCost
-    ? "Score vs estimated cost per task"
+    ? "Score vs " + subscriptionCostUnit(metric) + " cost"
     : (
         {
           attemptCost: "Score vs API cost",
@@ -3291,7 +3368,7 @@ function renderScoreFigure(
       "/" +
       plans.length +
       " " +
-      (metric === "subscriptionCost" ? "cost estimates" : "plans") +
+      (isSubscriptionCost(metric) ? "cost estimates" : "plans") +
       ($("showLevels").checked
         ? " · " + benchmarkPointCount(plans, option.value, metric) + " points"
         : "");
@@ -3328,7 +3405,8 @@ function renderScoreFigure(
     const preferredModel = workloads.get(plan.name);
     // Usage metrics have independent sources. Benchmark-derived task and cost
     // metrics still belong to the scoring run that produced them.
-    const independent = metric === "turns" || showsAllowance;
+    const independent =
+      ["turns", "turnCost"].includes(metric) || showsAllowance;
     const scoreByModel = new Map<string, Run>();
     for (const run of runs
       .filter((r) => finite(r.result.score))
@@ -3372,7 +3450,7 @@ function renderScoreFigure(
         suffix
       : "";
     const turns =
-      metric === "turns" && hasValue && item
+      ["turns", "turnCost"].includes(metric) && hasValue && item
         ? { effort: level, coding: item.benchmark }
         : null;
     const valueEffort = turns
@@ -3385,7 +3463,8 @@ function renderScoreFigure(
     const amountText = hasValue
       ? budgetRange(amounts, axis.format) +
         (subscriptionCost
-          ? " per task attempt" +
+          ? " per " +
+            subscriptionCostUnit(metric) +
             (row?.projectionBasis === "subscription-value-ratio"
               ? " · modeled"
               : "")
@@ -3462,14 +3541,14 @@ function renderScoreFigure(
           "</span> <small>" +
           esc(valueEffort) +
           "</small>"
-        : subscriptionCost
+        : metric === "subscriptionCost"
           ? subscriptionCostGap(plan, item, evaluation)
           : ["tasks", "perDollar"].includes(metric) &&
               row &&
               positive(row.low) &&
               !allowanceMatches(row, level)
             ? link(row?.source, allowanceGap(row, level))
-            : ["turns", "value"].includes(metric)
+            : ["turns", "turnCost", "value"].includes(metric)
               ? usageEstimateGap(item, metric)
               : esc(axis.label) + " unavailable";
       const gapLabels = comparisonGaps(plan, item, evaluation, metric);
@@ -3651,7 +3730,7 @@ function renderScoreFigure(
       variants.coverage +
       (subscriptionCost
         ? '<details class="plot-method"><summary>Assumptions &amp; calculation</summary>' +
-          subscriptionCostMethod() +
+          subscriptionCostMethod(metric) +
           "</details>"
         : "") +
       "</div>" +
@@ -3897,7 +3976,7 @@ function renderScoreFigure(
       "</svg>"
     : "";
   const notes =
-    (subscriptionCost ? subscriptionCostMethod() : "") +
+    (subscriptionCost ? subscriptionCostMethod(metric) : "") +
     (evaluation === "terminal"
       ? '<p class="score-note">' +
         (scalePoints.every((p) => p.context === "mini-swe-agent")

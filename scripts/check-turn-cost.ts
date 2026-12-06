@@ -1,0 +1,242 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { chromium } from "playwright";
+
+const html = await readFile(
+  new URL("../outputs/AI subscription value.html", import.meta.url),
+  "utf8",
+);
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_PATH || "/usr/bin/chromium",
+});
+try {
+  for (const width of [320, 390, 768, 1440]) {
+    const page = await browser.newPage({
+      viewport: { width, height: 900 },
+      colorScheme: width === 1440 ? "light" : "dark",
+    });
+    page.setDefaultTimeout(7000);
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.route("http://turn-cost.invalid/**", (route) =>
+      route.fulfill({ contentType: "text/html", body: html }),
+    );
+    await page.goto(
+      "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turnCost",
+    );
+    assert.equal(await page.locator("#plotValue").inputValue(), "turnCost");
+    assert.match(
+      await page.locator("#plotValue option:checked").innerText(),
+      /^Estimated subscription cost per T3 turn$/,
+    );
+    assert.match(
+      await page.locator("#scoreFigureTitle").innerText(),
+      /T3 turn cost/,
+    );
+    assert.match(
+      await page.locator(".score-plot > .score-x-title").innerText(),
+      /T3 turn.*log scale.*lower cost/,
+    );
+    assert.match(
+      await page
+        .locator('#plotValue option[value="subscriptionCost"]')
+        .innerText(),
+      /Subscription cost per benchmark task/,
+    );
+    const audit = await page.evaluate(() => {
+      const point = plottedScorePoints.find(
+        (p) => p.model === "GPT-6.2 Astra" && p.effort === "High",
+      )!;
+      const item = budgetScenario(point.row, point.effort);
+      const turns = plotAmounts(
+        item,
+        "intelligence",
+        "turns",
+        point.plan.price,
+      )!;
+      const cost = plotAmounts(
+        item,
+        "intelligence",
+        "turnCost",
+        point.plan.price,
+      )!;
+      const terminal = plotAmounts(
+        item,
+        "terminal",
+        "turnCost",
+        point.plan.price,
+      );
+      const benchmarkCost = plotAmounts(
+        item,
+        "intelligence",
+        "subscriptionCost",
+        point.plan.price,
+      );
+      const originalShare = share;
+      share = originalShare / 2;
+      const halfUse = plotAmounts(
+        item,
+        "intelligence",
+        "turnCost",
+        point.plan.price,
+      );
+      share = originalShare;
+      const noBenchmarkCost = {
+        ...item,
+        benchmark: { ...item.benchmark!, aaTask: null },
+      };
+      const noTurnCost = {
+        ...item,
+        benchmark: { ...item.benchmark!, turnCost: null },
+      };
+      return {
+        price: point.plan.price,
+        turns,
+        cost,
+        terminal,
+        benchmarkCost,
+        halfUse,
+        withoutBenchmarkCost: plotAmounts(
+          noBenchmarkCost,
+          "intelligence",
+          "turnCost",
+          point.plan.price,
+        ),
+        withoutTurnCost: plotAmounts(
+          noTurnCost,
+          "intelligence",
+          "turnCost",
+          point.plan.price,
+        ),
+        free: plotAmounts(item, "intelligence", "turnCost", 0),
+        infinitePrice: plotAmounts(item, "intelligence", "turnCost", Infinity),
+        range: plotAmounts(
+          {
+            ...item,
+            row: { ...item.row, low: 1000, high: 2000, fixedAllowance: true },
+          },
+          "intelligence",
+          "turnCost",
+          200,
+        ),
+        t3ApiCost: item.benchmark!.turnCost,
+        orientation: plottedScorePoints.every((p) =>
+          plottedScorePoints.every(
+            (q) =>
+              p.low !== p.high ||
+              q.low !== q.high ||
+              p.low >= q.low ||
+              p.x! > q.x!,
+          ),
+        ),
+      };
+    });
+    assert(Math.abs(audit.cost[0] * audit.turns[1] - audit.price) < 1e-8);
+    assert(Math.abs(audit.cost[1] * audit.turns[0] - audit.price) < 1e-8);
+    assert.deepEqual(
+      audit.terminal,
+      audit.cost,
+      "score benchmark does not alter T3 cost",
+    );
+    assert.deepEqual(
+      audit.withoutBenchmarkCost,
+      audit.cost,
+      "T3 cost needs no benchmark cost",
+    );
+    assert.notDeepEqual(audit.benchmarkCost, audit.cost);
+    assert.deepEqual(
+      audit.halfUse,
+      audit.cost.map((n) => n * 2),
+    );
+    assert.equal(
+      audit.withoutTurnCost,
+      null,
+      "never substitute benchmark cost for missing T3 data",
+    );
+    assert.equal(audit.free, null);
+    assert.equal(audit.infinitePrice, null);
+    assert(Math.abs(audit.range![0] - (200 * audit.t3ApiCost!) / 2000) < 1e-10);
+    assert(Math.abs(audit.range![1] - (200 * audit.t3ApiCost!) / 1000) < 1e-10);
+    assert(audit.orientation, "cheaper costs appear further right");
+    const astra = (effort: string) =>
+      page
+        .locator(".score-area button[data-point-key]")
+        .filter({ hasText: "GPT-6.2 Astra " + effort });
+    await astra("High").focus();
+    await page.keyboard.press("Enter");
+    assert.match(
+      await page.locator("#scoreReadout").innerText(),
+      /subscription \/ T3 turn/,
+    );
+    await page.locator("#scoreReadout summary").first().click();
+    assert.match(
+      await page.locator("#scoreReadout").innerText(),
+      /estimated T3 turns\/month.*per T3 turn/,
+    );
+    assert(
+      (await page.locator('#scoreReadout a[href*="t3"]').count()) > 0,
+      "T3 source is accessible",
+    );
+    await astra("Medium").focus();
+    await page.keyboard.press("Enter");
+    const pair = await page.locator("#scorePairComparison").innerText();
+    assert.match(pair, /Est. subscription cost per T3 turn/);
+    assert.doesNotMatch(pair, /Unavailable/);
+    const expectedRatio = await page.evaluate(() => {
+      const points = ["High", "Medium"].map(
+        (effort) =>
+          plottedScorePoints.find(
+            (p) => p.model === "GPT-6.2 Astra" && p.effort === effort,
+          )!,
+      );
+      return plotNumber.format(points[1].low / points[0].low) + "×";
+    });
+    assert(
+      pair.includes(expectedRatio),
+      "pair ratio uses unrounded T3 subscription costs",
+    );
+    await page.reload();
+    assert.equal(await page.locator("#plotValue").inputValue(), "turnCost");
+    assert.equal(await page.locator("#scorePairComparison").innerText(), pair);
+    await page.locator("#plotBenchmark").selectOption("terminal");
+    const pointCost = await page.evaluate(() => {
+      const p = plottedScorePoints.find(
+        (p) => p.model === "GPT-6.2 Astra" && p.effort === "High",
+      )!;
+      return [p.low, p.high];
+    });
+    assert.deepEqual(pointCost, audit.cost);
+    await page.locator("#plotValue").selectOption("turns");
+    assert.match(
+      await page.locator("#scorePairComparison").innerText(),
+      /Est. subscription cost per T3 turn/,
+    );
+    await page.locator("#plotValue").selectOption("subscriptionCost");
+    assert.match(
+      await page.locator("#scoreFigureTitle").innerText(),
+      /benchmark task cost/,
+    );
+    assert.match(
+      await page.locator("#scorePairComparison").innerText(),
+      /cost per benchmark task/,
+    );
+    await page.locator("#plotValue").selectOption("turnCost");
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      `no page overflow at ${width}px`,
+    );
+    await page.screenshot({
+      path: `/tmp/turn-cost-${width}.png`,
+      fullPage: true,
+    });
+    assert.deepEqual(errors, []);
+    await page.close();
+  }
+  console.log(
+    "T3 subscription costs: arithmetic, sources, missing data, selection, shared state and mobile passed",
+  );
+} finally {
+  await browser.close();
+}

@@ -87,15 +87,15 @@ try {
     await page.locator("#plotValue").selectOption("turns");
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /Score difference[\s\S]*Unavailable[\s\S]*matching cost estimate is missing/,
-      "available scores remain comparable without inventing a task-cost ratio",
+      /Score difference[\s\S]*Est. subscription cost per T3 turn[\s\S]*×/,
+      "T3 costs remain comparable when benchmark task costs are missing",
     );
     await page.locator("#plotBenchmark").selectOption("terminal");
     await page.locator("#plotValue").selectOption("turns");
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /Est. subscription cost per task[\s\S]*0.702×/,
-      "usage views still compare task costs, not usage ratios",
+      /Est. subscription cost per T3 turn[\s\S]*×/,
+      "monthly turn views compare subscription costs per T3 turn",
     );
     await page.locator("#plotValue").selectOption("fee");
     assert.match(

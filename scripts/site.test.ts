@@ -32,3 +32,5 @@ test(
   120_000,
 );
 test("chart evidence", () => runScript("check-chart-evidence.ts"), 120_000);
+
+test("T3 subscription cost", () => runScript("check-turn-cost.ts"), 120_000);

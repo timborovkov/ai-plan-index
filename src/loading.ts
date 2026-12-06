@@ -28,7 +28,7 @@ if (section === "compare") {
       : params.get("x") || "subscriptionCost";
   for (const [id, key, fallback] of [
     ["plotBenchmark", "benchmark", "Loading benchmarks…"],
-    ["plotValue", "x", "Subscription cost per task (log)"],
+    ["plotValue", "x", "Subscription cost per benchmark task (log)"],
   ] as const) {
     const select = $(id);
     const value = id === "plotValue" ? metric : params.get(key);
@@ -40,8 +40,10 @@ if (section === "compare") {
     display.textContent = option?.textContent || fallback;
     select.after(display);
   }
-  $("plotScale").hidden = metric === "subscriptionCost";
-  $("costScaleNote").hidden = metric !== "subscriptionCost";
+  $("plotScale").hidden = ["subscriptionCost", "turnCost"].includes(metric);
+  $("costScaleNote").hidden = !["subscriptionCost", "turnCost"].includes(
+    metric,
+  );
   $("scoreSettingsSummary").textContent = "Loading assumptions…";
   const count = params.has("plans")
     ? Math.min(6, new Set(params.getAll("plans").filter(Boolean)).size)

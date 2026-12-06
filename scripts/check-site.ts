@@ -1855,7 +1855,9 @@ try {
                   Number.isFinite,
                 ),
               );
-              const independent = ["turns", "value"].includes(metric);
+              const independent = ["turns", "turnCost", "value"].includes(
+                metric,
+              );
               const scored = items.filter((i) =>
                 Number.isFinite(plotScore(i, evaluation).score),
               );
@@ -1903,7 +1905,7 @@ try {
                   ]);
               }
               if (
-                metric !== "subscriptionCost" &&
+                !["subscriptionCost", "turnCost"].includes(metric) &&
                 usable.length &&
                 !scorePoints.length &&
                 !scoreFigure.querySelector(".unscored-axis")
