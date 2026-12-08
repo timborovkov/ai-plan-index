@@ -540,7 +540,6 @@
         "Kimi K3.1 Pro",
         "MiniMax M4",
         "DeepSeek V4 Pro",
-        "Hy4 preview",
         "GPT-5.6 Luna",
         "GLM-5.3",
         "Hy4",
@@ -549,7 +548,6 @@
         "Claude Haiku 5.5",
         "MiniMax M3.1 Flash",
         "GPT-6 Luna",
-        "Hy3",
         "Qwen3.7 Plus",
         "Qwen3.8 Flash",
         "GLM-5.3 Flash",
@@ -560,11 +558,13 @@
       ],
       "unavailable": [
         "GLM-5.2",
-        "Kimi K2.7 Code"
+        "Kimi K2.7 Code",
+        "Hy3",
+        "Hy4 preview"
       ],
       "source": "https://opencode.ai/console/go",
-      "checked": "2026-12-06",
-      "note": "All Go models draw on one shared pool. Caps are the published single-model monthly limits if that model is used exclusively. GLM-5.2 and Kimi K2.7 Code are no longer in the official list. Contributor and time-limited free models are listed on the source page and are not indexed as paid-cap rows."
+      "checked": "2026-12-08",
+      "note": "All Go models draw on one shared pool. Caps are the published single-model monthly limits if that model is used exclusively. GLM-5.2, Kimi K2.7 Code, Hy3 and Hy4 preview are no longer in the official list. Contributor and time-limited free models are listed on the source page and are not indexed as paid-cap rows."
     }
   },
   {
@@ -592,7 +592,6 @@
         "Kimi K3.1 Pro",
         "MiniMax M4",
         "DeepSeek V4 Pro",
-        "Hy4 preview",
         "GPT-5.6 Luna",
         "GLM-5.3",
         "Hy4",
@@ -601,7 +600,6 @@
         "Claude Haiku 5.5",
         "MiniMax M3.1 Flash",
         "GPT-6 Luna",
-        "Hy3",
         "Qwen3.7 Plus",
         "Qwen3.8 Flash",
         "GLM-5.3 Flash",
@@ -612,11 +610,13 @@
       ],
       "unavailable": [
         "GLM-5.2",
-        "Kimi K2.7 Code"
+        "Kimi K2.7 Code",
+        "Hy3",
+        "Hy4 preview"
       ],
       "source": "https://opencode.ai/console/go",
-      "checked": "2026-12-06",
-      "note": "All Go models draw on one shared pool. Caps are the published single-model monthly limits if that model is used exclusively. GLM-5.2 and Kimi K2.7 Code are no longer in the official list. Contributor and time-limited free models are listed on the source page and are not indexed as paid-cap rows."
+      "checked": "2026-12-08",
+      "note": "All Go models draw on one shared pool. Caps are the published single-model monthly limits if that model is used exclusively. GLM-5.2, Kimi K2.7 Code, Hy3 and Hy4 preview are no longer in the official list. Contributor and time-limited free models are listed on the source page and are not indexed as paid-cap rows."
     }
   },
   {
