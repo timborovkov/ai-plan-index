@@ -5763,25 +5763,25 @@
       "plan": "OpenCode Go",
       "model": "Step 5",
       "status": "published-cap",
-      "finding": "Added from the official Go model table and models API monthly_usage fields checked 6 December 2026. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. A published cap does not verify benchmark cost equivalence or invent missing API rates.",
+      "finding": "Limited-time higher usage limits on the official Go table checked 8 December 2026; no end date is published. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. A published cap does not verify benchmark cost equivalence or invent missing API rates.",
       "sources": [
         "https://opencode.ai/console/go",
         "https://opencode.ai/docs/console/go/"
       ],
       "calculation": {
         "kind": "published",
-        "value": 15,
+        "value": 60,
         "unit": "USD at OpenCode rates"
       },
       "before": {
-        "low": null,
-        "high": null,
+        "low": 15,
+        "high": 15,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
       "after": {
-        "low": 15,
-        "high": 15,
+        "low": 60,
+        "high": 60,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
@@ -5795,25 +5795,25 @@
       "plan": "OpenCode Go Plus",
       "model": "Step 5",
       "status": "published-cap",
-      "finding": "Added from the official Go model table and models API monthly_usage fields checked 6 December 2026. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. A published cap does not verify benchmark cost equivalence or invent missing API rates.",
+      "finding": "Limited-time higher usage limits on the official Go table checked 8 December 2026; no end date is published. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. A published cap does not verify benchmark cost equivalence or invent missing API rates.",
       "sources": [
         "https://opencode.ai/console/go",
         "https://opencode.ai/docs/console/go/"
       ],
       "calculation": {
         "kind": "published",
-        "value": 60,
+        "value": 180,
         "unit": "USD at OpenCode rates"
       },
       "before": {
-        "low": null,
-        "high": null,
+        "low": 60,
+        "high": 60,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
       "after": {
-        "low": 60,
-        "high": 60,
+        "low": 180,
+        "high": 180,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
