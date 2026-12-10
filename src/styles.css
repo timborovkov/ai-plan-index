@@ -1744,7 +1744,7 @@ a:hover { text-decoration: underline; text-decoration-thickness: from-font; }
 }
 .tablebox td.num a:not([href^="#"]) { text-decoration-color: transparent; }
 .tablebox td.num a:not([href^="#"]):hover { text-decoration-color: currentColor; }
-.na { color: var(--underline); }
+.na { color: var(--muted); }
 
 /* Buttons: primary, secondary and quiet. */
 .choose-plans, .text-button, .catalog-compare, .comparison-dock :is(a,button), .score-recovery-actions button {
@@ -1827,7 +1827,11 @@ input[type=checkbox]:hover { border-color: var(--muted); }
 input[type=checkbox]:checked { border-color: var(--ink); background-color: var(--ink); background-image: var(--check-icon); }
 input[type=checkbox]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 input[type=checkbox]:disabled { opacity: .5; cursor: not-allowed; }
-@media (forced-colors:active) { input[type=checkbox] { appearance: auto; } }
+@media (forced-colors:active) {
+  input[type=checkbox] { appearance: auto; }
+  /* Forced colors drop the focus shadow; keep a system-colour outline. */
+  .control:focus-visible, .field-shell:has(input:focus-visible) { outline: 2px solid Highlight; outline-offset: 2px; }
+}
 
 /* Disclosures: one chevron instead of the browser triangle. */
 summary { list-style: none; }
@@ -1940,7 +1944,7 @@ tbody tr:hover td, tbody tr:focus-within td { background: var(--hover); }
 th.num { white-space: nowrap; }
 .tablebox .record-primary a { text-decoration: none; color: var(--ink); }
 .tablebox .record-primary a:hover { text-decoration: underline; text-decoration-color: currentColor; color: var(--ink); }
-@media (min-width: 761px) {
+@media screen and (min-width: 761px) {
   /* Long tables scroll inside their frame so column labels stay in view. */
   .tablebox { max-block-size: calc(100dvh - var(--scroll-offset) - 24px); overflow: auto; }
   .tablebox thead th { position: sticky; inset-block-start: 0; z-index: 2; box-shadow: inset 0 -1px var(--rule); border-block-end: 0; }
@@ -2015,5 +2019,7 @@ dialog::backdrop { background: #0b0b0c99; }
 @media (max-width: 380px) {
   /* Keep the action row on one line; the icon still carries its accessible text. */
   .explorer-actions #shareComparison { font-size: 0; gap: 0; min-inline-size: 32px; padding-inline: 6px; }
+  .explorer-actions #shareComparison[data-copied] { gap: 6px; }
+  .explorer-actions #shareComparison[data-copied] .share-label { font-size: var(--text-caption); }
   .explorer-actions > .check { white-space: nowrap; }
 }

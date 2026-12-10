@@ -323,7 +323,11 @@ $("shareComparison").addEventListener("click", async () => {
   syncGuideURL();
   try {
     await navigator.clipboard.writeText(location.href);
-    $("shareComparison").textContent = "Link copied ✓";
+    // Change only the label so the icon survives, and flag the button so the
+    // confirmation shows even where the label is normally hidden.
+    const share = $("shareComparison");
+    workspaceQuery(".share-label", share).textContent = "Link copied ✓";
+    share.dataset.copied = "true";
   } catch {
     window.prompt("Copy this comparison link", location.href);
   }
