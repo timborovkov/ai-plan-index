@@ -139,7 +139,8 @@
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 3.238572,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-astra-high",
-    "sampleNote": ""
+    "sampleNote": "",
+    "aaScore": 54.900343373011
   },
   {
     "model": "GPT-6 Astra",
@@ -151,7 +152,8 @@
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 6.244667,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-astra",
-    "sampleNote": ""
+    "sampleNote": "",
+    "aaScore": 56.8538559596797
   },
   {
     "model": "GPT-6.1 Terra",
@@ -499,7 +501,8 @@
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 3.6812,
     "aaSource": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-    "sampleNote": "Artificial Analysis specifies K3.1 Pro. T3 has no sample for this exact model and effort."
+    "sampleNote": "Artificial Analysis specifies K3.1 Pro. T3 has no sample for this exact model and effort.",
+    "aaScore": 46.553633775429
   },
   {
     "model": "MiniMax M3.1 Flash",
@@ -523,7 +526,8 @@
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 3.268133,
     "aaSource": "https://artificialanalysis.ai/models/qwen4-max",
-    "sampleNote": ""
+    "sampleNote": "",
+    "aaScore": 42.7904442277464
   },
   {
     "model": "Claude Opus 5.5",
@@ -2132,6 +2136,22 @@
       },
       "window": "2026-11-03 to 2026-12-03",
       "note": "API list price (Artificial Analysis: $1.4 in, $4.4 out per 1M) on the average turn's tokens by kind; 136 turns with token counts from 9 T3 Code users, 2026-11-03 to 2026-12-03"
-    }
+    },
+    "aaScore": 35.8564967801431,
+    "aaTask": 3.3018272707974075,
+    "aaSource": "https://artificialanalysis.ai/models/glm-5-4-high",
+    "pass": 24.315303030303,
+    "fcTask": 2.1605242491,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "GLM 5.4",
+    "effort": "Low",
+    "aaScore": 31.0190071134168,
+    "aaTask": 2.7139273198303657,
+    "aaSource": "https://artificialanalysis.ai/models/glm-5-4-low",
+    "pass": 16.1637121212121,
+    "fcTask": 1.4294643912833336,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
   }
 ]

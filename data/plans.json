@@ -132,7 +132,7 @@
     "cloud": "Hosted",
     "dictation": "—",
     "models": "Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2; Fable limited to half the weekly allowance",
-    "usage": "10× Pro weekly usage, with a separate Fable cap; $200 eligible API credit.",
+    "usage": "10× Pro weekly usage; Fable can use up to half of that shared weekly pool; $200 eligible API credit.",
     "extras": "Higher Code/Cowork limits; independent Claude Platform credit.",
     "feature": "https://code.claude.com/docs/en/claude-code-on-the-web",
     "modelAccess": {
@@ -997,11 +997,24 @@
     "billingUnit": "seat",
     "cloud": "Hosted",
     "dictation": "—",
-    "models": "Claude models, Claude Code and Cowork",
-    "usage": "Two or more seats. $25 per seat billed monthly or $20 per seat billed annually.",
+    "models": "Opus 5.5, Sonnet 5.5, Haiku 5.5; Fable 5.2 with separately paid usage credits; Claude Code and Cowork",
+    "usage": "Two or more seats. $25 per seat billed monthly or $20 per seat billed annually. 1.25× Pro per session; no official weekly multiplier. $20 eligible API credit per seat, pooled and capped at $500 per team per month.",
     "extras": "Central billing, admin controls, SSO and enterprise search.",
     "src": "https://claude.com/pricing?currency=USD",
-    "feature": "https://code.claude.com/docs/en/claude-code-on-the-web"
+    "feature": "https://code.claude.com/docs/en/claude-code-on-the-web",
+    "modelAccess": {
+      "included": [
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "Haiku 5.5"
+      ],
+      "extraUsage": [
+        "Fable 5.2"
+      ],
+      "source": "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan",
+      "checked": "2026-12-10",
+      "note": "Standard seats use Fable through separately paid usage credits; it is excluded from included-usage comparisons. Per-session multipliers are published; weekly multipliers are not."
+    }
   },
   {
     "name": "Claude Team Premium",
@@ -1010,11 +1023,23 @@
     "billingUnit": "seat",
     "cloud": "Hosted",
     "dictation": "—",
-    "models": "Claude models, Claude Code and Cowork",
-    "usage": "Two or more seats. $125 per seat billed monthly or $100 per seat billed annually.",
+    "models": "Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2; Fable limited to half the weekly allowance; Claude Code and Cowork",
+    "usage": "Two or more seats. $125 per seat billed monthly or $100 per seat billed annually. 6.25× Pro per session (5× Standard); no official weekly multiplier. $100 eligible API credit per seat, pooled and capped at $500 per team per month.",
     "extras": "Central billing, admin controls, SSO and enterprise search.",
     "src": "https://claude.com/pricing?currency=USD",
-    "feature": "https://code.claude.com/docs/en/claude-code-on-the-web"
+    "feature": "https://code.claude.com/docs/en/claude-code-on-the-web",
+    "modelAccess": {
+      "included": [
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "Haiku 5.5",
+        "Fable 5.2"
+      ],
+      "extraUsage": [],
+      "source": "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan",
+      "checked": "2026-12-10",
+      "note": "Premium seats can use Fable for up to half the weekly allowance, inside the shared pool. Per-session multipliers are published; weekly multipliers are not."
+    }
   },
   {
     "name": "Amp Megawatt",
@@ -1448,7 +1473,7 @@
     "price": 100,
     "src": "https://docs.grok.com/x-subscription/pricing",
     "feature": "https://docs.x.ai/x-subscription/team-plans",
-    "checkout": "https://grok.com/dashboard/members?modal=create-team&tier=premium",
+    "checkout": "https://grok.com/dashboard/members?modal=create-team&tier=super",
     "audience": "Team seat",
     "cloud": "Hosted",
     "dictation": "Grok Voice",
@@ -1463,7 +1488,7 @@
     "price": 200,
     "src": "https://docs.grok.com/x-subscription/pricing",
     "feature": "https://docs.x.ai/x-subscription/team-plans",
-    "checkout": "https://grok.com/dashboard/members?modal=create-team&tier=premium",
+    "checkout": "https://grok.com/dashboard/members?modal=create-team&tier=ultra",
     "audience": "Team seat",
     "cloud": "Hosted",
     "dictation": "Grok Voice",

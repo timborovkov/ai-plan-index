@@ -734,5 +734,21 @@
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
     "costPerTrial": 2.2485580260976215
+  },
+  {
+    "model": "GLM 5.4",
+    "effort": "High",
+    "fraction": 0.373737373737374,
+    "costPerTrial": 4.364286046321635,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "GLM 5.4",
+    "effort": "Low",
+    "fraction": 0.338383838383838,
+    "costPerTrial": 4.149587611056879,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
   }
 ]
