@@ -49,6 +49,8 @@ const link = (url: string | null | undefined, label: unknown, cssClass = "") =>
       esc(label) +
       "</a>"
     : "";
+// Missing results stay visible but recede behind measured values.
+const na = '<span class="na">—</span>';
 const withLinks = (...bits: (string | boolean | null | undefined)[]) =>
   bits.filter(Boolean).join(" · ");
 const hostLabel = (value: string | undefined) =>
@@ -455,7 +457,7 @@ function renderModelOverview() {
           ' plans</summary><div class="model-plan-links">' +
           links.join("") +
           "</div></details>"
-        : links[0] || "—";
+        : links[0] || na;
     plansByModel.set(
       modelId,
       '<td data-sort-value="' + links.length + '">' + html + "</td>",
@@ -493,7 +495,7 @@ function renderModelOverview() {
           '<td class="num" data-sort-value="' +
           (result ? score : "") +
           '">' +
-          (result || "—") +
+          (result || na) +
           (result && context && ["codingIndex", "atlas"].includes(evaluation)
             ? "<small>" + esc(context) + "</small>"
             : "") +
@@ -606,9 +608,9 @@ function renderBenchmarkCosts() {
   const linkedCost = (
     n: number | null | undefined,
     src: string | null | undefined,
-  ) => (n == null ? "—" : link(src, measure(n)));
+  ) => (n == null ? na : link(src, measure(n)));
   const indexScore = (r: BenchmarkCost) =>
-    r.aaScore == null ? "—" : link(r.aaSource, r.aaScore.toFixed(1));
+    r.aaScore == null ? na : link(r.aaSource, r.aaScore.toFixed(1));
   $("benchmarkBody").innerHTML =
     rows
       .map(
@@ -624,7 +626,7 @@ function renderBenchmarkCosts() {
           '</td><td class="num">' +
           linkedCost(r.fcTask, r.fcSource) +
           '</td><td class="num">' +
-          (r.pass == null ? "—" : link(r.fcSource, r.pass.toFixed(1) + "%")) +
+          (r.pass == null ? na : link(r.fcSource, r.pass.toFixed(1) + "%")) +
           '</td><td class="num">' +
           linkedCost(r.turnCost, r.turnSource) +
           '</td><td class="more">' +
@@ -632,7 +634,7 @@ function renderBenchmarkCosts() {
             ? '<details class="inline"><summary>Measurement notes</summary><p>' +
               esc(r.sampleNote) +
               "</p></details>"
-            : "—") +
+            : na) +
           "</td></tr>",
       )
       .join("") ||

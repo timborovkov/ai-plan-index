@@ -274,6 +274,14 @@ function refreshMobileTable(bodyId: string) {
       }
     }
   }
+  // Right-align a header whose column holds numbers, so labels sit over values.
+  const sample = rows.find((row) => !row.cells[0]?.classList.contains("empty"));
+  state.columns.forEach((column, index) => {
+    column?.header.classList.toggle(
+      "num",
+      !!sample?.cells[index]?.classList.contains("num"),
+    );
+  });
   if (state.plain) {
     state.plain.records = rows.filter(
       (row) => !row.cells[0]?.classList.contains("empty"),
