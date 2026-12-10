@@ -461,5 +461,175 @@
       "Fable-only reading leaves the other half of the shared weekly pool unused."
     ],
     "sourceDataOn": "2026-11-11"
+  },
+  {
+    "id": "grok-plus-grok-4-7",
+    "reviewedOn": "2026-12-10",
+    "sampledOn": "2026-09-22",
+    "samplePlan": "Legacy SuperGrok",
+    "status": "needs-review",
+    "source": "https://mypriors.com/subsidies",
+    "monthlyBasis": "Full-use extrapolation; see original method",
+    "tokenMix": null,
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Legacy product sample transferred to current tiers. Recheck quota rules and conversion.",
+      "Grok tier ratios 4:15:50 still match official terms. Absolute dollars come from a September legacy SuperGrok sample, not measurements on the current tiers. The new pool is shared across Grok and Build. Cannot certify current absolute quotas.",
+      "Derived from the Premium estimate using the published 4× Plus ratio."
+    ]
+  },
+  {
+    "id": "grok-teams-premium-grok-4-7",
+    "reviewedOn": "2026-12-10",
+    "sampledOn": "2026-09-22",
+    "samplePlan": "Legacy SuperGrok",
+    "status": "needs-review",
+    "source": "https://mypriors.com/subsidies",
+    "monthlyBasis": "Full-use extrapolation; see original method",
+    "tokenMix": null,
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Legacy product sample transferred to current tiers. Recheck quota rules and conversion.",
+      "Grok tier ratios 4:15:50 still match official terms. Absolute dollars come from a September legacy SuperGrok sample, not measurements on the current tiers. The new pool is shared across Grok and Build. Cannot certify current absolute quotas.",
+      "Team seat assumed equal to the individual tier per xAI team-plan docs; reuses p5."
+    ]
+  },
+  {
+    "id": "grok-teams-super-grok-4-7",
+    "reviewedOn": "2026-12-10",
+    "sampledOn": "2026-09-22",
+    "samplePlan": "Legacy SuperGrok",
+    "status": "needs-review",
+    "source": "https://mypriors.com/subsidies",
+    "monthlyBasis": "Full-use extrapolation; see original method",
+    "tokenMix": null,
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Legacy product sample transferred to current tiers. Recheck quota rules and conversion.",
+      "Grok tier ratios 4:15:50 still match official terms. Absolute dollars come from a September legacy SuperGrok sample, not measurements on the current tiers. The new pool is shared across Grok and Build. Cannot certify current absolute quotas.",
+      "Team seat assumed equal to the individual tier per xAI team-plan docs; reuses p4."
+    ]
+  },
+  {
+    "id": "grok-teams-ultra-grok-4-7",
+    "reviewedOn": "2026-12-10",
+    "sampledOn": "2026-09-22",
+    "samplePlan": "Legacy SuperGrok",
+    "status": "needs-review",
+    "source": "https://mypriors.com/subsidies",
+    "monthlyBasis": "Full-use extrapolation; see original method",
+    "tokenMix": null,
+    "issues": [
+      "Uncertainty is not quantified; the point estimate is not a confidence interval.",
+      "Legacy product sample transferred to current tiers. Recheck quota rules and conversion.",
+      "Grok tier ratios 4:15:50 still match official terms. Absolute dollars come from a September legacy SuperGrok sample, not measurements on the current tiers. The new pool is shared across Grok and Build. Cannot certify current absolute quotas.",
+      "Team seat assumed equal to the individual tier per xAI team-plan docs; reuses p3."
+    ]
+  },
+  {
+    "id": "factory-plus-opus-5-5",
+    "reviewedOn": "2026-12-10",
+    "sampledOn": "2026-09-29",
+    "samplePlan": "Factory Pro and Factory Max",
+    "status": "needs-review",
+    "source": "https://mypriors.com/subsidies",
+    "monthlyBasis": "Two weekly limits as the binding thirty-day allowance, as in the anchors",
+    "tokenMix": null,
+    "issues": [
+      "Scaled from other tiers using Factory’s approximate published multipliers; Plus itself was unmeasured.",
+      "Anchors disagree: Max/Pro is about 11.8× versus the published 10×."
+    ]
+  },
+  {
+    "id": "factory-plus-grok-4-7",
+    "reviewedOn": "2026-12-10",
+    "sampledOn": "2026-09-29",
+    "samplePlan": "Factory Max",
+    "status": "needs-review",
+    "source": "https://mypriors.com/subsidies",
+    "monthlyBasis": "Scaled from the Factory Max estimate",
+    "tokenMix": null,
+    "issues": [
+      "Scaled from Factory Max using approximate published multipliers; Plus itself was unmeasured."
+    ]
+  },
+  {
+    "id": "claude-ultra-opus-2x-max",
+    "reviewedOn": "2026-12-10",
+    "sampledOn": "2026-10-03",
+    "samplePlan": "Claude Max",
+    "status": "needs-review",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/claude-max5x-opus55-round1-2026-10-03.json",
+    "monthlyBasis": "Four weekly allowances per month",
+    "tokenMix": "1.3B cache reads, 5.6M 1h cache writes, 23K fresh input, 3M output (source sample)",
+    "issues": [
+      "Scaled from Claude Max using the published 5×/10× Pro weekly multipliers.",
+      "The historical Ultra account test implies about 1.72× Max, below the official 2×."
+    ]
+  },
+  {
+    "id": "claude-pro-sonnet-5-5",
+    "reviewedOn": "2026-12-10",
+    "sampledOn": "2026-12-08",
+    "samplePlan": "Claude Pro",
+    "status": "limited",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv",
+    "monthlyBasis": "Four weekly allowances per month",
+    "tokenMix": null,
+    "issues": [
+      "Single-account sample; effort and token mix not published in the adopted row."
+    ]
+  },
+  {
+    "id": "claude-max-sonnet-5-5",
+    "reviewedOn": "2026-12-10",
+    "sampledOn": "2026-12-08",
+    "samplePlan": "Claude Pro",
+    "status": "needs-review",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv",
+    "monthlyBasis": "Four weekly allowances per month",
+    "tokenMix": null,
+    "issues": [
+      "Scaled from Claude Pro using the published 5× weekly multiplier."
+    ]
+  },
+  {
+    "id": "claude-ultra-sonnet-5-5",
+    "reviewedOn": "2026-12-10",
+    "sampledOn": "2026-12-08",
+    "samplePlan": "Claude Pro",
+    "status": "needs-review",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv",
+    "monthlyBasis": "Four weekly allowances per month",
+    "tokenMix": null,
+    "issues": [
+      "Scaled from Claude Pro using the published 10× weekly multiplier."
+    ]
+  },
+  {
+    "id": "claude-team-premium-opus-5-5",
+    "reviewedOn": "2026-12-10",
+    "sampledOn": "2026-10-06",
+    "samplePlan": "Claude Team Premium",
+    "status": "needs-review",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv",
+    "monthlyBasis": "Monthly token extrapolation from the report",
+    "tokenMix": null,
+    "issues": [
+      "Low end is one relayed report; high end scales Pro by the per-session multiplier, which may not apply weekly."
+    ]
+  },
+  {
+    "id": "claude-team-standard-opus-5-5",
+    "reviewedOn": "2026-12-10",
+    "sampledOn": "2026-10-06",
+    "samplePlan": "Claude Team Premium and Claude Pro",
+    "status": "needs-review",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv",
+    "monthlyBasis": "Scaled from other plans",
+    "tokenMix": null,
+    "issues": [
+      "Scaled from other plans using per-session multipliers; Standard seats were unmeasured."
+    ]
   }
 ]

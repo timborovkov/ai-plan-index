@@ -6269,6 +6269,1290 @@
         "high",
         "low"
       ]
+    },
+    {
+      "id": "grok-plus-grok-4-7",
+      "plan": "Grok Plus",
+      "model": "Grok 4.7",
+      "status": "extrapolated",
+      "finding": "Premium estimate (p5) ÷ 4 using the published 1:4:15:50 Plus/Premium/Super/Ultra ratio. Inherits the legacy SuperGrok anchor's limits. Added 2026-12-10.",
+      "sources": [
+        "https://docs.x.ai/x-subscription/pricing",
+        "https://mypriors.com/subsidies"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 323,
+        "factor": 0.25
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 80.75,
+        "high": 80.75,
+        "sampleEffort": "Xhigh",
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "grok-teams-premium-grok-4-7",
+      "plan": "Grok Teams Premium",
+      "model": "Grok 4.7",
+      "status": "extrapolated",
+      "finding": "xAI team docs say each seat equals the individual tier and seats do not share pools; reuses p5. Added 2026-12-10.",
+      "sources": [
+        "https://docs.x.ai/x-subscription/team-plans",
+        "https://mypriors.com/subsidies"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 323,
+        "factor": 1
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 323,
+        "high": 323,
+        "sampleEffort": "Xhigh",
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "grok-teams-super-grok-4-7",
+      "plan": "Grok Teams Super",
+      "model": "Grok 4.7",
+      "status": "extrapolated",
+      "finding": "xAI team docs say each seat equals the individual tier and seats do not share pools; reuses p4. Added 2026-12-10.",
+      "sources": [
+        "https://docs.x.ai/x-subscription/team-plans",
+        "https://mypriors.com/subsidies"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 1212,
+        "factor": 1
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1212,
+        "high": 1212,
+        "sampleEffort": "Xhigh",
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "grok-teams-ultra-grok-4-7",
+      "plan": "Grok Teams Ultra",
+      "model": "Grok 4.7",
+      "status": "extrapolated",
+      "finding": "xAI team docs say each seat equals the individual tier and seats do not share pools; reuses p3. Added 2026-12-10.",
+      "sources": [
+        "https://docs.x.ai/x-subscription/team-plans",
+        "https://mypriors.com/subsidies"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 4040,
+        "factor": 1
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 4040,
+        "high": 4040,
+        "sampleEffort": "Xhigh",
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "factory-plus-opus-5-5",
+      "plan": "Factory Plus",
+      "model": "Opus 5.5",
+      "status": "extrapolated",
+      "finding": "Range spans Pro community estimate × 5 and Max account sample ÷ 2 under Factory's published ~5×/~10× Pro multipliers. The two anchors disagree (Max/Pro ≈ 11.8×). Added 2026-12-10.",
+      "sources": [
+        "https://docs.factory.ai/pricing/individuals",
+        "https://mypriors.com/subsidies"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 450,
+        "high": 529.23,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "factory-plus-grok-4-7",
+      "plan": "Factory Plus",
+      "model": "Grok 4.7",
+      "status": "extrapolated",
+      "finding": "Factory Max Grok 4.7 estimate (p6) ÷ 2 under Factory's published ~5×/~10× Pro multipliers. Added 2026-12-10.",
+      "sources": [
+        "https://docs.factory.ai/pricing/individuals",
+        "https://mypriors.com/subsidies"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 2854,
+        "factor": 0.5
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1427.0,
+        "high": 1427.0,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "z-ai-coding-pro-glm-5-4",
+      "plan": "Z.ai Coding Pro",
+      "model": "GLM-5.4",
+      "status": "filled",
+      "finding": "Same GLM-5.4 credit-pool calculation as p88 with this tier's published weekly credits. Added 2026-12-10.",
+      "sources": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 60000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          4.6,
+          1.1,
+          16
+        ],
+        "apiRates": [
+          1.4,
+          0.26,
+          4.4
+        ],
+        "offPeakFactor": 0.5,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 639.47,
+        "high": 1278.94,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "z-ai-coding-max-glm-5-4",
+      "plan": "Z.ai Coding Max",
+      "model": "GLM-5.4",
+      "status": "filled",
+      "finding": "Same GLM-5.4 credit-pool calculation as p88 with this tier's published weekly credits. Added 2026-12-10.",
+      "sources": [
+        "https://docs.z.ai/devpack/overview",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 140000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          4.6,
+          1.1,
+          16
+        ],
+        "apiRates": [
+          1.4,
+          0.26,
+          4.4
+        ],
+        "offPeakFactor": 0.5,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1492.1,
+        "high": 2984.2,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "z-ai-coding-team-standard-glm-5-4",
+      "plan": "Z.ai Coding Team Standard",
+      "model": "GLM-5.4",
+      "status": "filled",
+      "finding": "Same GLM-5.4 credit-pool calculation as p88 with this tier's published weekly credits. Added 2026-12-10.",
+      "sources": [
+        "https://docs.z.ai/devpack/teamplan.md",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 66000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          4.6,
+          1.1,
+          16
+        ],
+        "apiRates": [
+          1.4,
+          0.26,
+          4.4
+        ],
+        "offPeakFactor": 0.5,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 703.42,
+        "high": 1406.84,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "z-ai-coding-team-premium-glm-5-4",
+      "plan": "Z.ai Coding Team Premium",
+      "model": "GLM-5.4",
+      "status": "filled",
+      "finding": "Same GLM-5.4 credit-pool calculation as p88 with this tier's published weekly credits. Added 2026-12-10.",
+      "sources": [
+        "https://docs.z.ai/devpack/teamplan.md",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "credit-pool",
+        "credits": 155000,
+        "periodsPerMonth": 4.35,
+        "tokensPerCreditUnit": 10000,
+        "mix": [
+          0.025,
+          0.97,
+          0.005
+        ],
+        "debit": [
+          4.6,
+          1.1,
+          16
+        ],
+        "apiRates": [
+          1.4,
+          0.26,
+          4.4
+        ],
+        "offPeakFactor": 0.5,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1651.97,
+        "high": 3303.93,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-kimi-k3",
+      "plan": "OpenCode Go Teams",
+      "model": "Kimi K3",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-grok-4-7",
+      "plan": "OpenCode Go Teams",
+      "model": "Grok 4.7",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-gemini-4-argon",
+      "plan": "OpenCode Go Teams",
+      "model": "Gemini 4 Argon",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-qwen3-8-max",
+      "plan": "OpenCode Go Teams",
+      "model": "Qwen3.8 Max",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-qwen4-max",
+      "plan": "OpenCode Go Teams",
+      "model": "Qwen4 Max",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-gpt-5-6-luna",
+      "plan": "OpenCode Go Teams",
+      "model": "GPT-5.6 Luna",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-gpt-6-luna",
+      "plan": "OpenCode Go Teams",
+      "model": "GPT-6 Luna",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-minimax-m3",
+      "plan": "OpenCode Go Teams",
+      "model": "MiniMax M3",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 65,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 65,
+        "high": 65,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-minimax-m3-1-flash",
+      "plan": "OpenCode Go Teams",
+      "model": "MiniMax M3.1 Flash",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 25,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 25,
+        "high": 25,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-glm-5-3-flash",
+      "plan": "OpenCode Go Teams",
+      "model": "GLM-5.3 Flash",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 65,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 65,
+        "high": 65,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-qwen3-8-flash",
+      "plan": "OpenCode Go Teams",
+      "model": "Qwen3.8 Flash",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 35,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 35,
+        "high": 35,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-hy4",
+      "plan": "OpenCode Go Teams",
+      "model": "Hy4",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 65,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 65,
+        "high": 65,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-mimo-v2-6-flash",
+      "plan": "OpenCode Go Teams",
+      "model": "MiMo V2.6 Flash",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 65,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 65,
+        "high": 65,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-claude-haiku-5-5",
+      "plan": "OpenCode Go Teams",
+      "model": "Claude Haiku 5.5",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-kimi-k3-1-pro",
+      "plan": "OpenCode Go Teams",
+      "model": "Kimi K3.1 Pro",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 65,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 65,
+        "high": 65,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-glm-5-3",
+      "plan": "OpenCode Go Teams",
+      "model": "GLM-5.3",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 205,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 205,
+        "high": 205,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-glm-5-4",
+      "plan": "OpenCode Go Teams",
+      "model": "GLM-5.4",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-step-5",
+      "plan": "OpenCode Go Teams",
+      "model": "Step 5",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 65,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 65,
+        "high": 65,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-minimax-m4",
+      "plan": "OpenCode Go Teams",
+      "model": "MiniMax M4",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-mimo-v2-6-pro",
+      "plan": "OpenCode Go Teams",
+      "model": "MiMo V2.6 Pro",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 20,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-qwen3-7-plus",
+      "plan": "OpenCode Go Teams",
+      "model": "Qwen3.7 Plus",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 65,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 65,
+        "high": 65,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-longcat-2-5",
+      "plan": "OpenCode Go Teams",
+      "model": "LongCat-2.5",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 65,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 65,
+        "high": 65,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-hy4-flash",
+      "plan": "OpenCode Go Teams",
+      "model": "Hy4 flash",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 105,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 105,
+        "high": 105,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "claude-ultra-opus-2x-max",
+      "plan": "Claude Ultra",
+      "model": "Opus 5.5",
+      "status": "extrapolated",
+      "finding": "Max community sample (p74) × 2 under the published Max 5× / Ultra 10× Pro weekly usage. The historical Ultra test implies ~1.72×. Added 2026-12-10.",
+      "sources": [
+        "https://claude.com/pricing",
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/claude-max5x-opus55-round1-2026-10-03.json"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 7681.936842105263,
+        "factor": 2,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15363.87,
+        "high": 15363.87,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "claude-pro-sonnet-5-5",
+      "plan": "Claude Pro",
+      "model": "Sonnet 5.5",
+      "status": "source-limited",
+      "finding": "Single-account Pro Sonnet 5.5 quota-meter sample (Dec 6–8, 22 weekly points), as adopted by Real API Pricing. Added 2026-12-10.",
+      "sources": [
+        "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 801.61,
+        "unit": "USD at API rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 801.61,
+        "high": 801.61,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "claude-max-sonnet-5-5",
+      "plan": "Claude Max",
+      "model": "Sonnet 5.5",
+      "status": "extrapolated",
+      "finding": "Pro Sonnet sample × 5 under the published weekly multiplier; the weekly pool is shared across models. Added 2026-12-10.",
+      "sources": [
+        "https://claude.com/pricing",
+        "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 801.61,
+        "factor": 5,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 4008.05,
+        "high": 4008.05,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "claude-ultra-sonnet-5-5",
+      "plan": "Claude Ultra",
+      "model": "Sonnet 5.5",
+      "status": "extrapolated",
+      "finding": "Pro Sonnet sample × 10 under the published weekly multiplier; the weekly pool is shared across models. Added 2026-12-10.",
+      "sources": [
+        "https://claude.com/pricing",
+        "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 801.61,
+        "factor": 10,
+        "tolerance": 0.01
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 8016.1,
+        "high": 8016.1,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "claude-team-premium-opus-5-5",
+      "plan": "Claude Team Premium",
+      "model": "Opus 5.5",
+      "status": "extrapolated",
+      "finding": "Low end: one relayed community report. High end: Pro pooled estimate × 6.25 (per-session multiplier; weekly unpublished). Added 2026-12-10.",
+      "sources": [
+        "https://support.claude.com/en/articles/9266767-what-is-the-claude-team-plan",
+        "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 5281.52,
+        "high": 8011.19,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "claude-team-standard-opus-5-5",
+      "plan": "Claude Team Standard",
+      "model": "Opus 5.5",
+      "status": "extrapolated",
+      "finding": "Premium report ÷ 5 to Pro pooled estimate × 1.25 (per-session multipliers; weekly unpublished). Added 2026-12-10.",
+      "sources": [
+        "https://support.claude.com/en/articles/9266767-what-is-the-claude-team-plan",
+        "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1056.3,
+        "high": 1602.24,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
     }
   ],
   "projections": [

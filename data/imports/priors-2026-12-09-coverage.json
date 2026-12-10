@@ -1,0 +1,3209 @@
+{
+  "source": "https://github.com/adamholter/priors",
+  "snapshotUrl": "https://raw.githubusercontent.com/adamholter/priors/main/data/snapshots/latest.json.gz",
+  "snapshotDate": "2026-12-09",
+  "generatedAt": "2026-12-10T04:41:37.024Z",
+  "sha256": "fcf2850adc9301fbcd8b6b0d1d019db9e2e21472278038fc14c86ed501505ae1",
+  "mappingSha256": "59d7c2d34361ed885a80c672ef48b944c5731eb17a7a2f310e35b95a431d29ed",
+  "policy": "Fill missing canonical score/cost pairs and exact-effort T3 telemetry costs. Preserve existing measurements and leaderboard fallbacks. No inferred allowances or plan access.",
+  "additions": [
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GLM 5.4",
+      "effort": "High",
+      "fields": {
+        "aaScore": 35.8564967801431,
+        "aaTask": 3.3018272707974075,
+        "aaSource": "https://artificialanalysis.ai/models/glm-5-4-high"
+      },
+      "observation": {
+        "sourceModelId": "f2d8aa5d-0fc3-4596-815b-ee51d22b633b",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 35.8564967801431,
+        "sourceUrl": "https://artificialanalysis.ai/models/glm-5-4-high",
+        "costUsd": 3.3018272707974075,
+        "details": {
+          "costToRunIndex": 2189.043765684146,
+          "costPerTask": {
+            "cost": {
+              "total": 3.3018272707974075,
+              "input": 3.054363862851707,
+              "nonCacheInput": 0.01067989517,
+              "cacheRead": 2.7888694314112685,
+              "cacheWrite": 0.2548145362704386,
+              "output": 0.24746340794570093,
+              "reasoning": 0.1412797339638457,
+              "answer": 0.10618367398185527
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 1.0607850270368673
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.013779876305222987
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 0.4364286046321636
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 0.324078637365
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.00031361347
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.0135243428
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.00872943716
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.05052610280624501
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 1.3936616292219088
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 32109.030446328557,
+            "answer": 24132.653177694374,
+            "output": 56241.68362402293
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 658.5217585456522
+        },
+        "outputTokens": 56241.68362402293,
+        "variantId": "glm-5.4@high",
+        "observedAt": "2026-12-08",
+        "note": "carried from 2026-12-08"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "GLM 5.4",
+      "effort": "High",
+      "fields": {
+        "fraction": 0.373737373737374,
+        "costPerTrial": 4.364286046321635,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+      },
+      "observation": {
+        "sourceModelId": "f2d8aa5d-0fc3-4596-815b-ee51d22b633b",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 37.3737373737374,
+        "costUsd": 4.364286046321635,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 958049923,
+            "answer": 2038547,
+            "reasoning": 2948247,
+            "cacheableInput": 947584266
+          }
+        },
+        "variantId": "glm-5.4@high",
+        "observedAt": "2026-12-08",
+        "note": "carried from 2026-12-08"
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GLM 5.4",
+      "effort": "High",
+      "fields": {
+        "pass": 24.315303030303,
+        "fcTask": 2.1605242491,
+        "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observation": {
+        "sourceModelId": "f2d8aa5d-0fc3-4596-815b-ee51d22b633b",
+        "benchmarkId": "aa-frontiercode-2-0",
+        "value": 24.315303030303,
+        "costUsd": 2.1605242491,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "harness": "Stirrup",
+        "details": {
+          "field": "frontierCode20",
+          "canonicalTokenCounts": {
+            "input": 923532502,
+            "answer": 1872884,
+            "reasoning": 2134527,
+            "cacheableInput": 903711400
+          }
+        },
+        "variantId": "glm-5.4@high",
+        "observedAt": "2026-12-08",
+        "note": "carried from 2026-12-08"
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GLM 5.4",
+      "effort": "Low",
+      "fields": {
+        "aaScore": 31.0190071134168,
+        "aaTask": 2.7139273198303657,
+        "aaSource": "https://artificialanalysis.ai/models/glm-5-4-low"
+      },
+      "observation": {
+        "sourceModelId": "2a3c5c25-033f-441e-aa6b-6c0b6154b3f7",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 31.0190071134168,
+        "sourceUrl": "https://artificialanalysis.ai/models/glm-5-4-low",
+        "costUsd": 2.7139273198303657,
+        "details": {
+          "costToRunIndex": 1685.568397686866,
+          "costPerTask": {
+            "cost": {
+              "total": 2.7139273198303657,
+              "input": 2.5189462881555427,
+              "nonCacheInput": 0.010962878780000001,
+              "cacheRead": 2.3114214006810787,
+              "cacheWrite": 0.19656200869446366,
+              "output": 0.19498103167482328,
+              "reasoning": 0.11645931646984932,
+              "answer": 0.078521715204974
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 0.5639654096695024
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.009889596408548402
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 0.41495876110568797
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 0.21441965869250004
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.00009395715999999999
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.0122130259
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.0030042879000000003
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.04912941546057001
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 1.446253207533557
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 26468.026470420296,
+            "answer": 17845.844364766817,
+            "output": 44313.87083518712
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 580.918594586643
+        },
+        "outputTokens": 44313.87083518712,
+        "variantId": "glm-5.4@low",
+        "observedAt": "2026-12-08",
+        "note": "carried from 2026-12-08"
+      }
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "GLM 5.4",
+      "effort": "Low",
+      "fields": {
+        "fraction": 0.338383838383838,
+        "costPerTrial": 4.149587611056879,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+      },
+      "observation": {
+        "sourceModelId": "2a3c5c25-033f-441e-aa6b-6c0b6154b3f7",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 33.8383838383838,
+        "costUsd": 4.149587611056879,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 907890998,
+            "answer": 1811341,
+            "reasoning": 3155507,
+            "cacheableInput": 898105963
+          }
+        },
+        "variantId": "glm-5.4@low",
+        "observedAt": "2026-12-08",
+        "note": "carried from 2026-12-08"
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GLM 5.4",
+      "effort": "Low",
+      "fields": {
+        "pass": 16.1637121212121,
+        "fcTask": 1.4294643912833336,
+        "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observation": {
+        "sourceModelId": "2a3c5c25-033f-441e-aa6b-6c0b6154b3f7",
+        "benchmarkId": "aa-frontiercode-2-0",
+        "value": 16.1637121212121,
+        "costUsd": 1.4294643912833336,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "harness": "Stirrup",
+        "details": {
+          "field": "frontierCode20",
+          "canonicalTokenCounts": {
+            "input": 613906493,
+            "answer": 1421603,
+            "reasoning": 1161621,
+            "cacheableInput": 601199300
+          }
+        },
+        "variantId": "glm-5.4@low",
+        "observedAt": "2026-12-08",
+        "note": "carried from 2026-12-08"
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "model": "Muse Ember",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "aa-muse-ember@max~aa-muse-ember-1-1-77d3633a",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "aa-muse-ember@max~aa-muse-ember-1-1-77d3633a",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "aa-muse-ember@max~aa-muse-ember-1-1-77d3633a",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "Default",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "mistral-large-4@default~aa-mistral-large-4-preview-34fc646a",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "Default",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "mistral-large-4@default~aa-mistral-large-4-preview-34fc646a",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "Default",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "mistral-large-4@default~aa-mistral-large-4-preview-34fc646a",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "deepseek-v4-pro-0813@max~aa-deepseek-v4-pro-83173329",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "deepseek-v4-pro-0813@max~aa-deepseek-v4-pro-83173329",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "deepseek-v4-pro-0813@max~aa-deepseek-v4-pro-83173329",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "deepseek-v4-pro-0813@high~aa-deepseek-v4-pro-high-e94c7595",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "deepseek-v4-pro-0813@high~aa-deepseek-v4-pro-high-e94c7595",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "deepseek-v4-pro-0813@high~aa-deepseek-v4-pro-high-e94c7595",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "None",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "deepseek-v4-pro-0813@none~aa-deepseek-v4-pro-non-reasoning-d4f5b250",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "None",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "deepseek-v4-pro-0813@none~aa-deepseek-v4-pro-non-reasoning-d4f5b250",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "effort": "None",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "deepseek-v4-pro-0813@none~aa-deepseek-v4-pro-non-reasoning-d4f5b250",
+      "reason": "Configured or unsupported effort variant"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-fable-5.2@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-fable-5.2@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-fable-5.2@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-fable-5.2@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-fable-5.2@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-fable-5.2@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-astra@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-astra@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-astra@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-fable-5.2@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-fable-5.2@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-fable-5.2@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-astra@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-astra@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-astra@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-neon@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-neon@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-neon@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-astra@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-astra@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-astra@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-carbon@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-carbon@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-carbon@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-neon@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-neon@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-neon@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-opus-5.5@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-opus-5.5@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-opus-5.5@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-carbon@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-carbon@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-carbon@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-opus-5.5@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-opus-5.5@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-opus-5.5@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-sol@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-sol@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-sol@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-astra@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-astra@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-astra@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-astra@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-astra@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-astra@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-fable-5.2@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-fable-5.2@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-fable-5.2@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-sol@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-sol@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-sol@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-astra@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-astra@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-astra@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-neon@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-neon@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-neon@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-astra@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-astra@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-astra@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-sol@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-sol@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-sol@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-sonnet-5.5@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-sonnet-5.5@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-sonnet-5.5@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-sol@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-sol@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-sol@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-carbon@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-carbon@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-carbon@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-hydrogen@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-hydrogen@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-hydrogen@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-fable-5.2@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-fable-5.2@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-fable-5.2@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-sol@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-sol@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-sol@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-sol@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-sol@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-sol@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-opus-5.5@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-opus-5.5@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-opus-5.5@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-astra@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-astra@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-astra@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-terra@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-terra@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-terra@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-hydrogen@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-hydrogen@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-hydrogen@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-sol@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-sol@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-sol@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Muse Wonder Full",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "aa-muse-wonder-full@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Wonder Full",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "aa-muse-wonder-full@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Muse Wonder Full",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "aa-muse-wonder-full@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-sonnet-5.5@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-sonnet-5.5@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-sonnet-5.5@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-opus-5.5@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-opus-5.5@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-opus-5.5@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "MiniMax M4",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "minimax-m4@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "MiniMax M4",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "minimax-m4@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "MiniMax M4",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "minimax-m4@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-sol@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-sol@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-sol@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-astra@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-astra@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-astra@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-terra@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-terra@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-terra@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-neon@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-neon@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-neon@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "aa-muse-wonder@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "aa-muse-wonder@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "aa-muse-wonder@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-astra@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-astra@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-astra@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Qwen4-Max",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "qwen-4-max@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Qwen4-Max",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "qwen-4-max@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Qwen4-Max",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "qwen-4-max@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-terra@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-terra@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-terra@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GLM 5.4",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "glm-5.4@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GLM 5.4",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "glm-5.4@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GLM 5.4",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "glm-5.4@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-sonnet-5.5@high",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-sonnet-5.5@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-sonnet-5.5@high",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-hydrogen@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-hydrogen@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-hydrogen@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.2-sol@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.2-sol@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.2-sol@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "aa-muse-wonder@high",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "aa-muse-wonder@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "aa-muse-wonder@high",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-terra@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-terra@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-terra@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "muse-spark-1.3@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "muse-spark-1.3@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "muse-spark-1.3@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-haiku-5.5@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-haiku-5.5@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-haiku-5.5@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "aa-muse-ember@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "aa-muse-ember@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "aa-muse-ember@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "grok-4.7@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "grok-4.7@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "grok-4.7@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "grok-4.7@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "grok-4.7@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "grok-4.7@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-sol@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-sol@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-sol@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-opus-5.5@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-opus-5.5@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-opus-5.5@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-haiku-5.5@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-haiku-5.5@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-haiku-5.5@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "aa-muse-ember@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "aa-muse-ember@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "aa-muse-ember@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "deepseek-v4.1-flash-1017@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "deepseek-v4.1-flash-1017@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "deepseek-v4.1-flash-1017@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "glm-5.3@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "glm-5.3@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "glm-5.3@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "grok-4.7@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "grok-4.7@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "grok-4.7@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "grok-4.6@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "grok-4.6@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "grok-4.6@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-sonnet-5.5@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-sonnet-5.5@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-sonnet-5.5@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "None",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-terra@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "None",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-terra@none",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "None",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-terra@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-haiku-5.5@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-haiku-5.5@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-haiku-5.5@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "MiMo V2.6 Pro",
+      "effort": "Default",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "mimo-v2.6-pro@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "MiMo V2.6 Pro",
+      "effort": "Default",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "mimo-v2.6-pro@default",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "MiMo V2.6 Pro",
+      "effort": "Default",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "mimo-v2.6-pro@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6.1-terra@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6.1-terra@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6.1-terra@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "deepseek-v4.1-flash-1017@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "deepseek-v4.1-flash-1017@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "deepseek-v4.1-flash-1017@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-luna@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-luna@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-luna@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "effort": "Max",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "glm-5.3-flash@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "glm-5.3-flash@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "glm-5.3-flash@max",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gemini-4-hydrogen@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gemini-4-hydrogen@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gemini-4-hydrogen@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "MiMo V2.6 Flash",
+      "effort": "Default",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "mimo-v2.6-flash@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "MiMo V2.6 Flash",
+      "effort": "Default",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "mimo-v2.6-flash@default",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "MiMo V2.6 Flash",
+      "effort": "Default",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "mimo-v2.6-flash@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "mistral-large-4@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "mistral-large-4@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "mistral-large-4@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-sonnet-5.5@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-sonnet-5.5@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-sonnet-5.5@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-haiku-5.5@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-haiku-5.5@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-haiku-5.5@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-luna@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-luna@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-luna@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "glm-5.3@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "glm-5.3@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "glm-5.3@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "mistral-large-4@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "mistral-large-4@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Mistral Large 4",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "mistral-large-4@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-luna@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-luna@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-luna@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Xhigh",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "qwen-3.8-27b@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "qwen-3.8-27b@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Xhigh",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "qwen-3.8-27b@xhigh",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "MiniMax M3",
+      "effort": "Default",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "minimax-m3@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "MiniMax M3",
+      "effort": "Default",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "minimax-m3@default",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "MiniMax M3",
+      "effort": "Default",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "minimax-m3@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "claude-haiku-5.5@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "claude-haiku-5.5@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "claude-haiku-5.5@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "None",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "deepseek-v4.1-flash-1017@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "None",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "deepseek-v4.1-flash-1017@none",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "None",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "deepseek-v4.1-flash-1017@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-luna@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-luna@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-luna@medium",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Medium",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "qwen-3.8-27b@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "qwen-3.8-27b@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Medium",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "qwen-3.8-27b@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "kimi-k3@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "kimi-k3@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "kimi-k3@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "qwen-3.8-27b@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "qwen-3.8-27b@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "qwen-3.8-27b@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "None",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "qwen-3.8-27b@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "None",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "qwen-3.8-27b@none",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "effort": "None",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "qwen-3.8-27b@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Low",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-luna@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-luna@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Low",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-luna@low",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "None",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "gpt-6-luna@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "None",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "gpt-6-luna@none",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "None",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "gpt-6-luna@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Mistral Medium 3.5",
+      "effort": "High",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "mistral-medium-3.5@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Mistral Medium 3.5",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "mistral-medium-3.5@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Mistral Medium 3.5",
+      "effort": "High",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "mistral-medium-3.5@high",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Mistral Small 4",
+      "effort": "Default",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "mistral-small-4@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Mistral Small 4",
+      "effort": "Default",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "mistral-small-4@default",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Mistral Small 4",
+      "effort": "Default",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "mistral-small-4@default",
+      "reason": "Existing score/cost pair differs; review required"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "Medium",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "grok-4.6@medium",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "Low",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "grok-4.6@low",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "High",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "grok-4.6@high",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "Xhigh",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "muse-spark-1.3@xhigh",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "Max",
+      "benchmark": "aa-terminalbench-v4-1",
+      "variant": "kimi-k3@max",
+      "reason": "Preserved existing Terminal result or leaderboard fallback"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-opus-5.5@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-opus-5.5@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-opus-5.5@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-opus-5.5@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-opus-5.5@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-fable-5.2@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-fable-5.2@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-fable-5.2@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-fable-5.2@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-fable-5.2@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-sol@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-sol@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-sol@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-sol@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-sol@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-sonnet-5.5@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-sonnet-5.5@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-sonnet-5.5@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-sonnet-5.5@high",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-sonnet-5.5@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-neon@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-neon@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-neon@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-neon@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-neon@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-astra@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-astra@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-astra@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-astra@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Astra",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-astra@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-sol@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-sol@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-sol@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-sol@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-sol@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-haiku-5.5@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-haiku-5.5@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "None",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-haiku-5.5@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-haiku-5.5@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-haiku-5.5@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "claude-haiku-5.5@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-astra@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-astra@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-astra@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-astra@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.2-astra@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "None",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-luna@none",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-luna@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-luna@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-luna@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-luna@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6-luna@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.7@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.7@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.7@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.7@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Grok 4.7",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.7@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-terra@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-terra@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-terra@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-terra@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gpt-6.1-terra@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-hydrogen@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-hydrogen@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-hydrogen@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-hydrogen@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-carbon@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-carbon@low",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-carbon@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-carbon@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4-carbon@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "gemini-4@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.6@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.6@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.6@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Grok 4.6",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "grok-4.6@xhigh",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "Minimal",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "muse-spark-1.3@minimal",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "muse-spark-1.3@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "muse-spark-1.3@high",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "muse-spark-1.3@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "muse-spark-1.3@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "muse-spark-1.3@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "Minimal",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "aa-muse-wonder@minimal",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "aa-muse-wonder@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "aa-muse-wonder@high",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "aa-muse-wonder@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "aa-muse-wonder@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Wonder",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "aa-muse-wonder@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "effort": "Default",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "deepseek-v4.1-flash-1017@default",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "glm-5.3@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "glm-5.3@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "glm-5.3-flash@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "glm-5.3-flash@medium",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "glm-5.3-flash@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "kimi-k3@max",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "Kimi K3",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "kimi-k3@high",
+      "reason": "Existing T3 cost differs; review required"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "effort": "Default",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "glm-5.3-flash@default",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Low",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "aa-muse-ember@low",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "aa-muse-ember@max",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Xhigh",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "aa-muse-ember@xhigh",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "Medium",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "aa-muse-ember@medium",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Muse Ember",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "aa-muse-ember@high",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GLM-5.3",
+      "effort": "Default",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "glm-5.3@default",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GLM 5.4",
+      "effort": "High",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "glm-5.4@high",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "GLM 5.4",
+      "effort": "Max",
+      "benchmark": "t3-cost-per-turn",
+      "variant": "glm-5.4@max",
+      "reason": "Already indexed"
+    }
+  ]
+}
