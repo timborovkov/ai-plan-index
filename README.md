@@ -4,7 +4,7 @@ A static comparison of coding subscriptions. The published figures and their cit
 
 Benchmark updates follow the [repeatable MyPriors import workflow](data/imports/README.md). The [6 December coverage audit](data/imports/coverage-audit-2026-12-06.md) distinguishes missing scores, API task costs and subscription allowances. Run `bun run test` to regenerate the per-plan coverage report in `outputs/data-coverage-audit.json`.
 
-Subscription evidence follows the [allowance audit](docs/allowance-audit-2026-12-06.md); the [10 December verification audit](docs/verification-audit-2026-12-10.md) records cross-tier extrapolations and open source conflicts. `data/allowance-reviews.json` records sample and review dates separately, source tier, token mix, conversion and uncertainty. `bun run audit:allowances` lists every ledger record's unresolved evidence. Source-reported uncertainty propagates into runtime ranges; unquantified errors never receive invented bounds. Weak estimates remain visible, but subscription value picks require documented evidence for all near-top contenders.
+Subscription evidence follows the [allowance audit](docs/allowance-audit-2026-12-06.md). `data/allowance-reviews.json` records sample and review dates separately, source tier, token mix, conversion and uncertainty. `bun run audit:allowances` lists every ledger record's unresolved evidence. Source-reported uncertainty propagates into runtime ranges; unquantified errors never receive invented bounds. Weak estimates remain visible, but subscription value picks require documented evidence for all near-top contenders.
 
 ## Run locally
 
