@@ -165,7 +165,6 @@ try {
       ]) {
         if (allowanceMatches(row, effort || undefined))
           failures.push({
-            id: row.id,
             plan: row.plan,
             model: row.workloadModel || row.model,
             effort,
@@ -189,14 +188,16 @@ try {
         );
         if (actual?.some((n) => !Number.isFinite(n)))
           failures.push({
-            id: row.id,
+            plan: row.plan,
+            model: row.workloadModel || row.model,
             metric,
             actual,
             reason: "NaN with estimates off",
           });
         if (actual)
           failures.push({
-            id: row.id,
+            plan: row.plan,
+            model: row.workloadModel || row.model,
             metric,
             actual,
             reason: "provisional row still plotted with estimates off",
