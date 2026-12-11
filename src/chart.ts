@@ -2686,7 +2686,13 @@ function t3TurnCost(
         " users · " +
         esc(sample.window)
       : "";
-  return cost + " · " + esc(effort) + sampleDetail;
+  const provisional =
+    coding?.provisional && coding.basis
+      ? " · " + esc(coding.basis)
+      : coding?.provisional
+        ? " · Provisional"
+        : "";
+  return cost + " · " + esc(effort) + sampleDetail + provisional;
 }
 
 function subscriptionCostGap(

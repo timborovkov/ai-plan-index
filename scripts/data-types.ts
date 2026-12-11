@@ -85,6 +85,7 @@ export interface BenchmarkCost extends ModelRun {
   turnObservedAt?: string;
   turnSample?: Record<string, unknown>;
   provisional?: boolean;
+  basis?: string;
 }
 
 export interface CodingAgentRun extends ModelRun {

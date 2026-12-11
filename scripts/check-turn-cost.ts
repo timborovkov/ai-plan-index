@@ -173,6 +173,11 @@ try {
       await page.locator("#scoreReadout").innerText(),
       /estimated T3 turns\/month.*per T3 turn/,
     );
+    assert.match(
+      await page.locator("#scoreReadout").innerText(),
+      /Provisional · GPT-6\.2 Astra T3 value, identical per-token pricing/,
+      "comparison details qualify copied T3 costs",
+    );
     assert(
       (await page.locator('#scoreReadout a[href*="t3"]').count()) > 0,
       "T3 source is accessible",

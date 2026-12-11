@@ -141,7 +141,8 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
     "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
     "aaScore": 43.244943,
-    "provisional": true
+    "provisional": true,
+    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
   },
   {
     "model": "GPT-6.3 Astra",
@@ -155,7 +156,8 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
     "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
     "aaScore": 57.241506,
-    "provisional": true
+    "provisional": true,
+    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
   },
   {
     "model": "GPT-6.3 Astra",
@@ -169,7 +171,8 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
     "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
     "aaScore": 61.051972,
-    "provisional": true
+    "provisional": true,
+    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
   },
   {
     "model": "GPT-6.3 Astra",
@@ -183,7 +186,8 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
     "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
     "aaScore": 62.165549,
-    "provisional": true
+    "provisional": true,
+    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
   },
   {
     "model": "GPT-6.3 Astra",
@@ -197,7 +201,8 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
     "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
     "aaScore": 64.03014,
-    "provisional": true
+    "provisional": true,
+    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
   },
   {
     "model": "GPT-6 Astra",
