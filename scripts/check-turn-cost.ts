@@ -178,6 +178,12 @@ try {
       /Provisional · GPT-6\.2 Astra T3 value, identical per-token pricing/,
       "comparison details qualify copied T3 costs",
     );
+    await page.locator(".plot-method > summary").click();
+    assert.match(
+      await page.locator("#t3ProvisionalNote").innerText(),
+      /Provisional · GPT-6\.2 Astra T3 value, identical per-token pricing\. Replace when T3\/MyPriors publish 6\.3\./,
+      "assumptions qualify a provisional T3 sample",
+    );
     assert(
       (await page.locator('#scoreReadout a[href*="t3"]').count()) > 0,
       "T3 source is accessible",
@@ -313,6 +319,52 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
       "known allowance fits on mobile",
+    );
+    assert.deepEqual(errors, []);
+    for (const plan of ["ChatGPT Plus", "ChatGPT Pro 200"]) {
+      await page.goto(
+        "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turnCost&allowEffortEstimates=0&plans=" +
+          encodeURIComponent(plan) +
+          "&runs=" +
+          encodeURIComponent(JSON.stringify([[plan, "GPT-6.3 Astra", "High"]])),
+      );
+      assert(
+        await page.evaluate(
+          (name) =>
+            comparisonModels(planByName.get(name)!).includes("GPT-6.3 Astra"),
+          plan,
+        ),
+        plan + " still lists GPT-6.3 Astra without estimates",
+      );
+      assert.equal(
+        await page.evaluate(
+          () =>
+            plottedScorePoints.filter((p) => p.model === "GPT-6.3 Astra")
+              .length,
+        ),
+        0,
+        plan + " does not plot a GPT-6.3 Astra cost without estimates",
+      );
+      assert.match(
+        await page
+          .locator('[data-editor-plan="' + plan + '"] .rank-value')
+          .innerText(),
+        /unavailable|not estimated/i,
+        plan + " shows GPT-6.3 Astra as unestimated without estimates",
+      );
+      assert.doesNotMatch(await page.locator("body").innerText(), /\bNaN\b/);
+    }
+    await page.goto(
+      "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turnCost&allowEffortEstimates=0&plans=ChatGPT+Pro+200&runs=" +
+        encodeURIComponent(
+          JSON.stringify([["ChatGPT Pro 200", "GPT-6.2 Sol", "High"]]),
+        ),
+    );
+    assert(
+      await page.evaluate(() =>
+        plottedScorePoints.some((p) => p.model === "GPT-6.2 Sol"),
+      ),
+      "sourced Sol value-ratio remains with estimates off",
     );
     assert.deepEqual(errors, []);
     await page.close();

@@ -396,6 +396,27 @@ export async function loadIndex() {
     (r) => r.plan + "/" + r.model,
     "subscription-estimates",
   );
+  for (const row of capacity) {
+    if (!row.provisional) continue;
+    requireData(
+      typeof row.basis === "string" && row.basis.trim().length > 0,
+      row.id + ": provisional allowance needs a basis",
+    );
+  }
+  for (const estimate of subscriptionEstimates) {
+    if (!estimate.provisional) continue;
+    requireData(
+      typeof estimate.basis === "string" && estimate.basis.trim().length > 0,
+      estimate.model + ": provisional subscription estimate needs a basis",
+    );
+  }
+  requireData(
+    subscriptionProjections.filter((row) => row.provisional).length ===
+      subscriptionEstimates
+        .filter((estimate) => estimate.provisional)
+        .reduce((count, estimate) => count + estimate.plans.length, 0),
+    "provisional subscription estimates must keep the flag on every plan projection",
+  );
   unique(sharedAllowances, (r) => r.id, "shared-allowances");
   const sharedPoolProjections = sharedAllowanceProjections(
     sharedAllowances,

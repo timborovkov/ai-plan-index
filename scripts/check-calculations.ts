@@ -149,12 +149,83 @@ try {
     return { updated: data.updated, calculations, failures, plans };
   });
   assert.deepEqual(report.failures, []);
+  const matchedEvidence = await page.evaluate(() => {
+    $("allowEffortEstimates").checked = false;
+    const failures: unknown[] = [];
+    for (const row of [...data.capacity, ...data.subscriptionProjections]) {
+      if (!row.provisional) continue;
+      for (const effort of [
+        "Low",
+        "Medium",
+        "High",
+        "Xhigh",
+        "Max",
+        row.sampleEffort,
+        null,
+      ]) {
+        if (allowanceMatches(row, effort || undefined))
+          failures.push({
+            id: row.id,
+            plan: row.plan,
+            model: row.workloadModel || row.model,
+            effort,
+            reason: "provisional row matched with estimates off",
+          });
+      }
+      const plan = planByName.get(row.plan);
+      const item = budgetScenario(row, row.sampleEffort || "High");
+      for (const metric of [
+        "turns",
+        "turnCost",
+        "subscriptionCost",
+        "tasks",
+        "perDollar",
+      ]) {
+        const actual = plotAmounts(
+          item,
+          "intelligence",
+          metric,
+          plan?.metered ? null : (plan?.price ?? null),
+        );
+        if (actual?.some((n) => !Number.isFinite(n)))
+          failures.push({
+            id: row.id,
+            metric,
+            actual,
+            reason: "NaN with estimates off",
+          });
+        if (actual)
+          failures.push({
+            id: row.id,
+            metric,
+            actual,
+            reason: "provisional row still plotted with estimates off",
+          });
+      }
+    }
+    const measuredRatio = data.subscriptionProjections.find(
+      (row) =>
+        !row.provisional &&
+        row.projectionBasis === "subscription-value-ratio" &&
+        (row.workloadModel === "GPT-6.2 Sol" || row.model === "GPT-6.2 Sol"),
+    );
+    if (!measuredRatio || !allowanceMatches(measuredRatio, "High"))
+      failures.push({
+        reason:
+          "measured subscription-value-ratio must remain eligible with estimates off",
+      });
+    return failures;
+  });
+  assert.deepEqual(matchedEvidence, []);
   await writeFile(
     new URL("../outputs/calculation-coverage-audit.json", import.meta.url),
     JSON.stringify(report, null, 2) + "\n",
   );
   console.log(
     `Verified ${report.calculations} calculations across ${report.plans.length} plans, every available model/effort, all benchmarks and all eight metrics at full and half usage.`,
+  );
+  console.log(
+    "Matched-evidence mode excludes provisional allowance and subscription-estimate rows.",
   );
 } finally {
   await browser.close();
