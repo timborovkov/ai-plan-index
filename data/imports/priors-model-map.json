@@ -65,6 +65,11 @@
     "model": "GPT-6.2 Sol"
   },
   {
+    "id": "gpt-6.3-astra",
+    "sourceName": "GPT-6.3 Astra",
+    "model": "GPT-6.3 Astra"
+  },
+  {
     "id": "gemini-4",
     "sourceName": "Gemini 4 Argon",
     "model": "Gemini 4 Argon"

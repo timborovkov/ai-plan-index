@@ -28,8 +28,8 @@ try {
     const astra = (effort: string) =>
       page
         .locator(".score-area button[data-point-key]")
-        .filter({ hasText: "GPT-6.2 Astra " + effort });
-    assert.equal(await points.count(), 55);
+        .filter({ hasText: "GPT-6.3 Astra " + effort });
+    assert.equal(await points.count(), 60);
     assert.equal(
       await page.locator(".score-dot.active").count(),
       0,
@@ -61,13 +61,13 @@ try {
     ]);
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /B compared with A[\s\S]*−3\s+percentage points[\s\S]*0.702×/,
+      /B compared with A[\s\S]*−3\.5\s+percentage points[\s\S]*0.526×/,
       "second selection is compared against the first, using unrounded costs",
     );
     await page.reload();
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /−3\s+percentage points[\s\S]*0.702×/,
+      /−3\.5\s+percentage points[\s\S]*0.526×/,
       "pair and selection order survive shared state",
     );
     assert.equal(
@@ -144,11 +144,11 @@ try {
     );
     assert.match(
       await page.locator("#scorePeek").innerText(),
-      /GPT-6.2 Astra Xhigh/,
+      /GPT-6.3 Astra Xhigh/,
     );
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /GPT-6.2 Astra · Xhigh/,
+      /GPT-6.3 Astra · Xhigh/,
     );
     await page.reload();
     for (const level of ["Medium", "High", "Xhigh"])
@@ -184,12 +184,12 @@ try {
     assert.equal(await page.locator(".score-dot.active").count(), 3);
     await page
       .locator(
-        '#scoreHighlights button[aria-label="Unselect ChatGPT Pro 200, GPT-6.2 Astra Medium"]',
+        '#scoreHighlights button[aria-label="Unselect ChatGPT Pro 200, GPT-6.3 Astra Medium"]',
       )
       .click();
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /\+4\s+percentage points[\s\S]*API cost per attempt/,
+      /\+2\.5\s+percentage points[\s\S]*API cost per attempt/,
       "comparison updates when a selected point is removed",
     );
     assert.equal(await astra("Medium").getAttribute("aria-pressed"), "false");
@@ -222,7 +222,7 @@ try {
     await page.locator(".variant-coverage > summary").click();
     await page
       .locator(
-        '.variant-coverage [data-level-model="GPT-6.2 Astra"][data-level="Medium"]',
+        '.variant-coverage [data-level-model="GPT-6.3 Astra"][data-level="Medium"]',
       )
       .click();
     assert.equal(await astra("Medium").getAttribute("aria-pressed"), "true");

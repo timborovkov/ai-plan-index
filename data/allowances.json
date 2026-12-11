@@ -244,9 +244,9 @@
     "model": "GPT-6.2 Astra",
     "low": 3062,
     "high": 3062,
-    "basis": "Measured on Pro 100 and scaled",
+    "basis": "Historical · superseded by GPT-6.3 Astra (11 Dec 2026)",
     "source": "https://www.mypriors.com/models/gpt-6.2-astra",
-    "method": "Priors tested cached and uncached low-effort traffic on November 27 after the billing correction. One percent of the Pro 100 weekly limit took about $3.83 at API rates. It scaled by 2× for Pro 200 and used four weekly limits. Priors reports about 5% estimation uncertainty.",
+    "method": "Priors tested cached and uncached low-effort traffic on November 27 after the billing correction. One percent of the Pro 100 weekly limit took about $3.83 at API rates. It scaled by 2× for Pro 200 and used four weekly limits. Priors reports about 5% estimation uncertainty. Retained as historical evidence after GPT-6.3 Astra replaced 6.2 Astra as the current Astra model on 11 December 2026; excluded from current comparisons.",
     "methodSource": "https://learn.chatgpt.com/docs/pricing",
     "category": "modeled",
     "provider": "OpenAI",
@@ -255,7 +255,8 @@
     "workloadModel": "GPT-6.2 Astra",
     "sampleEffort": "Low",
     "fixedAllowance": false,
-    "scenarioEffort": "Low"
+    "scenarioEffort": "Low",
+    "historicalSnapshot": true
   },
   {
     "plan": "ChatGPT Pro 100",
@@ -4535,5 +4536,24 @@
     "method": "Anthropic says Premium seats have 5× Standard usage and Standard seats 1.25× Pro per session. Low end: the Premium community report ($5,281.52) ÷ 5. High end: the pooled Pro estimate (p58) × 1.25. No official weekly multiplier; Standard itself was unmeasured.",
     "source": "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv",
     "tierNote": "Per seat"
+  },
+  {
+    "plan": "ChatGPT Pro 200",
+    "model": "GPT-6.3 Astra",
+    "low": 9186,
+    "high": 9186,
+    "basis": "Provisional · 3× GPT-6.2 Astra measurement. OpenAI says 6.3 Astra usage is 3× 6.2 Astra for Plus, Pro and Business. Per-token and credit rates are identical, and Codex local limits went from 6-50 to 18-150 per 5h.",
+    "source": "https://openai.com/index/introducing-gpt-6-3-astra",
+    "method": "Exactly 3× the historical GPT-6.2 Astra Pro 200 allowance (p12, $3,062). That 6.2 figure was Priors’ 27 November Pro 100 probe scaled 2× to Pro 200. OpenAI’s 11 December 2026 launch post says Plus, Pro and Business get 3× GPT-6.2 Astra usage; Codex local Plus limits moved from 6–50 to 18–150 messages per five hours; Standard per-token rates match 6.2 Astra. Not a measured 6.3 quota. Replace when Priors or another measurement publishes 6.3.",
+    "methodSource": "https://developers.openai.com/codex/pricing",
+    "category": "modeled",
+    "provider": "OpenAI",
+    "metered": false,
+    "id": "p174",
+    "workloadModel": "GPT-6.3 Astra",
+    "sampleEffort": "Low",
+    "fixedAllowance": false,
+    "scenarioEffort": "Low",
+    "provisional": true
   }
 ]

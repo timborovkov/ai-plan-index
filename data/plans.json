@@ -22,7 +22,7 @@
     "credit": null,
     "cloud": "Hosted",
     "dictation": "In-app",
-    "models": "GPT-6.2 Sol; Codex model picker depends on plan",
+    "models": "GPT-6.3 Astra and GPT-6.2 Sol; Codex model picker depends on plan",
     "usage": "Expanded chat and Codex; eligible accounts get Codex Cloud.",
     "extras": "Dictation, voice, images, research and files. Includes Dots, a proactive personal assistant.",
     "feature": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
@@ -36,7 +36,7 @@
     "credit": 100,
     "cloud": "Hosted",
     "dictation": "In-app",
-    "models": "GPT-6.2 Sol and GPT-6.2 Astra in eligible surfaces",
+    "models": "GPT-6.3 Astra, GPT-6.2 Sol and GPT-6.2 Astra in eligible surfaces",
     "usage": "Higher Work/Codex allowance. Eligible subscribers can claim $100 in separate API credits.",
     "extras": "Codex Cloud, deep research, projects, voice, images and uploads. Includes Dots, a proactive personal assistant.",
     "feature": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions"
@@ -50,7 +50,7 @@
     "credit": 200,
     "cloud": "Hosted",
     "dictation": "In-app",
-    "models": "GPT-6.2 Sol and GPT-6.2 Astra in eligible surfaces",
+    "models": "GPT-6.3 Astra, GPT-6.2 Sol and GPT-6.2 Astra in eligible surfaces",
     "usage": "Higher usage than Pro 100; Sol Ultrafast in Codex. $200 in separate API credits if eligible.",
     "extras": "Codex Cloud, deep research, projects, voice, images and uploads. Includes Dots, a proactive personal assistant.",
     "feature": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions"
@@ -64,7 +64,7 @@
     "credit": 500,
     "cloud": "Hosted",
     "dictation": "In-app",
-    "models": "GPT-6.2 Sol and GPT-6.2 Astra in eligible surfaces",
+    "models": "GPT-6.3 Astra, GPT-6.2 Sol and GPT-6.2 Astra in eligible surfaces",
     "usage": "Highest included use, plus Ultrafast. $500 in separate API credits if eligible.",
     "extras": "Codex Cloud, deep research, projects, voice, images and uploads. Includes Dots, a proactive personal assistant.",
     "feature": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions"
@@ -973,7 +973,7 @@
     "billingUnit": "seat",
     "cloud": "Hosted",
     "dictation": "In-app",
-    "models": "ChatGPT and Codex for workspaces",
+    "models": "GPT-6.3 Astra in eligible surfaces; ChatGPT and Codex for workspaces",
     "usage": "Two or more seats. $25 per seat billed monthly or $20 per seat billed annually. Workspace credit settings apply.",
     "extras": "Shared workspace, SAML SSO, admin controls and larger Codex cloud VMs. Includes Dots, a proactive personal assistant.",
     "src": "https://learn.chatgpt.com/docs/pricing"

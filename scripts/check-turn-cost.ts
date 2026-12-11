@@ -45,7 +45,7 @@ try {
     );
     const audit = await page.evaluate(() => {
       const point = plottedScorePoints.find(
-        (p) => p.model === "GPT-6.2 Astra" && p.effort === "High",
+        (p) => p.model === "GPT-6.3 Astra" && p.effort === "High",
       )!;
       const item = budgetScenario(point.row, point.effort);
       const turns = plotAmounts(
@@ -161,7 +161,7 @@ try {
     const astra = (effort: string) =>
       page
         .locator(".score-area button[data-point-key]")
-        .filter({ hasText: "GPT-6.2 Astra " + effort });
+        .filter({ hasText: "GPT-6.3 Astra " + effort });
     await astra("High").focus();
     await page.keyboard.press("Enter");
     assert.match(
@@ -186,7 +186,7 @@ try {
       const points = ["High", "Medium"].map(
         (effort) =>
           plottedScorePoints.find(
-            (p) => p.model === "GPT-6.2 Astra" && p.effort === effort,
+            (p) => p.model === "GPT-6.3 Astra" && p.effort === effort,
           )!,
       );
       return plotNumber.format(points[1].low / points[0].low) + "×";
@@ -201,7 +201,7 @@ try {
     await page.locator("#plotBenchmark").selectOption("terminal");
     const pointCost = await page.evaluate(() => {
       const p = plottedScorePoints.find(
-        (p) => p.model === "GPT-6.2 Astra" && p.effort === "High",
+        (p) => p.model === "GPT-6.3 Astra" && p.effort === "High",
       )!;
       return [p.low, p.high];
     });

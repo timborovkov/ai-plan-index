@@ -384,7 +384,7 @@ export async function loadIndex() {
           sampleEffort: null,
           low: allowance,
           high: allowance,
-          basis: "Priors · " + estimate.period,
+          basis: estimate.basis || "Priors · " + estimate.period,
         },
         reviews.get("projection:" + estimate.model),
         index.updated,

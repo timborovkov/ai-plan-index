@@ -60,6 +60,24 @@
     ]
   },
   {
+    "title": "Provisional values (11 Dec 2026)",
+    "text": "GPT-6.3 Astra launched 11 December 2026 without measured subscription allowances or T3 turn costs. Temporary values labeled Provisional fill those gaps until independent measurements publish. ChatGPT Plus and Pro subscription/API ratios, and the Pro 200 allowance, are exactly 3× the measured GPT-6.2 Astra figures, matching OpenAI’s published 3× usage claim for Plus, Pro and Business. T3 turn costs copy GPT-6.2 Astra at the same effort because Standard per-token prices are identical. Arena Elo on GPT-6.3 Astra Max copies GPT-6.2 Astra Max. These are not measured 6.3 quotas or benchmarks, and they are not silent ratio transfers between unrelated models. Replace them when Priors, T3, arena.ai or another cited source publishes 6.3 figures. Terminal-Bench leaderboard, Ramp and DeepSWE stay empty because those sources have no 6.3 row. Business has no 6.2 Astra measurement to scale.",
+    "links": [
+      {
+        "label": "GPT-6.3 Astra launch",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+      },
+      {
+        "label": "Codex pricing",
+        "url": "https://developers.openai.com/codex/pricing"
+      },
+      {
+        "label": "T3 Code cost per turn",
+        "source": "t3"
+      }
+    ]
+  },
+  {
     "title": "Historical resets",
     "text": "Reset estimates come from a 30-day observation window. Future frequency and reclaimable usage are uncertain. The chart shows base value where no reset estimate is available.",
     "links": [

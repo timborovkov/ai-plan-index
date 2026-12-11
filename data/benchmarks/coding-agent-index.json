@@ -208,6 +208,54 @@
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
+    "model": "GPT-6.3 Astra",
+    "effort": "Max",
+    "harness": "Codex",
+    "settings": "",
+    "score": 55,
+    "components": {
+      "frontier": 45,
+      "terminal": 66,
+      "atlas": 55
+    },
+    "costPerTask": 6.2,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-11",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "effort": "Xhigh",
+    "harness": "Codex",
+    "settings": "",
+    "score": 54,
+    "components": {
+      "frontier": 43,
+      "terminal": 66,
+      "atlas": 52
+    },
+    "costPerTask": 3.35,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-11",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "effort": "High",
+    "harness": "Codex",
+    "settings": "",
+    "score": 54,
+    "components": {
+      "frontier": 44,
+      "terminal": 67,
+      "atlas": 50
+    },
+    "costPerTask": 2.15,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-11",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
     "model": "GPT-6.2 Astra",
     "effort": "Max",
     "harness": "Codex",
@@ -285,6 +333,22 @@
     "costPerTask": 1.51,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
     "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "effort": "Medium",
+    "harness": "Codex",
+    "settings": "",
+    "score": 50,
+    "components": {
+      "frontier": 40,
+      "terminal": 63,
+      "atlas": 47
+    },
+    "costPerTask": 1.05,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-11",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -413,6 +477,22 @@
     "costPerTask": 0.7,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
     "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "effort": "Low",
+    "harness": "Codex",
+    "settings": "",
+    "score": 34,
+    "components": {
+      "frontier": 26,
+      "terminal": 44,
+      "atlas": 33
+    },
+    "costPerTask": 0.52,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
+    "checked": "2026-12-11",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {

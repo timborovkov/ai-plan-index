@@ -28,7 +28,7 @@ try {
     assert.equal(await page.locator("#plotBenchmark").inputValue(), "frontier");
     assert.equal(
       await page.locator(".point-toggle").count(),
-      55,
+      60,
       "default uses the broadest cost coverage",
     );
     assert.equal(
@@ -83,7 +83,7 @@ try {
     await page.locator("#scoreRank").selectOption("cost");
     assert.match(
       await page.locator(".rank-plan").first().innerText(),
-      /Google AI Ultra/,
+      /ChatGPT Pro 200/,
     );
     const claude = page.locator('.rank-plan[data-score-plan="Claude Ultra"]');
     await claude.focus();
@@ -120,12 +120,12 @@ try {
     assert((await page.locator(".level-point").count()) > 5);
     await page
       .locator(
-        '.level-point[data-level-plan="ChatGPT Pro 200"][data-level-model="GPT-6.2 Astra"][data-level="Low"]',
+        '.level-point[data-level-plan="ChatGPT Pro 200"][data-level-model="GPT-6.3 Astra"][data-level="Low"]',
       )
       .click();
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /36 pts[\s\S]*GPT-6.2 Astra · Low/,
+      /34 pts[\s\S]*GPT-6.3 Astra · Low/,
     );
     assert.equal(
       await page.locator('[data-effort-plan="ChatGPT Pro 200"]').inputValue(),

@@ -64,6 +64,7 @@ export interface AllowanceRecord {
   display?: string;
   units?: number;
   modelSource?: string;
+  provisional?: boolean;
 }
 
 export interface ModelRun {
@@ -83,6 +84,7 @@ export interface BenchmarkCost extends ModelRun {
   aaScore?: number | null;
   turnObservedAt?: string;
   turnSample?: Record<string, unknown>;
+  provisional?: boolean;
 }
 
 export interface CodingAgentRun extends ModelRun {
@@ -142,6 +144,8 @@ export interface ModelRate {
   arenaSource?: string | null;
   routeKind: string;
   routerSlug: string | null;
+  provisional?: boolean;
+  basis?: string;
 }
 
 export interface MethodNote {
@@ -238,6 +242,8 @@ export interface SourceIndex {
     limitations: string;
     reading?: string;
     mixedUsage?: MixedUsage;
+    provisional?: boolean;
+    basis?: string;
     plans: { plan: string; monthlyFee: number; apiValueRatio: number }[];
   }[];
   benchmarkCosts: BenchmarkCost[];

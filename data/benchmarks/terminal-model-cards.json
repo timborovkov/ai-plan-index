@@ -160,6 +160,46 @@
     "costPerTrial": 2.8807905202048794
   },
   {
+    "model": "GPT-6.3 Astra",
+    "effort": "Low",
+    "fraction": 0.484848,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+    "costPerTrial": 0.550607
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "effort": "Medium",
+    "fraction": 0.606061,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+    "costPerTrial": 1.256602
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "effort": "High",
+    "fraction": 0.641414,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+    "costPerTrial": 2.389858
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "effort": "Xhigh",
+    "fraction": 0.666667,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+    "costPerTrial": 3.096443
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "effort": "Max",
+    "fraction": 0.661616,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+    "costPerTrial": 5.302635
+  },
+  {
     "model": "GPT-6.2 Sol",
     "effort": "High",
     "fraction": 0.580808080808081,

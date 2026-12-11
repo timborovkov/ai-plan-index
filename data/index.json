@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "planAliases": {
     "Google AI Ultra": "Google AI Ultra 20×",
     "X / Cursor Free": "Grok Free",
@@ -15,6 +15,7 @@
   "openRouterSlugs": {
     "gpt62sol": "openai/gpt-6.2-sol",
     "gpt62astra": "openai/gpt-6.2-astra",
+    "gpt63astra": "openai/gpt-6.3-astra",
     "gpt61sol": "openai/gpt-6.1-sol",
     "gpt61terra": "openai/gpt-6.1-terra",
     "gpt6luna": "openai/gpt-6-luna",
