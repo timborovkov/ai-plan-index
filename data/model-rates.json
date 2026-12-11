@@ -261,15 +261,13 @@
     "cache": 0.4,
     "output": 40,
     "rateSource": "https://developers.openai.com/api/docs/pricing",
-    "ratesNote": "Standard service. Fast ($16/$0.80/$80) has separate rates. Above 272K input tokens the whole request is $16/$0.80/$60. Ultrafast is not supported. Arena Elo is provisional: copied from GPT-6.2 Astra Max pending an arena.ai 6.3 listing.",
+    "ratesNote": "Standard service. Fast ($16/$0.80/$80) has separate rates. Above 272K input tokens the whole request is $16/$0.80/$60. Ultrafast is not supported.",
     "aa": 64,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-    "arena": 1761,
-    "arenaSource": "https://arena.ai/leaderboard/code/webdev/models/gpt-6.2-astra-max-fvbt",
+    "arena": 1829,
+    "arenaSource": "https://x.com/arena/status/2131473765905363080",
     "routeKind": "provider",
-    "routerSlug": "openai/gpt-6.3-astra",
-    "provisional": true,
-    "basis": "Provisional · GPT-6.2 Astra Max Arena Elo, identical model family pending a 6.3 listing. Replace when arena.ai publishes GPT-6.3 Astra."
+    "routerSlug": "openai/gpt-6.3-astra"
   },
   {
     "id": "m10",
