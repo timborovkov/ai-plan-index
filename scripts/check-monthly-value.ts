@@ -52,9 +52,27 @@ try {
     await page.locator("#useShare").dispatchEvent("input");
     await page.locator("#scenarioDialog button").click();
     assert.match(await claude.innerText(), /\$4,831/);
+    const restrictionRow = page
+      .locator(".comparison-table tr")
+      .filter({ hasText: "Model restrictions" });
+    assert.doesNotMatch(
+      await restrictionRow.innerText(),
+      /Fable: at most 50% of weekly quota/,
+    );
+    const claudeHint = restrictionRow.locator("td [title]");
+    assert.equal(
+      await claudeHint.getAttribute("title"),
+      "Fable: at most 50% of weekly quota",
+    );
+    assert.equal(
+      await claudeHint.getAttribute("aria-label"),
+      "Fable: at most 50% of weekly quota",
+    );
+    assert.equal(await claudeHint.innerText(), "See provider model limits");
+    await page.locator(".compare-profile > summary").click();
     assert.match(
-      await page.locator(".comparison-table").innerText(),
-      /Model restrictions[\s\S]*Fable: at most 50% of weekly quota/,
+      await page.locator(".compare-profile").innerText(),
+      /Fable: at most 50% of weekly quota/,
     );
     await page.locator("#scoreOptions > summary").click();
     await page.locator("#plotValue").selectOption("subscriptionCost");
@@ -116,6 +134,30 @@ try {
       path: `outputs/monthly-value-${width}.png`,
       fullPage: true,
     });
+    await page.evaluate(() => showGuideRoute("plans"));
+    await page.locator("#planSearch").fill("");
+    const claudePlan = page.locator("#planBody tr").filter({
+      has: page.locator(".catalog-plan-name", { hasText: "Claude Ultra" }),
+    });
+    await claudePlan.waitFor();
+    assert.doesNotMatch(
+      await claudePlan.innerText(),
+      /Fable: at most 50% of weekly quota/,
+    );
+    const summary = claudePlan.locator("summary");
+    assert.equal(
+      await summary.getAttribute("title"),
+      "Fable: at most 50% of weekly quota",
+    );
+    assert.match(
+      (await summary.getAttribute("aria-label")) || "",
+      /Models and terms\. Fable: at most 50% of weekly quota/,
+    );
+    await summary.click();
+    assert.match(
+      await claudePlan.innerText(),
+      /Fable: at most 50% of weekly quota/,
+    );
     assert.deepEqual(errors, []);
     await page.close();
     console.log("Monthly allowance scenarios verified at " + width + "px");

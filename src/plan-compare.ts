@@ -128,13 +128,24 @@ function comparisonFeatures(plan: Plan) {
   };
 }
 
+function modelRestrictionCell(fact?: PlanFeature | null) {
+  const text = "See provider model limits";
+  if (!fact) return '<span class="compare-unknown">' + esc(text) + "</span>";
+  return (
+    '<span class="compare-unknown" tabindex="0" title="' +
+    esc(fact.label) +
+    '" aria-label="' +
+    esc(fact.label) +
+    '">' +
+    esc(text) +
+    "</span>"
+  );
+}
+
 function selectedPlanTradeoffs(plan: Plan) {
   const features = comparisonFeatures(plan);
   const rows = (
     [
-      ...(features.modelLimits
-        ? ([["Model restriction", "modelLimits"]] as const)
-        : []),
       ["Limits", "limits"],
       ["Cloud agent", "hosted"],
       ["Other tools", "portable"],
@@ -323,17 +334,17 @@ function renderPlanComparison() {
                 ? fact?.summary
                 : null;
           const label =
-            (fact
-              ? '<b class="compare-fact-label">' + esc(fact.label) + "</b>"
-              : '<span class="compare-unknown">' +
-                (key === "api"
-                  ? "Check API terms"
-                  : key === "benefits"
-                    ? "—"
-                    : key === "modelLimits"
-                      ? "See provider model limits"
+            (key === "modelLimits"
+              ? modelRestrictionCell(fact)
+              : fact
+                ? '<b class="compare-fact-label">' + esc(fact.label) + "</b>"
+                : '<span class="compare-unknown">' +
+                  (key === "api"
+                    ? "Check API terms"
+                    : key === "benefits"
+                      ? "—"
                       : "See plan terms") +
-                "</span>") +
+                  "</span>") +
             (extra
               ? '<small class="compare-overage">' + esc(extra) + "</small>"
               : "");

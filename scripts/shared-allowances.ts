@@ -79,7 +79,7 @@ export function sharedAllowanceProjections<Row extends ReviewedAnchor>(
         sampleEfforts: undefined,
         scenarioEffort: null,
         tierNote: null,
-        basis: "Shared Gemini quota · estimated from Neon",
+        basis: "estimated from Neon",
         evidence: {
           ...anchor.evidence,
           eligible: false,
