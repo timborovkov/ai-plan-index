@@ -663,10 +663,10 @@ function selectedPointComparison() {
     return (
       '<p class="selection-hint">' +
       (selected.length > 2
-        ? "Keep two points selected to see their score difference and cost ratio."
+        ? "Keep two points selected to compare them."
         : "Select " +
           (selected.length ? "one more point" : "two points") +
-          " to see the score difference and cost ratio.") +
+          " to compare them.") +
       "</p>"
     );
   const [a, b] = selected;
