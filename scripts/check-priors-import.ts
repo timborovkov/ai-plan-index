@@ -140,7 +140,6 @@ assert.equal(
 const mappedSnapshot = (
   id: string,
   sourceName: string,
-  model: string,
   effort: string,
   observation: Partial<PriorsObservation> = {},
 ) => ({
@@ -158,7 +157,7 @@ const mappedSnapshot = (
   ],
 });
 const glmHigh = importSnapshot(
-  mappedSnapshot("glm-5-3", "GLM-5.3", "GLM-5.3", "high"),
+  mappedSnapshot("glm-5-3", "GLM-5.3", "high"),
   [{ id: "glm-5-3", sourceName: "GLM-5.3", model: "GLM-5.3" }],
   empty,
 );
@@ -170,7 +169,7 @@ assert.equal(
 );
 assertBenchmarkLifecycle(glmHigh.coding, "coding");
 const glmTerminal = importSnapshot(
-  mappedSnapshot("glm-5-3", "GLM-5.3", "GLM-5.3", "high", {
+  mappedSnapshot("glm-5-3", "GLM-5.3", "high", {
     benchmarkId: "aa-terminalbench-v4-1",
     harness: "mini-SWE-agent",
   }),
@@ -184,7 +183,7 @@ assert.equal(
 );
 assertBenchmarkLifecycle(glmTerminal.terminal, "terminal-model-cards");
 const astra = importSnapshot(
-  mappedSnapshot("gpt-6.3-astra", "GPT-6.3 Astra", "GPT-6.3 Astra", "medium"),
+  mappedSnapshot("gpt-6.3-astra", "GPT-6.3 Astra", "medium"),
   [
     {
       id: "gpt-6.3-astra",
@@ -202,7 +201,7 @@ assert.equal(
 );
 assertBenchmarkLifecycle(astra.coding, "coding");
 const preserved = importSnapshot(
-  mappedSnapshot("glm-5-3", "GLM-5.3", "GLM-5.3", "high"),
+  mappedSnapshot("glm-5-3", "GLM-5.3", "high"),
   [{ id: "glm-5-3", sourceName: "GLM-5.3", model: "GLM-5.3" }],
   {
     ...empty,
