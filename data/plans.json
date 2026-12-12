@@ -225,9 +225,7 @@
       "included": [
         "Gemini 4 Neon",
         "Gemini 4 Hydrogen",
-        "Gemini 4 Carbon",
-        "Opus 5.5",
-        "Sonnet 5.5"
+        "Gemini 4 Carbon"
       ],
       "extraUsage": [],
       "unavailable": [
@@ -236,7 +234,7 @@
       ],
       "source": "https://antigravity.google/docs/models/",
       "checked": "2026-12-06",
-      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Claude models have a separate, unquantified quota. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
+      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
     },
     "cloudNote": "Gradual rollout · personal accounts"
   },
@@ -257,9 +255,7 @@
       "included": [
         "Gemini 4 Neon",
         "Gemini 4 Hydrogen",
-        "Gemini 4 Carbon",
-        "Opus 5.5",
-        "Sonnet 5.5"
+        "Gemini 4 Carbon"
       ],
       "extraUsage": [],
       "unavailable": [
@@ -268,7 +264,7 @@
       ],
       "source": "https://antigravity.google/docs/models/",
       "checked": "2026-12-06",
-      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Claude models have a separate, unquantified quota. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
+      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
     },
     "cloudNote": "Gradual rollout · personal accounts"
   },
@@ -289,9 +285,7 @@
       "included": [
         "Gemini 4 Neon",
         "Gemini 4 Hydrogen",
-        "Gemini 4 Carbon",
-        "Opus 5.5",
-        "Sonnet 5.5"
+        "Gemini 4 Carbon"
       ],
       "extraUsage": [],
       "unavailable": [
@@ -300,7 +294,7 @@
       ],
       "source": "https://antigravity.google/docs/models/",
       "checked": "2026-12-06",
-      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Claude models have a separate, unquantified quota. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
+      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
     },
     "cloudNote": "Gradual rollout · personal accounts"
   },
