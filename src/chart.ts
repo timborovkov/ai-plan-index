@@ -694,51 +694,77 @@ function selectedPointComparison() {
           );
   const ratio = comparisonCostRatio(costs(a), costs(b));
   const delta = b.score - a.score;
-  const difference =
-    delta === 0
-      ? "0"
-      : Math.abs(delta) < 0.1
-        ? delta > 0
-          ? "+<0.1"
-          : "−<0.1"
-        : (delta > 0 ? "+" : "−") +
-          scoreDifferenceNumber.format(Math.abs(delta));
   const unit = ["intelligence", "codingIndex"].includes(evaluation)
     ? "points"
     : "percentage points";
-  const ratioText = ratio
-    ? plotNumber.format(ratio[0]) +
-      (ratio[0] === ratio[1] ? "" : "–" + plotNumber.format(ratio[1])) +
-      "×"
-    : "Unavailable";
-  const label =
+  const name = (p: ScorePoint, other: ScorePoint) =>
+    p.model.replace(/^Claude\s+/i, "") +
+    " " +
+    p.effort +
+    (p.plan.name === other.plan.name ? "" : " on " + p.plan.name);
+  const nameA = name(a, b),
+    nameB = name(b, a);
+  const gap =
+    (Math.abs(delta) < 0.1
+      ? "<0.1"
+      : scoreDifferenceNumber.format(Math.abs(delta))) +
+    " " +
+    unit;
+  const per =
     costMetric === "attemptCost"
-      ? "API cost per attempt"
+      ? "per attempt"
       : costMetric === "fee"
-        ? "Monthly fee"
-        : "Est. subscription cost per " + subscriptionCostUnit(costMetric);
-  const note = !ratio
-    ? "A matching cost estimate is missing, or A has zero cost; a cost ratio cannot be calculated."
-    : (isSubscriptionCost(costMetric)
-        ? "Subscription costs are estimates at " +
-          Math.round(share * 100) +
-          "% allowance use. "
-        : "") +
-      (ratio[0] !== ratio[1]
-        ? "The ratio spans both cost ranges; it is not a confidence interval. "
-        : "") +
-      "Below 1× means B costs less than A; above 1× means B costs more. Differences use unrounded source values.";
+        ? "a month"
+        : "per " + subscriptionCostUnit(costMetric);
+  const range = (r: ValueRange, f: (n: number) => string) =>
+    f(r[0]) === f(r[1]) ? f(r[0]) : f(r[0]) + "–" + f(r[1]);
+  const percent = (n: number) => Math.round(n * 100) + "%";
+  // How much cheaper the cheaper option is, given its cost relative to the other one.
+  const savings = (r: ValueRange) =>
+    range([1 - r[1], 1 - r[0]], percent) + " cheaper " + per;
+  const higher = delta > 0 ? nameB : nameA;
+  let headline: string, detail: string;
+  if (!ratio) {
+    headline = delta === 0 ? "Same score" : higher + " scores higher";
+    detail =
+      delta === 0 ? "No cost comparison." : "+" + gap + ", no cost comparison.";
+  } else {
+    const bCheaper = ratio[1] < 1,
+      aCheaper = ratio[0] > 1;
+    if (!bCheaper && !aCheaper) {
+      const equal = ratio[0] === 1 && ratio[1] === 1;
+      headline =
+        delta === 0
+          ? "No difference"
+          : equal
+            ? higher + " wins"
+            : higher + " scores higher";
+      detail =
+        (delta === 0 ? "Same score" : "+" + gap) +
+        (equal ? ", same cost." : ", cost difference unclear.");
+    } else {
+      const cheaper = bCheaper ? nameB : nameA,
+        cheaperRatio: ValueRange = bCheaper
+          ? ratio
+          : [1 / ratio[1], 1 / ratio[0]];
+      if (delta === 0 || delta > 0 === bCheaper) {
+        headline = cheaper + " wins";
+        detail =
+          (delta === 0 ? "Same score, " : "+" + gap + ", ") +
+          savings(cheaperRatio) +
+          ".";
+      } else {
+        headline = "Trade-off";
+        detail =
+          cheaper + " is " + savings(cheaperRatio) + " but " + gap + " lower.";
+      }
+    }
+  }
   return (
-    '<section class="point-comparison" aria-label="Selected point comparison"><h4>B compared with A</h4><dl><div><dt>Score difference</dt><dd>' +
-    esc(difference) +
-    " <small>" +
-    unit +
-    "</small></dd></div><div><dt>" +
-    label +
-    " · B / A</dt><dd>" +
-    esc(ratioText) +
-    "</dd></div></dl><p>" +
-    esc(note) +
+    '<section class="point-comparison" aria-label="Selected point comparison"><p><strong>' +
+    esc(headline) +
+    ":</strong> " +
+    esc(detail) +
     "</p></section>"
   );
 }

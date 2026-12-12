@@ -74,13 +74,13 @@ try {
     ]);
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /B compared with A[\s\S]*−3\.5\s+percentage points[\s\S]*0.526×/,
+      /Trade-off:.*47% cheaper per [\s\S]*3\.5 percentage points lower/,
       "second selection is compared against the first, using unrounded costs",
     );
     await page.reload();
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /−3\.5\s+percentage points[\s\S]*0.526×/,
+      /47% cheaper[\s\S]*3\.5 percentage points lower/,
       "pair and selection order survive shared state",
     );
     assert.equal(
@@ -106,20 +106,20 @@ try {
     await page.locator("#plotValue").selectOption("turns");
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /Score difference[\s\S]*Est. subscription cost per T3 turn[\s\S]*×/,
+      /per T3 turn|same cost|cost difference unclear/,
       "T3 costs remain comparable when benchmark task costs are missing",
     );
     await page.locator("#plotBenchmark").selectOption("terminal");
     await page.locator("#plotValue").selectOption("turns");
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /Est. subscription cost per T3 turn[\s\S]*×/,
+      /per T3 turn|same cost|cost difference unclear/,
       "monthly turn views compare subscription costs per T3 turn",
     );
     await page.locator("#plotValue").selectOption("fee");
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /Monthly fee[\s\S]*1×/,
+      /same cost\./,
       "equal monthly fees have a unit ratio",
     );
     await page.locator("#plotValue").selectOption("subscriptionCost");
@@ -202,7 +202,7 @@ try {
       .click();
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /\+2\.5\s+percentage points[\s\S]*API cost per attempt/,
+      /cheaper per attempt but 2\.5 percentage points lower/,
       "comparison updates when a selected point is removed",
     );
     assert.equal(await astra("Medium").getAttribute("aria-pressed"), "false");
@@ -304,7 +304,7 @@ try {
     );
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /\+1.5\s+percentage points/,
+      /1\.5 percentage points lower/,
       "points from different plans compare on the same benchmark",
     );
     assert(
