@@ -9,10 +9,10 @@ Checked seven model families against each of the three paid Google AI plans in t
 | Carbon | **Included; corrected** | Included | Explicit shared-Gemini-quota projection |
 | Argon | Not currently listed | Not currently listed | Current model table says Enterprise-only; no consumer projection |
 | 3.8 Flash | Not currently listed | Not currently listed | Current model table says Enterprise-only; p61 retained as historical |
-| Opus 5.5 | Included in Antigravity | Included in Antigravity | Separate Claude quota; amount unknown |
-| Sonnet 5.5 | Included in Antigravity | Included in Antigravity | Separate Claude quota; amount unknown |
+| Opus 5.5 | Included in Antigravity | Included in Antigravity | Separate Claude quota; amount unknown. Catalogued, not compared as a Google-plan model |
+| Sonnet 5.5 | Included in Antigravity | Included in Antigravity | Separate Claude quota; amount unknown. Catalogued, not compared as a Google-plan model |
 
-Source: [current Antigravity model table](https://antigravity.google/docs/models/). Standard Pro trials have fewer models; eligible premium-device trials are an exception. These are coding-product entitlements, not the Gemini app model list. Orchestrator combines models and has no single-model result to map here.
+Source: [current Antigravity model table](https://antigravity.google/docs/models/). Standard Pro trials have fewer models; eligible premium-device trials are an exception. These are coding-product entitlements, not the Gemini app model list. Orchestrator combines models and has no single-model result to map here. Comparison charts, Auto, value picks and the plan card’s model picker use Google-made Gemini models only. Claude access remains in the plan listing and this audit; it is not plotted as Google AI Pro/Ultra.
 
 ## What the shared-pool estimates mean
 

@@ -52,6 +52,12 @@ try {
       access["Google AI Pro"].includes("Gemini 4 Hydrogen"),
       "inherited model access is explicit",
     );
+    assert(
+      !access["Google AI Pro"].some((model) =>
+        /Opus|Sonnet|Claude/.test(model),
+      ),
+      "Google AI Pro does not compare partner Claude models",
+    );
     assert(access["MiniMax M Plan Go"].includes("MiniMax M4"));
     assert(access["Qwen Token Plan Lite"].includes("GLM 5.4"));
     const point = (model: string) =>

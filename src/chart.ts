@@ -172,9 +172,11 @@ const listedBenchModels = [
       .map((r) => r.model),
   ),
 ].sort((a, b) => b.length - a.length);
+function sameAccessModel(listed: string, model: string) {
+  return frontierKey(listed, "") === frontierKey(model, "");
+}
 function planListsModel(plan: Plan, model: string) {
-  const same = (name: string) =>
-    frontierKey(name, "") === frontierKey(model, "");
+  const same = (name: string) => sameAccessModel(name, model);
   if (plan.modelAccess?.unavailable?.some(same)) return false;
   if (plan.modelAccess?.extraUsage?.some(same)) return false;
   if (plan.modelAccess?.included?.some(same)) return true;
@@ -200,12 +202,23 @@ function planListsModel(plan: Plan, model: string) {
   }
   return false;
 }
+// Charts, Auto, value picks and plan pickers use included only. Catalog prose
+// can still mention partner access without plotting those models as this plan.
+function planComparesModel(plan: Plan, model: string) {
+  if (!plan.modelAccess) return planListsModel(plan, model);
+  const same = (name: string) => sameAccessModel(name, model);
+  return (
+    !plan.modelAccess.unavailable?.some(same) &&
+    !plan.modelAccess.extraUsage?.some(same) &&
+    plan.modelAccess.included.some(same)
+  );
+}
 const listedScoreCache = new WeakMap<Plan, ComparableAllowance[]>();
 function listedScoreRows(plan: Plan): ComparableAllowance[] {
   const cached = listedScoreCache.get(plan);
   if (cached) return cached;
   const rows: ComparableAllowance[] = listedBenchModels
-    .filter((model) => planListsModel(plan, model))
+    .filter((model) => planComparesModel(plan, model))
     .map((model) => ({
       plan: plan.name,
       workloadModel: model,
@@ -1071,15 +1084,12 @@ function scoreAllowanceCandidates(plan: Plan): ComparableAllowance[] {
       (row) => row.plan === plan.name && currentSnapshot(row),
     ),
     ...comparisonCandidates(plan),
-  ].filter(
-    (row) =>
-      includeModeledRow(row) &&
-      !plan.modelAccess?.extraUsage?.some(
-        (model) =>
-          frontierKey(model, "") ===
-          frontierKey(row.workloadModel || row.model, ""),
-      ),
-  );
+  ].filter((row) => {
+    if (!includeModeledRow(row)) return false;
+    if (!plan.modelAccess) return true;
+    const model = row.workloadModel || row.model;
+    return !!model && planComparesModel(plan, model);
+  });
   if (!$("allowEffortEstimates").checked) return rows;
   // Transfer only the same model's API-valued allowance. Never transfer a score,
   // benchmark cost, model identity, incompatible rate basis or unknown allowance.

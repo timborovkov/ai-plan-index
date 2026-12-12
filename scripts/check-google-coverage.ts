@@ -203,6 +203,25 @@ try {
       1,
       "measured API costs remain available",
     );
+    const ultraApiModels = await page.evaluate(() => [
+      ...new Set(plottedScorePoints.map((p) => p.model)),
+    ]);
+    assert(
+      ultraApiModels.every((model) => /^Gemini\b/.test(model)),
+      "Google AI Ultra API-cost points are Gemini only",
+    );
+    assert(
+      !ultraApiModels.some((model) => /Opus|Sonnet|Claude/.test(model)),
+      "Google AI Ultra does not plot Claude models on API cost",
+    );
+    assert.equal(
+      await page
+        .locator('[data-model-plan="Google AI Ultra 20×"] option')
+        .filter({ hasText: /Opus|Sonnet/ })
+        .count(),
+      0,
+      "Ultra model picker has no Claude options",
+    );
     assert(
       await page.evaluate(
         () =>
@@ -228,11 +247,59 @@ try {
       await page.locator('.point-toggle[data-level-model="Opus 5.5"]').count(),
       0,
     );
+    const googlePlans = [
+      "Google AI Pro",
+      "Google AI Ultra 5×",
+      "Google AI Ultra 20×",
+    ];
+    const googleModels = await page.evaluate((names: string[]) => {
+      const maker = (model: string) =>
+        data.models.find(
+          (row) => frontierKey(row.name, "") === frontierKey(model, ""),
+        )?.provider;
+      return Object.fromEntries(
+        names.map((name) => {
+          const plan = planByName.get(name)!;
+          const models = comparisonModels(plan);
+          return [
+            name,
+            {
+              models,
+              makers: models.map(maker),
+              listedClaude: ["Opus 5.5", "Sonnet 5.5"].filter((model) =>
+                planListsModel(plan, model),
+              ),
+            },
+          ];
+        }),
+      );
+    }, googlePlans);
+    for (const name of googlePlans) {
+      const row = googleModels[name]!;
+      assert.deepEqual(
+        [...new Set(row.makers)],
+        ["Google"],
+        name + " comparison models are Google-made",
+      );
+      assert(
+        !row.models.some((model) => /Opus|Sonnet|Claude/.test(model)),
+        name + " does not compare Claude models",
+      );
+      assert.deepEqual(
+        row.listedClaude,
+        ["Opus 5.5", "Sonnet 5.5"],
+        name + " still catalogues Antigravity Claude access",
+      );
+    }
+    await page.locator("#plotValue").selectOption("attemptCost");
+    const apiModels = await page.evaluate(() => [
+      ...new Set(plottedScorePoints.map((p) => p.model)),
+    ]);
     assert(
-      await page.evaluate(() =>
-        comparisonModels(planByName.get("Google AI Pro")!).includes("Opus 5.5"),
-      ),
+      apiModels.every((model) => /^Gemini\b/.test(model)),
+      "API-cost points for Google AI Pro are Gemini only",
     );
+    assert(!apiModels.some((model) => /Opus|Sonnet/.test(model)));
     await page.locator("#plotValue").selectOption("value");
     assert.equal(await page.locator(".monthly-value-row").count(), 1);
     assert.match(
