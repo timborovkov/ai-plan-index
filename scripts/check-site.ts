@@ -119,7 +119,7 @@ try {
     legacyCompare.searchParams.set(
       "runs",
       JSON.stringify([
-        ["ChatGPT Pro 200", "GPT-6.1 Sol", "Medium"],
+        ["ChatGPT Pro 200", "GPT-6.2 Sol", "Medium"],
         ["Grok Ultra", "Grok 4.7", "Xhigh"],
         ["Google AI Ultra 20×", "Gemini 4 Neon", "Medium"],
         ["Claude Ultra", "Opus 5.5", "Medium"],
@@ -1220,7 +1220,7 @@ try {
       reported.searchParams.set("benchmark", "ramp");
       reported.searchParams.set("allowEffortEstimates", "0");
       const choices = [
-        ["ChatGPT Pro 200", "GPT-6 Astra", "High"],
+        ["ChatGPT Pro 200", "GPT-6.2 Sol", "High"],
         ["Claude Ultra", "Fable 5.2", "High"],
         ["Grok Ultra", "Grok 4.7", "High"],
         ["Google AI Ultra 20×", "Gemini 4 Neon", "High"],
@@ -1229,7 +1229,7 @@ try {
       await page.goto(reported.href);
       await page.locator(".score-recovery").waitFor();
       assert.equal(await page.locator(".score-area").count(), 1);
-      assert.equal(await page.locator(".score-label").count(), 2);
+      assert.equal(await page.locator(".score-label").count(), 3);
       assert.deepEqual(
         (
           await page
@@ -1238,15 +1238,15 @@ try {
               nodes.map((node) => node.getAttribute("data-score-plan")),
             )
         ).sort(),
-        ["Claude Ultra", "Google AI Ultra 20×"],
+        ["ChatGPT Pro 200", "Claude Ultra", "Google AI Ultra 20×"],
       );
       assert.match(
         await page.locator(".score-recovery").innerText(),
-        /2 of 4 subscription estimates/,
+        /3 of 4 subscription estimates/,
       );
       assert.match(
         await page.locator("#plotBenchmark option:checked").innerText(),
-        /2\/4 cost estimates/,
+        /3\/4 cost estimates/,
       );
       assert.doesNotMatch(
         await model("Claude Ultra").locator("option:checked").innerText(),
@@ -1274,7 +1274,7 @@ try {
       );
       assert.equal(await page.locator("#scoreScenario").isVisible(), false);
       assert.equal(await model("Claude Ultra").inputValue(), "Fable 5.2");
-      assert.equal(await model("ChatGPT Pro 200").inputValue(), "GPT-6 Astra");
+      assert.equal(await model("ChatGPT Pro 200").inputValue(), "GPT-6.2 Sol");
       assert.equal(await page.locator("#plotBenchmark").inputValue(), "ramp");
       await page.reload();
       await page.locator(".score-label").first().waitFor();
@@ -1477,14 +1477,14 @@ try {
       assert.deepEqual(
         group.map((p) => p.slice(0, 2)),
         [
-          ["GPT-6.1 Sol", "Medium"],
+          ["GPT-6.2 Sol", "Medium"],
           ["Grok 4.7", "Xhigh"],
           ["Gemini 4 Neon", "Medium"],
           ["Opus 5.5", "Medium"],
         ],
       );
       assert(group.every((p) => p[2] === p[1] + " effort"));
-      assert.equal(group[0][3], 4100 / 0.312022);
+      assert.equal(group[0][3], 3686 / 0.396474);
       await page.locator("#showLevels").uncheck();
       assert.match(
         (await page.locator(".score-y-title").textContent()) ?? "",
@@ -1526,7 +1526,7 @@ try {
         .locator("#chart .chart-series")
         .allInnerTexts();
       for (const [i, pattern] of [
-        /GPT-6.1 Sol.*Medium effort[\s\S]*≈ 13,000/,
+        /GPT-6.2 Sol.*Medium effort[\s\S]*≈ 9,300/,
         /Grok 4.7.*Xhigh effort[\s\S]*≈ 2,200/,
         /Gemini 4 Neon.*Medium effort[\s\S]*≈ 13,000/,
         /Opus 5.5.*Medium effort[\s\S]*≈ 15,000/,
@@ -1541,28 +1541,30 @@ try {
         .filter({ hasText: "Z.ai Coding Max" });
       assert.match(
         (await zai.textContent()) ?? "",
-        /GLM-5.3 · High effort.*T3 \$0.78.*1,200–2,500.*modeled token mix/,
+        /GLM-5.4 · High effort.*T3 \$0.88.*1,700–3,400.*modeled token mix/,
       );
       const partial = page
         .locator(".score-gaps li")
         .filter({ hasText: "Z.ai Coding Max" });
       assert.match(
         (await partial.textContent()) ?? "",
-        /No verified Ramp.*1,200–2,500 estimated T3 turns per month/,
+        /No verified Ramp.*1,700–3,400 estimated T3 turns per month/,
       );
       assert.equal(await partial.locator(".unscored-axis").count(), 1);
       assert.equal(await page.locator(".score-label").count(), 4);
       assert.equal(await page.locator(".score-gaps li").count(), 1);
       const endpoints = await page.evaluate(() => {
-        const row = data.capacity.find((r) => r.id === "p55");
+        const row = data.capacity.find(
+          (r) => r.id === "z-ai-coding-max-glm-5-4",
+        );
         const scenario = budgetScenario(row!, "High");
         return plotAmounts(scenario, "ramp", "turns", 168);
       });
-      assert.deepEqual(endpoints, [969 / 0.782196, 1939 / 0.782196]);
+      assert.deepEqual(endpoints, [1492.1 / 0.8842972, 2984.2 / 0.8842972]);
       await page.evaluate(() => setComparedPlans(["Z.ai Coding Max"]));
       assert.match(
         (await partial.textContent()) ?? "",
-        /1,200–2,500 estimated T3 turns/,
+        /1,700–3,400 estimated T3 turns/,
       );
       assert.equal(await page.locator(".score-label").count(), 0);
       await page.evaluate(() => setComparedPlans(premiumComparison));

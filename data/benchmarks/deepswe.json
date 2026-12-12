@@ -5,7 +5,8 @@
     "harness": "mini-swe-agent",
     "passed": 335,
     "attempts": 452,
-    "costPerAttempt": 4.4291172
+    "costPerAttempt": 4.4291172,
+    "historicalSnapshot": true
   },
   {
     "model": "Gemini 3.8 Flash",
@@ -21,7 +22,8 @@
     "harness": "mini-swe-agent",
     "passed": 327,
     "attempts": 444,
-    "costPerAttempt": 11.83758327
+    "costPerAttempt": 11.83758327,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6 Astra",
@@ -29,7 +31,8 @@
     "harness": "mini-swe-agent",
     "passed": 331,
     "attempts": 452,
-    "costPerAttempt": 3.92372379
+    "costPerAttempt": 3.92372379,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6 Astra",
@@ -37,7 +40,8 @@
     "harness": "mini-swe-agent",
     "passed": 331,
     "attempts": 452,
-    "costPerAttempt": 7.497828
+    "costPerAttempt": 7.497828,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Opus 5",
@@ -45,7 +49,8 @@
     "harness": "mini-swe-agent",
     "passed": 327,
     "attempts": 447,
-    "costPerAttempt": 9.07220232
+    "costPerAttempt": 9.07220232,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Opus 5",
@@ -53,7 +58,8 @@
     "harness": "mini-swe-agent",
     "passed": 327,
     "attempts": 449,
-    "costPerAttempt": 6.07608449
+    "costPerAttempt": 6.07608449,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6 Astra",
@@ -61,7 +67,8 @@
     "harness": "mini-swe-agent",
     "passed": 329,
     "attempts": 452,
-    "costPerAttempt": 3.0754743
+    "costPerAttempt": 3.0754743,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.6 Sol",
@@ -69,7 +76,8 @@
     "harness": "mini-swe-agent",
     "passed": 327,
     "attempts": 450,
-    "costPerAttempt": 6.45595468
+    "costPerAttempt": 6.45595468,
+    "historicalSnapshot": true
   },
   {
     "model": "Gemini 3.8 Flash",
@@ -85,7 +93,8 @@
     "harness": "mini-swe-agent",
     "passed": 319,
     "attempts": 451,
-    "costPerAttempt": 3.59864166
+    "costPerAttempt": 3.59864166,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Fable 5",
@@ -93,7 +102,8 @@
     "harness": "mini-swe-agent",
     "passed": 316,
     "attempts": 452,
-    "costPerAttempt": 13.4145215
+    "costPerAttempt": 13.4145215,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Fable 5",
@@ -101,7 +111,8 @@
     "harness": "mini-swe-agent",
     "passed": 304,
     "attempts": 436,
-    "costPerAttempt": 21.63470209
+    "costPerAttempt": 21.63470209,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.6 Terra",
@@ -109,7 +120,8 @@
     "harness": "mini-swe-agent",
     "passed": 314,
     "attempts": 451,
-    "costPerAttempt": 3.95667781
+    "costPerAttempt": 3.95667781,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.6 Sol",
@@ -117,7 +129,8 @@
     "harness": "mini-swe-agent",
     "passed": 313,
     "attempts": 451,
-    "costPerAttempt": 2.66183209
+    "costPerAttempt": 2.66183209,
+    "historicalSnapshot": true
   },
   {
     "model": "GLM-5.3",
@@ -125,7 +138,8 @@
     "harness": "mini-swe-agent",
     "passed": 311,
     "attempts": 451,
-    "costPerAttempt": 3.99335849
+    "costPerAttempt": 3.99335849,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Opus 5",
@@ -133,7 +147,8 @@
     "harness": "mini-swe-agent",
     "passed": 308,
     "attempts": 447,
-    "costPerAttempt": 3.28978765
+    "costPerAttempt": 3.28978765,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Fable 5",
@@ -141,7 +156,8 @@
     "harness": "mini-swe-agent",
     "passed": 295,
     "attempts": 430,
-    "costPerAttempt": 9.17763821
+    "costPerAttempt": 9.17763821,
+    "historicalSnapshot": true
   },
   {
     "model": "Kimi K3",
@@ -157,7 +173,8 @@
     "harness": "mini-swe-agent",
     "passed": 305,
     "attempts": 452,
-    "costPerAttempt": 3.44898375
+    "costPerAttempt": 3.44898375,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.6 Luna",
@@ -165,7 +182,8 @@
     "harness": "mini-swe-agent",
     "passed": 301,
     "attempts": 448,
-    "costPerAttempt": 0.60562336
+    "costPerAttempt": 0.60562336,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.5",
@@ -181,7 +199,8 @@
     "harness": "mini-swe-agent",
     "passed": 303,
     "attempts": 452,
-    "costPerAttempt": 1.59522344
+    "costPerAttempt": 1.59522344,
+    "historicalSnapshot": true
   },
   {
     "model": "Grok 4.6",
@@ -189,7 +208,8 @@
     "harness": "mini-swe-agent",
     "passed": 301,
     "attempts": 451,
-    "costPerAttempt": 5.49766875
+    "costPerAttempt": 5.49766875,
+    "historicalSnapshot": true
   },
   {
     "model": "Gemini 3.7 Flash",
@@ -197,7 +217,8 @@
     "harness": "mini-swe-agent",
     "passed": 296,
     "attempts": 452,
-    "costPerAttempt": 2.02513518
+    "costPerAttempt": 2.02513518,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Fable 5",
@@ -205,7 +226,8 @@
     "harness": "mini-swe-agent",
     "passed": 285,
     "attempts": 436,
-    "costPerAttempt": 6.08818653
+    "costPerAttempt": 6.08818653,
+    "historicalSnapshot": true
   },
   {
     "model": "Gemini 3.7 Flash",
@@ -213,7 +235,8 @@
     "harness": "mini-swe-agent",
     "passed": 295,
     "attempts": 452,
-    "costPerAttempt": 2.17628604
+    "costPerAttempt": 2.17628604,
+    "historicalSnapshot": true
   },
   {
     "model": "Grok 4.6",
@@ -221,7 +244,8 @@
     "harness": "mini-swe-agent",
     "passed": 294,
     "attempts": 451,
-    "costPerAttempt": 4.38487322
+    "costPerAttempt": 4.38487322,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.5",
@@ -253,7 +277,8 @@
     "harness": "mini-swe-agent",
     "passed": 276,
     "attempts": 452,
-    "costPerAttempt": 1.41578027
+    "costPerAttempt": 1.41578027,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.6 Terra",
@@ -261,7 +286,8 @@
     "harness": "mini-swe-agent",
     "passed": 272,
     "attempts": 452,
-    "costPerAttempt": 1.70175338
+    "costPerAttempt": 1.70175338,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Fable 5",
@@ -269,7 +295,8 @@
     "harness": "mini-swe-agent",
     "passed": 258,
     "attempts": 433,
-    "costPerAttempt": 3.75787313
+    "costPerAttempt": 3.75787313,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Opus 4.8",
@@ -277,7 +304,8 @@
     "harness": "mini-swe-agent",
     "passed": 253,
     "attempts": 429,
-    "costPerAttempt": 13.22258359
+    "costPerAttempt": 13.22258359,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Opus 5",
@@ -285,7 +313,8 @@
     "harness": "mini-swe-agent",
     "passed": 261,
     "attempts": 449,
-    "costPerAttempt": 1.66262239
+    "costPerAttempt": 1.66262239,
+    "historicalSnapshot": true
   },
   {
     "model": "Qwen 3.8 Max",
@@ -293,7 +322,8 @@
     "harness": "mini-swe-agent",
     "passed": 258,
     "attempts": 449,
-    "costPerAttempt": 3.72906465
+    "costPerAttempt": 3.72906465,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.6 Luna",
@@ -301,7 +331,8 @@
     "harness": "mini-swe-agent",
     "passed": 257,
     "attempts": 452,
-    "costPerAttempt": 0.30712385
+    "costPerAttempt": 0.30712385,
+    "historicalSnapshot": true
   },
   {
     "model": "Muse Spark 1.2",
@@ -309,7 +340,8 @@
     "harness": "mini-swe-agent",
     "passed": 248,
     "attempts": 452,
-    "costPerAttempt": 3.69550482
+    "costPerAttempt": 3.69550482,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Opus 4.8",
@@ -317,7 +349,8 @@
     "harness": "mini-swe-agent",
     "passed": 243,
     "attempts": 447,
-    "costPerAttempt": 8.0063557
+    "costPerAttempt": 8.0063557,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.5",
@@ -333,7 +366,8 @@
     "harness": "mini-swe-agent",
     "passed": 238,
     "attempts": 442,
-    "costPerAttempt": 26.39985895
+    "costPerAttempt": 26.39985895,
+    "historicalSnapshot": true
   },
   {
     "model": "Gemini 3.7 Flash",
@@ -341,7 +375,8 @@
     "harness": "mini-swe-agent",
     "passed": 243,
     "attempts": 452,
-    "costPerAttempt": 1.83226456
+    "costPerAttempt": 1.83226456,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.6 Terra",
@@ -349,7 +384,8 @@
     "harness": "mini-swe-agent",
     "passed": 243,
     "attempts": 452,
-    "costPerAttempt": 0.90750102
+    "costPerAttempt": 0.90750102,
+    "historicalSnapshot": true
   },
   {
     "model": "Grok 4.5",
@@ -357,7 +393,8 @@
     "harness": "mini-swe-agent",
     "passed": 243,
     "attempts": 452,
-    "costPerAttempt": 2.41574817
+    "costPerAttempt": 2.41574817,
+    "historicalSnapshot": true
   },
   {
     "model": "DeepSeek V4 Flash",
@@ -365,7 +402,8 @@
     "harness": "mini-swe-agent",
     "passed": 241,
     "attempts": 452,
-    "costPerAttempt": 0.46407388
+    "costPerAttempt": 0.46407388,
+    "historicalSnapshot": true
   },
   {
     "model": "Muse Spark 1.1",
@@ -373,7 +411,8 @@
     "harness": "mini-swe-agent",
     "passed": 241,
     "attempts": 452,
-    "costPerAttempt": 2.36114264
+    "costPerAttempt": 2.36114264,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Opus 4.8",
@@ -381,7 +420,8 @@
     "harness": "mini-swe-agent",
     "passed": 234,
     "attempts": 452,
-    "costPerAttempt": 4.28194002
+    "costPerAttempt": 4.28194002,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.4",
@@ -397,7 +437,8 @@
     "harness": "mini-swe-agent",
     "passed": 224,
     "attempts": 451,
-    "costPerAttempt": 11.89063454
+    "costPerAttempt": 11.89063454,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Opus 4.8",
@@ -405,7 +446,8 @@
     "harness": "mini-swe-agent",
     "passed": 220,
     "attempts": 452,
-    "costPerAttempt": 3.4438571
+    "costPerAttempt": 3.4438571,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Sonnet 5",
@@ -413,7 +455,8 @@
     "harness": "mini-swe-agent",
     "passed": 218,
     "attempts": 452,
-    "costPerAttempt": 7.42556016
+    "costPerAttempt": 7.42556016,
+    "historicalSnapshot": true
   },
   {
     "model": "Gemini 3.6 Flash",
@@ -421,7 +464,8 @@
     "harness": "mini-swe-agent",
     "passed": 211,
     "attempts": 452,
-    "costPerAttempt": 2.20950664
+    "costPerAttempt": 2.20950664,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.6 Sol",
@@ -429,7 +473,8 @@
     "harness": "mini-swe-agent",
     "passed": 205,
     "attempts": 452,
-    "costPerAttempt": 0.81700527
+    "costPerAttempt": 0.81700527,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.6 Luna",
@@ -437,7 +482,8 @@
     "harness": "mini-swe-agent",
     "passed": 200,
     "attempts": 452,
-    "costPerAttempt": 0.15558015
+    "costPerAttempt": 0.15558015,
+    "historicalSnapshot": true
   },
   {
     "model": "GLM-5.2",
@@ -445,7 +491,8 @@
     "harness": "mini-swe-agent",
     "passed": 197,
     "attempts": 450,
-    "costPerAttempt": 3.91990757
+    "costPerAttempt": 3.91990757,
+    "historicalSnapshot": true
   },
   {
     "model": "Grok 4.6",
@@ -453,7 +500,8 @@
     "harness": "mini-swe-agent",
     "passed": 187,
     "attempts": 449,
-    "costPerAttempt": 1.04236042
+    "costPerAttempt": 1.04236042,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Opus 4.8",
@@ -461,7 +509,8 @@
     "harness": "mini-swe-agent",
     "passed": 184,
     "attempts": 451,
-    "costPerAttempt": 2.29336922
+    "costPerAttempt": 2.29336922,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Sonnet 5",
@@ -469,7 +518,8 @@
     "harness": "mini-swe-agent",
     "passed": 179,
     "attempts": 450,
-    "costPerAttempt": 4.07903623
+    "costPerAttempt": 4.07903623,
+    "historicalSnapshot": true
   },
   {
     "model": "GLM-5.2",
@@ -477,7 +527,8 @@
     "harness": "mini-swe-agent",
     "passed": 164,
     "attempts": 452,
-    "costPerAttempt": 2.83551647
+    "costPerAttempt": 2.83551647,
+    "historicalSnapshot": true
   },
   {
     "model": "Gemini 3.5 Flash",
@@ -485,7 +536,8 @@
     "harness": "mini-swe-agent",
     "passed": 163,
     "attempts": 452,
-    "costPerAttempt": 3.44671146
+    "costPerAttempt": 3.44671146,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.6 Terra",
@@ -493,7 +545,8 @@
     "harness": "mini-swe-agent",
     "passed": 158,
     "attempts": 450,
-    "costPerAttempt": 0.4665995
+    "costPerAttempt": 0.4665995,
+    "historicalSnapshot": true
   },
   {
     "model": "Kimi K2.7 Code",
@@ -509,7 +562,8 @@
     "harness": "mini-swe-agent",
     "passed": 137,
     "attempts": 449,
-    "costPerAttempt": 2.18655508
+    "costPerAttempt": 2.18655508,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Sonnet 4.6",
@@ -517,7 +571,8 @@
     "harness": "mini-swe-agent",
     "passed": 135,
     "attempts": 451,
-    "costPerAttempt": 5.5223518
+    "costPerAttempt": 5.5223518,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.5",
@@ -533,7 +588,8 @@
     "harness": "mini-swe-agent",
     "passed": 108,
     "attempts": 449,
-    "costPerAttempt": 0.34219621
+    "costPerAttempt": 0.34219621,
+    "historicalSnapshot": true
   },
   {
     "model": "Gemini 3.1 Pro Preview",
@@ -541,7 +597,8 @@
     "harness": "mini-swe-agent",
     "passed": 53,
     "attempts": 452,
-    "costPerAttempt": 2.14340456
+    "costPerAttempt": 2.14340456,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.6 Luna",
@@ -549,7 +606,8 @@
     "harness": "mini-swe-agent",
     "passed": 51,
     "attempts": 452,
-    "costPerAttempt": 0.04326196
+    "costPerAttempt": 0.04326196,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-5.6 Luna",
@@ -557,14 +615,15 @@
     "harness": "mini-swe-agent",
     "passed": 7,
     "attempts": 452,
-    "costPerAttempt": 0.01448125
+    "costPerAttempt": 0.01448125,
+    "historicalSnapshot": true
   },
   {
     "model": "Grok 4.7",
     "effort": "High",
     "publisher": "xAI",
     "source": "https://x.ai/news/grok-4-7",
-    "reportedPercent": 71.0,
+    "reportedPercent": 71,
     "costPerAttempt": null
   },
   {
@@ -592,6 +651,7 @@
     "source": "https://www.mercor.com/apex/oss-benchmarks/oss-deep-swe-leaderboard/",
     "reportedPercent": 72.3,
     "samples": 339,
-    "costPerAttempt": null
+    "costPerAttempt": null,
+    "historicalSnapshot": true
   }
 ]

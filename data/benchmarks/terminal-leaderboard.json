@@ -82,7 +82,8 @@
     "harness": "Codex",
     "solved": 201,
     "trials": 330,
-    "cost": 634.24
+    "cost": 634.24,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6 Astra",
@@ -90,7 +91,8 @@
     "harness": "Codex",
     "solved": 199,
     "trials": 330,
-    "cost": 3267.18
+    "cost": 3267.18,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6 Astra",
@@ -98,7 +100,8 @@
     "harness": "Codex",
     "solved": 198,
     "trials": 330,
-    "cost": 2269.42
+    "cost": 2269.42,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6 Astra",
@@ -106,7 +109,8 @@
     "harness": "Codex",
     "solved": 197,
     "trials": 330,
-    "cost": 2350.51
+    "cost": 2350.51,
+    "historicalSnapshot": true
   },
   {
     "model": "Kimi K3.1 Pro",
@@ -124,7 +128,8 @@
     "harness": "Claude Code",
     "solved": 190,
     "trials": 330,
-    "cost": 4872.04
+    "cost": 4872.04,
+    "historicalSnapshot": true
   },
   {
     "model": "Fable 5.1",
@@ -132,7 +137,8 @@
     "harness": "Claude Code",
     "solved": 189,
     "trials": 330,
-    "cost": 6243.5
+    "cost": 6243.5,
+    "historicalSnapshot": true
   },
   {
     "model": "Gemini 4 Hydrogen",
@@ -158,7 +164,8 @@
     "harness": "Codex",
     "solved": 182,
     "trials": 330,
-    "cost": 1914.8
+    "cost": 1914.8,
+    "historicalSnapshot": true
   },
   {
     "model": "Fable 5.1",
@@ -166,7 +173,8 @@
     "harness": "Claude Code",
     "solved": 181,
     "trials": 330,
-    "cost": 3985.38
+    "cost": 3985.38,
+    "historicalSnapshot": true
   },
   {
     "model": "Fable 5.1",
@@ -174,7 +182,8 @@
     "harness": "Claude Code",
     "solved": 178,
     "trials": 330,
-    "cost": 2832.9
+    "cost": 2832.9,
+    "historicalSnapshot": true
   },
   {
     "model": "Opus 5",
@@ -182,7 +191,8 @@
     "harness": "Claude Code",
     "solved": 176,
     "trials": 330,
-    "cost": 6086.22
+    "cost": 6086.22,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.1 Terra",
@@ -198,7 +208,8 @@
     "harness": "Claude Code",
     "solved": 172,
     "trials": 330,
-    "cost": 5969.11
+    "cost": 5969.11,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6 Astra",
@@ -206,7 +217,8 @@
     "harness": "Codex",
     "solved": 168,
     "trials": 330,
-    "cost": 1557.3
+    "cost": 1557.3,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6 Sol",
@@ -214,7 +226,8 @@
     "harness": "Codex",
     "solved": 166,
     "trials": 330,
-    "cost": 1451.32
+    "cost": 1451.32,
+    "historicalSnapshot": true
   },
   {
     "model": "Opus 5",
@@ -222,7 +235,8 @@
     "harness": "Claude Code",
     "solved": 164,
     "trials": 330,
-    "cost": 4662.27
+    "cost": 4662.27,
+    "historicalSnapshot": true
   },
   {
     "model": "Muse Wonder",
@@ -238,7 +252,8 @@
     "harness": "Claude Code",
     "solved": 149,
     "trials": 330,
-    "cost": 3191.59
+    "cost": 3191.59,
+    "historicalSnapshot": true
   },
   {
     "model": "Qwen4 Max",
@@ -254,7 +269,8 @@
     "harness": "Claude Code",
     "solved": 148,
     "trials": 330,
-    "cost": 7265.01
+    "cost": 7265.01,
+    "historicalSnapshot": true
   },
   {
     "model": "GLM 5.4",
@@ -270,7 +286,8 @@
     "harness": "Claude Code",
     "solved": 143,
     "trials": 330,
-    "cost": 2358.72
+    "cost": 2358.72,
+    "historicalSnapshot": true
   },
   {
     "model": "GLM-5.3",
@@ -280,7 +297,8 @@
     "trials": 330,
     "cost": 2727.63,
     "displayModel": "GLM-5.3 · Max",
-    "displayHarness": "Claude Code harness"
+    "displayHarness": "Claude Code harness",
+    "historicalSnapshot": true
   },
   {
     "model": "Haiku 5.5",
@@ -306,7 +324,8 @@
     "harness": "Codex",
     "solved": 127,
     "trials": 330,
-    "cost": 2541.7
+    "cost": 2541.7,
+    "historicalSnapshot": true
   },
   {
     "model": "DeepSeek V4.1 Flash 1017",
@@ -350,7 +369,8 @@
     "harness": "Claude Code",
     "solved": 115,
     "trials": 330,
-    "cost": 2393.88
+    "cost": 2393.88,
+    "historicalSnapshot": true
   },
   {
     "model": "Amazon Ergo 1.0",
@@ -382,7 +402,8 @@
     "harness": "Claude Code",
     "solved": 89,
     "trials": 330,
-    "cost": 4635.67
+    "cost": 4635.67,
+    "historicalSnapshot": true
   },
   {
     "model": "MiMo V2.6 Pro",
@@ -398,7 +419,8 @@
     "harness": "Claude Code",
     "solved": 78,
     "trials": 330,
-    "cost": 6481.26
+    "cost": 6481.26,
+    "historicalSnapshot": true
   },
   {
     "model": "Kimi K3",
@@ -422,7 +444,8 @@
     "harness": "Codex",
     "solved": 71,
     "trials": 330,
-    "cost": 1733.52
+    "cost": 1733.52,
+    "historicalSnapshot": true
   },
   {
     "model": "Grok 4.6",
@@ -430,7 +453,8 @@
     "harness": "Grok Build",
     "solved": 65,
     "trials": 330,
-    "cost": 3591.58
+    "cost": 3591.58,
+    "historicalSnapshot": true
   },
   {
     "model": "Hy4 Preview",
@@ -438,7 +462,8 @@
     "harness": "Claude Code",
     "solved": 63,
     "trials": 330,
-    "cost": 658.09
+    "cost": 658.09,
+    "historicalSnapshot": true
   },
   {
     "model": "Gemini 3.8 Flash",
@@ -454,7 +479,8 @@
     "harness": "Codex",
     "solved": 58,
     "trials": 330,
-    "cost": 346.67
+    "cost": 346.67,
+    "historicalSnapshot": true
   },
   {
     "model": "MiMo V2.6 Flash",
@@ -494,7 +520,8 @@
     "harness": "mini-SWE-agent",
     "solved": 41,
     "trials": 330,
-    "cost": 1261.87
+    "cost": 1261.87,
+    "historicalSnapshot": true
   },
   {
     "model": "Grok 4.5",
@@ -502,7 +529,8 @@
     "harness": "Grok Build",
     "solved": 41,
     "trials": 330,
-    "cost": 2094.11
+    "cost": 2094.11,
+    "historicalSnapshot": true
   },
   {
     "model": "Sonnet 5",
@@ -510,7 +538,8 @@
     "harness": "Claude Code",
     "solved": 40,
     "trials": 330,
-    "cost": 9603.86
+    "cost": 9603.86,
+    "historicalSnapshot": true
   },
   {
     "model": "Hy4 Flash",
@@ -526,7 +555,8 @@
     "harness": "mini-swe-agent",
     "solved": 25,
     "trials": 330,
-    "cost": 1149.33
+    "cost": 1149.33,
+    "historicalSnapshot": true
   },
   {
     "model": "DeepSeek V4 Pro 0813",
@@ -566,7 +596,8 @@
     "harness": "mini-swe-agent",
     "solved": 3,
     "trials": 330,
-    "cost": 49.55
+    "cost": 49.55,
+    "historicalSnapshot": true
   },
   {
     "model": "Nemotron 3.5 Super VL",

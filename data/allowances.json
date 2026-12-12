@@ -421,7 +421,8 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "historicalSnapshot": true
   },
   {
     "plan": "OpenCode Go Plus",
@@ -440,7 +441,8 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "historicalSnapshot": true
   },
   {
     "plan": "OpenCode Go",
@@ -613,7 +615,8 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "historicalSnapshot": true
   },
   {
     "plan": "OpenCode Go Plus",
@@ -632,7 +635,8 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "historicalSnapshot": true
   },
   {
     "plan": "OpenCode Go",
@@ -687,7 +691,8 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "historicalSnapshot": true
   },
   {
     "plan": "OpenCode Go Plus",
@@ -706,7 +711,8 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "historicalSnapshot": true
   },
   {
     "plan": "OpenCode Go",
@@ -949,7 +955,8 @@
     "sampleEffort": null,
     "fixedAllowance": false,
     "scenarioEffort": null,
-    "turnProjectionBasis": "token-mix"
+    "turnProjectionBasis": "token-mix",
+    "historicalSnapshot": true
   },
   {
     "plan": "Z.ai Coding Lite",
@@ -1009,7 +1016,8 @@
     "sampleEffort": null,
     "fixedAllowance": false,
     "scenarioEffort": null,
-    "turnProjectionBasis": "token-mix"
+    "turnProjectionBasis": "token-mix",
+    "historicalSnapshot": true
   },
   {
     "plan": "Z.ai Coding Pro",
@@ -1069,7 +1077,8 @@
     "sampleEffort": null,
     "fixedAllowance": false,
     "scenarioEffort": null,
-    "turnProjectionBasis": "token-mix"
+    "turnProjectionBasis": "token-mix",
+    "historicalSnapshot": true
   },
   {
     "plan": "Z.ai Coding Max",
@@ -1258,7 +1267,8 @@
     "provider": "OpenAI",
     "workloadModel": "GPT-6 Astra",
     "fixedAllowance": false,
-    "scenarioEffort": "Xhigh"
+    "scenarioEffort": "Xhigh",
+    "historicalSnapshot": true
   },
   {
     "plan": "ChatGPT Pro 200",
@@ -1277,7 +1287,8 @@
     "provider": "OpenAI",
     "workloadModel": "GPT-6 Astra",
     "fixedAllowance": false,
-    "scenarioEffort": "Medium"
+    "scenarioEffort": "Medium",
+    "historicalSnapshot": true
   },
   {
     "plan": "ChatGPT Pro 200",
@@ -1296,7 +1307,8 @@
     "provider": "OpenAI",
     "workloadModel": "GPT-6.1 Sol",
     "fixedAllowance": false,
-    "scenarioEffort": "Medium"
+    "scenarioEffort": "Medium",
+    "historicalSnapshot": true
   },
   {
     "plan": "ChatGPT Pro 100",
@@ -1315,7 +1327,8 @@
     "provider": "OpenAI",
     "workloadModel": "GPT-6.1 Sol",
     "fixedAllowance": false,
-    "scenarioEffort": "Medium"
+    "scenarioEffort": "Medium",
+    "historicalSnapshot": true
   },
   {
     "plan": "ChatGPT Pro 100",
@@ -1334,7 +1347,8 @@
     "provider": "OpenAI",
     "workloadModel": "GPT-6 Astra",
     "fixedAllowance": false,
-    "scenarioEffort": "Medium"
+    "scenarioEffort": "Medium",
+    "historicalSnapshot": true
   },
   {
     "plan": "ChatGPT Pro 100",
@@ -1372,7 +1386,8 @@
     "provider": "OpenAI",
     "workloadModel": "GPT-6.1 Sol",
     "fixedAllowance": false,
-    "scenarioEffort": "Medium"
+    "scenarioEffort": "Medium",
+    "historicalSnapshot": true
   },
   {
     "plan": "ChatGPT Plus",
@@ -1391,7 +1406,8 @@
     "provider": "OpenAI",
     "workloadModel": "GPT-6.1 Sol",
     "fixedAllowance": false,
-    "scenarioEffort": "Medium"
+    "scenarioEffort": "Medium",
+    "historicalSnapshot": true
   },
   {
     "plan": "Claude Pro",
@@ -1581,7 +1597,8 @@
     "provider": "OpenCode",
     "workloadModel": "GLM-5.3",
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "historicalSnapshot": true
   },
   {
     "plan": "OpenCode Go Plus",
@@ -1600,7 +1617,8 @@
     "provider": "OpenCode",
     "workloadModel": "GLM-5.3",
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "historicalSnapshot": true
   },
   {
     "plan": "Google AI Pro",
@@ -2473,7 +2491,8 @@
     "workloadModel": "GPT-6.2 Astra",
     "sampleEffort": null,
     "fixedAllowance": false,
-    "scenarioEffort": null
+    "scenarioEffort": null,
+    "historicalSnapshot": true
   },
   {
     "plan": "Devin Max",
@@ -2739,7 +2758,8 @@
     "workloadModel": "GLM-5.3",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "historicalSnapshot": true
   },
   {
     "plan": "Ollama Pro",
@@ -2811,7 +2831,8 @@
     "workloadModel": "GLM-5.3",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "historicalSnapshot": true
   },
   {
     "plan": "Ollama Max",
@@ -3312,7 +3333,8 @@
     "scenarioEffort": null,
     "fixedAllowance": false,
     "metered": false,
-    "turnProjectionBasis": "token-mix"
+    "turnProjectionBasis": "token-mix",
+    "historicalSnapshot": true
   },
   {
     "id": "z-ai-coding-team-premium-glm-5-3",
@@ -3331,7 +3353,8 @@
     "scenarioEffort": null,
     "fixedAllowance": false,
     "metered": false,
-    "turnProjectionBasis": "token-mix"
+    "turnProjectionBasis": "token-mix",
+    "historicalSnapshot": true
   },
   {
     "id": "copilot-pro",
@@ -4067,7 +4090,8 @@
     "fixedAllowance": true,
     "scenarioEffort": null,
     "taskCostComparable": false,
-    "id": "opencode-go-teams-qwen3-8-max"
+    "id": "opencode-go-teams-qwen3-8-max",
+    "historicalSnapshot": true
   },
   {
     "plan": "OpenCode Go Teams",
@@ -4104,7 +4128,8 @@
     "fixedAllowance": true,
     "scenarioEffort": null,
     "taskCostComparable": false,
-    "id": "opencode-go-teams-gpt-5-6-luna"
+    "id": "opencode-go-teams-gpt-5-6-luna",
+    "historicalSnapshot": true
   },
   {
     "plan": "OpenCode Go Teams",
@@ -4141,7 +4166,8 @@
     "fixedAllowance": true,
     "scenarioEffort": null,
     "taskCostComparable": false,
-    "id": "opencode-go-teams-minimax-m3"
+    "id": "opencode-go-teams-minimax-m3",
+    "historicalSnapshot": true
   },
   {
     "plan": "OpenCode Go Teams",
@@ -4291,7 +4317,8 @@
     "workloadModel": "GLM-5.3",
     "fixedAllowance": true,
     "scenarioEffort": "Max",
-    "id": "opencode-go-teams-glm-5-3"
+    "id": "opencode-go-teams-glm-5-3",
+    "historicalSnapshot": true
   },
   {
     "plan": "OpenCode Go Teams",

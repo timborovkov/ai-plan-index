@@ -29,7 +29,7 @@ try {
       page
         .locator(".score-area button[data-point-key]")
         .filter({ hasText: "GPT-6.3 Astra " + effort });
-    assert.equal(await points.count(), 55);
+    assert.equal(await points.count(), 45);
     assert.equal(
       await page.locator(".score-dot.active").count(),
       0,

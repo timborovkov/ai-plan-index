@@ -28,7 +28,7 @@ try {
     assert.equal(await page.locator("#plotBenchmark").inputValue(), "frontier");
     assert.equal(
       await page.locator(".point-toggle").count(),
-      55,
+      45,
       "default uses the broadest cost coverage",
     );
     const openaiDots = await page.evaluate(() => {
@@ -42,8 +42,11 @@ try {
       return {
         models,
         astra62: count("GPT-6.2 Astra"),
+        astra6: count("GPT-6 Astra"),
         astra63: count("GPT-6.3 Astra"),
+        sol61: count("GPT-6.1 Sol"),
         sol: count("GPT-6.2 Sol"),
+        terra: count("GPT-6.1 Terra"),
         duplicateKeys: keys.filter((k, i) => keys.indexOf(k) !== i),
         coverage:
           document.querySelector(".variant-coverage")?.textContent || "",
@@ -53,16 +56,24 @@ try {
       !openaiDots.models.includes("GPT-6.2 Astra"),
       "superseded Astra is off the workload list",
     );
+    assert(!openaiDots.models.includes("GPT-6 Astra"));
+    assert(!openaiDots.models.includes("GPT-6.1 Sol"));
     assert(openaiDots.models.includes("GPT-6.3 Astra"));
     assert(openaiDots.models.includes("GPT-6.2 Sol"));
+    assert(openaiDots.models.includes("GPT-6.1 Terra"));
     assert.equal(openaiDots.astra62, 0);
+    assert.equal(openaiDots.astra6, 0);
+    assert.equal(openaiDots.sol61, 0);
     assert.equal(openaiDots.astra63, 5);
     assert.equal(openaiDots.sol, 5);
+    assert.equal(openaiDots.terra, 6);
     assert.deepEqual(openaiDots.duplicateKeys, []);
     assert(
       !openaiDots.coverage.includes("GPT-6.2 Astra"),
       "Models & levels omits superseded Astra",
     );
+    assert(!openaiDots.coverage.includes("GPT-6 Astra"));
+    assert(!openaiDots.coverage.includes("GPT-6.1 Sol"));
     assert(openaiDots.coverage.includes("GPT-6.3 Astra"));
     assert(openaiDots.coverage.includes("GPT-6.2 Sol"));
     const evidence = await page.evaluate(() => {
@@ -395,7 +406,7 @@ try {
         "runs",
         JSON.stringify([
           ["Muse Code Power", "Muse Wonder Full", "Max"],
-          ["ChatGPT Pro 200", "GPT-6.1 Sol", "Medium"],
+          ["ChatGPT Pro 200", "GPT-6.2 Sol", "Low"],
         ]),
       );
       await page.goto(rankUrl.href);
