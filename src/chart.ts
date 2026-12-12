@@ -99,11 +99,7 @@ function shownRange(
 }
 
 function includeModeledRow(row: { provisional?: boolean } | null | undefined) {
-  return (
-    !row?.provisional ||
-    $("plotValue").value === "value" ||
-    $("allowEffortEstimates").checked
-  );
+  return !row?.provisional || $("allowEffortEstimates").checked;
 }
 function allowanceMatches(
   row:
@@ -3161,9 +3157,9 @@ function broadestBenchmark(plans: PublishedPlan[], metric: string) {
 }
 // Allowance dollars describe a usage scenario, not a benchmark run. Do not
 // duplicate the same allowance once for every reasoning-level score. Include
-// quota estimates is hidden here, so the stored checkbox preference does not
-// filter these scenarios; it is left unchanged and applies again after the
-// user switches back to a cost axis.
+// quota estimates is hidden here, so provisional rows stay in these scenarios
+// without going through includeModeledRow. The stored checkbox preference is
+// left unchanged and applies again after the user switches back to a cost axis.
 const monthlyValueChoices = new Map<string, string>();
 function monthlyValueScenarios(plan: Plan) {
   const allowances: ComparableAllowance[] = [
@@ -3173,7 +3169,6 @@ function monthlyValueScenarios(plan: Plan) {
   const rows = allowances
     .filter(
       (r) =>
-        includeModeledRow(r) &&
         (!r.historicalSnapshot || r.id === "sol") &&
         finite(r.low) &&
         finite(r.high) &&

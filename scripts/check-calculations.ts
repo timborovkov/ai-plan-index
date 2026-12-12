@@ -227,13 +227,19 @@ try {
       failures.push({
         reason: "monthly-value must not flip the stored estimates preference",
       });
+    const provisional = data.capacity.find((row) => row.provisional)!;
+    if (allowanceMatches(provisional, provisional.sampleEffort))
+      failures.push({
+        reason:
+          "monthly-value axis must not match provisional rows in the workload explorer",
+      });
+    if (budgetScenario(provisional, provisional.sampleEffort || "Low").tasks)
+      failures.push({
+        reason:
+          "monthly-value axis must not enable provisional task estimates when estimates are off",
+      });
     $("plotValue").value = previousValue;
-    if (
-      allowanceMatches(
-        data.capacity.find((row) => row.provisional)!,
-        data.capacity.find((row) => row.provisional)!.sampleEffort,
-      )
-    )
+    if (allowanceMatches(provisional, provisional.sampleEffort))
       failures.push({
         reason:
           "provisional rows must stay unmatched on a cost axis after leaving monthly-value",

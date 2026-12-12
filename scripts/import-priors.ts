@@ -5,6 +5,10 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import type { BenchmarkCost, ModelRun, TerminalRun } from "./data-types.ts";
+import {
+  assertBenchmarkLifecycle,
+  historicalSnapshotForNewRow,
+} from "./model-lifecycle.ts";
 
 type BenchmarkId = keyof typeof targets;
 export interface PriorsObservation {
@@ -213,6 +217,7 @@ export function importSnapshot(
           model: identity.model,
           effort: identity.effort,
           ...imported,
+          ...historicalSnapshotForNewRow(identity.model),
         };
         coding.push(next);
         current.set(rowKey, next);
@@ -240,6 +245,7 @@ export function importSnapshot(
         model: identity.model,
         effort: identity.effort,
         ...imported,
+        ...historicalSnapshotForNewRow(identity.model),
       });
       terminalKeys.add(rowKey);
       file = "terminal-model-cards";
@@ -270,6 +276,7 @@ export function importSnapshot(
           model: identity.model,
           effort: identity.effort,
           ...imported,
+          ...historicalSnapshotForNewRow(identity.model),
         };
         coding.push(next);
         current.set(rowKey, next);
@@ -322,6 +329,8 @@ async function main() {
     terminal: await read("benchmarks/terminal-model-cards"),
     leaderboard: await read("benchmarks/terminal-leaderboard"),
   });
+  assertBenchmarkLifecycle(result.coding, "coding");
+  assertBenchmarkLifecycle(result.terminal, "terminal-model-cards");
   const report = {
     source: "https://github.com/adamholter/priors",
     snapshotUrl:
