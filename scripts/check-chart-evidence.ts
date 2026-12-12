@@ -108,24 +108,24 @@ try {
       "subscription costs always look approximate",
     );
     const older = page.locator(
-      '.point-toggle[data-level-model="GPT-6.1 Sol"][data-level="Low"]',
+      '.point-toggle[data-level-model="GPT-6.3 Astra"][data-level="Max"]',
     );
     await older.focus();
     await page.keyboard.press("Enter");
     assert.match(
       await page.locator("#scoreHighlights").innerText(),
-      /GPT-6.1 Sol Low[\s\S]*Cost estimated from Medium allowance/,
+      /GPT-6.3 Astra Max[\s\S]*Estimated subscription cost/,
     );
     assert.match(
       await page.locator("#scorePeek").innerText(),
-      /Allowance reused from Medium reasoning/,
+      /Estimated from the subscription\/API value ratio/,
     );
     await page.locator("#clearScoreHighlights").click();
     assert.equal(await page.locator(".score-dot.active").count(), 0);
     assert.equal(await page.evaluate(() => scoreFocus), "");
     assert.doesNotMatch(
       await page.locator("#scoreReadout").innerText(),
-      /GPT-6.1 Sol · Low/,
+      /GPT-6.3 Astra · Max/,
     );
     assert.equal(
       await page.locator(".score-inspected-point:visible").count(),
@@ -174,7 +174,7 @@ try {
     await page.locator("#plotValue").selectOption("attemptCost");
     await page
       .locator(
-        '.point-toggle[data-level-model="GPT-6.1 Sol"][data-level="Low"]',
+        '.point-toggle[data-level-model="GPT-6.3 Astra"][data-level="Max"]',
       )
       .focus();
     await page.keyboard.press("Enter");

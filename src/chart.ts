@@ -98,16 +98,24 @@ function shownRange(
   return start === end ? start : start + "–" + end;
 }
 
+function includeModeledRow(row: { provisional?: boolean } | null | undefined) {
+  return !row?.provisional || $("allowEffortEstimates").checked;
+}
 function allowanceMatches(
   row:
     | Pick<
         ComparableAllowance,
-        "fixedAllowance" | "projectionBasis" | "sampleEffort" | "reading"
+        | "fixedAllowance"
+        | "projectionBasis"
+        | "sampleEffort"
+        | "reading"
+        | "provisional"
       >
     | null
     | undefined,
   effort: string | null | undefined,
 ) {
+  if (!includeModeledRow(row)) return false;
   if (row?.projectionBasis === "shared-pool")
     return $("allowEffortEstimates").checked;
   if (row?.reading === "own" && /fallback/i.test(effort || "")) return false;
@@ -159,7 +167,9 @@ const listedBenchModels = [
       ...data.aaTerminalRuns,
       ...data.codingAgentIndex,
       ...data.terminalTrials.map((r) => ({ model: r[0] })),
-    ].map((r) => r.model),
+    ]
+      .filter(currentSnapshot)
+      .map((r) => r.model),
   ),
 ].sort((a, b) => b.length - a.length);
 function planListsModel(plan: Plan, model: string) {
@@ -215,9 +225,10 @@ function comparisonCandidates(
 ): ComparableAllowance[] {
   const allowance = planAllowanceRows(plan.name).filter(
     (r) =>
-      !r.historicalSnapshot ||
-      r.id === "sol" ||
-      (includeResets && positive(r.reset)),
+      includeModeledRow(r) &&
+      (!r.historicalSnapshot ||
+        r.id === "sol" ||
+        (includeResets && positive(r.reset))),
   );
   const meteredModels = plan.metered
     ? data.capacity
@@ -612,6 +623,7 @@ function resetPointInspection() {
     button.setAttribute("aria-pressed", "false");
   scoreFigure.querySelector(".score-crosshair")?.setAttribute("hidden", "");
   hideScorePreview();
+  syncT3ProvisionalNote(null);
 }
 function comparisonCostRatio(
   a: ValueRange | null,
@@ -1055,10 +1067,13 @@ function projectedEffortAllowance<Row extends ComparableAllowance>(row: Row) {
 }
 function scoreAllowanceCandidates(plan: Plan): ComparableAllowance[] {
   const rows: ComparableAllowance[] = [
-    ...data.subscriptionProjections.filter((row) => row.plan === plan.name),
+    ...data.subscriptionProjections.filter(
+      (row) => row.plan === plan.name && currentSnapshot(row),
+    ),
     ...comparisonCandidates(plan),
   ].filter(
     (row) =>
+      includeModeledRow(row) &&
       !plan.modelAccess?.extraUsage?.some(
         (model) =>
           frontierKey(model, "") ===
@@ -2276,6 +2291,7 @@ function selectScorePoint(name: string | undefined, override?: ScorePoint) {
           frontierKey(point?.model || gap?.model, ""),
     );
   highlightComparedPlan(name);
+  syncT3ProvisionalNote(t3CodingFor(point || gap));
   for (const card of scoreFigure.querySelectorAll<HTMLElement>(
     "[data-editor-plan]",
   )) {
@@ -2380,9 +2396,8 @@ function selectScorePoint(name: string | undefined, override?: ScorePoint) {
       "</span>" +
       '<div class="estimate-evidence">' +
       link(point.valueSource, allowanceEvidence(point.row), "evidence-label") +
-      "<span>" +
-      esc(point.row.basis || "") +
-      "</span></div>" +
+      titledBasis(point.row, "span") +
+      "</div>" +
       '<details class="selected-calculation"><summary>Calculation &amp; sources for this plan</summary>' +
       "<p>" +
       link(point.plan.src, planPrice(point.plan)) +
@@ -2667,6 +2682,41 @@ scoreFigure.addEventListener("pointerout", (event) => {
     hideScorePreview();
 });
 
+function t3CodingFor(
+  point?: { model?: string; effort?: string; xEffort?: string } | null,
+) {
+  if (!point?.model || !point.effort) return null;
+  const effort = point.xEffort || point.effort;
+  return (
+    data.benchmarkCosts.find(
+      (row) =>
+        frontierKey(row.model, "") === frontierKey(point.model, "") &&
+        row.effort === effort,
+    ) ?? null
+  );
+}
+function t3ProvisionalQualifier(coding?: BenchmarkCost | null) {
+  if (!coding?.provisional) return "";
+  return coding.basis
+    ? " " + esc(coding.basis)
+    : " This selection’s T3 cost is provisional.";
+}
+function selectedT3Coding() {
+  const highlighted = [...(scoreHighlights?.values() ?? [])].at(-1);
+  if (highlighted) {
+    const [, model, effort] = highlighted;
+    return t3CodingFor({ model, effort });
+  }
+  return t3CodingFor(
+    scorePoints.find((p) => p.plan.name === scoreSelection) ||
+      scoreUnavailable.find((p) => p.plan.name === scoreSelection),
+  );
+}
+function syncT3ProvisionalNote(coding?: BenchmarkCost | null) {
+  const note = document.getElementById("t3ProvisionalNote");
+  if (!note) return;
+  note.innerHTML = t3ProvisionalQualifier(coding ?? null);
+}
 function t3TurnCost(
   coding: BenchmarkCost | null | undefined,
   effort: string | undefined,
@@ -2686,7 +2736,13 @@ function t3TurnCost(
         " users · " +
         esc(sample.window)
       : "";
-  return cost + " · " + esc(effort) + sampleDetail;
+  const provisional =
+    coding?.provisional && coding.basis
+      ? " · " + esc(coding.basis)
+      : coding?.provisional
+        ? " · Provisional"
+        : "";
+  return cost + " · " + esc(effort) + sampleDetail + provisional;
 }
 
 function subscriptionCostGap(
@@ -2805,9 +2861,16 @@ function usageEstimateGap(item: ScoreScenario | undefined, metric: string) {
     );
   return "No matching usage estimate for this selection.";
 }
-function subscriptionCostMethod(metric = "subscriptionCost") {
+function subscriptionCostMethod(
+  metric = "subscriptionCost",
+  coding?: BenchmarkCost | null,
+) {
   if (metric === "turnCost")
-    return '<p class="score-note"><b>T3 turn = one coding turn in the T3 Code dataset.</b> A benchmark task can take several turns. The score uses the selected benchmark; the turn cost uses the selected model and reasoning level’s T3 Code sample.</p><p class="score-note">Monthly T3 turns = usable monthly API-equivalent allowance ÷ average T3 API cost per turn. Estimated subscription cost per T3 turn = monthly plan fee ÷ monthly T3 turns. The full fee is paid even when only part of the model allowance is used. Changing the score benchmark does not change this calculation for the same model, reasoning level and allowance source.</p><p class="score-note">Quota estimates and shared-pool assumptions are inherited from the selected allowance source. These are estimated coding-turn costs, not a guaranteed message quota. Costs decrease from left to right on a log scale; ranges reflect allowance uncertainty. Select a point for its calculation and sources.</p>';
+    return (
+      '<p class="score-note"><b>T3 turn = one coding turn in the T3 Code dataset.</b> A benchmark task can take several turns. The score uses the selected benchmark; the turn cost uses the selected model and reasoning level’s T3 Code sample.<span id="t3ProvisionalNote">' +
+      t3ProvisionalQualifier(coding) +
+      '</span></p><p class="score-note">Monthly T3 turns = usable monthly API-equivalent allowance ÷ average T3 API cost per turn. Estimated subscription cost per T3 turn = monthly plan fee ÷ monthly T3 turns. The full fee is paid even when only part of the model allowance is used. Changing the score benchmark does not change this calculation for the same model, reasoning level and allowance source.</p><p class="score-note">Quota estimates and shared-pool assumptions are inherited from the selected allowance source. These are estimated coding-turn costs, not a guaranteed message quota. Costs decrease from left to right on a log scale; ranges reflect allowance uncertainty. Select a point for its calculation and sources.</p>'
+    );
 
   return (
     '<p class="score-note">The initial benchmark is chosen for the most plottable results across your selected plans and axis. Explicit benchmark choices in shared links stay fixed. ' +
@@ -3093,7 +3156,10 @@ function broadestBenchmark(plans: PublishedPlan[], metric: string) {
     .sort((a, b) => b.count - a.count)[0].key;
 }
 // Allowance dollars describe a usage scenario, not a benchmark run. Do not
-// duplicate the same allowance once for every reasoning-level score.
+// duplicate the same allowance once for every reasoning-level score. Include
+// quota estimates is hidden here, so provisional rows stay in these scenarios
+// without going through includeModeledRow. The stored checkbox preference is
+// left unchanged and applies again after the user switches back to a cost axis.
 const monthlyValueChoices = new Map<string, string>();
 function monthlyValueScenarios(plan: Plan) {
   const allowances: ComparableAllowance[] = [
@@ -3797,7 +3863,7 @@ function renderScoreFigure(
       variants.coverage +
       (subscriptionCost
         ? '<details class="plot-method"><summary>Assumptions &amp; calculation</summary>' +
-          subscriptionCostMethod(metric) +
+          subscriptionCostMethod(metric, selectedT3Coding()) +
           "</details>"
         : "") +
       "</div>" +
@@ -4041,7 +4107,9 @@ function renderScoreFigure(
       "</svg>"
     : "";
   const notes =
-    (subscriptionCost ? subscriptionCostMethod(metric) : "") +
+    (subscriptionCost
+      ? subscriptionCostMethod(metric, selectedT3Coding())
+      : "") +
     (evaluation === "terminal"
       ? '<p class="score-note">' +
         (scalePoints.every((p) => p.context === "mini-swe-agent")

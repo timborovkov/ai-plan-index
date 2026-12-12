@@ -75,7 +75,8 @@
     "aaTask": 0.661705,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra-low",
     "sampleNote": "",
-    "aaScore": 46
+    "aaScore": 46,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Astra",
@@ -88,7 +89,8 @@
     "aaTask": 1.617688,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra-medium",
     "sampleNote": "",
-    "aaScore": 57
+    "aaScore": 57,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Astra",
@@ -101,7 +103,8 @@
     "aaTask": 2.073875,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra-high",
     "sampleNote": "",
-    "aaScore": 60
+    "aaScore": 60,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Astra",
@@ -114,7 +117,8 @@
     "aaTask": 2.521143,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh",
     "sampleNote": "",
-    "aaScore": 62
+    "aaScore": 62,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Astra",
@@ -127,7 +131,83 @@
     "aaTask": 3.997906,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra",
     "sampleNote": "",
-    "aaScore": 62
+    "aaScore": 62,
+    "historicalSnapshot": true
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "effort": "Low",
+    "turnCost": 0.527642,
+    "turnSource": "https://mypriors.com/benchmarks/t3-cost-per-turn",
+    "fcTask": 0.41399,
+    "pass": 23.250429,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "aaTask": 0.385399,
+    "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
+    "aaScore": 43.244943,
+    "provisional": true,
+    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "effort": "Medium",
+    "turnCost": 0.765781,
+    "turnSource": "https://mypriors.com/benchmarks/t3-cost-per-turn",
+    "fcTask": 1.186037,
+    "pass": 44.775556,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "aaTask": 1.013575,
+    "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
+    "aaScore": 57.241506,
+    "provisional": true,
+    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "effort": "High",
+    "turnCost": 1.486423,
+    "turnSource": "https://mypriors.com/benchmarks/t3-cost-per-turn",
+    "fcTask": 2.556713,
+    "pass": 44.953005,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "aaTask": 1.950968,
+    "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
+    "aaScore": 61.051972,
+    "provisional": true,
+    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "effort": "Xhigh",
+    "turnCost": 2.219316,
+    "turnSource": "https://mypriors.com/benchmarks/t3-cost-per-turn",
+    "fcTask": 3.751287,
+    "pass": 44.646086,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "aaTask": 2.737132,
+    "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
+    "aaScore": 62.165549,
+    "provisional": true,
+    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "effort": "Max",
+    "turnCost": 4.448926,
+    "turnSource": "https://mypriors.com/benchmarks/t3-cost-per-turn",
+    "fcTask": 7.781278,
+    "pass": 48.361995,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "aaTask": 6.130936,
+    "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
+    "aaScore": 64.03014,
+    "provisional": true,
+    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
   },
   {
     "model": "GPT-6 Astra",
@@ -140,7 +220,8 @@
     "aaTask": 3.238572,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-astra-high",
     "sampleNote": "",
-    "aaScore": 54.900343373011
+    "aaScore": 54.900343373011,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6 Astra",
@@ -153,7 +234,8 @@
     "aaTask": 6.244667,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-astra",
     "sampleNote": "",
-    "aaScore": 56.8538559596797
+    "aaScore": 56.8538559596797,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.1 Terra",
@@ -269,7 +351,8 @@
     "aaTask": 4.679968,
     "aaSource": "https://artificialanalysis.ai/models/grok-4-6-xhigh",
     "sampleNote": "",
-    "aaScore": 31
+    "aaScore": 31,
+    "historicalSnapshot": true
   },
   {
     "model": "Gemini 4 Neon",
@@ -451,7 +534,8 @@
     "aaTask": 5.009265,
     "aaSource": "https://artificialanalysis.ai/models/glm-5-3",
     "sampleNote": "",
-    "aaScore": 32
+    "aaScore": 32,
+    "historicalSnapshot": true
   },
   {
     "model": "GLM-5.3-Flash",
@@ -722,7 +806,8 @@
     "aaTask": 0.161474,
     "aaScore": 34.802924,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-1-sol-low",
-    "sampleNote": ""
+    "sampleNote": "",
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.1 Sol",
@@ -735,7 +820,8 @@
     "aaTask": 0.35939,
     "aaScore": 46.34688,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-1-sol-medium",
-    "sampleNote": ""
+    "sampleNote": "",
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.1 Sol",
@@ -748,7 +834,8 @@
     "aaTask": 0.590985,
     "aaScore": 50.278618,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-1-sol-high",
-    "sampleNote": ""
+    "sampleNote": "",
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.1 Sol",
@@ -761,7 +848,8 @@
     "aaTask": 0.763995,
     "aaScore": 52.407714,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-1-sol-xhigh",
-    "sampleNote": ""
+    "sampleNote": "",
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.1 Sol",
@@ -774,7 +862,8 @@
     "aaTask": 1.272063,
     "aaScore": 54.659239,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-1-sol",
-    "sampleNote": ""
+    "sampleNote": "",
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.1 Terra",
@@ -813,7 +902,8 @@
     "aaTask": 1.57493,
     "aaScore": 23.107937,
     "aaSource": "https://artificialanalysis.ai/models/glm-5-3-low",
-    "sampleNote": ""
+    "sampleNote": "",
+    "historicalSnapshot": true
   },
   {
     "model": "GLM-5.3",
@@ -826,7 +916,8 @@
     "aaTask": null,
     "aaScore": null,
     "aaSource": null,
-    "sampleNote": "Observed T3 turns only. No exact matching result in the two Artificial Analysis benchmarks."
+    "sampleNote": "Observed T3 turns only. No exact matching result in the two Artificial Analysis benchmarks.",
+    "historicalSnapshot": true
   },
   {
     "model": "GLM-5.3-Flash",
@@ -865,7 +956,8 @@
     "aaTask": null,
     "aaScore": null,
     "aaSource": null,
-    "sampleNote": "Observed T3 turns only. No exact matching result in the two Artificial Analysis benchmarks."
+    "sampleNote": "Observed T3 turns only. No exact matching result in the two Artificial Analysis benchmarks.",
+    "historicalSnapshot": true
   },
   {
     "model": "Kimi K3",
@@ -1060,7 +1152,8 @@
     "aaTask": 1.290965,
     "aaScore": 19.048363,
     "aaSource": "https://artificialanalysis.ai/models/minimax-m3",
-    "sampleNote": ""
+    "sampleNote": "",
+    "historicalSnapshot": true
   },
   {
     "model": "Qwen 3.8 Flash Next",
@@ -1275,7 +1368,8 @@
       },
       "window": "2026-11-26 to 2026-12-03",
       "note": "API list price (Artificial Analysis: $10 in, $50 out per 1M) on the average turn's tokens by kind; 50,188 turns with token counts from 1,782 T3 Code users, 2026-11-26 to 2026-12-03"
-    }
+    },
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6 Astra",
@@ -1301,7 +1395,8 @@
       },
       "window": "2026-11-26 to 2026-12-03",
       "note": "API list price (Artificial Analysis: $10 in, $50 out per 1M) on the average turn's tokens by kind; 71,013 turns with token counts from 2,103 T3 Code users, 2026-11-26 to 2026-12-03"
-    }
+    },
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6 Astra",
@@ -1327,7 +1422,8 @@
       },
       "window": "2026-11-26 to 2026-12-03",
       "note": "API list price (Artificial Analysis: $10 in, $50 out per 1M) on the average turn's tokens by kind; 9,796 turns with token counts from 519 T3 Code users, 2026-11-26 to 2026-12-03"
-    }
+    },
+    "historicalSnapshot": true
   },
   {
     "model": "Qwen 3.8 27B",
@@ -1832,7 +1928,8 @@
       },
       "window": "2026-11-26 to 2026-12-03",
       "note": "API list price (Artificial Analysis: $2 in, $6 out per 1M) on the average turn's tokens by kind; 2,147 turns with token counts from 90 T3 Code users, 2026-11-26 to 2026-12-03"
-    }
+    },
+    "historicalSnapshot": true
   },
   {
     "model": "Grok 4.6",
@@ -1851,7 +1948,8 @@
       },
       "window": "2026-11-26 to 2026-12-03",
       "note": "API list price (Artificial Analysis: $2 in, $6 out per 1M) on the average turn's tokens by kind; 654 turns with token counts from 23 T3 Code users, 2026-11-26 to 2026-12-03"
-    }
+    },
+    "historicalSnapshot": true
   },
   {
     "model": "Muse Spark 1.3",
@@ -2117,7 +2215,8 @@
       },
       "window": "2026-11-26 to 2026-12-03",
       "note": "API list price (Artificial Analysis: $1.4 in, $4.4 out per 1M) on the average turn's tokens by kind; 341 turns with token counts from 32 T3 Code users, 2026-11-26 to 2026-12-03"
-    }
+    },
+    "historicalSnapshot": true
   },
   {
     "model": "GLM 5.4",

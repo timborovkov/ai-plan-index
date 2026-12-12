@@ -101,7 +101,8 @@
     "harness": "codex",
     "passed": 309,
     "attempts": 500,
-    "costPerAttempt": 5.22139092
+    "costPerAttempt": 5.22139092,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6 Luna",
@@ -117,7 +118,8 @@
     "harness": "codex",
     "passed": 294,
     "attempts": 500,
-    "costPerAttempt": 0.74372292
+    "costPerAttempt": 0.74372292,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.1 Terra",
@@ -133,7 +135,8 @@
     "harness": "codex",
     "passed": 366,
     "attempts": 500,
-    "costPerAttempt": 3.30963676
+    "costPerAttempt": 3.30963676,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Sol",

@@ -1,5 +1,39 @@
 [
   {
+    "model": "GPT-6.3 Astra",
+    "source": "https://openai.com/index/introducing-gpt-6-3-astra",
+    "terms": "https://developers.openai.com/codex/pricing",
+    "checked": "2026-12-11",
+    "period": "11 Dec 2026 provisional",
+    "sample": "Provisional 3× of the GPT-6.2 Astra Priors ratios. OpenAI says 6.3 Astra usage is 3× 6.2 Astra for Plus, Pro and Business.",
+    "tokenMix": "Same assumed mix as GPT-6.2 Astra: 97.9% cache read, 1.84% fresh input, 0.01% cache write, 0.25% output (rounded). Not a 6.3 measurement.",
+    "limitations": "Provisional · 3× GPT-6.2 Astra measurement. OpenAI says 6.3 Astra usage is 3× 6.2 Astra for Plus, Pro and Business. Per-token and credit rates are identical, and Codex local limits went from 6-50 to 18-150 per 5h. Replace when Priors or another measurement publishes 6.3 ratios. Ratios inherit 6.2 rounding; they are not a measured 6.3 quota. Business has no 6.2 Astra ratio to scale.",
+    "provisional": true,
+    "basis": "Provisional · 3× GPT-6.2 Astra measurement. OpenAI says 6.3 Astra usage is 3× 6.2 Astra for Plus, Pro and Business. Per-token and credit rates are identical, and Codex local limits went from 6-50 to 18-150 per 5h.",
+    "plans": [
+      {
+        "plan": "ChatGPT Plus",
+        "monthlyFee": 20,
+        "apiValueRatio": 23.1
+      },
+      {
+        "plan": "ChatGPT Pro 100",
+        "monthlyFee": 100,
+        "apiValueRatio": 45
+      },
+      {
+        "plan": "ChatGPT Pro 200",
+        "monthlyFee": 200,
+        "apiValueRatio": 45
+      },
+      {
+        "plan": "ChatGPT Pro 500",
+        "monthlyFee": 500,
+        "apiValueRatio": 45
+      }
+    ]
+  },
+  {
     "model": "GPT-6.2 Astra",
     "source": "https://www.mypriors.com/models/gpt-6.2-astra",
     "terms": "https://learn.chatgpt.com/docs/pricing",
@@ -29,7 +63,8 @@
         "monthlyFee": 500,
         "apiValueRatio": 15
       }
-    ]
+    ],
+    "historicalSnapshot": true
   },
   {
     "model": "Fable 5.2",

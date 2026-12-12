@@ -28,9 +28,75 @@ try {
     assert.equal(await page.locator("#plotBenchmark").inputValue(), "frontier");
     assert.equal(
       await page.locator(".point-toggle").count(),
-      55,
+      45,
       "default uses the broadest cost coverage",
     );
+    const openaiDots = await page.evaluate(() => {
+      const plan = planByName.get("ChatGPT Pro 200")!;
+      const models = comparisonModels(plan);
+      const keys = plottedScorePoints.map(
+        (p) => p.plan.name + "|" + p.model + "|" + p.effort,
+      );
+      const count = (model: string) =>
+        plottedScorePoints.filter((p) => p.model === model).length;
+      return {
+        models,
+        astra62: count("GPT-6.2 Astra"),
+        astra6: count("GPT-6 Astra"),
+        astra63: count("GPT-6.3 Astra"),
+        sol61: count("GPT-6.1 Sol"),
+        sol: count("GPT-6.2 Sol"),
+        terra: count("GPT-6.1 Terra"),
+        duplicateKeys: keys.filter((k, i) => keys.indexOf(k) !== i),
+        coverage:
+          document.querySelector(".variant-coverage")?.textContent || "",
+      };
+    });
+    assert(
+      !openaiDots.models.includes("GPT-6.2 Astra"),
+      "superseded Astra is off the workload list",
+    );
+    assert(!openaiDots.models.includes("GPT-6 Astra"));
+    assert(!openaiDots.models.includes("GPT-6.1 Sol"));
+    assert(openaiDots.models.includes("GPT-6.3 Astra"));
+    assert(openaiDots.models.includes("GPT-6.2 Sol"));
+    assert(openaiDots.models.includes("GPT-6.1 Terra"));
+    assert.equal(openaiDots.astra62, 0);
+    assert.equal(openaiDots.astra6, 0);
+    assert.equal(openaiDots.sol61, 0);
+    assert.equal(openaiDots.astra63, 5);
+    assert.equal(openaiDots.sol, 5);
+    assert.equal(openaiDots.terra, 6);
+    assert.deepEqual(openaiDots.duplicateKeys, []);
+    assert(
+      !openaiDots.coverage.includes("GPT-6.2 Astra"),
+      "Models & levels omits superseded Astra",
+    );
+    assert(!openaiDots.coverage.includes("GPT-6 Astra"));
+    assert(!openaiDots.coverage.includes("GPT-6.1 Sol"));
+    assert(openaiDots.coverage.includes("GPT-6.3 Astra"));
+    assert(openaiDots.coverage.includes("GPT-6.2 Sol"));
+    const evidence = await page.evaluate(() => {
+      $("capSearch").value = "Pro 200 GPT-6.3 Astra";
+      renderGuideCapacity();
+      const cell = [...$("capacityBody").querySelectorAll("tr")].find((tr) =>
+        /ChatGPT Pro 200[\s\S]*GPT-6\.3 Astra/.test(tr.textContent || ""),
+      );
+      const label = cell?.querySelector(".more > b");
+      const details = cell?.querySelector(".more details")?.textContent || "";
+      $("capSearch").value = "";
+      renderGuideCapacity();
+      return {
+        text: label?.textContent,
+        title: label?.getAttribute("title"),
+        aria: label?.getAttribute("aria-label"),
+        details,
+      };
+    });
+    assert.equal(evidence.text, "Provisional · 3× GPT-6.2 Astra");
+    assert.match(evidence.title || "", /OpenAI says 6\.3 Astra usage is 3×/);
+    assert.equal(evidence.title, evidence.aria);
+    assert.match(evidence.details, /Exactly 3× the historical GPT-6\.2 Astra/);
     assert.equal(
       await page
         .locator('.level-point[data-level-plan="Google AI Ultra 20×"]')
@@ -83,7 +149,7 @@ try {
     await page.locator("#scoreRank").selectOption("cost");
     assert.match(
       await page.locator(".rank-plan").first().innerText(),
-      /Google AI Ultra/,
+      /ChatGPT Pro 200/,
     );
     const claude = page.locator('.rank-plan[data-score-plan="Claude Ultra"]');
     await claude.focus();
@@ -120,12 +186,12 @@ try {
     assert((await page.locator(".level-point").count()) > 5);
     await page
       .locator(
-        '.level-point[data-level-plan="ChatGPT Pro 200"][data-level-model="GPT-6.2 Astra"][data-level="Low"]',
+        '.level-point[data-level-plan="ChatGPT Pro 200"][data-level-model="GPT-6.3 Astra"][data-level="Low"]',
       )
       .click();
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /36 pts[\s\S]*GPT-6.2 Astra · Low/,
+      /34 pts[\s\S]*GPT-6.3 Astra · Low/,
     );
     assert.equal(
       await page.locator('[data-effort-plan="ChatGPT Pro 200"]').inputValue(),
@@ -340,7 +406,7 @@ try {
         "runs",
         JSON.stringify([
           ["Muse Code Power", "Muse Wonder Full", "Max"],
-          ["ChatGPT Pro 200", "GPT-6.1 Sol", "Medium"],
+          ["ChatGPT Pro 200", "GPT-6.2 Sol", "Low"],
         ]),
       );
       await page.goto(rankUrl.href);

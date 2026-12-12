@@ -45,7 +45,7 @@ try {
     );
     const audit = await page.evaluate(() => {
       const point = plottedScorePoints.find(
-        (p) => p.model === "GPT-6.2 Astra" && p.effort === "High",
+        (p) => p.model === "GPT-6.3 Astra" && p.effort === "High",
       )!;
       const item = budgetScenario(point.row, point.effort);
       const turns = plotAmounts(
@@ -161,7 +161,7 @@ try {
     const astra = (effort: string) =>
       page
         .locator(".score-area button[data-point-key]")
-        .filter({ hasText: "GPT-6.2 Astra " + effort });
+        .filter({ hasText: "GPT-6.3 Astra " + effort });
     await astra("High").focus();
     await page.keyboard.press("Enter");
     assert.match(
@@ -172,6 +172,17 @@ try {
     assert.match(
       await page.locator("#scoreReadout").innerText(),
       /estimated T3 turns\/month.*per T3 turn/,
+    );
+    assert.match(
+      await page.locator("#scoreReadout").innerText(),
+      /Provisional · GPT-6\.2 Astra T3 value, identical per-token pricing/,
+      "comparison details qualify copied T3 costs",
+    );
+    await page.locator(".plot-method > summary").click();
+    assert.match(
+      await page.locator("#t3ProvisionalNote").innerText(),
+      /Provisional · GPT-6\.2 Astra T3 value, identical per-token pricing\. Replace when T3\/MyPriors publish 6\.3\./,
+      "assumptions qualify a provisional T3 sample",
     );
     assert(
       (await page.locator('#scoreReadout a[href*="t3"]').count()) > 0,
@@ -186,7 +197,7 @@ try {
       const points = ["High", "Medium"].map(
         (effort) =>
           plottedScorePoints.find(
-            (p) => p.model === "GPT-6.2 Astra" && p.effort === effort,
+            (p) => p.model === "GPT-6.3 Astra" && p.effort === effort,
           )!,
       );
       return plotNumber.format(points[1].low / points[0].low) + "×";
@@ -201,7 +212,7 @@ try {
     await page.locator("#plotBenchmark").selectOption("terminal");
     const pointCost = await page.evaluate(() => {
       const p = plottedScorePoints.find(
-        (p) => p.model === "GPT-6.2 Astra" && p.effort === "High",
+        (p) => p.model === "GPT-6.3 Astra" && p.effort === "High",
       )!;
       return [p.low, p.high];
     });
@@ -308,6 +319,52 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
       "known allowance fits on mobile",
+    );
+    assert.deepEqual(errors, []);
+    for (const plan of ["ChatGPT Plus", "ChatGPT Pro 200"]) {
+      await page.goto(
+        "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turnCost&allowEffortEstimates=0&plans=" +
+          encodeURIComponent(plan) +
+          "&runs=" +
+          encodeURIComponent(JSON.stringify([[plan, "GPT-6.3 Astra", "High"]])),
+      );
+      assert(
+        await page.evaluate(
+          (name) =>
+            comparisonModels(planByName.get(name)!).includes("GPT-6.3 Astra"),
+          plan,
+        ),
+        plan + " still lists GPT-6.3 Astra without estimates",
+      );
+      assert.equal(
+        await page.evaluate(
+          () =>
+            plottedScorePoints.filter((p) => p.model === "GPT-6.3 Astra")
+              .length,
+        ),
+        0,
+        plan + " does not plot a GPT-6.3 Astra cost without estimates",
+      );
+      assert.match(
+        await page
+          .locator('[data-editor-plan="' + plan + '"] .rank-value')
+          .innerText(),
+        /unavailable|not estimated/i,
+        plan + " shows GPT-6.3 Astra as unestimated without estimates",
+      );
+      assert.doesNotMatch(await page.locator("body").innerText(), /\bNaN\b/);
+    }
+    await page.goto(
+      "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turnCost&allowEffortEstimates=0&plans=ChatGPT+Pro+200&runs=" +
+        encodeURIComponent(
+          JSON.stringify([["ChatGPT Pro 200", "GPT-6.2 Sol", "High"]]),
+        ),
+    );
+    assert(
+      await page.evaluate(() =>
+        plottedScorePoints.some((p) => p.model === "GPT-6.2 Sol"),
+      ),
+      "sourced Sol value-ratio remains with estimates off",
     );
     assert.deepEqual(errors, []);
     await page.close();

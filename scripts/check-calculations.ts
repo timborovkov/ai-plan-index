@@ -149,12 +149,116 @@ try {
     return { updated: data.updated, calculations, failures, plans };
   });
   assert.deepEqual(report.failures, []);
+  const matchedEvidence = await page.evaluate(() => {
+    $("allowEffortEstimates").checked = false;
+    const failures: unknown[] = [];
+    for (const row of [...data.capacity, ...data.subscriptionProjections]) {
+      if (!row.provisional) continue;
+      for (const effort of [
+        "Low",
+        "Medium",
+        "High",
+        "Xhigh",
+        "Max",
+        row.sampleEffort,
+        null,
+      ]) {
+        if (allowanceMatches(row, effort || undefined))
+          failures.push({
+            plan: row.plan,
+            model: row.workloadModel || row.model,
+            effort,
+            reason: "provisional row matched with estimates off",
+          });
+      }
+      const plan = planByName.get(row.plan);
+      const item = budgetScenario(row, row.sampleEffort || "High");
+      for (const metric of [
+        "turns",
+        "turnCost",
+        "subscriptionCost",
+        "tasks",
+        "perDollar",
+      ]) {
+        const actual = plotAmounts(
+          item,
+          "intelligence",
+          metric,
+          plan?.metered ? null : (plan?.price ?? null),
+        );
+        if (actual?.some((n) => !Number.isFinite(n)))
+          failures.push({
+            plan: row.plan,
+            model: row.workloadModel || row.model,
+            metric,
+            actual,
+            reason: "NaN with estimates off",
+          });
+        if (actual)
+          failures.push({
+            plan: row.plan,
+            model: row.workloadModel || row.model,
+            metric,
+            actual,
+            reason: "provisional row still plotted with estimates off",
+          });
+      }
+    }
+    const measuredRatio = data.subscriptionProjections.find(
+      (row) =>
+        !row.provisional &&
+        row.projectionBasis === "subscription-value-ratio" &&
+        (row.workloadModel === "GPT-6.2 Sol" || row.model === "GPT-6.2 Sol"),
+    );
+    if (!measuredRatio || !allowanceMatches(measuredRatio, "High"))
+      failures.push({
+        reason:
+          "measured subscription-value-ratio must remain eligible with estimates off",
+      });
+    const previousValue = $("plotValue").value;
+    $("plotValue").value = "value";
+    const monthly = monthlyValueScenarios(planByName.get("ChatGPT Pro 200")!);
+    if (!monthly.some((row) => row.label.includes("GPT-6.3 Astra")))
+      failures.push({
+        reason:
+          "monthly-value must keep provisional GPT-6.3 Astra scenarios when estimates are off",
+      });
+    if ($("allowEffortEstimates").checked)
+      failures.push({
+        reason: "monthly-value must not flip the stored estimates preference",
+      });
+    const provisional = data.capacity.find((row) => row.provisional)!;
+    if (allowanceMatches(provisional, provisional.sampleEffort))
+      failures.push({
+        reason:
+          "monthly-value axis must not match provisional rows in the workload explorer",
+      });
+    if (budgetScenario(provisional, provisional.sampleEffort || "Low").tasks)
+      failures.push({
+        reason:
+          "monthly-value axis must not enable provisional task estimates when estimates are off",
+      });
+    $("plotValue").value = previousValue;
+    if (allowanceMatches(provisional, provisional.sampleEffort))
+      failures.push({
+        reason:
+          "provisional rows must stay unmatched on a cost axis after leaving monthly-value",
+      });
+    return failures;
+  });
+  assert.deepEqual(matchedEvidence, []);
   await writeFile(
     new URL("../outputs/calculation-coverage-audit.json", import.meta.url),
     JSON.stringify(report, null, 2) + "\n",
   );
   console.log(
     `Verified ${report.calculations} calculations across ${report.plans.length} plans, every available model/effort, all benchmarks and all eight metrics at full and half usage.`,
+  );
+  console.log(
+    "Matched-evidence mode excludes provisional allowance and subscription-estimate rows.",
+  );
+  console.log(
+    "Monthly API value keeps provisional scenarios while the hidden estimates preference stays off.",
   );
 } finally {
   await browser.close();

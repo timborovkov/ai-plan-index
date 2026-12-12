@@ -432,6 +432,39 @@
     ]
   },
   {
+    "id": "p174",
+    "reviewedOn": "2026-12-11",
+    "sampledOn": "2026-11-27",
+    "samplePlan": "ChatGPT Pro 100",
+    "status": "limited",
+    "source": "https://openai.com/index/introducing-gpt-6-3-astra",
+    "monthlyBasis": "Exactly 3× the historical GPT-6.2 Astra Pro 200 allowance (p12)",
+    "tokenMix": "Inherited from the GPT-6.2 Astra Pro 100 probe; not a 6.3 measurement.",
+    "issues": [
+      "Provisional 3× of a GPT-6.2 Astra measurement. Not a measured 6.3 quota.",
+      "OpenAI’s 3× usage claim is vendor-reported for Plus, Pro and Business.",
+      "Underlying 6.2 figure was itself scaled from Pro 100, not measured on Pro 200.",
+      "Replace when Priors or another measurement publishes 6.3."
+    ]
+  },
+  {
+    "id": "projection:GPT-6.3 Astra",
+    "reviewedOn": "2026-12-11",
+    "sampledOn": "2026-11-27",
+    "samplePlan": "ChatGPT Pro 100",
+    "status": "limited",
+    "source": "https://openai.com/index/introducing-gpt-6-3-astra",
+    "monthlyBasis": "Provisional 3× of GPT-6.2 Astra Priors ratios applied to full monthly fee",
+    "tokenMix": "See projection token mix; inherited from GPT-6.2 Astra, not measured on 6.3.",
+    "issues": [
+      "Provisional 3× of GPT-6.2 Astra ratios. Not a measured 6.3 quota.",
+      "OpenAI’s 3× usage claim is vendor-reported for Plus, Pro and Business.",
+      "Ratio is transferred to another model, workload and reasoning level.",
+      "No uncertainty bound for the transferred 3× ratio.",
+      "Replace when Priors or another measurement publishes 6.3."
+    ]
+  },
+  {
     "id": "projection:GPT-6.2 Astra",
     "reviewedOn": "2026-12-06",
     "sampledOn": "2026-11-27",

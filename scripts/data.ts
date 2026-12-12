@@ -5,6 +5,7 @@ import {
   applyAllowanceReview,
   allowanceReviewPolicy,
 } from "./allowance-audit.ts";
+import { modelLifecycleError, supersededModels } from "./model-lifecycle.ts";
 
 const files = {
   index: "index",
@@ -384,7 +385,7 @@ export async function loadIndex() {
           sampleEffort: null,
           low: allowance,
           high: allowance,
-          basis: "Priors · " + estimate.period,
+          basis: estimate.basis || "Priors · " + estimate.period,
         },
         reviews.get("projection:" + estimate.model),
         index.updated,
@@ -396,6 +397,59 @@ export async function loadIndex() {
     (r) => r.plan + "/" + r.model,
     "subscription-estimates",
   );
+  for (const row of capacity) {
+    if (!row.provisional) continue;
+    requireData(
+      typeof row.basis === "string" && row.basis.trim().length > 0,
+      row.id + ": provisional allowance needs a basis",
+    );
+  }
+  for (const estimate of subscriptionEstimates) {
+    if (!estimate.provisional) continue;
+    requireData(
+      typeof estimate.basis === "string" && estimate.basis.trim().length > 0,
+      estimate.model + ": provisional subscription estimate needs a basis",
+    );
+  }
+  requireData(
+    subscriptionProjections.filter((row) => row.provisional).length ===
+      subscriptionEstimates
+        .filter((estimate) => estimate.provisional)
+        .reduce((count, estimate) => count + estimate.plans.length, 0),
+    "provisional subscription estimates must keep the flag on every plan projection",
+  );
+  requireData(
+    subscriptionProjections.filter((row) => row.historicalSnapshot).length ===
+      subscriptionEstimates
+        .filter((estimate) => estimate.historicalSnapshot)
+        .reduce((count, estimate) => count + estimate.plans.length, 0),
+    "historical subscription estimates must keep the flag on every plan projection",
+  );
+  for (const [label, rows] of [
+    ["coding", benchmarkCosts],
+    ["coding-agent-index", codingAgentIndex],
+    ["terminal-model-cards", aaTerminalRuns],
+    ["ramp", ramp],
+    ["deepswe", deepswe],
+    ["terminal-leaderboard", leaderboard],
+    ["subscription-estimates", subscriptionEstimates],
+  ] as const) {
+    const error = modelLifecycleError(rows, label);
+    if (error) requireData(false, error);
+  }
+  for (const row of capacity) {
+    if (!supersededModels.includes(row.model)) continue;
+    if (row.id === "zed-pro" || row.plan === "Zed Pro") continue;
+    requireData(
+      row.historicalSnapshot,
+      row.id +
+        ": superseded " +
+        row.model +
+        " allowance on " +
+        row.plan +
+        " must be historical",
+    );
+  }
   unique(sharedAllowances, (r) => r.id, "shared-allowances");
   const sharedPoolProjections = sharedAllowanceProjections(
     sharedAllowances,
@@ -424,7 +478,7 @@ export async function loadIndex() {
       string,
     ];
   });
-  const terminalTrials = leaderboard.map((r) => {
+  const terminalTrials = leaderboard.flatMap((r) => {
     number(r.solved, r.model);
     number(r.cost, r.model);
     requireData(
@@ -441,14 +495,17 @@ export async function loadIndex() {
         Number(((100 * r.solved) / r.trials).toFixed(1)),
         sources.terminalSource,
       ]);
+    if (r.historicalSnapshot) return [];
     return [
-      r.model,
-      r.effort,
-      r.harness,
-      r.solved,
-      r.trials,
-      r.cost,
-    ] satisfies [string, string, string, number, number, number];
+      [r.model, r.effort, r.harness, r.solved, r.trials, r.cost] satisfies [
+        string,
+        string,
+        string,
+        number,
+        number,
+        number,
+      ],
+    ];
   });
   for (const run of aaTerminalRuns) {
     source(run.source, run.model);

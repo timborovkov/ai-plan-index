@@ -4,6 +4,7 @@ import {
   type ExistingBenchmarks,
   type PriorsObservation,
 } from "./import-priors.ts";
+import { assertBenchmarkLifecycle } from "./model-lifecycle.ts";
 const mapping = [{ id: "model-v1", sourceName: "Model V1", model: "Model V1" }];
 const benchmark = "aa-frontiercode-2-0";
 const obs = (
@@ -135,4 +136,100 @@ assert.equal(
   run([{ ...telemetry, value: 125, costUsd: 125 }]).coding[0].turnCost,
   125,
   "USD telemetry is not a percent score",
+);
+const mappedSnapshot = (
+  id: string,
+  sourceName: string,
+  effort: string,
+  observation: Partial<PriorsObservation> = {},
+) => ({
+  models: [{ id, name: sourceName }],
+  variants: [{ id: id + "@" + effort, modelId: id, effort }],
+  observations: [
+    {
+      variantId: id + "@" + effort,
+      benchmarkId: benchmark,
+      value: 20,
+      costUsd: 2,
+      sourceUrl: "https://example.com/run",
+      ...observation,
+    } satisfies PriorsObservation,
+  ],
+});
+const glmHigh = importSnapshot(
+  mappedSnapshot("glm-5-3", "GLM-5.3", "high"),
+  [{ id: "glm-5-3", sourceName: "GLM-5.3", model: "GLM-5.3" }],
+  empty,
+);
+assert.equal(glmHigh.coding[0].model, "GLM-5.3");
+assert.equal(
+  glmHigh.coding[0].historicalSnapshot,
+  true,
+  "new superseded coding rows are historical",
+);
+assertBenchmarkLifecycle(glmHigh.coding, "coding");
+const glmTerminal = importSnapshot(
+  mappedSnapshot("glm-5-3", "GLM-5.3", "high", {
+    benchmarkId: "aa-terminalbench-v4-1",
+    harness: "mini-SWE-agent",
+  }),
+  [{ id: "glm-5-3", sourceName: "GLM-5.3", model: "GLM-5.3" }],
+  empty,
+);
+assert.equal(
+  glmTerminal.terminal[0].historicalSnapshot,
+  true,
+  "new superseded Terminal rows are historical",
+);
+assertBenchmarkLifecycle(glmTerminal.terminal, "terminal-model-cards");
+const astra = importSnapshot(
+  mappedSnapshot("gpt-6.3-astra", "GPT-6.3 Astra", "medium"),
+  [
+    {
+      id: "gpt-6.3-astra",
+      sourceName: "GPT-6.3 Astra",
+      model: "GPT-6.3 Astra",
+    },
+  ],
+  empty,
+);
+assert.equal(astra.coding[0].model, "GPT-6.3 Astra");
+assert.equal(
+  astra.coding[0].historicalSnapshot,
+  undefined,
+  "new current-line coding rows stay current",
+);
+assertBenchmarkLifecycle(astra.coding, "coding");
+const preserved = importSnapshot(
+  mappedSnapshot("glm-5-3", "GLM-5.3", "high"),
+  [{ id: "glm-5-3", sourceName: "GLM-5.3", model: "GLM-5.3" }],
+  {
+    ...empty,
+    coding: [
+      {
+        model: "GLM-5.3",
+        effort: "High",
+        historicalSnapshot: true,
+      },
+    ],
+  },
+);
+assert.equal(
+  preserved.coding[0].historicalSnapshot,
+  true,
+  "updates keep the existing historical flag",
+);
+assert.throws(
+  () => assertBenchmarkLifecycle([{ model: "GLM-5.3" }], "coding"),
+  /historical snapshots/,
+  "preflight rejects a new superseded row that omitted the flag",
+);
+assert.throws(
+  () =>
+    assertBenchmarkLifecycle(
+      [{ model: "GPT-6.3 Astra", historicalSnapshot: true }],
+      "coding",
+    ),
+  /current snapshots/,
+  "preflight rejects a current-line row marked historical",
 );
