@@ -60,7 +60,50 @@ try {
     await page.locator("#plotValue").selectOption("subscriptionCost");
     assert(await page.locator("#plotBenchmark").isVisible());
     assert(await page.locator("#showLevels").isVisible());
+    const estimates = page.locator("#allowEffortEstimates");
+    if (!(await estimates.isVisible()))
+      await page.locator("#scoreOptions > summary").click();
+    assert(await estimates.isVisible());
     assert((await page.locator(".point-toggle").count()) > 20);
+    await estimates.uncheck();
+    assert.equal(
+      await page.evaluate(
+        () =>
+          plottedScorePoints.filter((p) => p.model === "GPT-6.3 Astra").length,
+      ),
+      0,
+      "estimates off still hides GPT-6.3 Astra on a cost axis",
+    );
+    await page.locator("#plotValue").selectOption("value");
+    assert.equal(
+      await page.locator("#allowEffortEstimates").isVisible(),
+      false,
+    );
+    assert.equal(
+      await page.locator("#allowEffortEstimates").isChecked(),
+      false,
+      "monthly-value keeps the stored estimates preference",
+    );
+    const proSelect = page.locator('[data-monthly-plan="ChatGPT Pro 200"]');
+    assert(
+      (await proSelect.locator("option").allTextContents()).some((label) =>
+        label.includes("GPT-6.3 Astra"),
+      ),
+      "monthly-value still lists GPT-6.3 Astra when the hidden checkbox is off",
+    );
+    await page.locator("#plotValue").selectOption("subscriptionCost");
+    assert.equal(
+      await page.locator("#allowEffortEstimates").isChecked(),
+      false,
+    );
+    assert.equal(
+      await page.evaluate(
+        () =>
+          plottedScorePoints.filter((p) => p.model === "GPT-6.3 Astra").length,
+      ),
+      0,
+      "stored estimates-off preference applies again on a cost axis",
+    );
     await page.locator("#plotValue").selectOption("value");
     assert.equal(await select.inputValue(), "mixed:Fable 5.2");
     assert(

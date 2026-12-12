@@ -99,7 +99,11 @@ function shownRange(
 }
 
 function includeModeledRow(row: { provisional?: boolean } | null | undefined) {
-  return !row?.provisional || $("allowEffortEstimates").checked;
+  return (
+    !row?.provisional ||
+    $("plotValue").value === "value" ||
+    $("allowEffortEstimates").checked
+  );
 }
 function allowanceMatches(
   row:
@@ -3156,7 +3160,10 @@ function broadestBenchmark(plans: PublishedPlan[], metric: string) {
     .sort((a, b) => b.count - a.count)[0].key;
 }
 // Allowance dollars describe a usage scenario, not a benchmark run. Do not
-// duplicate the same allowance once for every reasoning-level score.
+// duplicate the same allowance once for every reasoning-level score. Include
+// quota estimates is hidden here, so the stored checkbox preference does not
+// filter these scenarios; it is left unchanged and applies again after the
+// user switches back to a cost axis.
 const monthlyValueChoices = new Map<string, string>();
 function monthlyValueScenarios(plan: Plan) {
   const allowances: ComparableAllowance[] = [

@@ -215,6 +215,29 @@ try {
         reason:
           "measured subscription-value-ratio must remain eligible with estimates off",
       });
+    const previousValue = $("plotValue").value;
+    $("plotValue").value = "value";
+    const monthly = monthlyValueScenarios(planByName.get("ChatGPT Pro 200")!);
+    if (!monthly.some((row) => row.label.includes("GPT-6.3 Astra")))
+      failures.push({
+        reason:
+          "monthly-value must keep provisional GPT-6.3 Astra scenarios when estimates are off",
+      });
+    if ($("allowEffortEstimates").checked)
+      failures.push({
+        reason: "monthly-value must not flip the stored estimates preference",
+      });
+    $("plotValue").value = previousValue;
+    if (
+      allowanceMatches(
+        data.capacity.find((row) => row.provisional)!,
+        data.capacity.find((row) => row.provisional)!.sampleEffort,
+      )
+    )
+      failures.push({
+        reason:
+          "provisional rows must stay unmatched on a cost axis after leaving monthly-value",
+      });
     return failures;
   });
   assert.deepEqual(matchedEvidence, []);
@@ -227,6 +250,9 @@ try {
   );
   console.log(
     "Matched-evidence mode excludes provisional allowance and subscription-estimate rows.",
+  );
+  console.log(
+    "Monthly API value keeps provisional scenarios while the hidden estimates preference stays off.",
   );
 } finally {
   await browser.close();
