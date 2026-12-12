@@ -8,6 +8,16 @@
     "cost": 1987.33
   },
   {
+    "model": "GPT-6.3 Astra",
+    "effort": "max",
+    "harness": "Codex",
+    "solved": 225,
+    "trials": 330,
+    "cost": 1653.02,
+    "displayModel": "GPT-6.3 Astra · Max",
+    "displayHarness": "Codex harness"
+  },
+  {
     "model": "Opus 5.5",
     "effort": "max",
     "harness": "Claude Code",

@@ -51,7 +51,7 @@ try {
     await page.locator(".allowance-review summary").click();
     assert.match(
       await page.locator(".allowance-review").innerText(),
-      /2026-12-11[\s\S]*Sample date: not recorded[\s\S]*Recorded level: not reported[\s\S]*Value ratio transferred/,
+      /2026-12-12[\s\S]*Sample date: not recorded[\s\S]*Recorded level: not reported[\s\S]*Value ratio transferred/,
     );
     assert.equal(
       await page.evaluate(
