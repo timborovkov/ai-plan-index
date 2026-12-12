@@ -63,7 +63,8 @@
         "monthlyFee": 500,
         "apiValueRatio": 15
       }
-    ]
+    ],
+    "historicalSnapshot": true
   },
   {
     "model": "Fable 5.2",

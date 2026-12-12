@@ -29,7 +29,7 @@ try {
       page
         .locator(".score-area button[data-point-key]")
         .filter({ hasText: "GPT-6.3 Astra " + effort });
-    assert.equal(await points.count(), 60);
+    assert.equal(await points.count(), 55);
     assert.equal(
       await page.locator(".score-dot.active").count(),
       0,
@@ -44,6 +44,19 @@ try {
     );
     await astra("High").focus();
     await page.keyboard.press("Enter");
+    const headline = page.locator(".estimate-evidence span").filter({
+      hasText: "Provisional",
+    });
+    assert.equal(await headline.innerText(), "Provisional · 3× GPT-6.2 Astra");
+    assert.match(
+      (await headline.getAttribute("title")) || "",
+      /OpenAI says 6\.3 Astra usage is 3×/,
+    );
+    await page.locator(".selected-calculation summary").click();
+    assert.match(
+      await page.locator(".selected-calculation").innerText(),
+      /OpenAI says 6\.3 Astra usage is 3× 6\.2 Astra for Plus, Pro and Business/,
+    );
     assert(
       await page.locator(".score-models").isVisible(),
       "existing plan sidebar stays visible",

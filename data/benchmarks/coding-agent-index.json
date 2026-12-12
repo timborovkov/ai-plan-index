@@ -269,7 +269,8 @@
     "costPerTask": 5.12,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
     "checked": "2026-12-05",
-    "precision": "Published table: whole-point scores; cost rounded to cents"
+    "precision": "Published table: whole-point scores; cost rounded to cents",
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Astra",
@@ -285,7 +286,8 @@
     "costPerTask": 3.2,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
     "checked": "2026-12-05",
-    "precision": "Published table: whole-point scores; cost rounded to cents"
+    "precision": "Published table: whole-point scores; cost rounded to cents",
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6 Astra",
@@ -317,7 +319,8 @@
     "costPerTask": 2.37,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
     "checked": "2026-12-05",
-    "precision": "Published table: whole-point scores; cost rounded to cents"
+    "precision": "Published table: whole-point scores; cost rounded to cents",
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.1 Sol",
@@ -381,7 +384,8 @@
     "costPerTask": 1.2,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
     "checked": "2026-12-05",
-    "precision": "Published table: whole-point scores; cost rounded to cents"
+    "precision": "Published table: whole-point scores; cost rounded to cents",
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.1 Terra",
@@ -477,7 +481,8 @@
     "costPerTask": 0.7,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
     "checked": "2026-12-05",
-    "precision": "Published table: whole-point scores; cost rounded to cents"
+    "precision": "Published table: whole-point scores; cost rounded to cents",
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.3 Astra",

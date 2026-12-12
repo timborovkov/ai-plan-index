@@ -75,7 +75,8 @@
     "aaTask": 0.661705,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra-low",
     "sampleNote": "",
-    "aaScore": 46
+    "aaScore": 46,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Astra",
@@ -88,7 +89,8 @@
     "aaTask": 1.617688,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra-medium",
     "sampleNote": "",
-    "aaScore": 57
+    "aaScore": 57,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Astra",
@@ -101,7 +103,8 @@
     "aaTask": 2.073875,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra-high",
     "sampleNote": "",
-    "aaScore": 60
+    "aaScore": 60,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Astra",
@@ -114,7 +117,8 @@
     "aaTask": 2.521143,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh",
     "sampleNote": "",
-    "aaScore": 62
+    "aaScore": 62,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Astra",
@@ -127,7 +131,8 @@
     "aaTask": 3.997906,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-astra",
     "sampleNote": "",
-    "aaScore": 62
+    "aaScore": 62,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.3 Astra",

@@ -53,7 +53,8 @@
     "trials": 330,
     "cost": 1409.14,
     "displayModel": "GPT-6.2 Astra · Max",
-    "displayHarness": "Codex harness"
+    "displayHarness": "Codex harness",
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Sol",

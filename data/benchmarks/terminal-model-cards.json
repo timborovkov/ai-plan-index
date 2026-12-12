@@ -133,7 +133,8 @@
     "fraction": 0.621212121212121,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-high",
-    "costPerTrial": 2.499368722692741
+    "costPerTrial": 2.499368722692741,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Astra",
@@ -141,7 +142,8 @@
     "fraction": 0.646464646464647,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/models/gpt-6-2-astra",
-    "costPerTrial": 4.657998705285524
+    "costPerTrial": 4.657998705285524,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Astra",
@@ -149,7 +151,8 @@
     "fraction": 0.590909090909091,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-medium",
-    "costPerTrial": 1.754899184127889
+    "costPerTrial": 1.754899184127889,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Astra",
@@ -157,7 +160,8 @@
     "fraction": 0.661616161616162,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/models/gpt-6-2-astra-xhigh",
-    "costPerTrial": 2.8807905202048794
+    "costPerTrial": 2.8807905202048794,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.3 Astra",
@@ -357,7 +361,8 @@
     "fraction": 0.51010101010101,
     "harness": "mini-SWE-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": 0.795390170444278
+    "costPerTrial": 0.795390170444278,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.1 Terra",

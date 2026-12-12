@@ -51,6 +51,39 @@ const link = (url: string | null | undefined, label: unknown, cssClass = "") =>
     : "";
 // Missing results stay visible but recede behind measured values.
 const na = '<span class="na">—</span>';
+function currentSnapshot(row: {
+  historicalSnapshot?: boolean;
+  id?: string;
+  model?: string;
+}) {
+  return !row.historicalSnapshot || row.id === "sol";
+}
+function provisionalBasisLabel(basis: string) {
+  const first = basis.split(/(?<=\.)\s+/)[0] || basis;
+  return first.replace(/\s+measurement\.?$/i, "").replace(/\.$/, "");
+}
+function titledBasis(
+  row: { basis?: string; provisional?: boolean },
+  tag = "b",
+) {
+  const full = row.basis || "";
+  const label = row.provisional && full ? provisionalBasisLabel(full) : full;
+  if (!full || label === full)
+    return "<" + tag + ">" + esc(label) + "</" + tag + ">";
+  return (
+    "<" +
+    tag +
+    ' title="' +
+    esc(full) +
+    '" aria-label="' +
+    esc(full) +
+    '">' +
+    esc(label) +
+    "</" +
+    tag +
+    ">"
+  );
+}
 const withLinks = (...bits: (string | boolean | null | undefined)[]) =>
   bits.filter(Boolean).join(" · ");
 const hostLabel = (value: string | undefined) =>
@@ -296,9 +329,7 @@ function evidence(r: ComparableAllowance) {
     (r.validFrom ? "From " + r.validFrom : "") +
     (r.validThrough ? " through " + r.validThrough : "");
   return (
-    "<b>" +
-    esc(r.basis) +
-    "</b>" +
+    titledBasis(r) +
     (dates
       ? "<small>" +
         esc(dates) +

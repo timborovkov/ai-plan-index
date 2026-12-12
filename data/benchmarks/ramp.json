@@ -133,7 +133,8 @@
     "harness": "codex",
     "passed": 366,
     "attempts": 500,
-    "costPerAttempt": 3.30963676
+    "costPerAttempt": 3.30963676,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Sol",

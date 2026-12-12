@@ -417,6 +417,33 @@ export async function loadIndex() {
         .reduce((count, estimate) => count + estimate.plans.length, 0),
     "provisional subscription estimates must keep the flag on every plan projection",
   );
+  requireData(
+    subscriptionProjections.filter((row) => row.historicalSnapshot).length ===
+      subscriptionEstimates
+        .filter((estimate) => estimate.historicalSnapshot)
+        .reduce((count, estimate) => count + estimate.plans.length, 0),
+    "historical subscription estimates must keep the flag on every plan projection",
+  );
+  for (const [label, rows] of [
+    ["coding", benchmarkCosts],
+    ["coding-agent-index", codingAgentIndex],
+    ["terminal-model-cards", aaTerminalRuns],
+    ["ramp", ramp],
+    ["terminal-leaderboard", leaderboard],
+    ["subscription-estimates", subscriptionEstimates],
+  ] as const) {
+    const astra = rows.filter((row) => row.model === "GPT-6.2 Astra");
+    requireData(
+      astra.length > 0 && astra.every((row) => row.historicalSnapshot),
+      label + ": GPT-6.2 Astra rows must be historical snapshots",
+    );
+    requireData(
+      !rows.some(
+        (row) => row.model === "GPT-6.3 Astra" && row.historicalSnapshot,
+      ),
+      label + ": GPT-6.3 Astra must remain the current Astra snapshot",
+    );
+  }
   unique(sharedAllowances, (r) => r.id, "shared-allowances");
   const sharedPoolProjections = sharedAllowanceProjections(
     sharedAllowances,
@@ -445,7 +472,7 @@ export async function loadIndex() {
       string,
     ];
   });
-  const terminalTrials = leaderboard.map((r) => {
+  const terminalTrials = leaderboard.flatMap((r) => {
     number(r.solved, r.model);
     number(r.cost, r.model);
     requireData(
@@ -462,14 +489,17 @@ export async function loadIndex() {
         Number(((100 * r.solved) / r.trials).toFixed(1)),
         sources.terminalSource,
       ]);
+    if (r.historicalSnapshot) return [];
     return [
-      r.model,
-      r.effort,
-      r.harness,
-      r.solved,
-      r.trials,
-      r.cost,
-    ] satisfies [string, string, string, number, number, number];
+      [r.model, r.effort, r.harness, r.solved, r.trials, r.cost] satisfies [
+        string,
+        string,
+        string,
+        number,
+        number,
+        number,
+      ],
+    ];
   });
   for (const run of aaTerminalRuns) {
     source(run.source, run.model);

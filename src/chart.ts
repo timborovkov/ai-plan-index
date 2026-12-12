@@ -167,7 +167,9 @@ const listedBenchModels = [
       ...data.aaTerminalRuns,
       ...data.codingAgentIndex,
       ...data.terminalTrials.map((r) => ({ model: r[0] })),
-    ].map((r) => r.model),
+    ]
+      .filter(currentSnapshot)
+      .map((r) => r.model),
   ),
 ].sort((a, b) => b.length - a.length);
 function planListsModel(plan: Plan, model: string) {
@@ -1065,7 +1067,9 @@ function projectedEffortAllowance<Row extends ComparableAllowance>(row: Row) {
 }
 function scoreAllowanceCandidates(plan: Plan): ComparableAllowance[] {
   const rows: ComparableAllowance[] = [
-    ...data.subscriptionProjections.filter((row) => row.plan === plan.name),
+    ...data.subscriptionProjections.filter(
+      (row) => row.plan === plan.name && currentSnapshot(row),
+    ),
     ...comparisonCandidates(plan),
   ].filter(
     (row) =>
@@ -2392,9 +2396,8 @@ function selectScorePoint(name: string | undefined, override?: ScorePoint) {
       "</span>" +
       '<div class="estimate-evidence">' +
       link(point.valueSource, allowanceEvidence(point.row), "evidence-label") +
-      "<span>" +
-      esc(point.row.basis || "") +
-      "</span></div>" +
+      titledBasis(point.row, "span") +
+      "</div>" +
       '<details class="selected-calculation"><summary>Calculation &amp; sources for this plan</summary>' +
       "<p>" +
       link(point.plan.src, planPrice(point.plan)) +

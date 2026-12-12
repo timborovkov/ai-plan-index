@@ -70,6 +70,7 @@ export interface AllowanceRecord {
 export interface ModelRun {
   model: string;
   effort: string;
+  historicalSnapshot?: boolean;
 }
 
 export interface BenchmarkCost extends ModelRun {
@@ -245,6 +246,7 @@ export interface SourceIndex {
     mixedUsage?: MixedUsage;
     provisional?: boolean;
     basis?: string;
+    historicalSnapshot?: boolean;
     plans: { plan: string; monthlyFee: number; apiValueRatio: number }[];
   }[];
   benchmarkCosts: BenchmarkCost[];
