@@ -137,77 +137,132 @@
   {
     "model": "GPT-6.3 Astra",
     "effort": "Low",
-    "turnCost": 0.527642,
-    "turnSource": "https://mypriors.com/benchmarks/t3-cost-per-turn",
+    "turnCost": 0.7564156000000001,
+    "turnSource": "https://t3.codes",
     "fcTask": 0.41399,
     "pass": 23.250429,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 0.385399,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78.",
     "aaScore": 43.244943,
-    "provisional": true,
-    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
+    "turnObservedAt": "2026-12-12",
+    "turnSample": {
+      "users": 891,
+      "turns": 4640,
+      "perTurn": {
+        "fresh": 28264,
+        "cached": 1034719,
+        "written": 177,
+        "output": 2875
+      },
+      "window": "2026-12-05 to 2026-12-11",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 4,640 turns with token counts from 891 T3 Code users, 2026-12-05 to 2026-12-11"
+    }
   },
   {
     "model": "GPT-6.3 Astra",
     "effort": "Medium",
-    "turnCost": 0.765781,
-    "turnSource": "https://mypriors.com/benchmarks/t3-cost-per-turn",
+    "turnCost": 1.233484,
+    "turnSource": "https://t3.codes",
     "fcTask": 1.186037,
     "pass": 44.775556,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 1.013575,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78.",
     "aaScore": 57.241506,
-    "provisional": true,
-    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
+    "turnObservedAt": "2026-12-12",
+    "turnSample": {
+      "users": 4025,
+      "turns": 41071,
+      "perTurn": {
+        "fresh": 34072,
+        "cached": 1920010,
+        "written": 113,
+        "output": 4800
+      },
+      "window": "2026-12-05 to 2026-12-11",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 41,071 turns with token counts from 4,025 T3 Code users, 2026-12-05 to 2026-12-11"
+    }
   },
   {
     "model": "GPT-6.3 Astra",
     "effort": "High",
-    "turnCost": 1.486423,
-    "turnSource": "https://mypriors.com/benchmarks/t3-cost-per-turn",
+    "turnCost": 2.4826492,
+    "turnSource": "https://t3.codes",
     "fcTask": 2.556713,
     "pass": 44.953005,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 1.950968,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78.",
     "aaScore": 61.051972,
-    "provisional": true,
-    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
+    "turnObservedAt": "2026-12-12",
+    "turnSample": {
+      "users": 8715,
+      "turns": 123384,
+      "perTurn": {
+        "fresh": 65243,
+        "cached": 3938003,
+        "written": 98,
+        "output": 9618
+      },
+      "window": "2026-12-05 to 2026-12-11",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 123,384 turns with token counts from 8,715 T3 Code users, 2026-12-05 to 2026-12-11"
+    }
   },
   {
     "model": "GPT-6.3 Astra",
     "effort": "Xhigh",
-    "turnCost": 2.219316,
-    "turnSource": "https://mypriors.com/benchmarks/t3-cost-per-turn",
+    "turnCost": 3.9588692,
+    "turnSource": "https://t3.codes",
     "fcTask": 3.751287,
     "pass": 44.646086,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 2.737132,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78.",
     "aaScore": 62.165549,
-    "provisional": true,
-    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
+    "turnObservedAt": "2026-12-12",
+    "turnSample": {
+      "users": 3555,
+      "turns": 44481,
+      "perTurn": {
+        "fresh": 102606,
+        "cached": 6193133,
+        "written": 216,
+        "output": 16476
+      },
+      "window": "2026-12-05 to 2026-12-11",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 44,481 turns with token counts from 3,555 T3 Code users, 2026-12-05 to 2026-12-11"
+    }
   },
   {
     "model": "GPT-6.3 Astra",
     "effort": "Max",
-    "turnCost": 4.448926,
-    "turnSource": "https://mypriors.com/benchmarks/t3-cost-per-turn",
+    "turnCost": 4.7488172,
+    "turnSource": "https://t3.codes",
     "fcTask": 7.781278,
     "pass": 48.361995,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 6.130936,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78. turnCost is provisional: GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78.",
     "aaScore": 64.03014,
-    "provisional": true,
-    "basis": "Provisional · GPT-6.2 Astra T3 value, identical per-token pricing. Replace when T3/MyPriors publish 6.3."
+    "turnObservedAt": "2026-12-12",
+    "turnSample": {
+      "users": 1026,
+      "turns": 10188,
+      "perTurn": {
+        "fresh": 117158,
+        "cached": 7435523,
+        "written": 263,
+        "output": 20881
+      },
+      "window": "2026-12-05 to 2026-12-11",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 10,188 turns with token counts from 1,026 T3 Code users, 2026-12-05 to 2026-12-11"
+    }
   },
   {
     "model": "GPT-6 Astra",

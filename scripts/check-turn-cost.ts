@@ -175,14 +175,19 @@ try {
     );
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /Provisional · GPT-6\.2 Astra T3 value, identical per-token pricing/,
-      "comparison details qualify copied T3 costs",
+      /123,384 turns \/ 8,715 users · 2026-12-05 to 2026-12-11/,
+      "comparison details cite the measured T3 sample",
+    );
+    assert.doesNotMatch(
+      await page.locator("#scoreReadout").innerText(),
+      /GPT-6\.2 Astra T3 value/,
+      "measured T3 costs are not labeled as copied 6.2 values",
     );
     await page.locator(".plot-method > summary").click();
-    assert.match(
-      await page.locator("#t3ProvisionalNote").innerText(),
-      /Provisional · GPT-6\.2 Astra T3 value, identical per-token pricing\. Replace when T3\/MyPriors publish 6\.3\./,
-      "assumptions qualify a provisional T3 sample",
+    assert.equal(
+      (await page.locator("#t3ProvisionalNote").innerText()).trim(),
+      "",
+      "measured T3 sample is not marked provisional",
     );
     assert(
       (await page.locator('#scoreReadout a[href*="t3"]').count()) > 0,

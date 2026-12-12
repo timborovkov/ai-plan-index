@@ -1,0 +1,229 @@
+{
+  "source": "https://www.mypriors.com/api/snapshot",
+  "snapshotUrl": "https://www.mypriors.com/api/snapshot",
+  "snapshotDate": "2026-12-12",
+  "generatedAt": "2026-12-12T16:30:55.733Z",
+  "sha256": "5a34e2c7a5aeba1a1ccc034b148c92aa0c46f09e9fff69c28d8da223c383ee87",
+  "mappingSha256": "547bdb7274a297e39b15766930111e7b7bd4f082864fa05bd872c354935fcb3a",
+  "policy": "Replace provisional GPT-6.3 Astra T3 costs with exact-effort telemetry from the live MyPriors snapshot. GitHub latest.json.gz still held only the 5-user high sample; do not import that. Preserve existing scores, FrontierCode costs, subscription estimates and allowances. No inferred allowances or plan access.",
+  "githubLatest": {
+    "snapshotUrl": "https://raw.githubusercontent.com/adamholter/priors/main/data/snapshots/latest.json.gz",
+    "snapshotDate": "2026-12-11",
+    "generatedAt": "2026-12-12T03:40:14.242Z",
+    "sha256": "fed8f6268cb4c398754645f890c602bc726b6f9a7b1a5ed055e542d7b082f1c4",
+    "note": "Only gpt-6.3-astra@high was present: $2.6317836 from 5 users / 557 turns, window 2026-12-04 to 2026-12-10. Not imported."
+  },
+  "additions": [
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6.3 Astra",
+      "effort": "High",
+      "fields": {
+        "turnCost": 2.4826492,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-12",
+        "turnSample": {
+          "users": 8715,
+          "turns": 123384,
+          "perTurn": {
+            "fresh": 65243,
+            "cached": 3938003,
+            "written": 98,
+            "output": 9618
+          },
+          "window": "2026-12-05 to 2026-12-11",
+          "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 123,384 turns with token counts from 8,715 T3 Code users, 2026-12-05 to 2026-12-11"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "gpt-6.3-astra@high",
+        "value": 2.4826492,
+        "observedAt": "2026-12-12",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 2.4826492,
+        "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 123,384 turns with token counts from 8,715 T3 Code users, 2026-12-05 to 2026-12-11",
+        "details": {
+          "users": 8715,
+          "turns": 123384,
+          "perTurn": {
+            "fresh": 65243,
+            "cached": 3938003,
+            "written": 98,
+            "output": 9618
+          },
+          "window": "2026-12-05 to 2026-12-11"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6.3 Astra",
+      "effort": "Xhigh",
+      "fields": {
+        "turnCost": 3.9588692,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-12",
+        "turnSample": {
+          "users": 3555,
+          "turns": 44481,
+          "perTurn": {
+            "fresh": 102606,
+            "cached": 6193133,
+            "written": 216,
+            "output": 16476
+          },
+          "window": "2026-12-05 to 2026-12-11",
+          "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 44,481 turns with token counts from 3,555 T3 Code users, 2026-12-05 to 2026-12-11"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "gpt-6.3-astra@xhigh",
+        "value": 3.9588692,
+        "observedAt": "2026-12-12",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 3.9588692,
+        "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 44,481 turns with token counts from 3,555 T3 Code users, 2026-12-05 to 2026-12-11",
+        "details": {
+          "users": 3555,
+          "turns": 44481,
+          "perTurn": {
+            "fresh": 102606,
+            "cached": 6193133,
+            "written": 216,
+            "output": 16476
+          },
+          "window": "2026-12-05 to 2026-12-11"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6.3 Astra",
+      "effort": "Medium",
+      "fields": {
+        "turnCost": 1.233484,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-12",
+        "turnSample": {
+          "users": 4025,
+          "turns": 41071,
+          "perTurn": {
+            "fresh": 34072,
+            "cached": 1920010,
+            "written": 113,
+            "output": 4800
+          },
+          "window": "2026-12-05 to 2026-12-11",
+          "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 41,071 turns with token counts from 4,025 T3 Code users, 2026-12-05 to 2026-12-11"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "gpt-6.3-astra@medium",
+        "value": 1.233484,
+        "observedAt": "2026-12-12",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 1.233484,
+        "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 41,071 turns with token counts from 4,025 T3 Code users, 2026-12-05 to 2026-12-11",
+        "details": {
+          "users": 4025,
+          "turns": 41071,
+          "perTurn": {
+            "fresh": 34072,
+            "cached": 1920010,
+            "written": 113,
+            "output": 4800
+          },
+          "window": "2026-12-05 to 2026-12-11"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6.3 Astra",
+      "effort": "Max",
+      "fields": {
+        "turnCost": 4.7488172,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-12",
+        "turnSample": {
+          "users": 1026,
+          "turns": 10188,
+          "perTurn": {
+            "fresh": 117158,
+            "cached": 7435523,
+            "written": 263,
+            "output": 20881
+          },
+          "window": "2026-12-05 to 2026-12-11",
+          "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 10,188 turns with token counts from 1,026 T3 Code users, 2026-12-05 to 2026-12-11"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "gpt-6.3-astra@max",
+        "value": 4.7488172,
+        "observedAt": "2026-12-12",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 4.7488172,
+        "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 10,188 turns with token counts from 1,026 T3 Code users, 2026-12-05 to 2026-12-11",
+        "details": {
+          "users": 1026,
+          "turns": 10188,
+          "perTurn": {
+            "fresh": 117158,
+            "cached": 7435523,
+            "written": 263,
+            "output": 20881
+          },
+          "window": "2026-12-05 to 2026-12-11"
+        }
+      }
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "GPT-6.3 Astra",
+      "effort": "Low",
+      "fields": {
+        "turnCost": 0.7564156000000001,
+        "turnSource": "https://t3.codes",
+        "turnObservedAt": "2026-12-12",
+        "turnSample": {
+          "users": 891,
+          "turns": 4640,
+          "perTurn": {
+            "fresh": 28264,
+            "cached": 1034719,
+            "written": 177,
+            "output": 2875
+          },
+          "window": "2026-12-05 to 2026-12-11",
+          "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 4,640 turns with token counts from 891 T3 Code users, 2026-12-05 to 2026-12-11"
+        }
+      },
+      "observation": {
+        "benchmarkId": "t3-cost-per-turn",
+        "variantId": "gpt-6.3-astra@low",
+        "value": 0.7564156000000001,
+        "observedAt": "2026-12-12",
+        "sourceUrl": "https://t3.codes",
+        "costUsd": 0.7564156000000001,
+        "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 4,640 turns with token counts from 891 T3 Code users, 2026-12-05 to 2026-12-11",
+        "details": {
+          "users": 891,
+          "turns": 4640,
+          "perTurn": {
+            "fresh": 28264,
+            "cached": 1034719,
+            "written": 177,
+            "output": 2875
+          },
+          "window": "2026-12-05 to 2026-12-11"
+        }
+      }
+    }
+  ],
+  "skipped": []
+}
