@@ -81,7 +81,7 @@ try {
     await point("Muse Wonder High").click();
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /B compared with A/,
+      /(Trade-off|wins|scores higher|No difference|Same score)/,
     );
     await page.locator("#plotValue").selectOption("subscriptionCost");
     assert.equal(

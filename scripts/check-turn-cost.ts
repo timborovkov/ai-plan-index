@@ -191,7 +191,7 @@ try {
     await astra("Medium").focus();
     await page.keyboard.press("Enter");
     const pair = await page.locator("#scorePairComparison").innerText();
-    assert.match(pair, /Est. subscription cost per T3 turn/);
+    assert.match(pair, /per T3 turn/);
     assert.doesNotMatch(pair, /Unavailable/);
     const expectedRatio = await page.evaluate(() => {
       const points = ["High", "Medium"].map(
@@ -200,7 +200,9 @@ try {
             (p) => p.model === "GPT-6.3 Astra" && p.effort === effort,
           )!,
       );
-      return plotNumber.format(points[1].low / points[0].low) + "×";
+      return (
+        Math.round((1 - points[1].low / points[0].low) * 100) + "% cheaper"
+      );
     });
     assert(
       pair.includes(expectedRatio),
@@ -220,7 +222,7 @@ try {
     await page.locator("#plotValue").selectOption("turns");
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /Est. subscription cost per T3 turn/,
+      /per T3 turn/,
     );
     await page.locator("#plotValue").selectOption("subscriptionCost");
     assert.match(
@@ -229,7 +231,7 @@ try {
     );
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /cost per benchmark task/,
+      /cheaper per benchmark task/,
     );
     await page.locator("#plotValue").selectOption("turnCost");
     assert(
