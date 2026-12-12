@@ -492,16 +492,33 @@ function renderGuideCatalog() {
           plan.src !== plan.feature && link(plan.feature, "Feature details"),
           link(plan.checkout, "Open checkout"),
         );
+        const restriction = data.planInclusions[plan.name]?.modelLimits;
+        const restrictionHint = restriction
+          ? ' title="' +
+            esc(restriction.label) +
+            '" aria-label="' +
+            esc("Models and terms. " + restriction.label) +
+            '"'
+          : "";
+        const restrictionNote = restriction
+          ? "<p>" +
+            esc(restriction.label) +
+            (restriction.detail ? ". " + esc(restriction.detail) : "") +
+            "</p>"
+          : "";
         const detail =
           '<details class="inline catalog-detail"' +
           (plan === exactPlan ? " open" : "") +
-          "><summary>Models and terms</summary><b>" +
+          "><summary" +
+          restrictionHint +
+          ">Models and terms</summary><b>" +
           esc(plan.models) +
           "</b><p>" +
           esc(plan.usage) +
           "</p>" +
           (plan.extras ? "<p>" + esc(plan.extras) + "</p>" : "") +
           (plan.auditNote ? "<p>" + esc(plan.auditNote) + "</p>" : "") +
+          restrictionNote +
           "<p>" +
           detailLinks +
           "</p></details>";
@@ -531,11 +548,6 @@ function renderGuideCatalog() {
           esc(hostLabel(plan.cloud)) +
           (plan.cloudNote ? "<small>" + esc(plan.cloudNote) + "</small>" : "") +
           '</td><td class="catalog-terms">' +
-          (data.planInclusions[plan.name]?.modelLimits
-            ? '<p class="catalog-model-limit">' +
-              esc(data.planInclusions[plan.name].modelLimits.label) +
-              "</p>"
-            : "") +
           detail +
           "</td>" +
           '<td class="catalog-action">' +

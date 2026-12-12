@@ -1686,7 +1686,6 @@ input[type=range] { min-height:44px; accent-color:var(--accent-strong); }
 .monthly-value-limit, .monthly-value-evidence { grid-column:1/-1; margin:0; font-size:var(--text-ui); line-height:1.5; }
 .monthly-value-limit { color:var(--muted); }
 .monthly-value-evidence summary { cursor:pointer; min-height:44px; display:flex; align-items:center; }
-.catalog-model-limit { font-size:var(--text-ui); margin:0 0 8px; }
 @media(max-width:680px) {
   .monthly-value-heading { gap:12px; }
   .monthly-value-heading h3 { font-size:1.5rem; }

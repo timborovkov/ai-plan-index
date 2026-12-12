@@ -150,7 +150,7 @@ try {
     await page.keyboard.press("Enter");
     assert.match(
       await page.locator("#scoreHighlights").innerText(),
-      /Cost estimated from the shared Gemini quota/,
+      /Cost estimated from Neon/,
     );
     await page
       .locator("#scoreReadout .selected-calculation > summary")
@@ -302,14 +302,11 @@ try {
     assert(!apiModels.some((model) => /Opus|Sonnet/.test(model)));
     await page.locator("#plotValue").selectOption("value");
     assert.equal(await page.locator(".monthly-value-row").count(), 1);
-    assert.match(
-      await page.locator(".comparison-table").innerText(),
-      /Gemini models share one quota/,
-    );
     assert.doesNotMatch(
-      await page.locator(".monthly-value-limit").innerText(),
-      /Fable|remaining quota/,
+      await page.locator(".comparison-table").innerText(),
+      /Gemini models share one quota|Shared Gemini quota|Model restrictions/,
     );
+    assert.equal(await page.locator(".monthly-value-limit").count(), 0);
     const select = page.locator('[data-monthly-plan="Google AI Pro"]');
     assert.equal(
       await select.locator("option").count(),
@@ -341,6 +338,21 @@ try {
       path: "outputs/google-audit-" + width + ".png",
       fullPage: true,
     });
+    await page.evaluate(() => showGuideRoute("plans"));
+    await page.locator("#planSearch").fill("Google AI");
+    const googleCatalog = page.locator("#planBody");
+    assert.doesNotMatch(
+      await googleCatalog.innerText(),
+      /share one quota|Shared Gemini quota/,
+    );
+    assert.match(
+      await googleCatalog
+        .locator("tr")
+        .filter({ hasText: "Google AI Ultra 20×" })
+        .locator(".catalog-value")
+        .innerText(),
+      /estimated from Neon/,
+    );
     assert.deepEqual(errors, []);
     await page.close();
   }
