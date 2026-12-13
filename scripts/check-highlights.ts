@@ -255,6 +255,23 @@ try {
       /Fable 5.2 High/,
       "hover resolves to the nearest mark",
     );
+    assert.equal(
+      await page.locator(".score-axis-guide.is-preview").count(),
+      1,
+      "hover shows a temporary axis guide",
+    );
+    assert.match(
+      await page
+        .locator(".score-axis-guide.is-preview .score-y-tag")
+        .innerText(),
+      /\d/,
+    );
+    assert.match(
+      await page
+        .locator(".score-axis-guide.is-preview .score-x-tag")
+        .innerText(),
+      /\$|\d/,
+    );
     await page.mouse.click(center.x, center.y);
     assert.equal(
       await fable.getAttribute("aria-pressed"),
@@ -328,10 +345,114 @@ try {
       await page.locator("#scorePeek").isHidden(),
       "empty plot space clears hover details",
     );
-    assert(
-      await page.locator(".score-crosshair").isHidden(),
+    assert.equal(
+      await page.locator(".score-axis-guide.is-preview").count(),
+      0,
       "empty plot space clears the hover guides",
     );
+    assert.equal(
+      await page.locator(".score-axis-guide:not(.is-preview)").count(),
+      2,
+      "pinned points keep their axis guides after hover ends",
+    );
+    assert.equal(
+      await page.locator(".score-y-tag").count(),
+      2,
+      "pinned points keep Y-axis value tags",
+    );
+    assert.equal(
+      await page.locator(".score-x-tag").count(),
+      2,
+      "pinned points keep X-axis value tags",
+    );
+    const guideStyle = await page
+      .locator(".score-axis-guide:not(.is-preview)")
+      .first()
+      .evaluate((el) => {
+        const guide = el as HTMLElement;
+        const h = guide.querySelector(".score-guide-h");
+        const tag = guide.querySelector(".score-y-tag");
+        return {
+          hasH: !!h,
+          hasV: !!guide.querySelector(".score-guide-v"),
+          yTag: tag?.textContent ?? "",
+          xTag: guide.querySelector(".score-x-tag")?.textContent ?? "",
+          color: guide.style.getPropertyValue("--guide-color"),
+        };
+      });
+    assert(guideStyle.hasH && guideStyle.hasV, "guides draw both axes");
+    assert.match(guideStyle.yTag, /\d/);
+    assert.match(guideStyle.xTag, /\$|\d/);
+    assert.match(guideStyle.color, /var\(--series-/);
+    const tagLayout = await page.evaluate(() => {
+      const plot = document.querySelector(".score-plot");
+      if (!(plot instanceof HTMLElement)) throw new Error("missing plot");
+      const plotBox = plot.getBoundingClientRect();
+      const yTags = [
+        ...document.querySelectorAll<HTMLElement>(".score-y-tag"),
+      ].map((tag) => {
+        const box = tag.getBoundingClientRect();
+        return {
+          text: tag.textContent ?? "",
+          left: box.left,
+          right: box.right,
+          top: box.top,
+          bottom: box.bottom,
+          width: box.width,
+          height: box.height,
+        };
+      });
+      const xTags = [
+        ...document.querySelectorAll<HTMLElement>(".score-x-tag"),
+      ].map((tag) => {
+        const box = tag.getBoundingClientRect();
+        return {
+          text: tag.textContent ?? "",
+          left: box.left,
+          right: box.right,
+          top: box.top,
+          bottom: box.bottom,
+        };
+      });
+      return {
+        plotLeft: plotBox.left,
+        plotRight: plotBox.right,
+        plotTop: plotBox.top,
+        plotBottom: plotBox.bottom,
+        yTags,
+        xTags,
+      };
+    });
+    for (const tag of tagLayout.yTags) {
+      assert(
+        tag.left >= tagLayout.plotLeft - 0.5,
+        "Y tag stays inside the plot gutter: " + tag.text,
+      );
+      assert(
+        tag.right <= tagLayout.plotRight + 0.5,
+        "Y tag does not spill past the plot: " + tag.text,
+      );
+      assert.match(tag.text, /^\d/);
+    }
+    for (let i = 1; i < tagLayout.yTags.length; i++) {
+      const prev = tagLayout.yTags[i - 1],
+        cur = tagLayout.yTags[i];
+      const ordered = [prev, cur].sort((a, b) => a.top - b.top);
+      assert(
+        ordered[1].top >= ordered[0].bottom - 0.5,
+        "close Y tags stack without overlapping",
+      );
+    }
+    for (const tag of tagLayout.xTags) {
+      assert(
+        tag.left >= tagLayout.plotLeft - 0.5,
+        "X tag stays inside the plot gutter: " + tag.text,
+      );
+      assert(
+        tag.right <= tagLayout.plotRight + 0.5,
+        "X tag does not spill past the plot: " + tag.text,
+      );
+    }
     // Test focus separately from the pointer events triggered by scrolling.
     const focusWithoutScrolling = (locator: Locator) =>
       locator.evaluate((element) => {
@@ -445,6 +566,86 @@ try {
             );
         }
       }
+    }
+    // Edge packing must keep distinct X tags separated after clamping.
+    if (width === 390 || width === 1440) {
+      const assertPackedXTags = async (label: string) => {
+        const layout = await page.evaluate(() => {
+          const area = document.querySelector(".score-area");
+          if (!(area instanceof HTMLElement)) throw new Error("missing area");
+          const box = area.getBoundingClientRect();
+          const tags = [
+            ...document.querySelectorAll<HTMLElement>(".score-x-tag"),
+          ]
+            .map((tag) => {
+              const r = tag.getBoundingClientRect();
+              return {
+                text: tag.textContent ?? "",
+                left: r.left - box.left,
+                right: r.right - box.left,
+              };
+            })
+            .sort((a, b) => a.left - b.left);
+          return { width: box.width, tags };
+        });
+        assert.equal(
+          layout.tags.length,
+          2,
+          label + " keeps two distinct X tags",
+        );
+        assert.notEqual(
+          layout.tags[0].text,
+          layout.tags[1].text,
+          label + " tags stay distinct",
+        );
+        assert(
+          layout.tags[1].left >= layout.tags[0].right - 0.5,
+          label + " X tags stay separated after edge packing",
+        );
+        for (const tag of layout.tags) {
+          assert(
+            tag.left >= -0.5 && tag.right <= layout.width + 0.5,
+            label + " X tag stays inside the plot: " + tag.text,
+          );
+        }
+      };
+      const feePlans = new URLSearchParams([
+        ["benchmark", "codingIndex"],
+        ["x", "fee"],
+        ["scale", "linear"],
+        ["plans", "Claude Pro"],
+        ["plans", "Claude Team Standard"],
+        ["plans", "Claude Ultra"],
+        ["plans", "Google AI Ultra 20×"],
+      ]);
+      await page.goto("http://highlights.invalid/compare/?" + feePlans);
+      await page.locator("#plotValue").selectOption("fee");
+      await page.locator("#plotScale").selectOption("linear");
+      await page
+        .locator('.score-area button[data-score-plan="Claude Pro"]')
+        .filter({ hasText: "Opus 5.5 Max" })
+        .first()
+        .click({ force: true });
+      await page
+        .locator('.score-area button[data-score-plan="Claude Team Standard"]')
+        .filter({ hasText: "Opus 5.5 Max" })
+        .first()
+        .click({ force: true });
+      await assertPackedXTags("right-edge fee");
+      await page.locator("#clearScoreHighlights").click();
+      await page.locator("#plotValue").selectOption("tasks");
+      await page.locator("#plotScale").selectOption("linear");
+      await page
+        .locator('.score-area button[data-score-plan="Claude Ultra"]')
+        .filter({ hasText: "Fable 5.2 Max" })
+        .first()
+        .click({ force: true });
+      await page
+        .locator('.score-area button[data-score-plan="Claude Ultra"]')
+        .filter({ hasText: "Fable 5.2 Xhigh" })
+        .first()
+        .click({ force: true });
+      await assertPackedXTags("left-edge tasks");
     }
     // Defaults and legacy links still resolve the exact named run.
     await page.goto(

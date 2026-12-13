@@ -569,8 +569,198 @@ let scoreSelection = "";
 let scoreHighlights: Map<string, [string, string, string]> | null = null;
 let scoreFocus = "";
 let plottedScorePoints: ScorePoint[] = [];
+let scorePreviewPoint: ScorePoint | null = null;
+let scoreGuideFormat: ((value: number) => string) | null = null;
 const scorePointKey = (point: PointIdentity) =>
   JSON.stringify([point.plan.name, frontierKey(point.model, point.effort)]);
+type ScoreAxisGuide = {
+  key: string;
+  x: number;
+  y: number;
+  color: string;
+  scoreText: string;
+  costText: string;
+  preview: boolean;
+  hideY?: boolean;
+  hideX?: boolean;
+  yShift?: number;
+  xShift?: number;
+};
+function guideMidpoint(point: ScorePoint) {
+  return scoreFigure.classList.contains("log-axis") &&
+    point.low > 0 &&
+    point.high > 0
+    ? Math.sqrt(point.low) * Math.sqrt(point.high)
+    : (point.low + point.high) / 2;
+}
+function guideCostText(point: ScorePoint) {
+  const format =
+    scoreGuideFormat ||
+    plotAxis(point.metric, plotEvaluations[$("plotBenchmark").value].unit)
+      .format;
+  return format(guideMidpoint(point));
+}
+function collapseIdenticalAxisTags(guides: ScoreAxisGuide[]) {
+  const byY = [...guides].sort((a, b) => a.y - b.y || a.x - b.x);
+  for (let i = 1; i < byY.length; i++) {
+    const prev = byY[i - 1],
+      cur = byY[i];
+    if (cur.scoreText === prev.scoreText && Math.abs(cur.y - prev.y) < 2.5)
+      cur.hideY = true;
+  }
+  const byX = [...guides].sort((a, b) => a.x - b.x || a.y - b.y);
+  for (let i = 1; i < byX.length; i++) {
+    const prev = byX[i - 1],
+      cur = byX[i];
+    if (cur.costText === prev.costText && Math.abs(cur.x - prev.x) < 2.5)
+      cur.hideX = true;
+  }
+}
+function packTagCenters(
+  items: { natural: number; size: number }[],
+  span: number,
+  gap: number,
+) {
+  const n = items.length;
+  if (!n) return [] as number[];
+  const centers = items.map((item) =>
+    Math.max(item.size / 2, Math.min(span - item.size / 2, item.natural)),
+  );
+  // Left → right: keep separation (may temporarily exceed the right bound).
+  for (let i = 1; i < n; i++) {
+    const sep = items[i - 1].size / 2 + items[i].size / 2 + gap;
+    centers[i] = Math.max(
+      items[i].size / 2,
+      Math.max(centers[i], centers[i - 1] + sep),
+    );
+  }
+  // Right → left: pull overflowing tags back and propagate the edge shift.
+  const right = span - items[n - 1].size / 2;
+  if (centers[n - 1] > right) centers[n - 1] = right;
+  for (let i = n - 2; i >= 0; i--) {
+    const sep = items[i].size / 2 + items[i + 1].size / 2 + gap;
+    centers[i] = Math.min(centers[i], centers[i + 1] - sep);
+    centers[i] = Math.max(items[i].size / 2, centers[i]);
+  }
+  return centers;
+}
+function layoutScoreAxisTags() {
+  const host = scoreFigure.querySelector<HTMLElement>(".score-axis-guides");
+  const area = scoreFigure.querySelector<HTMLElement>(".score-area");
+  if (!host || !area) return;
+  const height = area.clientHeight;
+  const width = area.clientWidth;
+  if (!height || !width) return;
+  const gap = 8;
+  const yItems = [
+    ...host.querySelectorAll<HTMLElement>(".score-y-tag"),
+  ].flatMap((tag) => {
+    const guide = tag.closest<HTMLElement>(".score-axis-guide");
+    if (!guide) return [];
+    return [
+      {
+        tag,
+        guide,
+        natural:
+          (parseFloat(guide.style.getPropertyValue("--guide-y")) / 100) *
+          height,
+        size: Math.max(tag.offsetHeight, 14),
+      },
+    ];
+  });
+  yItems.sort((a, b) => a.natural - b.natural);
+  const yCenters = packTagCenters(yItems, height, gap);
+  for (let i = 0; i < yItems.length; i++) {
+    const shift = yItems[i].natural - yCenters[i];
+    yItems[i].guide.style.setProperty("--y-tag-shift", shift + "px");
+    yItems[i].tag.classList.toggle("is-offset", Math.abs(shift) > 1);
+  }
+  const xItems = [
+    ...host.querySelectorAll<HTMLElement>(".score-x-tag"),
+  ].flatMap((tag) => {
+    const guide = tag.closest<HTMLElement>(".score-axis-guide");
+    if (!guide) return [];
+    return [
+      {
+        tag,
+        guide,
+        natural:
+          (parseFloat(guide.style.getPropertyValue("--guide-x")) / 100) * width,
+        size: Math.max(tag.offsetWidth, 28),
+      },
+    ];
+  });
+  xItems.sort((a, b) => a.natural - b.natural);
+  const xCenters = packTagCenters(xItems, width, gap);
+  for (let i = 0; i < xItems.length; i++) {
+    const shift = xCenters[i] - xItems[i].natural;
+    xItems[i].guide.style.setProperty("--x-tag-shift", shift + "px");
+    xItems[i].tag.classList.toggle("is-offset", Math.abs(shift) > 1);
+  }
+}
+function syncScoreAxisGuides() {
+  const host = scoreFigure.querySelector<HTMLElement>(".score-axis-guides");
+  if (!host) return;
+  const guides: ScoreAxisGuide[] = [];
+  const seen = new Set<string>();
+  for (const point of plottedScorePoints) {
+    if (!scoreHighlights?.has(scorePointKey(point))) continue;
+    if (!finite(point.x) || !finite(point.y)) continue;
+    const key = scorePointKey(point);
+    seen.add(key);
+    guides.push({
+      key,
+      x: point.x ?? 0,
+      y: point.y ?? 0,
+      color: planInk(point.plan.name),
+      scoreText: point.scoreText,
+      costText: guideCostText(point),
+      preview: false,
+    });
+  }
+  if (
+    scorePreviewPoint &&
+    finite(scorePreviewPoint.x) &&
+    finite(scorePreviewPoint.y)
+  ) {
+    const key = scorePointKey(scorePreviewPoint);
+    if (!seen.has(key))
+      guides.push({
+        key,
+        x: scorePreviewPoint.x ?? 0,
+        y: scorePreviewPoint.y ?? 0,
+        color: planInk(scorePreviewPoint.plan.name),
+        scoreText: scorePreviewPoint.scoreText,
+        costText: guideCostText(scorePreviewPoint),
+        preview: true,
+      });
+  }
+  collapseIdenticalAxisTags(guides);
+  host.innerHTML = guides
+    .map(
+      (guide) =>
+        '<div class="score-axis-guide' +
+        (guide.preview ? " is-preview" : "") +
+        '" data-guide-key="' +
+        esc(guide.key) +
+        '" style="--guide-x:' +
+        guide.x +
+        "%;--guide-y:" +
+        guide.y +
+        "%;--guide-color:" +
+        guide.color +
+        ';--y-tag-shift:0px;--x-tag-shift:0px"><i class="score-guide-h"></i><i class="score-guide-v"></i>' +
+        (guide.hideY
+          ? ""
+          : '<span class="score-y-tag">' + esc(guide.scoreText) + "</span>") +
+        (guide.hideX
+          ? ""
+          : '<span class="score-x-tag">' + esc(guide.costText) + "</span>") +
+        "</div>",
+    )
+    .join("");
+  layoutScoreAxisTags();
+}
 function restoreScoreHighlights(value: string) {
   let entries: unknown;
   try {
@@ -634,8 +824,8 @@ function resetPointInspection() {
     ".score-key button[data-score-plan], .score-mobile-legend button, .score-without-cost button",
   ))
     button.setAttribute("aria-pressed", "false");
-  scoreFigure.querySelector(".score-crosshair")?.setAttribute("hidden", "");
   hideScorePreview();
+  syncScoreAxisGuides();
   syncT3ProvisionalNote(null);
 }
 function comparisonCostRatio(
@@ -876,13 +1066,13 @@ function refreshScoreHighlights() {
   );
   if (clear) clear.disabled = !scoreHighlights?.size;
   positionScoreLabels();
+  syncScoreAxisGuides();
 }
 function hideScorePreview() {
   const peek = scoreFigure.querySelector<HTMLElement>("#scorePeek");
   if (peek) peek.hidden = true;
-  scoreFigure
-    .querySelector<HTMLElement>(".score-crosshair")
-    ?.setAttribute("hidden", "");
+  scorePreviewPoint = null;
+  syncScoreAxisGuides();
 }
 function previewScorePoint(point: ScorePoint) {
   const peek = scoreFigure.querySelector<HTMLElement>("#scorePeek");
@@ -922,14 +1112,8 @@ function previewScorePoint(point: ScorePoint) {
         esc(costBasisSummary(point.row)) +
         "</small>",
     );
-  const crosshair = scoreFigure.querySelector<HTMLElement>(".score-crosshair");
-  if (crosshair) {
-    crosshair.hidden = false;
-    const area = scoreFigure.querySelector<HTMLElement>(".score-area");
-    area?.style.setProperty("--selected-x", point.x + "%");
-    area?.style.setProperty("--selected-y", point.y + "%");
-    area?.style.setProperty("--selected-color", planInk(point.plan.name));
-  }
+  scorePreviewPoint = point;
+  syncScoreAxisGuides();
 }
 
 let scoreRank = "score";
@@ -1904,8 +2088,12 @@ function positionScoreLabels() {
     dot.style.setProperty("--leader-angle", Math.atan2(dy, dx) + "rad");
   }
 }
-new ResizeObserver(positionScoreLabels).observe(scoreFigure);
-document.fonts.ready.then(positionScoreLabels);
+function layoutScoreOverlays() {
+  positionScoreLabels();
+  layoutScoreAxisTags();
+}
+new ResizeObserver(layoutScoreOverlays).observe(scoreFigure);
+document.fonts.ready.then(layoutScoreOverlays);
 
 function allowanceEvidence(row: ComparableAllowance | undefined) {
   if (row?.projectionBasis === "shared-pool") return "Shared-pool estimate";
@@ -2361,9 +2549,7 @@ function selectScorePoint(name: string | undefined, override?: ScorePoint) {
       String(button.dataset.scorePlan === name),
     );
   positionScoreLabels();
-  const crosshair = scoreFigure.querySelector<HTMLElement>(".score-crosshair");
-  if (crosshair)
-    crosshair.hidden = !point || !scoreHighlights?.has(scorePointKey(point));
+  syncScoreAxisGuides();
   if (!point && gap) {
     hideScorePreview();
     $("scoreReadout").innerHTML =
@@ -2409,10 +2595,6 @@ function selectScorePoint(name: string | undefined, override?: ScorePoint) {
     point.usedAllowance &&
     positive(point.apiTaskCost)
   ) {
-    const area = scoreFigure.querySelector<HTMLElement>(".score-area");
-    area?.style.setProperty("--selected-x", point.x + "%");
-    area?.style.setProperty("--selected-y", point.y + "%");
-    area?.style.setProperty("--selected-color", planInk(point.plan.name));
     const apiTaskCost = point.apiTaskCost;
     const attempts = point.usedAllowance.map((n) => n / apiTaskCost);
     $("scoreReadout").innerHTML =
@@ -3961,6 +4143,12 @@ function renderScoreFigure(
           value: (xMax * i) / 100,
         }))
   ).sort((a, b) => a.position - b.position);
+  scoreGuideFormat = (value: number) =>
+    subscriptionCost
+      ? taskCostMoney(value)
+      : !logarithmic && ["value", "fee"].includes(metric)
+        ? usageAxisLabel(value, "money")
+        : axis.format(value);
   const ticks = axisTicks
     .map(
       (t, i) =>
@@ -3973,13 +4161,7 @@ function renderScoreFigure(
         '" style="left:' +
         t.position +
         '%">' +
-        esc(
-          subscriptionCost
-            ? taskCostMoney(t.value)
-            : !logarithmic && ["value", "fee"].includes(metric)
-              ? usageAxisLabel(t.value, "money")
-              : axis.format(t.value),
-        ) +
+        esc(scoreGuideFormat?.(t.value) ?? axis.format(t.value)) +
         "</span>",
     )
     .join("");
@@ -4245,6 +4427,7 @@ function renderScoreFigure(
       )
       .join("") +
     "</div>";
+  scorePreviewPoint = null;
   scoreFigure.innerHTML =
     '<div class="score-main"><div class="score-plot-layout' +
     (subscriptionCost && incomplete.some((p) => finite(p.score))
@@ -4273,11 +4456,9 @@ function renderScoreFigure(
               orientX(t.position) +
               '%" aria-hidden="true"></i>',
           )
-          .join("") +
-        (subscriptionCost
-          ? '<div class="score-crosshair" aria-hidden="true"></div>'
-          : "")
+          .join("")
       : "") +
+    '<div class="score-axis-guides" aria-hidden="true"></div>' +
     marks +
     "</div>" +
     '<div class="score-x-title">' +
