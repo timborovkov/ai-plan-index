@@ -267,6 +267,12 @@ function renderBudgetRow(item: ReturnType<typeof budgetScenario<CapacityRow>>) {
     "</summary><p>" +
     esc(r.method) +
     "</p>" +
+    ("projectionBasis" in r &&
+    r.projectionBasis === "shared-pool" &&
+    "poolAssumption" in r &&
+    r.poolAssumption
+      ? "<p>" + esc(String(r.poolAssumption)) + "</p>"
+      : "") +
     taskMethod +
     "<p>" +
     evidence +

@@ -56,6 +56,8 @@ for (const rule of googleRules) {
     assert.equal(row.sampleEffort, null);
     assert.equal(row.fixedAllowance, false);
     assert.equal(row.evidence.eligible, false);
+    assert.equal(row.method, anchor.method);
+    assert.equal(row.poolAssumption, rule.assumption);
     assert(
       row.evidence.blockers.includes("Allowance transferred across models"),
     );
@@ -75,6 +77,8 @@ for (const rule of grokComposerRules) {
     assert.equal(row.low, anchor.low);
     assert.equal(row.high, anchor.high);
     assert.equal(row.anchorModel, "Grok 4.7");
+    assert.equal(row.method, anchor.method);
+    assert.equal(row.poolAssumption, rule.assumption);
     assert.equal(row.evidence.eligible, false);
   }
 }
@@ -364,6 +368,22 @@ try {
       path: "outputs/google-audit-" + width + ".png",
       fullPage: true,
     });
+    await page.evaluate(() => {
+      $("planSearch").value = "Google AI Ultra 20";
+      showGuideRoute("workloadRankings");
+      renderBudgetExplorer();
+    });
+    const hydrogenBudget = page
+      .locator("#budgetExplorerRows tr")
+      .filter({ hasText: "Gemini 4 Hydrogen" })
+      .first();
+    await hydrogenBudget.waitFor();
+    await hydrogenBudget.locator("details.inline > summary").click();
+    assert.match(
+      await hydrogenBudget.locator("details.inline").innerText(),
+      /equal quota consumption per API dollar[\s\S]*leaves less for the others/,
+      "Budget Explorer shared-pool disclosure includes the pool assumption",
+    );
     await page.evaluate(() => showGuideRoute("plans"));
     await page.locator("#planSearch").fill("Google AI");
     const googleCatalog = page.locator("#planBody");
