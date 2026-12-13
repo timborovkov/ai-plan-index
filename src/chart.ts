@@ -600,28 +600,111 @@ function guideCostText(point: ScorePoint) {
       .format;
   return format(guideMidpoint(point));
 }
-function collideScoreAxisGuides(guides: ScoreAxisGuide[]) {
+function collapseIdenticalAxisTags(guides: ScoreAxisGuide[]) {
   const byY = [...guides].sort((a, b) => a.y - b.y || a.x - b.x);
   for (let i = 1; i < byY.length; i++) {
     const prev = byY[i - 1],
       cur = byY[i];
-    if (Math.abs(cur.y - prev.y) >= 3.2) continue;
-    if (cur.scoreText === prev.scoreText) cur.hideY = true;
-    else {
-      prev.yShift = (prev.yShift ?? 0) - 9;
-      cur.yShift = (cur.yShift ?? 0) + 9;
-    }
+    if (cur.scoreText === prev.scoreText && Math.abs(cur.y - prev.y) < 2.5)
+      cur.hideY = true;
   }
   const byX = [...guides].sort((a, b) => a.x - b.x || a.y - b.y);
   for (let i = 1; i < byX.length; i++) {
     const prev = byX[i - 1],
       cur = byX[i];
-    if (Math.abs(cur.x - prev.x) >= 3.8) continue;
-    if (cur.costText === prev.costText) cur.hideX = true;
-    else {
-      prev.xShift = (prev.xShift ?? 0) - 10;
-      cur.xShift = (cur.xShift ?? 0) + 10;
+    if (cur.costText === prev.costText && Math.abs(cur.x - prev.x) < 2.5)
+      cur.hideX = true;
+  }
+}
+function layoutScoreAxisTags() {
+  const host = scoreFigure.querySelector<HTMLElement>(".score-axis-guides");
+  const area = scoreFigure.querySelector<HTMLElement>(".score-area");
+  if (!host || !area) return;
+  const height = area.clientHeight;
+  const width = area.clientWidth;
+  if (!height || !width) return;
+  const gap = 8;
+  const yItems = [
+    ...host.querySelectorAll<HTMLElement>(".score-y-tag"),
+  ].flatMap((tag) => {
+    const guide = tag.closest<HTMLElement>(".score-axis-guide");
+    if (!guide) return [];
+    return [
+      {
+        tag,
+        guide,
+        natural:
+          (parseFloat(guide.style.getPropertyValue("--guide-y")) / 100) *
+          height,
+        size: Math.max(tag.offsetHeight, 14),
+      },
+    ];
+  });
+  yItems.sort((a, b) => a.natural - b.natural);
+  const yCenters: number[] = [];
+  for (let i = 0; i < yItems.length; i++) {
+    let center = yItems[i].natural;
+    if (i > 0) {
+      const min =
+        yCenters[i - 1] + yItems[i - 1].size / 2 + yItems[i].size / 2 + gap;
+      if (center < min) center = min;
     }
+    yCenters.push(
+      Math.max(
+        yItems[i].size / 2,
+        Math.min(height - yItems[i].size / 2, center),
+      ),
+    );
+  }
+  for (let i = yItems.length - 2; i >= 0; i--) {
+    const max = Math.min(
+      height - yItems[i].size / 2,
+      yCenters[i + 1] - yItems[i + 1].size / 2 - yItems[i].size / 2 - gap,
+    );
+    if (yCenters[i] > max) yCenters[i] = Math.max(yItems[i].size / 2, max);
+  }
+  for (let i = 0; i < yItems.length; i++) {
+    const shift = yItems[i].natural - yCenters[i];
+    yItems[i].guide.style.setProperty("--y-tag-shift", shift + "px");
+    yItems[i].tag.classList.toggle("is-offset", Math.abs(shift) > 1);
+  }
+  const xItems = [
+    ...host.querySelectorAll<HTMLElement>(".score-x-tag"),
+  ].flatMap((tag) => {
+    const guide = tag.closest<HTMLElement>(".score-axis-guide");
+    if (!guide) return [];
+    return [
+      {
+        tag,
+        guide,
+        natural:
+          (parseFloat(guide.style.getPropertyValue("--guide-x")) / 100) * width,
+        size: Math.max(tag.offsetWidth, 28),
+      },
+    ];
+  });
+  xItems.sort((a, b) => a.natural - b.natural);
+  const xCenters: number[] = [];
+  for (let i = 0; i < xItems.length; i++) {
+    let center = xItems[i].natural;
+    if (i > 0) {
+      const min =
+        xCenters[i - 1] + xItems[i - 1].size / 2 + xItems[i].size / 2 + gap;
+      if (center < min) center = min;
+    }
+    xCenters.push(center);
+  }
+  for (let i = xItems.length - 2; i >= 0; i--) {
+    const max =
+      xCenters[i + 1] - xItems[i + 1].size / 2 - xItems[i].size / 2 - gap;
+    if (xCenters[i] > max) xCenters[i] = max;
+  }
+  for (let i = 0; i < xItems.length; i++) {
+    const half = xItems[i].size / 2;
+    const clamped = Math.max(half, Math.min(width - half, xCenters[i]));
+    const shift = clamped - xItems[i].natural;
+    xItems[i].guide.style.setProperty("--x-tag-shift", shift + "px");
+    xItems[i].tag.classList.toggle("is-offset", Math.abs(shift) > 1);
   }
 }
 function syncScoreAxisGuides() {
@@ -661,7 +744,7 @@ function syncScoreAxisGuides() {
         preview: true,
       });
   }
-  collideScoreAxisGuides(guides);
+  collapseIdenticalAxisTags(guides);
   host.innerHTML = guides
     .map(
       (guide) =>
@@ -675,11 +758,7 @@ function syncScoreAxisGuides() {
         guide.y +
         "%;--guide-color:" +
         guide.color +
-        ";--y-tag-shift:" +
-        (guide.yShift ?? 0) +
-        "px;--x-tag-shift:" +
-        (guide.xShift ?? 0) +
-        'px"><i class="score-guide-h"></i><i class="score-guide-v"></i>' +
+        ';--y-tag-shift:0px;--x-tag-shift:0px"><i class="score-guide-h"></i><i class="score-guide-v"></i>' +
         (guide.hideY
           ? ""
           : '<span class="score-y-tag">' + esc(guide.scoreText) + "</span>") +
@@ -689,6 +768,7 @@ function syncScoreAxisGuides() {
         "</div>",
     )
     .join("");
+  layoutScoreAxisTags();
 }
 function restoreScoreHighlights(value: string) {
   let entries: unknown;
@@ -2017,8 +2097,12 @@ function positionScoreLabels() {
     dot.style.setProperty("--leader-angle", Math.atan2(dy, dx) + "rad");
   }
 }
-new ResizeObserver(positionScoreLabels).observe(scoreFigure);
-document.fonts.ready.then(positionScoreLabels);
+function layoutScoreOverlays() {
+  positionScoreLabels();
+  layoutScoreAxisTags();
+}
+new ResizeObserver(layoutScoreOverlays).observe(scoreFigure);
+document.fonts.ready.then(layoutScoreOverlays);
 
 function allowanceEvidence(row: ComparableAllowance | undefined) {
   if (row?.projectionBasis === "shared-pool") return "Shared-pool estimate";

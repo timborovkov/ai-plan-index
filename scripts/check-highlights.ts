@@ -381,6 +381,75 @@ try {
     assert.match(guideStyle.yTag, /\d/);
     assert.match(guideStyle.xTag, /\$|\d/);
     assert.match(guideStyle.color, /var\(--series-/);
+    const tagLayout = await page.evaluate(() => {
+      const plot = document.querySelector(".score-plot");
+      if (!(plot instanceof HTMLElement)) throw new Error("missing plot");
+      const plotBox = plot.getBoundingClientRect();
+      const yTags = [
+        ...document.querySelectorAll<HTMLElement>(".score-y-tag"),
+      ].map((tag) => {
+        const box = tag.getBoundingClientRect();
+        return {
+          text: tag.textContent ?? "",
+          left: box.left,
+          right: box.right,
+          top: box.top,
+          bottom: box.bottom,
+          width: box.width,
+          height: box.height,
+        };
+      });
+      const xTags = [
+        ...document.querySelectorAll<HTMLElement>(".score-x-tag"),
+      ].map((tag) => {
+        const box = tag.getBoundingClientRect();
+        return {
+          text: tag.textContent ?? "",
+          left: box.left,
+          right: box.right,
+          top: box.top,
+          bottom: box.bottom,
+        };
+      });
+      return {
+        plotLeft: plotBox.left,
+        plotRight: plotBox.right,
+        plotTop: plotBox.top,
+        plotBottom: plotBox.bottom,
+        yTags,
+        xTags,
+      };
+    });
+    for (const tag of tagLayout.yTags) {
+      assert(
+        tag.left >= tagLayout.plotLeft - 0.5,
+        "Y tag stays inside the plot gutter: " + tag.text,
+      );
+      assert(
+        tag.right <= tagLayout.plotRight + 0.5,
+        "Y tag does not spill past the plot: " + tag.text,
+      );
+      assert.match(tag.text, /^\d/);
+    }
+    for (let i = 1; i < tagLayout.yTags.length; i++) {
+      const prev = tagLayout.yTags[i - 1],
+        cur = tagLayout.yTags[i];
+      const ordered = [prev, cur].sort((a, b) => a.top - b.top);
+      assert(
+        ordered[1].top >= ordered[0].bottom - 0.5,
+        "close Y tags stack without overlapping",
+      );
+    }
+    for (const tag of tagLayout.xTags) {
+      assert(
+        tag.left >= tagLayout.plotLeft - 0.5,
+        "X tag stays inside the plot gutter: " + tag.text,
+      );
+      assert(
+        tag.right <= tagLayout.plotRight + 0.5,
+        "X tag does not spill past the plot: " + tag.text,
+      );
+    }
     // Test focus separately from the pointer events triggered by scrolling.
     const focusWithoutScrolling = (locator: Locator) =>
       locator.evaluate((element) => {
