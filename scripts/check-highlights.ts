@@ -252,6 +252,23 @@ try {
       /Fable 5.2 High/,
       "hover resolves to the nearest mark",
     );
+    assert.equal(
+      await page.locator(".score-axis-guide.is-preview").count(),
+      1,
+      "hover shows a temporary axis guide",
+    );
+    assert.match(
+      await page
+        .locator(".score-axis-guide.is-preview .score-y-tag")
+        .innerText(),
+      /\d/,
+    );
+    assert.match(
+      await page
+        .locator(".score-axis-guide.is-preview .score-x-tag")
+        .innerText(),
+      /\$|\d/,
+    );
     await page.mouse.click(center.x, center.y);
     assert.equal(
       await fable.getAttribute("aria-pressed"),
@@ -325,10 +342,45 @@ try {
       await page.locator("#scorePeek").isHidden(),
       "empty plot space clears hover details",
     );
-    assert(
-      await page.locator(".score-crosshair").isHidden(),
+    assert.equal(
+      await page.locator(".score-axis-guide.is-preview").count(),
+      0,
       "empty plot space clears the hover guides",
     );
+    assert.equal(
+      await page.locator(".score-axis-guide:not(.is-preview)").count(),
+      2,
+      "pinned points keep their axis guides after hover ends",
+    );
+    assert.equal(
+      await page.locator(".score-y-tag").count(),
+      2,
+      "pinned points keep Y-axis value tags",
+    );
+    assert.equal(
+      await page.locator(".score-x-tag").count(),
+      2,
+      "pinned points keep X-axis value tags",
+    );
+    const guideStyle = await page
+      .locator(".score-axis-guide:not(.is-preview)")
+      .first()
+      .evaluate((el) => {
+        const guide = el as HTMLElement;
+        const h = guide.querySelector(".score-guide-h");
+        const tag = guide.querySelector(".score-y-tag");
+        return {
+          hasH: !!h,
+          hasV: !!guide.querySelector(".score-guide-v"),
+          yTag: tag?.textContent ?? "",
+          xTag: guide.querySelector(".score-x-tag")?.textContent ?? "",
+          color: guide.style.getPropertyValue("--guide-color"),
+        };
+      });
+    assert(guideStyle.hasH && guideStyle.hasV, "guides draw both axes");
+    assert.match(guideStyle.yTag, /\d/);
+    assert.match(guideStyle.xTag, /\$|\d/);
+    assert.match(guideStyle.color, /var\(--series-/);
     // Test focus separately from the pointer events triggered by scrolling.
     const focusWithoutScrolling = (locator: Locator) =>
       locator.evaluate((element) => {

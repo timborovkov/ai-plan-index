@@ -460,7 +460,16 @@ try {
         await page.locator("#scoreReadout").innerText(),
         /Claude Ultra[\s\S]*58 pts[\s\S]*\$0.55[\s\S]*Modeled estimate/,
       );
-      assert.equal(await page.locator(".score-crosshair").isVisible(), true);
+      assert.equal(
+        await page.locator(".score-axis-guide:not(.is-preview)").count(),
+        1,
+      );
+      assert.match(
+        (await page.locator(".score-y-tag").innerText()) +
+          " " +
+          (await page.locator(".score-x-tag").innerText()),
+        /\d/,
+      );
       const calculation = page
         .locator(".selected-calculation")
         .filter({ hasText: "Calculation & sources for this plan" });

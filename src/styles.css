@@ -1019,8 +1019,14 @@ html[data-section=compare] .workspace-columns { margin-block-start:0; }
 .score-assumption button { font-variant-numeric:tabular-nums; }
 .subscription-cost .score-area { background-image:linear-gradient(to top,var(--rule) 1px,transparent 1px); background-size:100% 20%; }
 .score-log-grid { position:absolute; top:0; bottom:0; width:1px; background:var(--rule); pointer-events:none; }
-.score-crosshair { position:absolute; left:0; bottom:var(--selected-y); width:var(--selected-x); height:0; border-top:1px dashed var(--selected-color); pointer-events:none; }
-.subscription-cost .score-area::after { content:''; position:absolute; left:var(--selected-x); bottom:0; height:var(--selected-y); border-left:1px dashed var(--selected-color); pointer-events:none; }
+.score-axis-guides { position:absolute; inset:0; overflow:visible; pointer-events:none; }
+.score-axis-guide { position:absolute; inset:0; --guide-line:color-mix(in srgb, var(--guide-color) 40%, transparent); }
+.score-guide-h { position:absolute; left:0; bottom:var(--guide-y); width:var(--guide-x); height:0; border-top:1px dashed var(--guide-line); }
+.score-guide-v { position:absolute; left:var(--guide-x); bottom:0; width:0; height:var(--guide-y); border-left:1px dashed var(--guide-line); }
+.score-y-tag, .score-x-tag { position:absolute; z-index:2; padding:1px 5px; border-radius:var(--radius-xs); background:var(--guide-color); color:var(--page); font:var(--weight-medium) var(--text-small)/1.2 var(--numeric); font-variant-numeric:tabular-nums; box-shadow:0 0 0 1px color-mix(in srgb, var(--page) 85%, transparent); white-space:nowrap; }
+.score-y-tag { right:calc(100% + 4px); bottom:var(--guide-y); transform:translateY(calc(50% + var(--y-tag-shift, 0px))); }
+.score-x-tag { left:var(--guide-x); top:calc(100% + 4px); transform:translate(calc(-50% + var(--x-tag-shift, 0px)), 0); }
+.score-axis-guide.is-preview { opacity:.9; }
 .subscription-cost .score-dot.active .score-pin { width:17px; height:17px; outline:2px solid var(--ink); border:2px solid var(--surface); }
 .subscription-cost .score-dot:not(.active) .score-pin { opacity:.7; }
 .subscription-cost .score-dot.active .score-label { font-weight: var(--weight-medium); }
@@ -1621,7 +1627,6 @@ input[type=range] { min-height:44px; accent-color:var(--accent-strong); }
 .level-trails polyline { opacity:.2; stroke-width:1; }
 .level-trails polyline.highlighted { opacity:.8; stroke-width:1.5; }
 .score-dot.is-value-pick .score-pin { outline:0; }
-.score-area:not(:has(.score-crosshair:not([hidden])))::after { display:none; }
 .score-peek { position:absolute; right:12px; bottom:12px; z-index:6; max-width:calc(100% - 24px); display:grid; grid-template-columns:1fr 1fr; gap:8px 20px; padding:12px; border:1px solid var(--rule); border-radius:var(--radius-sm); background:var(--surface); color:var(--ink); font-size:var(--text-small); pointer-events:none; }
 .score-peek[hidden] { display:none; }
 .score-peek > span { display:grid; gap:3px; }
