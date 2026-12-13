@@ -616,6 +616,34 @@ function collapseIdenticalAxisTags(guides: ScoreAxisGuide[]) {
       cur.hideX = true;
   }
 }
+function packTagCenters(
+  items: { natural: number; size: number }[],
+  span: number,
+  gap: number,
+) {
+  const n = items.length;
+  if (!n) return [] as number[];
+  const centers = items.map((item) =>
+    Math.max(item.size / 2, Math.min(span - item.size / 2, item.natural)),
+  );
+  // Left → right: keep separation (may temporarily exceed the right bound).
+  for (let i = 1; i < n; i++) {
+    const sep = items[i - 1].size / 2 + items[i].size / 2 + gap;
+    centers[i] = Math.max(
+      items[i].size / 2,
+      Math.max(centers[i], centers[i - 1] + sep),
+    );
+  }
+  // Right → left: pull overflowing tags back and propagate the edge shift.
+  const right = span - items[n - 1].size / 2;
+  if (centers[n - 1] > right) centers[n - 1] = right;
+  for (let i = n - 2; i >= 0; i--) {
+    const sep = items[i].size / 2 + items[i + 1].size / 2 + gap;
+    centers[i] = Math.min(centers[i], centers[i + 1] - sep);
+    centers[i] = Math.max(items[i].size / 2, centers[i]);
+  }
+  return centers;
+}
 function layoutScoreAxisTags() {
   const host = scoreFigure.querySelector<HTMLElement>(".score-axis-guides");
   const area = scoreFigure.querySelector<HTMLElement>(".score-area");
@@ -641,28 +669,7 @@ function layoutScoreAxisTags() {
     ];
   });
   yItems.sort((a, b) => a.natural - b.natural);
-  const yCenters: number[] = [];
-  for (let i = 0; i < yItems.length; i++) {
-    let center = yItems[i].natural;
-    if (i > 0) {
-      const min =
-        yCenters[i - 1] + yItems[i - 1].size / 2 + yItems[i].size / 2 + gap;
-      if (center < min) center = min;
-    }
-    yCenters.push(
-      Math.max(
-        yItems[i].size / 2,
-        Math.min(height - yItems[i].size / 2, center),
-      ),
-    );
-  }
-  for (let i = yItems.length - 2; i >= 0; i--) {
-    const max = Math.min(
-      height - yItems[i].size / 2,
-      yCenters[i + 1] - yItems[i + 1].size / 2 - yItems[i].size / 2 - gap,
-    );
-    if (yCenters[i] > max) yCenters[i] = Math.max(yItems[i].size / 2, max);
-  }
+  const yCenters = packTagCenters(yItems, height, gap);
   for (let i = 0; i < yItems.length; i++) {
     const shift = yItems[i].natural - yCenters[i];
     yItems[i].guide.style.setProperty("--y-tag-shift", shift + "px");
@@ -684,25 +691,9 @@ function layoutScoreAxisTags() {
     ];
   });
   xItems.sort((a, b) => a.natural - b.natural);
-  const xCenters: number[] = [];
+  const xCenters = packTagCenters(xItems, width, gap);
   for (let i = 0; i < xItems.length; i++) {
-    let center = xItems[i].natural;
-    if (i > 0) {
-      const min =
-        xCenters[i - 1] + xItems[i - 1].size / 2 + xItems[i].size / 2 + gap;
-      if (center < min) center = min;
-    }
-    xCenters.push(center);
-  }
-  for (let i = xItems.length - 2; i >= 0; i--) {
-    const max =
-      xCenters[i + 1] - xItems[i + 1].size / 2 - xItems[i].size / 2 - gap;
-    if (xCenters[i] > max) xCenters[i] = max;
-  }
-  for (let i = 0; i < xItems.length; i++) {
-    const half = xItems[i].size / 2;
-    const clamped = Math.max(half, Math.min(width - half, xCenters[i]));
-    const shift = clamped - xItems[i].natural;
+    const shift = xCenters[i] - xItems[i].natural;
     xItems[i].guide.style.setProperty("--x-tag-shift", shift + "px");
     xItems[i].tag.classList.toggle("is-offset", Math.abs(shift) > 1);
   }

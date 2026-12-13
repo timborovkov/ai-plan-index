@@ -564,6 +564,86 @@ try {
         }
       }
     }
+    // Edge packing must keep distinct X tags separated after clamping.
+    if (width === 390 || width === 1440) {
+      const assertPackedXTags = async (label: string) => {
+        const layout = await page.evaluate(() => {
+          const area = document.querySelector(".score-area");
+          if (!(area instanceof HTMLElement)) throw new Error("missing area");
+          const box = area.getBoundingClientRect();
+          const tags = [
+            ...document.querySelectorAll<HTMLElement>(".score-x-tag"),
+          ]
+            .map((tag) => {
+              const r = tag.getBoundingClientRect();
+              return {
+                text: tag.textContent ?? "",
+                left: r.left - box.left,
+                right: r.right - box.left,
+              };
+            })
+            .sort((a, b) => a.left - b.left);
+          return { width: box.width, tags };
+        });
+        assert.equal(
+          layout.tags.length,
+          2,
+          label + " keeps two distinct X tags",
+        );
+        assert.notEqual(
+          layout.tags[0].text,
+          layout.tags[1].text,
+          label + " tags stay distinct",
+        );
+        assert(
+          layout.tags[1].left >= layout.tags[0].right - 0.5,
+          label + " X tags stay separated after edge packing",
+        );
+        for (const tag of layout.tags) {
+          assert(
+            tag.left >= -0.5 && tag.right <= layout.width + 0.5,
+            label + " X tag stays inside the plot: " + tag.text,
+          );
+        }
+      };
+      const feePlans = new URLSearchParams([
+        ["benchmark", "codingIndex"],
+        ["x", "fee"],
+        ["scale", "linear"],
+        ["plans", "Claude Pro"],
+        ["plans", "Claude Team Standard"],
+        ["plans", "Claude Ultra"],
+        ["plans", "Google AI Ultra 20×"],
+      ]);
+      await page.goto("http://highlights.invalid/compare/?" + feePlans);
+      await page.locator("#plotValue").selectOption("fee");
+      await page.locator("#plotScale").selectOption("linear");
+      await page
+        .locator('.score-area button[data-score-plan="Claude Pro"]')
+        .filter({ hasText: "Opus 5.5 Max" })
+        .first()
+        .click({ force: true });
+      await page
+        .locator('.score-area button[data-score-plan="Claude Team Standard"]')
+        .filter({ hasText: "Opus 5.5 Max" })
+        .first()
+        .click({ force: true });
+      await assertPackedXTags("right-edge fee");
+      await page.locator("#clearScoreHighlights").click();
+      await page.locator("#plotValue").selectOption("tasks");
+      await page.locator("#plotScale").selectOption("linear");
+      await page
+        .locator('.score-area button[data-score-plan="Claude Ultra"]')
+        .filter({ hasText: "Fable 5.2 Max" })
+        .first()
+        .click({ force: true });
+      await page
+        .locator('.score-area button[data-score-plan="Claude Ultra"]')
+        .filter({ hasText: "Fable 5.2 Xhigh" })
+        .first()
+        .click({ force: true });
+      await assertPackedXTags("left-edge tasks");
+    }
     // Defaults and legacy links still resolve the exact named run.
     await page.goto(
       "http://highlights.invalid/compare/?benchmark=frontier&point=ChatGPT+Pro+200&runs=" +
