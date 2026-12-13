@@ -28,6 +28,7 @@ type ComparableAllowance = Partial<CapacityRow> & {
   anchorModel?: string;
   poolId?: string;
   poolSource?: string;
+  poolAssumption?: string;
   transferEffort?: string | null;
   transferBasis?: string;
   apiValueRatio?: number;

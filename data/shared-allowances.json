@@ -52,7 +52,7 @@
     "checked": "2026-12-12",
     "poolSource": "https://cursor.com/docs/models-and-pricing",
     "methodSource": "https://docs.x.ai/x-subscription/pricing",
-    "assumption": "Use the same API-equivalent allowance as the same-plan Grok 4.7 quota sample. Composer 2.5 shares the documented Grok and Composer weekly pool. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for Composer. Spending this quota on Composer leaves less for Grok models."
+    "assumption": "Use the same API-equivalent allowance as the same-plan Grok 4.7 allowance estimate. Composer 2.5 shares the documented Grok and Composer weekly pool. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for Composer. Spending this quota on Composer leaves less for Grok models."
   },
   {
     "id": "grok-composer:p5",
@@ -65,7 +65,7 @@
     "checked": "2026-12-12",
     "poolSource": "https://cursor.com/docs/models-and-pricing",
     "methodSource": "https://docs.x.ai/x-subscription/pricing",
-    "assumption": "Use the same API-equivalent allowance as the same-plan Grok 4.7 quota sample. Composer 2.5 shares the documented Grok and Composer weekly pool. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for Composer. Spending this quota on Composer leaves less for Grok models."
+    "assumption": "Use the same API-equivalent allowance as the same-plan Grok 4.7 allowance estimate. Composer 2.5 shares the documented Grok and Composer weekly pool. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for Composer. Spending this quota on Composer leaves less for Grok models."
   },
   {
     "id": "grok-composer:p4",
@@ -78,7 +78,7 @@
     "checked": "2026-12-12",
     "poolSource": "https://cursor.com/docs/models-and-pricing",
     "methodSource": "https://docs.x.ai/x-subscription/pricing",
-    "assumption": "Use the same API-equivalent allowance as the same-plan Grok 4.7 quota sample. Composer 2.5 shares the documented Grok and Composer weekly pool. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for Composer. Spending this quota on Composer leaves less for Grok models."
+    "assumption": "Use the same API-equivalent allowance as the same-plan Grok 4.7 allowance estimate. Composer 2.5 shares the documented Grok and Composer weekly pool. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for Composer. Spending this quota on Composer leaves less for Grok models."
   },
   {
     "id": "grok-composer:p3",
@@ -91,7 +91,7 @@
     "checked": "2026-12-12",
     "poolSource": "https://cursor.com/docs/models-and-pricing",
     "methodSource": "https://docs.x.ai/x-subscription/pricing",
-    "assumption": "Use the same API-equivalent allowance as the same-plan Grok 4.7 quota sample. Composer 2.5 shares the documented Grok and Composer weekly pool. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for Composer. Spending this quota on Composer leaves less for Grok models."
+    "assumption": "Use the same API-equivalent allowance as the same-plan Grok 4.7 allowance estimate. Composer 2.5 shares the documented Grok and Composer weekly pool. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for Composer. Spending this quota on Composer leaves less for Grok models."
   },
   {
     "id": "grok-composer:grok-teams-premium-grok-4-7",
@@ -104,7 +104,7 @@
     "checked": "2026-12-12",
     "poolSource": "https://cursor.com/docs/models-and-pricing",
     "methodSource": "https://docs.x.ai/x-subscription/team-plans",
-    "assumption": "Use the same API-equivalent allowance as the same-plan Grok 4.7 quota sample. Composer 2.5 shares the documented Grok and Composer weekly pool. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for Composer. Spending this quota on Composer leaves less for Grok models."
+    "assumption": "Use the same API-equivalent allowance as the same-plan Grok 4.7 allowance estimate. Composer 2.5 shares the documented Grok and Composer weekly pool. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for Composer. Spending this quota on Composer leaves less for Grok models."
   },
   {
     "id": "grok-composer:grok-teams-super-grok-4-7",
@@ -117,7 +117,7 @@
     "checked": "2026-12-12",
     "poolSource": "https://cursor.com/docs/models-and-pricing",
     "methodSource": "https://docs.x.ai/x-subscription/team-plans",
-    "assumption": "Use the same API-equivalent allowance as the same-plan Grok 4.7 quota sample. Composer 2.5 shares the documented Grok and Composer weekly pool. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for Composer. Spending this quota on Composer leaves less for Grok models."
+    "assumption": "Use the same API-equivalent allowance as the same-plan Grok 4.7 allowance estimate. Composer 2.5 shares the documented Grok and Composer weekly pool. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for Composer. Spending this quota on Composer leaves less for Grok models."
   },
   {
     "id": "grok-composer:grok-teams-ultra-grok-4-7",
@@ -130,6 +130,6 @@
     "checked": "2026-12-12",
     "poolSource": "https://cursor.com/docs/models-and-pricing",
     "methodSource": "https://docs.x.ai/x-subscription/team-plans",
-    "assumption": "Use the same API-equivalent allowance as the same-plan Grok 4.7 quota sample. Composer 2.5 shares the documented Grok and Composer weekly pool. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for Composer. Spending this quota on Composer leaves less for Grok models."
+    "assumption": "Use the same API-equivalent allowance as the same-plan Grok 4.7 allowance estimate. Composer 2.5 shares the documented Grok and Composer weekly pool. This assumes equal quota consumption per API dollar across models and reasoning levels. Pool membership is documented; equal debit is a projection, not a measured quota for Composer. Spending this quota on Composer leaves less for Grok models."
   }
 ]

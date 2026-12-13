@@ -2922,6 +2922,16 @@ function subscriptionCostMethod(
   );
 }
 
+function sharedPoolAnchorLinkLabel(row: ComparableAllowance) {
+  const name = row.anchorModel || "anchor";
+  const anchor = row.anchorId
+    ? data.capacity.find((r) => r.id === row.anchorId)
+    : undefined;
+  // Only observed meter samples are "quota samples"; modeled anchors stay estimates.
+  const kind =
+    anchor?.category === "observed" ? "quota sample" : "allowance estimate";
+  return "Same-plan " + name + " " + kind;
+}
 function subscriptionProjectionMethod(row: ComparableAllowance) {
   if (row.projectionBasis === "shared-pool")
     return (
@@ -2930,11 +2940,9 @@ function subscriptionProjectionMethod(row: ComparableAllowance) {
       " allowance.</b> " +
       esc(row.method) +
       "</p>" +
+      (row.poolAssumption ? "<p>" + esc(row.poolAssumption) + "</p>" : "") +
       "<p>" +
-      link(
-        row.source,
-        "Same-plan " + (row.anchorModel || "anchor") + " quota sample",
-      ) +
+      link(row.source, sharedPoolAnchorLinkLabel(row)) +
       " · " +
       link(row.poolSource, "Documented shared-pool terms") +
       " · " +
@@ -3403,7 +3411,11 @@ function renderMonthlyValue(plans: PublishedPlan[]) {
                   ? row.mixedUsage?.note
                   : row.method || row.limitations || row.basis,
               ) +
-              "</p><p>Amounts scale to " +
+              "</p>" +
+              (row.projectionBasis === "shared-pool" && row.poolAssumption
+                ? "<p>" + esc(row.poolAssumption) + "</p>"
+                : "") +
+              "<p>Amounts scale to " +
               Math.round(share * 100) +
               "% of this scenario. Shared-pool scenarios split quota, not tokens or API dollars. Separate API credits are excluded.</p>" +
               link(row.source, "Allowance source") +
