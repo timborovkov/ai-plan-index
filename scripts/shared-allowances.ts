@@ -79,7 +79,7 @@ export function sharedAllowanceProjections<Row extends ReviewedAnchor>(
         sampleEfforts: undefined,
         scenarioEffort: null,
         tierNote: null,
-        basis: "estimated from Neon",
+        basis: "estimated from " + rule.anchorModel,
         evidence: {
           ...anchor.evidence,
           eligible: false,

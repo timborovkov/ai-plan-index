@@ -1694,7 +1694,8 @@ function plotAmounts(
   return positive(price) ? [tasks[0] / price, tasks[1] / price] : null;
 }
 function allowanceEffortLabel(row: ComparableAllowance) {
-  if (row.projectionBasis === "shared-pool") return "estimated from Neon";
+  if (row.projectionBasis === "shared-pool")
+    return "estimated from " + (row.anchorModel || "shared pool");
   if (row.projectionBasis === "effort-transfer")
     return (
       "Allowance extrapolated from " +
@@ -2173,7 +2174,8 @@ function pointAllowanceSource(point: ScorePoint) {
   );
 }
 function costBasisSummary(row: ComparableAllowance | undefined) {
-  if (row?.projectionBasis === "shared-pool") return "estimated from Neon";
+  if (row?.projectionBasis === "shared-pool")
+    return "estimated from " + (row.anchorModel || "shared pool");
   if (row?.projectionBasis === "effort-transfer")
     return "Allowance reused from " + row.transferEffort + " reasoning";
   if (row?.projectionBasis === "subscription-value-ratio")
@@ -2851,7 +2853,9 @@ function pointCostEvidence(point: ScorePoint) {
   if (point.metric === "fee") return "Published monthly fee";
   const measure = isSubscriptionCost(point.metric) ? "Cost" : "Usage";
   if (point.row?.projectionBasis === "shared-pool")
-    return measure + " estimated from Neon";
+    return (
+      measure + " estimated from " + (point.row.anchorModel || "shared pool")
+    );
   if (point.row?.projectionBasis === "effort-transfer")
     return (
       measure + " estimated from " + point.row.transferEffort + " allowance"

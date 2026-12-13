@@ -24,13 +24,21 @@ assert.equal(
   ).size,
   21,
 );
-assert.equal(data.sharedPoolProjections.length, 6);
+const googleRules = rules.filter((rule) =>
+  rule.id.startsWith("google-gemini:"),
+);
+const grokComposerRules = rules.filter((rule) =>
+  rule.id.startsWith("grok-composer:"),
+);
+assert.equal(googleRules.length, 3);
+assert.equal(grokComposerRules.length, 7);
+assert.equal(data.sharedPoolProjections.length, 13);
 assert.equal(
   data.capacity.filter((r) => "projectionBasis" in r).length,
   0,
   "projections never become independent measurements",
 );
-for (const rule of rules) {
+for (const rule of googleRules) {
   const anchor = data.capacity.find((r) => r.id === rule.anchorId)!;
   assert.deepEqual(rule.models, ["Gemini 4 Hydrogen", "Gemini 4 Carbon"]);
   const plan = data.catalog.find((p) => p.name === rule.plan)!;
@@ -53,6 +61,24 @@ for (const rule of rules) {
     );
   }
 }
+for (const rule of grokComposerRules) {
+  const anchor = data.capacity.find((r) => r.id === rule.anchorId)!;
+  assert.deepEqual(rule.models, ["Composer 2.5"]);
+  assert.equal(rule.anchorModel, "Grok 4.7");
+  const plan = data.catalog.find((p) => p.name === rule.plan)!;
+  assert(plan.modelAccess!.included.includes("Composer 2.5"));
+  assert(plan.modelAccess!.included.includes("Grok 4.7"));
+  for (const row of data.sharedPoolProjections.filter(
+    (r) => r.poolId === rule.id,
+  )) {
+    assert.equal(row.workloadModel, "Composer 2.5");
+    assert.equal(row.low, anchor.low);
+    assert.equal(row.high, anchor.high);
+    assert.equal(row.anchorModel, "Grok 4.7");
+    assert.equal(row.evidence.eligible, false);
+  }
+}
+const googleRule = googleRules[0];
 for (const patch of [
   { anchorId: "p61" },
   { plan: "Claude Ultra" },
@@ -62,7 +88,7 @@ for (const patch of [
 ]) {
   assert.throws(() =>
     sharedAllowanceProjections(
-      [{ ...rules[0], ...patch }],
+      [{ ...googleRule, ...patch }],
       data.capacity,
       data.catalog,
       data.updated,
@@ -78,11 +104,11 @@ for (const patch of [
   { projectionBasis: "shared-pool" },
 ]) {
   const capacity = data.capacity.map((r) =>
-    r.id === rules[0].anchorId ? { ...r, ...patch } : r,
+    r.id === googleRule.anchorId ? { ...r, ...patch } : r,
   );
   assert.throws(() =>
     sharedAllowanceProjections(
-      [rules[0]],
+      [googleRule],
       capacity,
       data.catalog,
       data.updated,
@@ -150,7 +176,7 @@ try {
     await page.keyboard.press("Enter");
     assert.match(
       await page.locator("#scoreHighlights").innerText(),
-      /Cost estimated from Neon/,
+      /Cost estimated from Gemini 4 Neon/,
     );
     await page
       .locator("#scoreReadout .selected-calculation > summary")
@@ -351,7 +377,7 @@ try {
         .filter({ hasText: "Google AI Ultra 20×" })
         .locator(".catalog-value")
         .innerText(),
-      /estimated from Neon/,
+      /estimated from Gemini 4 Neon/,
     );
     assert.deepEqual(errors, []);
     await page.close();
