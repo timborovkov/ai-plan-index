@@ -660,7 +660,7 @@
     "publisher": "Artificial Analysis",
     "source": "https://web.archive.org/web/20260615224830/https://artificialanalysis.ai/agents/coding-agents",
     "reportedPercent": 15.9,
-    "samples": 113,
-    "costPerAttempt": null
+    "costPerAttempt": null,
+    "harness": "Cursor CLI"
   }
 ]

@@ -2931,11 +2931,14 @@ function subscriptionProjectionMethod(row: ComparableAllowance) {
       esc(row.method) +
       "</p>" +
       "<p>" +
-      link(row.source, "Same-plan Neon quota sample") +
+      link(
+        row.source,
+        "Same-plan " + (row.anchorModel || "anchor") + " quota sample",
+      ) +
       " · " +
-      link(row.poolSource, "Google shared-quota terms") +
+      link(row.poolSource, "Documented shared-pool terms") +
       " · " +
-      link(row.methodSource, "Priors debit-rate assumption") +
+      link(row.methodSource, "Equal debit-rate assumption") +
       "</p>" +
       "<p>Scores and API task costs use this exact model and reasoning level. Turn off “Include quota estimates” to require matched allowance evidence.</p>"
     );

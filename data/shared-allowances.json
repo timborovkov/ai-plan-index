@@ -15,7 +15,7 @@
   },
   {
     "id": "google-gemini:p62",
-    "plan": "Google AI Ultra 5\u00d7",
+    "plan": "Google AI Ultra 5×",
     "anchorId": "p62",
     "anchorModel": "Gemini 4 Neon",
     "models": [
@@ -29,7 +29,7 @@
   },
   {
     "id": "google-gemini:p63",
-    "plan": "Google AI Ultra 20\u00d7",
+    "plan": "Google AI Ultra 20×",
     "anchorId": "p63",
     "anchorModel": "Gemini 4 Neon",
     "models": [
