@@ -93,10 +93,16 @@ try {
         details,
       };
     });
-    assert.equal(evidence.text, "Provisional · 3× GPT-6.2 Astra");
-    assert.match(evidence.title || "", /OpenAI says 6\.3 Astra usage is 3×/);
+    assert.equal(
+      evidence.text,
+      "Provisional · MyPriors Preliminary (3× GPT-6.2 Astra)",
+    );
+    assert.match(evidence.title || "", /Not yet measured/);
     assert.equal(evidence.title, evidence.aria);
-    assert.match(evidence.details, /Exactly 3× the historical GPT-6\.2 Astra/);
+    assert.match(
+      evidence.details,
+      /Pro 200 monthly fee × MyPriors Preliminary api-value ratio 46/,
+    );
     assert.equal(
       await page
         .locator('.level-point[data-level-plan="Google AI Ultra 20×"]')

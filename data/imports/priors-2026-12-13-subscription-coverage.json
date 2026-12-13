@@ -1,0 +1,104 @@
+{
+  "source": "https://www.mypriors.com/api/snapshot",
+  "snapshotUrl": "https://www.mypriors.com/api/snapshot",
+  "subsidiesUrl": "https://www.mypriors.com/subsidies",
+  "modelUrl": "https://www.mypriors.com/models/gpt-6.3-astra",
+  "snapshotDate": "2026-12-12",
+  "generatedAt": "2026-12-13T01:02:49.973Z",
+  "checked": "2026-12-13",
+  "sha256": "b7fe651f134d488d91f09daa9730612ee803ebab9fcbdb2f00acf667083b6bb7",
+  "policy": "Refresh provisional GPT-6.3 Astra subscription estimates to MyPriors live Preliminary figures. Keep provisional flags. Do not treat Preliminary rows as measured. Recompute Pro 200 allowance p174 as fee × Preliminary Pro ratio through the subscription-estimate pipeline. Use the measured T3 Codex Dec 5–11 token mix from the MyPriors model page. Scale only ChatGPT tiers that MyPriors does not list and for which OpenAI states a numeric multiple; otherwise leave unlisted. No UI layout changes.",
+  "observations": {
+    "benchmarkId": "subscription-token-price",
+    "variantId": "gpt-6.3-astra@max",
+    "preliminary": {
+      "label": "Preliminary",
+      "short": "OpenAI's stated 3x of GPT-6.2 Astra's measured usage; not measured yet",
+      "note": "OpenAI gives GPT-6.3 Astra 3 times GPT-6.2 Astra's usage on ChatGPT Plus, Pro and Business, at the same API prices. Priors measured GPT-6.2 Astra on 27 November 2026; GPT-6.3 Astra's figure is that times 3 until it is measured."
+    },
+    "exactMultiples": {
+      "ChatGPT Plus": 22.96791382438733,
+      "ChatGPT Pro 10x": 45.93688272313841,
+      "ChatGPT Pro 20x": 45.93688272313841,
+      "ChatGPT Pro 500": 45.93688272313841
+    },
+    "tokenMixPage": {
+      "cacheRead": 0.981,
+      "freshInput": 0.0163,
+      "cacheWrite": 0,
+      "output": 0.0025,
+      "window": "2026-12-05 to 2026-12-11",
+      "note": "Measured from T3 Code usage in Codex, Dec 5 to Dec 11, medium confidence."
+    }
+  },
+  "additions": [
+    {
+      "file": "data/subscription-estimates.json",
+      "model": "GPT-6.3 Astra",
+      "source": "MyPriors preliminary",
+      "fields": {
+        "checked": "2026-12-13",
+        "provisional": true,
+        "plans": [
+          {
+            "plan": "ChatGPT Plus",
+            "before": 23.1,
+            "after": 23,
+            "exact": 22.96791382438733
+          },
+          {
+            "plan": "ChatGPT Pro 100",
+            "before": 45,
+            "after": 46,
+            "exact": 45.93688272313841,
+            "mypriorsPlan": "ChatGPT Pro 10x"
+          },
+          {
+            "plan": "ChatGPT Pro 200",
+            "before": 45,
+            "after": 46,
+            "exact": 45.93688272313841,
+            "mypriorsPlan": "ChatGPT Pro 20x"
+          },
+          {
+            "plan": "ChatGPT Pro 500",
+            "before": 45,
+            "after": 46,
+            "exact": 45.93688272313841,
+            "mypriorsPlan": "ChatGPT Pro 500"
+          }
+        ]
+      }
+    },
+    {
+      "file": "data/allowances.json",
+      "id": "p174",
+      "plan": "ChatGPT Pro 200",
+      "model": "GPT-6.3 Astra",
+      "source": "MyPriors preliminary · fee × ratio pipeline",
+      "fields": {
+        "before": 9186,
+        "after": 9200,
+        "formula": "200 × 46"
+      }
+    }
+  ],
+  "leftProvisionalUnchanged": [
+    {
+      "plan": "ChatGPT Business",
+      "reason": "No MyPriors GPT-6.3 Astra listing; OpenAI Codex pricing shows the same Plus local-message range (18–150 / 5h) without a stated numeric Business tier multiple to scale from Plus."
+    },
+    {
+      "plan": "ChatGPT Free",
+      "reason": "No MyPriors GPT-6.3 Astra listing and no OpenAI-stated numeric Free tier multiple."
+    },
+    {
+      "plan": "ChatGPT Go",
+      "reason": "No MyPriors GPT-6.3 Astra listing and no OpenAI-stated numeric Go tier multiple."
+    }
+  ],
+  "scaledRows": [],
+  "turnCosts": {
+    "note": "GPT-6.3 Astra T3 per-turn samples already match the live snapshot from the 12 Dec 2026 import; no change."
+  }
+}

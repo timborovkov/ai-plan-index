@@ -433,35 +433,35 @@
   },
   {
     "id": "p174",
-    "reviewedOn": "2026-12-11",
+    "reviewedOn": "2026-12-13",
     "sampledOn": "2026-11-27",
     "samplePlan": "ChatGPT Pro 100",
     "status": "limited",
-    "source": "https://openai.com/index/introducing-gpt-6-3-astra",
-    "monthlyBasis": "Exactly 3× the historical GPT-6.2 Astra Pro 200 allowance (p12)",
-    "tokenMix": "Inherited from the GPT-6.2 Astra Pro 100 probe; not a 6.3 measurement.",
+    "source": "https://www.mypriors.com/api/snapshot",
+    "monthlyBasis": "Pro 200 fee × MyPriors Preliminary Pro ratio 46 (200 × 46)",
+    "tokenMix": "T3 Codex 5–11 Dec 2026 mix on the MyPriors GPT-6.3 Astra page; quota itself remains Preliminary.",
     "issues": [
-      "Provisional 3× of a GPT-6.2 Astra measurement. Not a measured 6.3 quota.",
-      "OpenAI’s 3× usage claim is vendor-reported for Plus, Pro and Business.",
-      "Underlying 6.2 figure was itself scaled from Pro 100, not measured on Pro 200.",
-      "Replace when Priors or another measurement publishes 6.3."
+      "MyPriors Preliminary · OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage; not yet measured on 6.3.",
+      "Derived through the subscription-estimate pipeline (fee × rounded Preliminary ratio), not a direct Pro 200 probe.",
+      "Underlying GPT-6.2 figure was itself scaled from Pro 100.",
+      "Replace when MyPriors publishes a measured 6.3 quota."
     ]
   },
   {
     "id": "projection:GPT-6.3 Astra",
-    "reviewedOn": "2026-12-11",
+    "reviewedOn": "2026-12-13",
     "sampledOn": "2026-11-27",
     "samplePlan": "ChatGPT Pro 100",
     "status": "limited",
-    "source": "https://openai.com/index/introducing-gpt-6-3-astra",
-    "monthlyBasis": "Provisional 3× of GPT-6.2 Astra Priors ratios applied to full monthly fee",
-    "tokenMix": "See projection token mix; inherited from GPT-6.2 Astra, not measured on 6.3.",
+    "source": "https://www.mypriors.com/api/snapshot",
+    "monthlyBasis": "MyPriors Preliminary api-value ratios applied to full monthly fee",
+    "tokenMix": "T3 Codex 5–11 Dec 2026 mix from the MyPriors GPT-6.3 Astra page.",
     "issues": [
-      "Provisional 3× of GPT-6.2 Astra ratios. Not a measured 6.3 quota.",
-      "OpenAI’s 3× usage claim is vendor-reported for Plus, Pro and Business.",
-      "Ratio is transferred to another model, workload and reasoning level.",
-      "No uncertainty bound for the transferred 3× ratio.",
-      "Replace when Priors or another measurement publishes 6.3."
+      "MyPriors Preliminary · OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage; not yet measured on 6.3.",
+      "Ratio is transferred to another workload and reasoning level.",
+      "No uncertainty bound for the Preliminary 3× ratio.",
+      "ChatGPT Business, Free and Go left without a 6.3 estimate: no MyPriors listing and no OpenAI-stated numeric tier multiple.",
+      "Replace when MyPriors publishes measured 6.3 ratios."
     ]
   },
   {
