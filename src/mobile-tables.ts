@@ -484,7 +484,12 @@ function renderGuideCatalog() {
             ? "Not quantified"
             : shownRange(allowance.low, allowance.high, "money"),
         );
-        const scenario = [allowance?.model, allowance?.basis]
+        const scenario = [
+          allowance?.model,
+          allowance?.projectionBasis === "shared-pool"
+            ? "estimated from " + (allowance.anchorModel || "shared pool")
+            : allowance?.basis,
+        ]
           .filter(Boolean)
           .join(" · ");
         const detailLinks = withLinks(

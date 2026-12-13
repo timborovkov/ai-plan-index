@@ -653,5 +653,14 @@
     "samples": 339,
     "costPerAttempt": null,
     "historicalSnapshot": true
+  },
+  {
+    "model": "Composer 2.5",
+    "effort": "Default",
+    "publisher": "Artificial Analysis",
+    "source": "https://web.archive.org/web/20260615224830/https://artificialanalysis.ai/agents/coding-agents",
+    "reportedPercent": 15.9,
+    "costPerAttempt": null,
+    "harness": "Cursor CLI"
   }
 ]

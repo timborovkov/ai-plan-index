@@ -5,6 +5,9 @@ const html = await readFile(
   new URL("../outputs/AI subscription value.html", import.meta.url),
   "utf8",
 );
+const { updated: indexUpdated } = JSON.parse(
+  await readFile(new URL("../data/index.json", import.meta.url), "utf8"),
+) as { updated: string };
 const browser = await chromium.launch(
   process.env.CHROME_PATH
     ? { executablePath: process.env.CHROME_PATH }
@@ -51,7 +54,10 @@ try {
     await page.locator(".allowance-review summary").click();
     assert.match(
       await page.locator(".allowance-review").innerText(),
-      /2026-12-12[\s\S]*Sample date: not recorded[\s\S]*Recorded level: not reported[\s\S]*Value ratio transferred/,
+      new RegExp(
+        indexUpdated +
+          "[\\s\\S]*Sample date: not recorded[\\s\\S]*Recorded level: not reported[\\s\\S]*Value ratio transferred",
+      ),
     );
     assert.equal(
       await page.evaluate(

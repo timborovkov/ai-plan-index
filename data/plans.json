@@ -1404,7 +1404,19 @@
     "dictation": "Grok Voice",
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "Base weekly pool across eligible Grok and Grok Build use. Grok Build uses medium effort and standard speed. Grok 4.7 uses a 256k context window.",
-    "extras": "Unlimited Cursor Tab completions and next edits. Grok Chat, Voice, Imagine and Build. Grok Bot starts at Premium. $80/year option. Direct Grok API use is separately metered."
+    "extras": "Unlimited Cursor Tab completions and next edits. Grok Chat, Voice, Imagine and Build. Grok Bot starts at Premium. $80/year option. Direct Grok API use is separately metered.",
+    "modelAccess": {
+      "included": [
+        "Grok 4.7",
+        "Grok 4.6",
+        "Grok 4.5",
+        "Composer 2.5"
+      ],
+      "extraUsage": [],
+      "source": "https://cursor.com/docs/models-and-pricing",
+      "checked": "2026-12-12",
+      "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
+    }
   },
   {
     "name": "Grok Premium",
@@ -1417,7 +1429,19 @@
     "dictation": "Grok Voice",
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "4× the Plus weekly pool. Third-party models are billed at API list price using prepaid credit.",
-    "extras": "Unlimited Cursor Tab completions and next edits. Grok Bot and Cloud Agents share the weekly pool with Grok and Grok Build. Includes Bugbot and Origin. $300 billed annually ($25/mo equivalent) or $30 billed monthly."
+    "extras": "Unlimited Cursor Tab completions and next edits. Grok Bot and Cloud Agents share the weekly pool with Grok and Grok Build. Includes Bugbot and Origin. $300 billed annually ($25/mo equivalent) or $30 billed monthly.",
+    "modelAccess": {
+      "included": [
+        "Grok 4.7",
+        "Grok 4.6",
+        "Grok 4.5",
+        "Composer 2.5"
+      ],
+      "extraUsage": [],
+      "source": "https://cursor.com/docs/models-and-pricing",
+      "checked": "2026-12-12",
+      "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
+    }
   },
   {
     "name": "Grok Super",
@@ -1430,7 +1454,19 @@
     "dictation": "Grok Voice",
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "15× the Plus weekly pool. Third-party models are billed at API list price using prepaid credit.",
-    "extras": "Unlimited Cursor Tab completions and next edits. Grok Bot and Cloud Agents share the weekly pool. Priority at peak times and up to 1080p, 15-second Grok video. $1,000/year option."
+    "extras": "Unlimited Cursor Tab completions and next edits. Grok Bot and Cloud Agents share the weekly pool. Priority at peak times and up to 1080p, 15-second Grok video. $1,000/year option.",
+    "modelAccess": {
+      "included": [
+        "Grok 4.7",
+        "Grok 4.6",
+        "Grok 4.5",
+        "Composer 2.5"
+      ],
+      "extraUsage": [],
+      "source": "https://cursor.com/docs/models-and-pricing",
+      "checked": "2026-12-12",
+      "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
+    }
   },
   {
     "name": "Grok Ultra",
@@ -1444,7 +1480,19 @@
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "50× the Plus weekly pool. Third-party models are billed at API list price using prepaid credit.",
     "extras": "Unlimited Cursor Tab completions and next edits. Grok Bot and Cloud Agents share the weekly pool. Higher limits and early access to models and products. $2,000/year option.",
-    "auditNote": "Ultra is the $200 individual tier of The X Subscription. Cursor became Grok Build on November 30, 2026. Existing SuperGrok subscriptions can continue separately."
+    "auditNote": "Ultra is the $200 individual tier of The X Subscription. Cursor became Grok Build on November 30, 2026. Existing SuperGrok subscriptions can continue separately.",
+    "modelAccess": {
+      "included": [
+        "Grok 4.7",
+        "Grok 4.6",
+        "Grok 4.5",
+        "Composer 2.5"
+      ],
+      "extraUsage": [],
+      "source": "https://cursor.com/docs/models-and-pricing",
+      "checked": "2026-12-12",
+      "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
+    }
   },
   {
     "name": "Grok Teams Premium",
@@ -1459,7 +1507,19 @@
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "$30/seat/month. Each seat has its own weekly pool at 4× Plus. Third-party use draws from shared prepaid credit at list price plus the Grok Build Token Rate on eligible models.",
     "extras": "Unlimited Cursor Tab completions and next edits. Cloud Agents and Grok Bot share each eligible seat’s allowance with other Grok and Grok Build use. Workspace billing, mixed seat tiers and usage analytics. A linked personal X account can use the seat’s X benefits.",
-    "billingUnit": "seat"
+    "billingUnit": "seat",
+    "modelAccess": {
+      "included": [
+        "Grok 4.7",
+        "Grok 4.6",
+        "Grok 4.5",
+        "Composer 2.5"
+      ],
+      "extraUsage": [],
+      "source": "https://cursor.com/docs/models-and-pricing",
+      "checked": "2026-12-12",
+      "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
+    }
   },
   {
     "name": "Grok Teams Super",
@@ -1474,7 +1534,19 @@
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "$100/seat/month. Each seat has its own weekly pool at 15× Plus. Third-party use draws from shared prepaid credit at list price plus the Grok Build Token Rate on eligible models.",
     "extras": "Unlimited Cursor Tab completions and next edits. Cloud Agents and Grok Bot share each eligible seat’s allowance with other Grok and Grok Build use. Workspace billing, mixed seat tiers and usage analytics. Priority access at peak times.",
-    "billingUnit": "seat"
+    "billingUnit": "seat",
+    "modelAccess": {
+      "included": [
+        "Grok 4.7",
+        "Grok 4.6",
+        "Grok 4.5",
+        "Composer 2.5"
+      ],
+      "extraUsage": [],
+      "source": "https://cursor.com/docs/models-and-pricing",
+      "checked": "2026-12-12",
+      "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
+    }
   },
   {
     "name": "Grok Teams Ultra",
@@ -1489,7 +1561,19 @@
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "$200/seat/month. Each seat has its own weekly pool at 50× Plus. Third-party use draws from shared prepaid credit at list price plus the Grok Build Token Rate on eligible models.",
     "extras": "Unlimited Cursor Tab completions and next edits. Cloud Agents and Grok Bot share each eligible seat’s allowance with other Grok and Grok Build use. Workspace billing, mixed seat tiers and usage analytics. Early access to models and products.",
-    "billingUnit": "seat"
+    "billingUnit": "seat",
+    "modelAccess": {
+      "included": [
+        "Grok 4.7",
+        "Grok 4.6",
+        "Grok 4.5",
+        "Composer 2.5"
+      ],
+      "extraUsage": [],
+      "source": "https://cursor.com/docs/models-and-pricing",
+      "checked": "2026-12-12",
+      "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
+    }
   },
   {
     "name": "Grok Enterprise",
@@ -1503,7 +1587,19 @@
     "dictation": "Grok Voice",
     "models": "Grok 4.7, Grok 4.6, Grok 4.5 and Composer 2.5 in Grok Build",
     "usage": "Pooled organization usage and custom limits. Pricing and allowances are set by contract.",
-    "extras": "Cloud Agents, invoicing, SSO/SCIM, data residency and dedicated support."
+    "extras": "Cloud Agents, invoicing, SSO/SCIM, data residency and dedicated support.",
+    "modelAccess": {
+      "included": [
+        "Grok 4.7",
+        "Grok 4.6",
+        "Grok 4.5",
+        "Composer 2.5"
+      ],
+      "extraUsage": [],
+      "source": "https://cursor.com/docs/models-and-pricing",
+      "checked": "2026-12-12",
+      "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
+    }
   },
   {
     "name": "Muse Code Everyday",

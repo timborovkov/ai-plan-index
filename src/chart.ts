@@ -1694,7 +1694,8 @@ function plotAmounts(
   return positive(price) ? [tasks[0] / price, tasks[1] / price] : null;
 }
 function allowanceEffortLabel(row: ComparableAllowance) {
-  if (row.projectionBasis === "shared-pool") return "estimated from Neon";
+  if (row.projectionBasis === "shared-pool")
+    return "estimated from " + (row.anchorModel || "shared pool");
   if (row.projectionBasis === "effort-transfer")
     return (
       "Allowance extrapolated from " +
@@ -2173,7 +2174,8 @@ function pointAllowanceSource(point: ScorePoint) {
   );
 }
 function costBasisSummary(row: ComparableAllowance | undefined) {
-  if (row?.projectionBasis === "shared-pool") return "estimated from Neon";
+  if (row?.projectionBasis === "shared-pool")
+    return "estimated from " + (row.anchorModel || "shared pool");
   if (row?.projectionBasis === "effort-transfer")
     return "Allowance reused from " + row.transferEffort + " reasoning";
   if (row?.projectionBasis === "subscription-value-ratio")
@@ -2851,7 +2853,9 @@ function pointCostEvidence(point: ScorePoint) {
   if (point.metric === "fee") return "Published monthly fee";
   const measure = isSubscriptionCost(point.metric) ? "Cost" : "Usage";
   if (point.row?.projectionBasis === "shared-pool")
-    return measure + " estimated from Neon";
+    return (
+      measure + " estimated from " + (point.row.anchorModel || "shared pool")
+    );
   if (point.row?.projectionBasis === "effort-transfer")
     return (
       measure + " estimated from " + point.row.transferEffort + " allowance"
@@ -2918,6 +2922,16 @@ function subscriptionCostMethod(
   );
 }
 
+function sharedPoolAnchorLinkLabel(row: ComparableAllowance) {
+  const name = row.anchorModel || "anchor";
+  const anchor = row.anchorId
+    ? data.capacity.find((r) => r.id === row.anchorId)
+    : undefined;
+  // Only observed meter samples are "quota samples"; modeled anchors stay estimates.
+  const kind =
+    anchor?.category === "observed" ? "quota sample" : "allowance estimate";
+  return "Same-plan " + name + " " + kind;
+}
 function subscriptionProjectionMethod(row: ComparableAllowance) {
   if (row.projectionBasis === "shared-pool")
     return (
@@ -2926,12 +2940,13 @@ function subscriptionProjectionMethod(row: ComparableAllowance) {
       " allowance.</b> " +
       esc(row.method) +
       "</p>" +
+      (row.poolAssumption ? "<p>" + esc(row.poolAssumption) + "</p>" : "") +
       "<p>" +
-      link(row.source, "Same-plan Neon quota sample") +
+      link(row.source, sharedPoolAnchorLinkLabel(row)) +
       " · " +
-      link(row.poolSource, "Google shared-quota terms") +
+      link(row.poolSource, "Documented shared-pool terms") +
       " · " +
-      link(row.methodSource, "Priors debit-rate assumption") +
+      link(row.methodSource, "Equal debit-rate assumption") +
       "</p>" +
       "<p>Scores and API task costs use this exact model and reasoning level. Turn off “Include quota estimates” to require matched allowance evidence.</p>"
     );
@@ -3396,7 +3411,11 @@ function renderMonthlyValue(plans: PublishedPlan[]) {
                   ? row.mixedUsage?.note
                   : row.method || row.limitations || row.basis,
               ) +
-              "</p><p>Amounts scale to " +
+              "</p>" +
+              (row.projectionBasis === "shared-pool" && row.poolAssumption
+                ? "<p>" + esc(row.poolAssumption) + "</p>"
+                : "") +
+              "<p>Amounts scale to " +
               Math.round(share * 100) +
               "% of this scenario. Shared-pool scenarios split quota, not tokens or API dollars. Separate API credits are excluded.</p>" +
               link(row.source, "Allowance source") +

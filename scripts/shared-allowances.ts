@@ -73,13 +73,14 @@ export function sharedAllowanceProjections<Row extends ReviewedAnchor>(
         poolSource: rule.poolSource,
         checked: rule.checked,
         methodSource: rule.methodSource,
-        method: rule.assumption,
+        // Keep the anchor's method and basis so calculation details still show
+        // how that allowance was derived (sample vs modeled estimate).
+        poolAssumption: rule.assumption,
         fixedAllowance: false,
         sampleEffort: null,
         sampleEfforts: undefined,
         scenarioEffort: null,
         tierNote: null,
-        basis: "estimated from Neon",
         evidence: {
           ...anchor.evidence,
           eligible: false,
