@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { beforeAll, test } from "bun:test";
+import routes from "../src/routes.json" with { type: "json" };
 
 async function runScript(name: string) {
   const path = fileURLToPath(new URL(name, import.meta.url));
@@ -12,6 +14,37 @@ async function runScript(name: string) {
 }
 
 beforeAll(() => runScript("build.ts"));
+test("static host routing files", async () => {
+  const redirects = await readFile(
+    new URL("../dist/_redirects", import.meta.url),
+    "utf8",
+  );
+  assert.match(redirects, /^\/budget\s+\/plans\/\?view=workloads\s+308!$/m);
+  assert.match(redirects, /^\/budget\/\s+\/plans\/\?view=workloads\s+308!$/m);
+  for (const section of Object.keys(routes))
+    assert.match(
+      redirects,
+      new RegExp(`^/${section}\\s+/${section}/\\s+308$`, "m"),
+    );
+  for (const section of Object.keys(routes)) {
+    await readFile(
+      new URL("../dist/" + section + "/index.html", import.meta.url),
+      "utf8",
+    );
+  }
+  const vercel = JSON.parse(
+    await readFile(new URL("../vercel.json", import.meta.url), "utf8"),
+  );
+  assert.equal(vercel.trailingSlash, true);
+  assert(
+    vercel.redirects.some(
+      (rule: { source: string; destination: string; permanent: boolean }) =>
+        rule.source === "/budget" &&
+        rule.destination === "/plans/?view=workloads" &&
+        rule.permanent === true,
+    ),
+  );
+});
 test("allowance evidence", () => runScript("check-allowance-evidence.ts"));
 test("all allowance sources", () =>
   runScript("check-allowance-source-audit.ts"));

@@ -1,0 +1,20 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/budget",
+      "destination": "/plans/?view=workloads",
+      "permanent": true
+    },
+    {
+      "source": "/budget/",
+      "destination": "/plans/?view=workloads",
+      "permanent": true
+    },
+    {
+      "source": "/budget/index.html",
+      "destination": "/plans/?view=workloads",
+      "permanent": true
+    }
+  ]
+}

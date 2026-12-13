@@ -287,6 +287,14 @@ await writeFile(
   new URL("budget/index.html", dist),
   `<!doctype html><html lang="en"><meta charset="utf-8"><title>Workload rankings · Plans</title>${inline(transpiler.transformSync(budgetRedirect))}<a href="../plans/?view=workloads">Open workload rankings</a></html>`,
 );
+// Railway static Websites compile these into the edge release (see vercel.json too).
+const redirectLines = [
+  "/budget  /plans/?view=workloads  308!",
+  "/budget/  /plans/?view=workloads  308!",
+  "/budget/index.html  /plans/?view=workloads  308!",
+  ...Object.keys(routes).map((section) => `/${section}  /${section}/  308`),
+];
+await writeFile(new URL("_redirects", dist), redirectLines.join("\n") + "\n");
 console.log(
   "Built dist/ and the offline index for " +
     data.catalog.length +
