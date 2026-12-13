@@ -47,15 +47,18 @@ try {
     const headline = page.locator(".estimate-evidence span").filter({
       hasText: "Provisional",
     });
-    assert.equal(await headline.innerText(), "Provisional · 3× GPT-6.2 Astra");
+    assert.equal(
+      await headline.innerText(),
+      "Provisional · MyPriors Preliminary (3× GPT-6.2 Astra)",
+    );
     assert.match(
       (await headline.getAttribute("title")) || "",
-      /OpenAI says 6\.3 Astra usage is 3×/,
+      /Not yet measured/,
     );
     await page.locator(".selected-calculation summary").click();
     assert.match(
       await page.locator(".selected-calculation").innerText(),
-      /OpenAI says 6\.3 Astra usage is 3× 6\.2 Astra for Plus, Pro and Business/,
+      /MyPriors publishes these as OpenAI.s stated 3× of GPT-6\.2 Astra.s measured usage/,
     );
     assert(
       await page.locator(".score-models").isVisible(),

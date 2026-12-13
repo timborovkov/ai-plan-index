@@ -1,35 +1,35 @@
 [
   {
     "model": "GPT-6.3 Astra",
-    "source": "https://openai.com/index/introducing-gpt-6-3-astra",
+    "source": "https://www.mypriors.com/api/snapshot",
     "terms": "https://developers.openai.com/codex/pricing",
-    "checked": "2026-12-11",
-    "period": "11 Dec 2026 provisional",
-    "sample": "Provisional 3× of the GPT-6.2 Astra Priors ratios. OpenAI says 6.3 Astra usage is 3× 6.2 Astra for Plus, Pro and Business.",
-    "tokenMix": "Same assumed mix as GPT-6.2 Astra: 97.9% cache read, 1.84% fresh input, 0.01% cache write, 0.25% output (rounded). Not a 6.3 measurement.",
-    "limitations": "Provisional · 3× GPT-6.2 Astra measurement. OpenAI says 6.3 Astra usage is 3× 6.2 Astra for Plus, Pro and Business. Per-token and credit rates are identical, and Codex local limits went from 6-50 to 18-150 per 5h. Replace when Priors or another measurement publishes 6.3 ratios. Ratios inherit 6.2 rounding; they are not a measured 6.3 quota. Business has no 6.2 Astra ratio to scale.",
+    "checked": "2026-12-13",
+    "period": "13 Dec 2026 MyPriors Preliminary",
+    "sample": "MyPriors Preliminary subscription/API value ratios from the live snapshot (generated 2026-12-13T01:02:49Z) and https://www.mypriors.com/subsidies. OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage; not yet measured on 6.3.",
+    "tokenMix": "98.1% cache read, 1.63% fresh input, 0.00% cache write, 0.25% output. Measured from T3 Code usage in Codex, 5–11 Dec 2026, medium confidence (MyPriors GPT-6.3 Astra model page).",
+    "limitations": "Provisional · MyPriors Preliminary (3× GPT-6.2 Astra). Not yet measured. MyPriors still labels Plus 23× and Pro 46× as OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage. Exact snapshot multiples were 22.96791382438733 (Plus) and 45.93688272313841 (Pro 10x/20x/500); rounded to this index’s usual precision. ChatGPT Business, Free and Go have no MyPriors 6.3 listing and no OpenAI-stated numeric tier multiple to scale from Plus.",
     "provisional": true,
-    "basis": "Provisional · 3× GPT-6.2 Astra measurement. OpenAI says 6.3 Astra usage is 3× 6.2 Astra for Plus, Pro and Business. Per-token and credit rates are identical, and Codex local limits went from 6-50 to 18-150 per 5h.",
+    "basis": "Provisional · MyPriors Preliminary (3× GPT-6.2 Astra). Not yet measured. MyPriors publishes these as OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage (snapshot generated 2026-12-13T01:02:49Z; https://www.mypriors.com/api/snapshot and https://www.mypriors.com/subsidies).",
     "plans": [
       {
         "plan": "ChatGPT Plus",
         "monthlyFee": 20,
-        "apiValueRatio": 23.1
+        "apiValueRatio": 23
       },
       {
         "plan": "ChatGPT Pro 100",
         "monthlyFee": 100,
-        "apiValueRatio": 45
+        "apiValueRatio": 46
       },
       {
         "plan": "ChatGPT Pro 200",
         "monthlyFee": 200,
-        "apiValueRatio": 45
+        "apiValueRatio": 46
       },
       {
         "plan": "ChatGPT Pro 500",
         "monthlyFee": 500,
-        "apiValueRatio": 45
+        "apiValueRatio": 46
       }
     ]
   },

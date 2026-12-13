@@ -7559,33 +7559,32 @@
       "plan": "ChatGPT Pro 200",
       "model": "GPT-6.3 Astra",
       "status": "source-limited",
-      "finding": "Provisional 11 Dec 2026: exactly 3× the historical GPT-6.2 Astra Pro 200 allowance (p12, $3,062). OpenAI’s launch post says Plus, Pro and Business get 3× GPT-6.2 Astra usage; Codex local Plus limits moved from 6–50 to 18–150 per five hours; Standard per-token rates match. Not a measured 6.3 quota.",
+      "finding": "Provisional 13 Dec 2026: Pro 200 fee × MyPriors Preliminary Pro ratio 46 (200 × 46 = $9,200). Live MyPriors snapshot generated 2026-12-13T01:02:49Z still labels this as OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage; not yet measured on 6.3.",
       "sources": [
-        "https://openai.com/index/introducing-gpt-6-3-astra",
-        "https://developers.openai.com/codex/pricing"
+        "https://www.mypriors.com/api/snapshot",
+        "https://www.mypriors.com/subsidies"
       ],
       "calculation": {
         "kind": "scaled",
-        "base": 3062,
-        "factor": 3,
+        "base": 200,
+        "factor": 46,
         "tolerance": 0
       },
       "before": {
-        "low": null,
-        "high": null,
-        "sampleEffort": null,
-        "historicalSnapshot": false
-      },
-      "after": {
         "low": 9186,
         "high": 9186,
         "sampleEffort": "Low",
         "historicalSnapshot": false
       },
+      "after": {
+        "low": 9200,
+        "high": 9200,
+        "sampleEffort": "Low",
+        "historicalSnapshot": false
+      },
       "changedFields": [
         "low",
-        "high",
-        "sampleEffort"
+        "high"
       ]
     }
   ],
@@ -7593,10 +7592,10 @@
     {
       "model": "GPT-6.3 Astra",
       "status": "source-limited",
-      "finding": "Provisional 11 Dec 2026: exactly 3× the GPT-6.2 Astra Priors ratios (Plus 7.7× → 23.1×, Pro 15× → 45×). OpenAI’s launch post says Plus, Pro and Business get 3× GPT-6.2 Astra usage. Not a measured 6.3 quota. Business has no 6.2 Astra ratio to scale.",
+      "finding": "Provisional 13 Dec 2026: MyPriors live Preliminary ratios Plus 23× / Pro 46× (exact snapshot multiples 22.9679 / 45.9369). Still OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage; not yet measured on 6.3. Business, Free and Go have no MyPriors 6.3 listing and no OpenAI-stated numeric tier multiple.",
       "sources": [
-        "https://openai.com/index/introducing-gpt-6-3-astra",
-        "https://developers.openai.com/codex/pricing"
+        "https://www.mypriors.com/api/snapshot",
+        "https://www.mypriors.com/subsidies"
       ]
     },
     {

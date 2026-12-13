@@ -60,12 +60,20 @@
     ]
   },
   {
-    "title": "Provisional values (11 Dec 2026)",
-    "text": "GPT-6.3 Astra launched 11 December 2026 without measured subscription allowances. Temporary values labeled Provisional fill those gaps until independent measurements publish. ChatGPT Plus and Pro subscription/API ratios, and the Pro 200 allowance, are exactly 3× the measured GPT-6.2 Astra figures, matching OpenAI’s published 3× usage claim for Plus, Pro and Business. These are not measured 6.3 quotas, and they are not silent ratio transfers between unrelated models. Replace them when Priors publishes 6.3 figures. T3 turn costs are MyPriors T3 Code samples, checked 12 December 2026 (window 5–11 December 2026). Terminal-Bench 4.1 lists an independent Codex max row on the official leaderboard, checked 12 December 2026 (225 / 330, $1,653.02). That is the leaderboard’s own result, not OpenAI’s vendor-reported 67.3%. Ramp and DeepSWE stay empty because those sources have no 6.3 row. Business has no 6.2 Astra measurement to scale.",
+    "title": "Provisional values (13 Dec 2026)",
+    "text": "GPT-6.3 Astra still has no measured subscription allowances on MyPriors. ChatGPT Plus (23×) and Pro 100/200/500 (46×) use MyPriors’ live Preliminary figures from the 13 December 2026 snapshot (generated 2026-12-13T01:02:49Z) and /subsidies. MyPriors still labels them as OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage, not yet measured on 6.3. Exact snapshot multiples were 22.9679 (Plus) and 45.9369 (Pro); this index keeps its usual rounding. The Pro 200 ledger row (p174, $9,200) is recomputed as fee × that Preliminary Pro ratio through the subscription-estimate pipeline. Token mix is the measured T3 Codex window 5–11 December 2026 (98.1% cache read, 1.63% fresh input, 0.00% cache write, 0.25% output). ChatGPT Business, Free and Go stay without a 6.3 estimate: MyPriors lists none, and OpenAI states no numeric tier multiple to scale from Plus. T3 turn costs remain the measured samples checked 12 December 2026. Terminal-Bench 4.1 lists an independent Codex max row on the official leaderboard, checked 12 December 2026 (225 / 330, $1,653.02). Ramp and DeepSWE stay empty because those sources have no 6.3 row.",
     "links": [
       {
-        "label": "GPT-6.3 Astra launch",
-        "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+        "label": "MyPriors live snapshot",
+        "url": "https://www.mypriors.com/api/snapshot"
+      },
+      {
+        "label": "MyPriors subsidies",
+        "url": "https://www.mypriors.com/subsidies"
+      },
+      {
+        "label": "GPT-6.3 Astra on MyPriors",
+        "url": "https://www.mypriors.com/models/gpt-6.3-astra"
       },
       {
         "label": "Codex pricing",
