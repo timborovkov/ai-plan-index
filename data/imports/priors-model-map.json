@@ -178,5 +178,15 @@
     "id": "claude-sonnet-5.5",
     "sourceName": "Sonnet 5.5",
     "model": "Claude Sonnet 5.5"
+  },
+  {
+    "id": "hy-4",
+    "sourceName": "Hy4",
+    "model": "Hy4"
+  },
+  {
+    "id": "hy-4-flash",
+    "sourceName": "Hy4 Flash",
+    "model": "Hy4 Flash"
   }
 ]

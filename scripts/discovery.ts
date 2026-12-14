@@ -35,6 +35,9 @@ export function discoveryPages(
     ],
   );
   return {
+    decide: plans.filter(
+      (_, index) => data.catalog[index].billingUnit !== "seat",
+    ),
     compare: plans.filter(([name]) => data.comparisons.premium.includes(name)),
     plans,
     models: data.models

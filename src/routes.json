@@ -1,4 +1,5 @@
 {
+  "decide": ["Pick an AI coding plan by budget", "Set a monthly budget and see which AI coding subscription gives the most capable model and the most work for the money."],
   "compare": ["Compare AI coding plans", "Compare monthly usage, coding benchmarks and cloud agents across AI subscriptions."],
   "plans": ["Coding plan directory", "Filter subscriptions by monthly budget and rank the workloads their allowances cover."],
   "models": ["Model rates and benchmarks", "Explore the token prices and coding evaluations behind the plan comparisons."],

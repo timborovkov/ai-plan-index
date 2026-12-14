@@ -125,6 +125,8 @@ function placeholder(kind: string, columns: number) {
       return repeat(4, (i) =>
         block(kind, line(52 + i * 4) + line(84) + line(65)),
       );
+    case "pick":
+      return block(kind, line(34) + line(62) + line(28) + line(80) + line(71));
     case "total":
       return block(kind, line(55) + line(78));
     case "picker":

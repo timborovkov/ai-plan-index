@@ -3,3 +3,4 @@ dist/
 outputs/
 work/
 .DS_Store
+.claude/worktrees/

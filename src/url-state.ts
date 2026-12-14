@@ -74,8 +74,18 @@ function setupSharedState() {
     "compareSearch",
     "compareSort",
     "compareHosted",
+    "decideBudget",
+    "decidePriority",
+    "decideBenchmark",
+    "decideSort",
+    "decideKind",
   ] as const;
   const aliases: Record<string, string> = {
+    decideBudget: "budget",
+    decidePriority: "priority",
+    decideBenchmark: "by",
+    decideSort: "order",
+    decideKind: "kind",
     plotBenchmark: "benchmark",
     plotValue: "x",
     useShare: "use",
@@ -324,6 +334,7 @@ function setupSharedState() {
       $("plotValue").value,
     );
   renderChart();
+  renderDecide();
   renderBudgetExplorer();
   renderCapacity();
   renderModels();

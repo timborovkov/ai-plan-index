@@ -1,0 +1,630 @@
+{
+  "source": "https://www.mypriors.com/api/snapshot",
+  "snapshotUrl": "https://www.mypriors.com/api/snapshot",
+  "snapshotDate": "2026-12-14",
+  "generatedAt": "2026-12-14T13:09:36.190Z",
+  "checked": "2026-12-14",
+  "sha256": "5046738d79bff026edcbfde30df5dc2a620480c9f0fb03f036aa6f9c722f41b3",
+  "policy": "Manual review of configured Artificial Analysis variants that scripts/import-priors.ts skips. Each variant below is the only non-deprecated AA configuration for the named release, and its AA source URL names the exact model the plans list (tencent-hy4, tencent-hy4-flash, step-5, minimax-m3-1-flash, qwen3-8-flash-next). Fill only missing score/cost pairs; keep score and cost from the same observation; preserve existing rows and Terminal leaderboard fallbacks (Kimi K3.1 Pro Max is left to the existing leaderboard/additional rows). No inferred allowances or plan access.",
+  "variants": [
+    {
+      "variant": "hy-4@default~aa-tencent-hy4-d274918e",
+      "model": "Hy4",
+      "effort": "Default"
+    },
+    {
+      "variant": "hy-4-flash@high~aa-tencent-hy4-flash-a6f93165",
+      "model": "Hy4 Flash",
+      "effort": "High"
+    },
+    {
+      "variant": "aa-step-5@default~aa-step-5-17822bbd",
+      "model": "Step 5",
+      "effort": "Default"
+    },
+    {
+      "variant": "minimax-m3.1@max~aa-minimax-m3-1-flash-d49c8680",
+      "model": "MiniMax M3.1 Flash",
+      "effort": "Max"
+    },
+    {
+      "variant": "qwen-3.8-flash@default~aa-qwen3-8-flash-next-9ac3908c",
+      "model": "Qwen 3.8 Flash Next",
+      "effort": "Default"
+    }
+  ],
+  "additions": [
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Hy4",
+      "effort": "Default",
+      "fields": {
+        "aaScore": 34.5713610139983,
+        "aaTask": 1.0311060706397974,
+        "aaSource": "https://artificialanalysis.ai/models/tencent-hy4"
+      },
+      "observation": {
+        "sourceModelId": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 34.5713610139983,
+        "sourceUrl": "https://artificialanalysis.ai/models/tencent-hy4",
+        "costUsd": 1.0311060706397974,
+        "details": {
+          "costToRunIndex": 1021.460193040745,
+          "costPerTask": {
+            "cost": {
+              "total": 1.0311060706397974,
+              "input": 0.8358828927441111,
+              "nonCacheInput": 0.0055820110392,
+              "cacheRead": 0.34283748969140015,
+              "cacheWrite": 0.4874633920135111,
+              "output": 0.19522317789568608,
+              "reasoning": 0.13652058475489706,
+              "answer": 0.05870259314078903
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 0.1967780387941304
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.012656279209071822
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 0.16369733871551242
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 0.20784983026938303
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.0060401181649999995
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.008626657549
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.0110781227554
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.030762687918993822
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 0.39361699726330585
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 54586.39934222193,
+            "answer": 23471.64859687687,
+            "output": 78058.04793909879
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 813.5750515613278
+        },
+        "outputTokens": 78058.04793909879,
+        "variantId": "hy-4@default~aa-tencent-hy4-d274918e",
+        "observedAt": "2026-12-14"
+      },
+      "configuration": "aa-tencent-hy4-d274918e"
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Hy4",
+      "effort": "Default",
+      "fields": {
+        "pass": 31.2183838383838,
+        "fcTask": 1.3856655351292202,
+        "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observation": {
+        "sourceModelId": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
+        "benchmarkId": "aa-frontiercode-2-0",
+        "value": 31.2183838383838,
+        "costUsd": 1.3856655351292202,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "harness": "Stirrup",
+        "details": {
+          "field": "frontierCode20",
+          "canonicalTokenCounts": {
+            "input": 1638356131,
+            "answer": 3104732,
+            "reasoning": 7410308,
+            "cacheableInput": null
+          }
+        },
+        "variantId": "hy-4@default~aa-tencent-hy4-d274918e",
+        "observedAt": "2026-12-14"
+      },
+      "configuration": "aa-tencent-hy4-d274918e"
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Hy4",
+      "effort": "Default",
+      "fields": {
+        "fraction": 0.37878787878787906,
+        "costPerTrial": 1.6369733871551242,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+      },
+      "observation": {
+        "sourceModelId": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 37.878787878787904,
+        "costUsd": 1.6369733871551242,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 927917412,
+            "answer": 2676277,
+            "reasoning": 5464949,
+            "cacheableInput": null
+          }
+        },
+        "variantId": "hy-4@default~aa-tencent-hy4-d274918e",
+        "observedAt": "2026-12-14"
+      },
+      "configuration": "aa-tencent-hy4-d274918e"
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Hy4 Flash",
+      "effort": "High",
+      "fields": {
+        "aaScore": 24.3039032635036,
+        "aaTask": 0.05620102992965146,
+        "aaSource": "https://artificialanalysis.ai/models/tencent-hy4-flash"
+      },
+      "observation": {
+        "sourceModelId": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 24.3039032635036,
+        "sourceUrl": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+        "costUsd": 0.05620102992965146,
+        "details": {
+          "costToRunIndex": 52.205728910173846,
+          "costPerTask": {
+            "cost": {
+              "total": 0.05620102992965146,
+              "input": 0.04454596915524533,
+              "nonCacheInput": 0.0004749105165000001,
+              "cacheRead": 0.01688998411901407,
+              "cacheWrite": 0.027181074519731258,
+              "output": 0.011655060774406133,
+              "reasoning": 0.007035550116753767,
+              "answer": 0.004619510657652367
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 0.007077472272912225
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.0005774859065826451
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 0.011349208544404764
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 0.008668500943442339
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.0002599189951
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.0006470231570000001
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.0006215125038
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.001535535316245329
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 0.02546437229016416
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 25037.544899479595,
+            "answer": 16439.539706947922,
+            "output": 41477.08460642752
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 307.35014927823414
+        },
+        "outputTokens": 41477.08460642752,
+        "variantId": "hy-4-flash@high~aa-tencent-hy4-flash-a6f93165",
+        "observedAt": "2026-12-14"
+      },
+      "configuration": "aa-tencent-hy4-flash-a6f93165"
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Hy4 Flash",
+      "effort": "High",
+      "fields": {
+        "pass": 19.955353535353503,
+        "fcTask": 0.05779000628961559,
+        "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observation": {
+        "sourceModelId": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
+        "benchmarkId": "aa-frontiercode-2-0",
+        "value": 19.955353535353503,
+        "costUsd": 0.05779000628961559,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "harness": "Stirrup",
+        "details": {
+          "field": "frontierCode20",
+          "canonicalTokenCounts": {
+            "input": 808197642,
+            "answer": 2165743,
+            "reasoning": 2958130,
+            "cacheableInput": null
+          }
+        },
+        "variantId": "hy-4-flash@high~aa-tencent-hy4-flash-a6f93165",
+        "observedAt": "2026-12-14"
+      },
+      "configuration": "aa-tencent-hy4-flash-a6f93165"
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Hy4 Flash",
+      "effort": "High",
+      "fields": {
+        "fraction": 0.171717171717172,
+        "costPerTrial": 0.11349208544404764,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+      },
+      "observation": {
+        "sourceModelId": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 17.171717171717198,
+        "costUsd": 0.11349208544404764,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 842658783,
+            "answer": 2022340,
+            "reasoning": 3079524,
+            "cacheableInput": null
+          }
+        },
+        "variantId": "hy-4-flash@high~aa-tencent-hy4-flash-a6f93165",
+        "observedAt": "2026-12-14"
+      },
+      "configuration": "aa-tencent-hy4-flash-a6f93165"
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Step 5",
+      "effort": "Default",
+      "fields": {
+        "aaScore": 40.3986490634184,
+        "aaTask": 1.4778679694074635,
+        "aaSource": "https://artificialanalysis.ai/models/step-5"
+      },
+      "observation": {
+        "sourceModelId": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 40.3986490634184,
+        "sourceUrl": "https://artificialanalysis.ai/models/step-5",
+        "costUsd": 1.4778679694074635,
+        "details": {
+          "costToRunIndex": 1096.84131094,
+          "costPerTask": {
+            "cost": {
+              "total": 1.4778679694074635,
+              "input": 1.334269852507299,
+              "nonCacheInput": 0.0044092731,
+              "cacheRead": 1.0038142571915438,
+              "cacheWrite": 0.326046322215755,
+              "output": 0.14359811690016472,
+              "reasoning": 0.08032192528093701,
+              "answer": 0.06327619161922769
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 0.17249588654505504
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.009979781344140033
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 0.304334136678788
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 0.22121099114090906
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.001014192325
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.00623585855
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.00821045817
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.020609674645000006
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 0.7337769900085713
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 29748.861215161858,
+            "answer": 23435.626525639884,
+            "output": 53184.48774080174
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 416.2559247668277
+        },
+        "outputTokens": 53184.48774080174,
+        "variantId": "aa-step-5@default~aa-step-5-17822bbd",
+        "observedAt": "2026-12-14"
+      },
+      "configuration": "aa-step-5-17822bbd"
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "Step 5",
+      "effort": "Default",
+      "fields": {
+        "pass": 25.050227272727298,
+        "fcTask": 1.4747399409393938,
+        "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+      },
+      "observation": {
+        "sourceModelId": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+        "benchmarkId": "aa-frontiercode-2-0",
+        "value": 25.050227272727298,
+        "costUsd": 1.4747399409393938,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+        "harness": "Stirrup",
+        "details": {
+          "field": "frontierCode20",
+          "canonicalTokenCounts": {
+            "input": 1335289120,
+            "answer": 2779826,
+            "reasoning": 3201527,
+            "cacheableInput": null
+          }
+        },
+        "variantId": "aa-step-5@default~aa-step-5-17822bbd",
+        "observedAt": "2026-12-14"
+      },
+      "configuration": "aa-step-5-17822bbd"
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Step 5",
+      "effort": "Default",
+      "fields": {
+        "fraction": 0.444444444444444,
+        "costPerTrial": 3.04334136678788,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+      },
+      "observation": {
+        "sourceModelId": "17822bbd-acfc-4d8f-8a6a-2fdd8296c259",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 44.4444444444444,
+        "costUsd": 3.04334136678788,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 1458155284,
+            "answer": 2780222,
+            "reasoning": 3541366,
+            "cacheableInput": null
+          }
+        },
+        "variantId": "aa-step-5@default~aa-step-5-17822bbd",
+        "observedAt": "2026-12-14"
+      },
+      "configuration": "aa-step-5-17822bbd"
+    },
+    {
+      "file": "data/benchmarks/coding.json",
+      "model": "MiniMax M3.1 Flash",
+      "effort": "Max",
+      "fields": {
+        "aaScore": 29.0595214290458,
+        "aaTask": 0.492032,
+        "aaSource": "https://artificialanalysis.ai/models/minimax-m3-1-flash"
+      },
+      "observation": {
+        "sourceModelId": "d49c8680-e29b-400e-9511-824f7ddebe07",
+        "benchmarkId": "aa-intelligence-index-v5.0.2",
+        "value": 29.0595214290458,
+        "sourceUrl": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+        "costUsd": 0.4920322621418618,
+        "details": {
+          "costToRunIndex": 358.99481769657376,
+          "costPerTask": {
+            "cost": {
+              "total": 0.4920322621418618,
+              "input": 0.4090057230726167,
+              "nonCacheInput": 0.0012120177525,
+              "cacheRead": 0.295931140151249,
+              "cacheWrite": 0.11186256516886761,
+              "output": 0.08302653906924513,
+              "reasoning": 0.06186752596020828,
+              "answer": 0.021159013109036853
+            },
+            "evaluations": [
+              {
+                "slug": "aa-briefcase",
+                "weightedCostPerTask": 0.07929098373302253
+              },
+              {
+                "slug": "automationbench-aa",
+                "weightedCostPerTask": 0.003324294469046582
+              },
+              {
+                "slug": "terminalbench-4-1",
+                "weightedCostPerTask": 0.09241412160844685
+              },
+              {
+                "slug": "frontiercode-2-0",
+                "weightedCostPerTask": 0.07160106764465939
+              },
+              {
+                "slug": "omniscience",
+                "weightedCostPerTask": 0.0004741549125
+              },
+              {
+                "slug": "gdp-pdf",
+                "weightedCostPerTask": 0.00181715745
+              },
+              {
+                "slug": "hle-diamond",
+                "weightedCostPerTask": 0.0018617735400000002
+              },
+              {
+                "slug": "critpt-v2-hard",
+                "weightedCostPerTask": 0.0166462129434133
+              },
+              {
+                "slug": "terminal-bench-science",
+                "weightedCostPerTask": 0.22460249584077316
+              }
+            ]
+          },
+          "outputTokensPerTask": {
+            "reasoning": 103112.54326701383,
+            "answer": 35265.021848394754,
+            "output": 138377.56511540856
+          },
+          "estimatedByAA": false,
+          "estimatedDecodeSecondsPerTask": 1060.2811872859183
+        },
+        "outputTokens": 138377.56511540856,
+        "variantId": "minimax-m3.1@max~aa-minimax-m3-1-flash-d49c8680",
+        "observedAt": "2026-12-14"
+      },
+      "configuration": "aa-minimax-m3-1-flash-d49c8680"
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "MiniMax M3.1 Flash",
+      "effort": "Max",
+      "fields": {
+        "fraction": 0.257575757575758,
+        "costPerTrial": 0.9241412160844684,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+      },
+      "observation": {
+        "sourceModelId": "d49c8680-e29b-400e-9511-824f7ddebe07",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 25.7575757575758,
+        "costUsd": 0.9241412160844684,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 2553516241,
+            "answer": 3632565,
+            "reasoning": 13664792,
+            "cacheableInput": null
+          }
+        },
+        "variantId": "minimax-m3.1@max~aa-minimax-m3-1-flash-d49c8680",
+        "observedAt": "2026-12-14"
+      },
+      "configuration": "aa-minimax-m3-1-flash-d49c8680"
+    },
+    {
+      "file": "data/benchmarks/terminal-model-cards.json",
+      "model": "Qwen 3.8 Flash Next",
+      "effort": "Default",
+      "fields": {
+        "fraction": 0.242424242424242,
+        "costPerTrial": 0.8996948992724239,
+        "harness": "mini-SWE-agent",
+        "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+      },
+      "observation": {
+        "sourceModelId": "9ac3908c-9eb2-44db-8c01-3ec7da6fc2ae",
+        "benchmarkId": "aa-terminalbench-v4-1",
+        "value": 24.2424242424242,
+        "costUsd": 0.8996948992724239,
+        "sourceUrl": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+        "harness": "mini-SWE-agent",
+        "details": {
+          "field": "terminalBench41",
+          "canonicalTokenCounts": {
+            "input": 2827848881,
+            "answer": 4599920,
+            "reasoning": 11088183,
+            "cacheableInput": null
+          }
+        },
+        "variantId": "qwen-3.8-flash@default~aa-qwen3-8-flash-next-9ac3908c",
+        "observedAt": "2026-12-14"
+      },
+      "configuration": "aa-qwen3-8-flash-next-9ac3908c"
+    }
+  ],
+  "skipped": [
+    {
+      "model": "MiniMax M3.1 Flash",
+      "effort": "Max",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "minimax-m3.1@max~aa-minimax-m3-1-flash-d49c8680",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Qwen 3.8 Flash Next",
+      "effort": "Default",
+      "benchmark": "aa-intelligence-index-v5.0.2",
+      "variant": "qwen-3.8-flash@default~aa-qwen3-8-flash-next-9ac3908c",
+      "reason": "Already indexed"
+    },
+    {
+      "model": "Qwen 3.8 Flash Next",
+      "effort": "Default",
+      "benchmark": "aa-frontiercode-2-0",
+      "variant": "qwen-3.8-flash@default~aa-qwen3-8-flash-next-9ac3908c",
+      "reason": "Already indexed"
+    }
+  ]
+}
