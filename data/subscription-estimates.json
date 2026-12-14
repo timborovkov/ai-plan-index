@@ -9,7 +9,7 @@
     "tokenMix": "98.1% cache read, 1.63% fresh input, 0.00% cache write, 0.25% output. Measured from T3 Code usage in Codex, 5–11 Dec 2026, medium confidence (MyPriors GPT-6.3 Astra model page).",
     "limitations": "Provisional · MyPriors Preliminary (3× GPT-6.2 Astra). Not yet measured. MyPriors still labels Plus 23× and Pro 46× as OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage. Exact snapshot multiples were 22.96791382438733 (Plus) and 45.93688272313841 (Pro 10x/20x/500); rounded to this index’s usual precision. ChatGPT Business, Free and Go have no MyPriors 6.3 listing and no OpenAI-stated numeric tier multiple to scale from Plus.",
     "provisional": true,
-    "basis": "Provisional · MyPriors Preliminary (3× GPT-6.2 Astra). Not yet measured. MyPriors publishes these as OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage (snapshot generated 2026-12-13T01:02:49Z; https://www.mypriors.com/api/snapshot and https://www.mypriors.com/subsidies).",
+    "basis": "Provisional · MyPriors Preliminary (3× GPT-6.2 Astra). Not yet measured. MyPriors publishes these as OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage (snapshot generated 2026-12-13T01:02:49Z; https://www.mypriors.com/api/snapshot and https://www.mypriors.com/subsidies). SemiAnalysis cross-check, 14 Dec 2026: $10,474/month, 52×; not used, different method (https://x.com/SemiAnalysis_/status/2132309660434571639).",
     "plans": [
       {
         "plan": "ChatGPT Plus",
