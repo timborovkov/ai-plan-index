@@ -18,6 +18,7 @@ type State = {
   options: Option[];
   top: number;
   pick?: Option;
+  weak: Set<Option>;
 };
 declare function decideState(): State;
 declare const comparedPlans: string[];
@@ -87,11 +88,18 @@ try {
             const state = decideState();
             const floor = decidePriorities[state.priority].floor;
             const priced = state.options.filter((o) => o.tasks);
-            const eligible = priced.filter(
+            const aboveFloor = priced.filter(
               (o) => o.score >= state.top * floor - 1e-9,
             );
+            // Single-benchmark outliers are passed over while anything else
+            // clears the floor.
+            const guarded = aboveFloor.filter((o) => !state.weak.has(o));
+            const eligible = guarded.length ? guarded : aboveFloor;
             return {
               budget: state.budget,
+              outlierPicked: Boolean(
+                guarded.length && state.pick && state.weak.has(state.pick),
+              ),
               pick: state.pick && {
                 name: state.pick.plan.name,
                 price: state.pick.plan.price,
@@ -126,6 +134,7 @@ try {
           assert.equal(result.invented, 0, context + ": invented usage");
           assert(result.pick, context + ": no pick");
           assert(!result.pick.seat, context + ": per-seat plan picked");
+          assert(!result.outlierPicked, context + ": outlier picked");
           assert(result.pick.price <= budget, context);
           if (result.eligible)
             assert.equal(

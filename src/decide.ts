@@ -165,11 +165,11 @@ const decidePriorities: Record<
     why: "It has the highest score you can afford. Where plans tie, this one covers the most work.",
   },
   volume: {
-    floor: 0.7,
+    floor: 0.8,
     kicker: "Most work",
     title: "If you want the most work done",
     hint: "Choose this for a high volume of routine tasks.",
-    why: "It covers the most work per month among plans scoring at least 70% of the best score you can afford.",
+    why: "It covers the most work per month among plans scoring at least 80% of the best score you can afford.",
   },
 };
 function decidePriority() {
@@ -184,14 +184,54 @@ function decideTop(options: DecideOption[]) {
   );
 }
 const decideWork = (o: DecideOption) => o.tasks?.[0] ?? -1;
-function decideEligible(option: DecideOption, top: number, priority: string) {
+// Cross-benchmark guard: a configuration that looks strong on the chosen
+// benchmark but falls below this share of the best affordable score on another
+// coding benchmark is a single-benchmark outlier, and is not named as a pick.
+// A configuration without a score on the other benchmark is not penalized.
+const decideGuardBenchmarks = ["frontier", "codingIndex", "terminal"];
+const decideGuardFloor = 0.7;
+let decideWeak = new Set<DecideOption>();
+function decideGuard(
+  options: DecideOption[],
+  evaluation: string,
+  budget: number,
+) {
+  const weak = new Set<DecideOption>();
+  const key = (o: DecideOption) => [o.plan.name, o.model, o.effort].join("|");
+  for (const other of decideGuardBenchmarks) {
+    if (other === evaluation) continue;
+    const pool = [...decideOptions(other).values()]
+      .flat()
+      .filter((o) => o.plan.price <= budget);
+    const top = decideTop(pool);
+    if (top <= 0) continue;
+    const scores = new Map(pool.map((o) => [key(o), o.score]));
+    for (const option of options) {
+      const score = scores.get(key(option));
+      if (score !== undefined && score < top * decideGuardFloor - 1e-9)
+        weak.add(option);
+    }
+  }
+  return weak;
+}
+function decideClearsFloor(
+  option: DecideOption,
+  top: number,
+  priority: string,
+) {
   return (
     Boolean(option.tasks) &&
     option.score >= top * decidePriorities[priority].floor - 1e-9
   );
 }
+function decideEligible(option: DecideOption, top: number, priority: string) {
+  return decideClearsFloor(option, top, priority) && !decideWeak.has(option);
+}
 function decideBest(options: DecideOption[], top: number, priority: string) {
-  const eligible = options.filter((o) => decideEligible(o, top, priority));
+  let eligible = options.filter((o) => decideEligible(o, top, priority));
+  // When the guard leaves nothing, the floor alone decides.
+  if (!eligible.length)
+    eligible = options.filter((o) => decideClearsFloor(o, top, priority));
   if (eligible.length)
     return eligible.sort(
       (a, b) =>
@@ -807,8 +847,18 @@ function decideState() {
   );
   const options = plans.flat();
   const top = decideTop(options);
+  decideWeak = decideGuard(options, evaluation, budget);
   const pick = options.length ? decideBest(options, top, priority) : undefined;
-  return { budget, evaluation, priority, plans, options, top, pick };
+  return {
+    budget,
+    evaluation,
+    priority,
+    plans,
+    options,
+    top,
+    pick,
+    weak: decideWeak,
+  };
 }
 function renderDecide() {
   const { budget, evaluation, priority, plans, options, top, pick } =
