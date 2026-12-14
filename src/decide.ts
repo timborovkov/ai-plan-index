@@ -165,11 +165,11 @@ const decidePriorities: Record<
     why: "It has the highest score you can afford. Where plans tie, this one covers the most work.",
   },
   volume: {
-    floor: 0.7,
+    floor: 0.8,
     kicker: "Most work",
     title: "If you want the most work done",
     hint: "Choose this for a high volume of routine tasks.",
-    why: "It covers the most work per month among plans scoring at least 70% of the best score you can afford.",
+    why: "It covers the most work per month among plans scoring at least 80% of the best score you can afford.",
   },
 };
 function decidePriority() {
