@@ -289,6 +289,62 @@ await writeFile(
   new URL("budget/index.html", dist),
   `<!doctype html><html lang="en"><meta charset="utf-8"><title>Workload rankings · Plans</title>${inline(transpiler.transformSync(budgetRedirect))}<a href="../plans/?view=workloads">Open workload rankings</a></html>`,
 );
+// Railway static Websites serve dist/404.html for unmatched paths once the
+// root Staticfile turns off the SPA index.html fallback.
+await writeFile(
+  new URL("404.html", dist),
+  `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Page not found | Tim’s AI Plan Index</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+(() => {
+  let preference = "system";
+  try {
+    const stored = localStorage.getItem("ai-subscriptions-theme");
+    if (stored === "light" || stored === "dark") preference = stored;
+  } catch {}
+  const dark = preference === "system" ? matchMedia("(prefers-color-scheme: dark)").matches : preference === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+})();
+</script>
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .not-found { min-block-size: 100dvh; display: grid; place-items: center; padding: 48px var(--gutter); text-align: center; }
+  .not-found-card { display: grid; justify-items: center; gap: 14px; max-inline-size: 34rem; }
+  .not-found .brand { margin-block-end: 18px; }
+  .not-found-code { margin: 0; color: var(--muted); font-size: var(--text-caption); letter-spacing: .14em; text-transform: uppercase; }
+  .not-found h1 { margin: 0; font: var(--weight-regular) var(--text-title)/1.15 var(--editorial); letter-spacing: -.02em; }
+  .not-found p { margin: 0; color: var(--muted); font-size: var(--text-reading); }
+  .not-found-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; margin-block-start: 12px; }
+  .not-found-actions .choose-plans { min-block-size: 40px; padding: 8px 16px; border: 1px solid var(--accent); border-radius: var(--radius-sm); text-decoration: none; font-size: var(--text-ui); }
+  .not-found-actions .not-found-secondary { display: inline-flex; align-items: center; min-block-size: 40px; font-size: var(--text-ui); }
+</style>
+</head>
+<body>
+<main class="not-found">
+  <div class="not-found-card">
+    <a class="brand" href="/compare/">Tim's AI Plan Index</a>
+    <p class="not-found-code">404 · Page not found</p>
+    <h1>This page doesn’t exist.</h1>
+    <p>The link may be outdated or mistyped. The plan directory lists every AI coding subscription in the index.</p>
+    <div class="not-found-actions">
+      <a class="choose-plans" href="/plans/">Open the plan directory</a>
+      <a class="not-found-secondary" href="/compare/">Compare plans</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>
+`,
+);
 // Railway static Websites compile these into the edge release (see vercel.json too).
 const redirectLines = [
   "/budget  /plans/?view=workloads  308!",
