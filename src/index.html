@@ -92,7 +92,7 @@ __STYLE_ENTRY__
             <button type="button" data-budget="100" aria-pressed="false">$100</button>
             <button type="button" data-budget="200" aria-pressed="true">$200</button>
           </div>
-          <label class="budget-custom field-shell"><span aria-hidden="true">$</span><input type="number" id="decideBudget" min="1" max="1000" step="1" value="200" inputmode="numeric" aria-label="Monthly budget in US dollars"><span aria-hidden="true">/ month</span></label>
+          <label class="budget-custom field-shell"><span aria-hidden="true">$</span><input type="number" id="decideBudget" min="1" max="1000" step="1" value="200" inputmode="numeric" aria-label="Monthly budget in dollars"><span aria-hidden="true">/ month</span></label>
         </div>
         <div class="priority-picker">
           <span class="budget-picker-label" id="decidePriorityLabel">and I care most about</span>
@@ -103,7 +103,6 @@ __STYLE_ENTRY__
           </div>
           <input type="hidden" id="decidePriority" value="balanced">
         </div>
-        <p class="decide-currency">Prices are in US dollars before tax. In the euro area, expect to pay roughly the same number in euros once VAT is added.</p>
       </div>
       <div id="decidePick" class="decide-pick" aria-live="polite"><!--loading:pick--></div>
     </div>
@@ -281,7 +280,7 @@ __STYLE_ENTRY__
   </section>
   <section id="sources" class="workspace-pane" hidden>
     <div class="section-head"><div><h1>Sources and assumptions</h1></div></div>
-    <div class="guide-note"><p><b>Data snapshot</b> · <time datetime="__SNAPSHOT_ISO__">__SNAPSHOT_DISPLAY__</time> · USD before tax</p><p>My Grok Bot reviews this guide weekly. Confirm prices, limits, and availability with the provider before subscribing.</p></div>
+    <div class="guide-note"><p><b>Data snapshot</b> · <time datetime="__SNAPSHOT_ISO__">__SNAPSHOT_DISPLAY__</time></p><p>My Grok Bot reviews this guide weekly.</p></div>
     <div class="method-grid" id="methods"><!--loading:cards--></div>
   </section>
   <footer>

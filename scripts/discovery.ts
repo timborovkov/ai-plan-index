@@ -117,7 +117,7 @@ export function readingView(
     escapeHtml(description) +
     "</p><p>Data as of " +
     updated +
-    " · USD before tax</p><ul>" +
+    "</p><ul>" +
     entries +
     '</ul><p><a href="' +
     base +
@@ -189,7 +189,7 @@ export async function writeDiscovery(
     "\n\n> Independent comparison by Tim Borovkov of AI coding subscriptions, included usage and coding benchmark results.\n\n" +
     "Data snapshot: " +
     data.updated +
-    ". Prices are in USD before tax. Monthly subscription fees and API-equivalent usage estimates are separate measures. Check each estimate’s source, model and reasoning effort. Alternative workloads on the same plan share its allowance.\n\n" +
+    ". Monthly subscription fees and API-equivalent usage estimates are separate measures. Check each estimate’s source, model and reasoning effort. Alternative workloads on the same plan share its allowance.\n\n" +
     "## Pages\n\n" +
     links +
     "\n\n## Data\n\n- [Published index (JSON)](" +
