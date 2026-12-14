@@ -72,8 +72,16 @@ function showBudgetFilters(open: boolean) {
   refinePanel.hidden = !open;
   refineToggle.setAttribute("aria-expanded", String(open));
 }
+// HTMLElement.hidden is boolean | string. The getter returns false when the
+// panel is shown, true when it is concealed, and "until-found" for the
+// find-in-page hidden state. Other strings are not concealed states.
+function budgetPanelIsConcealed(
+  hidden: boolean | string,
+): hidden is true | "until-found" {
+  return hidden === true || hidden === "until-found";
+}
 refineToggle.addEventListener("click", () =>
-  showBudgetFilters(refinePanel.hidden),
+  showBudgetFilters(budgetPanelIsConcealed(refinePanel.hidden)),
 );
 refinePanel.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
