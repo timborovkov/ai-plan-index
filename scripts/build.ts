@@ -24,6 +24,8 @@ const modules = {
   __ATLAS_NAVIGATION__: "navigation.ts",
   __ATLAS_CHART__: "chart.ts",
   __ATLAS_BUDGET__: "budget.ts",
+  __ATLAS_DECIDE__: "decide.ts",
+  __ATLAS_SELECT__: "select.ts",
   __ATLAS_URL_STATE__: "url-state.ts",
 };
 const [
@@ -113,7 +115,7 @@ await Promise.all([
   mkdir(new URL("outputs/", root), { recursive: true }),
 ]);
 let offlineStyles = styles;
-for (const name of ["ui", "editorial"]) {
+for (const name of ["ui", "display"]) {
   const path = "fonts/" + name + ".woff2";
   const [font, license] = await Promise.all([
     readFile(new URL(path, src)),
@@ -176,7 +178,7 @@ for (const [section, [title, description]] of Object.entries(routes)) {
     new URL("social/" + section + ".png", src),
     new URL("social/" + section + ".png", dist),
   );
-  for (const home of section === "compare" ? [false, true] : [false]) {
+  for (const home of section === "decide" ? [false, true] : [false]) {
     const base = home ? "./" : "../";
     const directory = home ? dist : new URL(section + "/", dist);
     await mkdir(directory, { recursive: true });
@@ -268,7 +270,7 @@ for (const [section, [title, description]] of Object.entries(routes)) {
         return 'data-route="' + id + '" href="' + base + target + '"';
       })
       .replace(
-        /(<section id="([^"]+)" class="workspace-pane"[^>]*?)>/g,
+        /(<section id="([^"]+)" class="workspace-pane[^"]*"[^>]*?)>/g,
         (_, tag, id) =>
           tag.replace(" hidden", "") + (id === pane ? "" : " hidden") + ">",
       )

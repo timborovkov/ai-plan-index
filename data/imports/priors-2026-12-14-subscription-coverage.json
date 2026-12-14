@@ -1,0 +1,242 @@
+{
+  "source": "https://www.mypriors.com/api/snapshot",
+  "snapshotUrl": "https://www.mypriors.com/api/snapshot",
+  "subsidiesUrl": "https://www.mypriors.com/subsidies",
+  "snapshotDate": "2026-12-14",
+  "generatedAt": "2026-12-14T13:09:36.190Z",
+  "checked": "2026-12-14",
+  "sha256": "5046738d79bff026edcbfde30df5dc2a620480c9f0fb03f036aa6f9c722f41b3",
+  "policy": "Add model- and plan-specific subscription/API value ratios that MyPriors publishes on each model's 'Where to run it' tab (rendered 2026-12-14) for current models that had no estimate: Haiku 5.5, GPT-6 Luna and Kimi K3. Refresh Sonnet 5.5 to the currently published figures. Ratios are the rounded values shown on the model pages; the matching subscription-token-price observations from the live snapshot are retained here. Only plans whose MyPriors fee equals the catalog fee are imported; reseller, legacy and CNY-priced tiers are not. Never borrow another model's or plan's ratio. The allowance ledger is unchanged.",
+  "notImported": [
+    {
+      "model": "Grok 4.7",
+      "reason": "MyPriors lists X Plus 24×, X Premium 26×, X Super 17× and X Ultra 17× (one subscriber's weekly pool, Plus/Super/Ultra low confidence). Super and Ultra do not follow the 15× and 50× pool multiples this index records from grok.com/pricing, so the tier identity or multiples need review first."
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "reason": "Snapshot lists only OpenCode Go promotional caps for kimi-k3.1; no Kimi Plus/Pro/Max/Ultra measurement."
+    },
+    {
+      "model": "MiniMax M4 / M3.1 Flash",
+      "reason": "Snapshot lists only OpenCode Go and Command Code reseller caps; no MiniMax M Plan measurement for these releases (the M3 Token Plan rows are a superseded model)."
+    },
+    {
+      "model": "Mistral Large 4",
+      "reason": "The 21× Mistral Vibe Pro figure rests on the same unpublished $300 account report already recorded as a modeled Medium 3.5 allowance; not a measured Large 4 pool."
+    },
+    {
+      "model": "GLM 5.4, Qwen4-Max, DeepSeek, Hy4",
+      "reason": "Direct-plan rows are CNY-priced domestic tiers (GLM Coding ¥, 阿里云百炼, Tencent Token Plan) whose fees differ from the catalog's international plans; the Qwen Token Plan Standard 4.9× preliminary reading is already in the ledger."
+    }
+  ],
+  "additions": [
+    {
+      "file": "data/subscription-estimates.json",
+      "model": "Haiku 5.5",
+      "source": "https://www.mypriors.com/models/claude-haiku-5.5",
+      "variantId": "claude-haiku-5.5@max",
+      "observationDataDate": "2026-09-29~2026-10-03",
+      "listPrice": {
+        "cached": 0.01,
+        "input": 0.1,
+        "output": 0.5
+      },
+      "standardMix": {
+        "cache": 0.97,
+        "input": 0,
+        "cacheWrite": 0.025,
+        "output": 0.005
+      },
+      "fields": {
+        "checked": "2026-12-14",
+        "plans": [
+          {
+            "plan": "Claude Pro",
+            "monthlyFee": 20,
+            "apiValueRatio": 46,
+            "mypriorsPlan": "Claude Pro",
+            "snapshotUsdPerMtok": 0.00033533247,
+            "snapshotConfidence": "low"
+          },
+          {
+            "plan": "Claude Max",
+            "monthlyFee": 100,
+            "apiValueRatio": 55,
+            "mypriorsPlan": "Claude Max 5x",
+            "snapshotUsdPerMtok": 0.00027929123,
+            "snapshotConfidence": "low"
+          },
+          {
+            "plan": "Claude Ultra",
+            "monthlyFee": 200,
+            "apiValueRatio": 47,
+            "mypriorsPlan": "Claude Ultra",
+            "snapshotUsdPerMtok": 0.00032472098,
+            "snapshotConfidence": "low"
+          }
+        ]
+      }
+    },
+    {
+      "file": "data/subscription-estimates.json",
+      "model": "GPT-6 Luna",
+      "source": "https://www.mypriors.com/models/gpt-6-luna",
+      "variantId": "gpt-6-luna@max",
+      "observationDataDate": "2026-09-27~2026-09-28",
+      "listPrice": {
+        "cached": 0.01,
+        "input": 0.1,
+        "output": 0.5
+      },
+      "standardMix": {
+        "cache": 0.97,
+        "input": 0.025,
+        "output": 0.005
+      },
+      "fields": {
+        "checked": "2026-12-14",
+        "plans": [
+          {
+            "plan": "ChatGPT Plus",
+            "monthlyFee": 20,
+            "apiValueRatio": 6.8,
+            "mypriorsPlan": "ChatGPT Plus",
+            "snapshotUsdPerMtok": 0.0021732044,
+            "snapshotConfidence": "high"
+          },
+          {
+            "plan": "ChatGPT Pro 100",
+            "monthlyFee": 100,
+            "apiValueRatio": 14,
+            "mypriorsPlan": "ChatGPT Pro 10x",
+            "snapshotUsdPerMtok": 0.0010866022,
+            "snapshotConfidence": "medium"
+          },
+          {
+            "plan": "ChatGPT Pro 200",
+            "monthlyFee": 200,
+            "apiValueRatio": 14,
+            "mypriorsPlan": "ChatGPT Pro 20x",
+            "snapshotUsdPerMtok": 0.0010866022,
+            "snapshotConfidence": "medium"
+          },
+          {
+            "plan": "ChatGPT Pro 500",
+            "monthlyFee": 500,
+            "apiValueRatio": 14,
+            "mypriorsPlan": "ChatGPT Pro 500",
+            "snapshotUsdPerMtok": 0.0010866022,
+            "snapshotConfidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "file": "data/subscription-estimates.json",
+      "model": "Kimi K3",
+      "source": "https://www.mypriors.com/models/kimi-k3",
+      "variantId": "kimi-k3@max",
+      "observationDataDate": "2026-10-27",
+      "listPrice": {
+        "cached": 0.3,
+        "input": 3,
+        "output": 15
+      },
+      "standardMix": {
+        "cache": 0.97,
+        "input": 0.025,
+        "output": 0.005
+      },
+      "fields": {
+        "checked": "2026-12-14",
+        "plans": [
+          {
+            "plan": "Kimi Plus",
+            "monthlyFee": 19,
+            "apiValueRatio": 4.5,
+            "mypriorsPlan": "Kimi Plus",
+            "snapshotUsdPerMtok": 0.097435897,
+            "snapshotConfidence": "medium"
+          },
+          {
+            "plan": "Kimi Pro",
+            "monthlyFee": 39,
+            "apiValueRatio": 11,
+            "mypriorsPlan": "Kimi Pro",
+            "snapshotUsdPerMtok": 0.04008222,
+            "snapshotConfidence": "medium"
+          },
+          {
+            "plan": "Kimi Max",
+            "monthlyFee": 99,
+            "apiValueRatio": 8.5,
+            "mypriorsPlan": "Kimi Max",
+            "snapshotUsdPerMtok": 0.052160169,
+            "snapshotConfidence": "medium"
+          },
+          {
+            "plan": "Kimi Ultra",
+            "monthlyFee": 199,
+            "apiValueRatio": 8.4,
+            "mypriorsPlan": "Kimi Ultra",
+            "snapshotUsdPerMtok": 0.052437418,
+            "snapshotConfidence": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "file": "data/subscription-estimates.json",
+      "model": "Sonnet 5.5",
+      "source": "https://www.mypriors.com/models/claude-sonnet-5.5",
+      "variantId": "claude-sonnet-5.5@max",
+      "observationDataDate": "2026-12-06~2026-12-08",
+      "listPrice": {
+        "cached": 0.1,
+        "input": 2,
+        "output": 10
+      },
+      "standardMix": {
+        "cache": 0.97,
+        "input": 0,
+        "cacheWrite": 0.025,
+        "output": 0.005
+      },
+      "fields": {
+        "checked": "2026-12-14",
+        "previous": {
+          "checked": "2026-12-06",
+          "period": "28 Nov–4 Dec 2026",
+          "sample": "T3 Code usage in Claude Code, medium confidence",
+          "tokenMix": "97.3% cache read, 0.05% fresh input, 2.19% cache write, 0.42% output"
+        },
+        "plans": [
+          {
+            "plan": "Claude Pro",
+            "before": 64,
+            "after": 40,
+            "mypriorsPlan": "Claude Pro",
+            "snapshotUsdPerMtok": 0.0052273915,
+            "snapshotConfidence": "medium"
+          },
+          {
+            "plan": "Claude Max",
+            "before": 77,
+            "after": 77,
+            "mypriorsPlan": "Claude Max 5x",
+            "snapshotUsdPerMtok": 0.0027271736,
+            "snapshotConfidence": "low"
+          },
+          {
+            "plan": "Claude Ultra",
+            "before": 66,
+            "after": 66,
+            "mypriorsPlan": "Claude Ultra",
+            "snapshotUsdPerMtok": 0.0031707781,
+            "snapshotConfidence": "low"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -28,7 +28,7 @@ try {
     assert.equal(await page.locator("#plotBenchmark").inputValue(), "frontier");
     assert.equal(
       await page.locator(".point-toggle").count(),
-      45,
+      56,
       "default uses the broadest cost coverage",
     );
     const openaiDots = await page.evaluate(() => {
@@ -114,8 +114,8 @@ try {
       await page
         .locator('.level-point[data-level-plan="Claude Ultra"]')
         .count(),
-      14,
-      "Claude has fifteen single-model combinations; the mixed fallback cost is unallocated",
+      19,
+      "Claude has twenty single-model combinations including five Haiku levels; the mixed fallback cost is unallocated",
     );
     assert.equal(
       await page.locator(".level-point[title]").count(),

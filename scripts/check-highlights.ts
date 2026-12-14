@@ -29,7 +29,7 @@ try {
       page
         .locator(".score-area button[data-point-key]")
         .filter({ hasText: "GPT-6.3 Astra " + effort });
-    assert.equal(await points.count(), 45);
+    assert.equal(await points.count(), 56);
     assert.equal(
       await page.locator(".score-dot.active").count(),
       0,
@@ -489,8 +489,19 @@ try {
         for (const scale of metric === "subscriptionCost"
           ? ["log"]
           : ["linear", "log"]) {
-          if (metric !== "subscriptionCost")
+          if (metric !== "subscriptionCost") {
+            // A measured zero (GPT-6 Luna at Low resolves no Terminal trials) has no log position.
+            const zero = await page.evaluate(() =>
+              plottedScorePoints.some((p) => !(p.low > 0 && p.high > 0)),
+            );
+            assert.equal(
+              await page.locator("#plotScale [value=log]").isDisabled(),
+              zero,
+              "log scale is offered exactly when every value is positive",
+            );
+            if (scale === "log" && zero) continue;
             await page.locator("#plotScale").selectOption(scale);
+          }
           assert.match(
             await page.locator(".explorer-plot-heading").innerText(),
             /Top right is better/,

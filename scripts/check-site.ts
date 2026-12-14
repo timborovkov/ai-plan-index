@@ -379,8 +379,15 @@ try {
       const response = page.waitForResponse(
         (r) => new URL(r.url()).pathname === "/data.json",
       );
+      // The home page answers the budget question; Compare keeps its own route.
       await page.goto(url);
       const dataset: IndexData = await (await response).json();
+      await page.locator("#decidePick .shelf-label").waitFor();
+      assert(await page.locator("#decide").isVisible());
+      assert(await page.locator("#compare").isHidden());
+      assert.equal(await page.locator("#decideBudget").inputValue(), "200");
+      assert.match(await page.title(), /Pick an AI coding plan by budget/);
+      await page.goto(new URL("compare/", url).href);
       await page
         .locator("#chart .chart-series")
         .first()
@@ -721,7 +728,7 @@ try {
           .textContent()) ?? "",
         /\$3,686–\$4,074/,
       );
-      await page.goto(url);
+      await page.goto(new URL("compare/", url).href);
       await page.waitForFunction(
         () => !document.documentElement.hasAttribute("data-load"),
       );
@@ -1821,11 +1828,14 @@ try {
         [...new Set(projections.costs.map((r) => r.model))].sort(),
         [
           "Fable 5.2",
+          "GPT-6 Luna",
           "GPT-6.1 Terra",
           "GPT-6.2 Astra",
           "GPT-6.2 Sol",
           "GPT-6.3 Astra",
           "Gemini 4 Neon",
+          "Haiku 5.5",
+          "Kimi K3",
           "Opus 5.5",
           "Sonnet 5.5",
         ],

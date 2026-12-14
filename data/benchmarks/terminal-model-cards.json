@@ -810,5 +810,77 @@
     "costPerTrial": 4.149587611056879,
     "harness": "mini-SWE-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "MiniMax M4",
+    "effort": "Medium",
+    "fraction": 0.484848484848485,
+    "costPerTrial": 2.9415559992424245,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "MiniMax M4",
+    "effort": "Xhigh",
+    "fraction": 0.44949494949495,
+    "costPerTrial": 3.5092492651515155,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "MiniMax M4",
+    "effort": "High",
+    "fraction": 0.419191919191919,
+    "costPerTrial": 3.3419105628787875,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "MiniMax M4",
+    "effort": "Low",
+    "fraction": 0.494949494949495,
+    "costPerTrial": 2.794400414393939,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Hy4",
+    "effort": "Default",
+    "fraction": 0.37878787878787906,
+    "costPerTrial": 1.6369733871551242,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Hy4 Flash",
+    "effort": "High",
+    "fraction": 0.171717171717172,
+    "costPerTrial": 0.11349208544404764,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Step 5",
+    "effort": "Default",
+    "fraction": 0.444444444444444,
+    "costPerTrial": 3.04334136678788,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "MiniMax M3.1 Flash",
+    "effort": "Max",
+    "fraction": 0.257575757575758,
+    "costPerTrial": 0.9241412160844684,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "Qwen 3.8 Flash Next",
+    "effort": "Default",
+    "fraction": 0.242424242424242,
+    "costPerTrial": 0.8996948992724239,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
   }
 ]

@@ -59,6 +59,11 @@ test(
   () => runScript("check-site.ts"),
   360_000,
 );
+test(
+  "budget answer and option menus",
+  () => runScript("check-decide.ts"),
+  240_000,
+);
 test("comparison explorer", () => runScript("check-explorer.ts"), 120_000);
 test("search and provider marks", () => runScript("check-search.ts"), 120_000);
 test("score highlights", () => runScript("check-highlights.ts"), 120_000);

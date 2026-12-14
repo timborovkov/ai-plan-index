@@ -24,7 +24,8 @@ type WorkspaceElements = Record<"clearScoreHighlights", HTMLButtonElement> &
     | "compareStarter"
     | "compareMidrange"
     | "comparePremium"
-    | "compareClear",
+    | "compareClear"
+    | "decideMore",
     HTMLButtonElement
   > &
   Record<
@@ -39,7 +40,10 @@ type WorkspaceElements = Record<"clearScoreHighlights", HTMLButtonElement> &
     | "budgetModel"
     | "budgetMetric"
     | "metricSelect"
-    | "compareSort",
+    | "compareSort"
+    | "decideBenchmark"
+    | "decideSort"
+    | "decideKind",
     HTMLSelectElement
   > &
   Record<
@@ -60,7 +64,9 @@ type WorkspaceElements = Record<"clearScoreHighlights", HTMLButtonElement> &
     | "compareSearch"
     | "compareHosted"
     | "useShare"
-    | "useTaskResets",
+    | "useTaskResets"
+    | "decideBudget"
+    | "decidePriority",
     HTMLInputElement
   > &
   Record<

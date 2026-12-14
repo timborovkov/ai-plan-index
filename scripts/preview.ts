@@ -18,9 +18,9 @@ const files = new Set([
   "styles.css",
   "data.json",
   "fonts/ui.woff2",
-  "fonts/editorial.woff2",
+  "fonts/display.woff2",
   "fonts/ui-OFL.txt",
-  "fonts/editorial-OFL.txt",
+  "fonts/display-OFL.txt",
 ]);
 for (const section of Object.keys(routes)) {
   files.add(section + "/index.html");

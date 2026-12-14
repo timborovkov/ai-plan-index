@@ -653,7 +653,8 @@
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 0.492032,
     "aaSource": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
-    "sampleNote": "Artificial Analysis specifies M3.1 Flash. T3 has no sample for this exact model and effort."
+    "sampleNote": "Artificial Analysis specifies M3.1 Flash. T3 has no sample for this exact model and effort.",
+    "aaScore": 29.0595214290458
   },
   {
     "model": "Qwen4-Max",
@@ -1064,7 +1065,7 @@
     "aaTask": 0.456194,
     "aaScore": 28.744749,
     "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017-high",
-    "sampleNote": "Exact 1017 release. T3’s generically labeled V4.1 Flash rows are distinct."
+    "sampleNote": "Exact 1017 release. T3\u2019s generically labeled V4.1 Flash rows are distinct."
   },
   {
     "model": "DeepSeek V4.1 Flash 1017",
@@ -1077,7 +1078,7 @@
     "aaTask": 0.42542,
     "aaScore": 18.513159,
     "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017-non-reasoning",
-    "sampleNote": "Exact 1017 release. T3’s generically labeled V4.1 Flash rows are distinct."
+    "sampleNote": "Exact 1017 release. T3\u2019s generically labeled V4.1 Flash rows are distinct."
   },
   {
     "model": "DeepSeek V4 Pro 0813",
@@ -2306,6 +2307,228 @@
     "aaSource": "https://artificialanalysis.ai/models/glm-5-4-low",
     "pass": 16.1637121212121,
     "fcTask": 1.4294643912833336,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "MiniMax M4",
+    "effort": "Medium",
+    "aaScore": 41.2743806255318,
+    "aaTask": 1.432046824675711,
+    "aaSource": "https://artificialanalysis.ai/models/minimax-m4-medium",
+    "pass": 28.115303030303,
+    "fcTask": 0.6026319606060606,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "MiniMax M4",
+    "effort": "Xhigh",
+    "aaScore": 41.6475681310416,
+    "aaTask": 1.8075690529432475,
+    "aaSource": "https://artificialanalysis.ai/models/minimax-m4-xhigh",
+    "pass": 30.077777777777797,
+    "fcTask": 1.0677727443181817,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "MiniMax M4",
+    "effort": "High",
+    "aaScore": 40.2338552765444,
+    "aaTask": 1.5687936650648562,
+    "aaSource": "https://artificialanalysis.ai/models/minimax-m4-high",
+    "pass": 28.0786111111111,
+    "fcTask": 0.7786885965909089,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "MiniMax M4",
+    "effort": "Low",
+    "aaScore": 40.1593847055452,
+    "aaTask": 1.3215053898168467,
+    "aaSource": "https://artificialanalysis.ai/models/minimax-m4-low",
+    "pass": 22.372803030303,
+    "fcTask": 0.38061585416666666,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "effort": "None",
+    "turnCost": 3.0897332000000004,
+    "turnSource": "https://t3.codes",
+    "turnObservedAt": "2026-12-14",
+    "turnSample": {
+      "users": 11,
+      "turns": 41,
+      "perTurn": {
+        "fresh": 279924,
+        "cached": 1409953,
+        "written": 0,
+        "output": 7159
+      },
+      "window": "2026-12-07 to 2026-12-13",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 41 turns with token counts from 11 T3 Code users, 2026-12-07 to 2026-12-13"
+    }
+  },
+  {
+    "model": "Gemini 4 Argon",
+    "effort": "Xhigh",
+    "turnCost": 1.822573,
+    "turnSource": "https://t3.codes",
+    "turnObservedAt": "2026-12-14",
+    "turnSample": {
+      "users": 6,
+      "turns": 59,
+      "perTurn": {
+        "fresh": 296350,
+        "cached": 2480265,
+        "written": 0,
+        "output": 7056
+      },
+      "window": "2026-11-14 to 2026-12-13",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 59 turns with token counts from 6 T3 Code users, 2026-11-14 to 2026-12-13"
+    }
+  },
+  {
+    "model": "Muse Ember",
+    "effort": "Minimal",
+    "turnCost": 0.006923348,
+    "turnSource": "https://t3.codes",
+    "turnObservedAt": "2026-12-14",
+    "turnSample": {
+      "users": 27,
+      "turns": 1682,
+      "perTurn": {
+        "fresh": 42460,
+        "cached": 418712,
+        "written": 0,
+        "output": 2005
+      },
+      "window": "2026-12-07 to 2026-12-13",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 1,682 turns with token counts from 27 T3 Code users, 2026-12-07 to 2026-12-13"
+    }
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Low",
+    "turnCost": 0.018379149999999997,
+    "turnSource": "https://t3.codes",
+    "turnObservedAt": "2026-12-14",
+    "turnSample": {
+      "users": 5,
+      "turns": 255,
+      "perTurn": {
+        "fresh": 60827,
+        "cached": 213220,
+        "written": 0,
+        "output": 5717
+      },
+      "window": "2026-11-14 to 2026-12-13",
+      "note": "API list price (Artificial Analysis: $0.15 in, $0.5 out per 1M) on the average turn's tokens by kind; 255 turns with token counts from 5 T3 Code users, 2026-11-14 to 2026-12-13"
+    }
+  },
+  {
+    "model": "Hy4 Flash",
+    "effort": "Default",
+    "turnCost": 0.001988534,
+    "turnSource": "https://t3.codes",
+    "turnObservedAt": "2026-12-14",
+    "turnSample": {
+      "users": 9,
+      "turns": 1067,
+      "perTurn": {
+        "fresh": 10697,
+        "cached": 337659,
+        "written": 0,
+        "output": 807
+      },
+      "window": "2026-11-14 to 2026-12-13",
+      "note": "API list price (Artificial Analysis: $0.07 in, $0.281 out per 1M) on the average turn's tokens by kind; 1,067 turns with token counts from 9 T3 Code users, 2026-11-14 to 2026-12-13"
+    }
+  },
+  {
+    "model": "Gemini 4 Neon",
+    "effort": "Default",
+    "turnCost": 0.86221515,
+    "turnSource": "https://t3.codes",
+    "turnObservedAt": "2026-12-14",
+    "turnSample": {
+      "users": 7,
+      "turns": 628,
+      "perTurn": {
+        "fresh": 142129,
+        "cached": 1309721,
+        "written": 0,
+        "output": 15958
+      },
+      "window": "2026-11-14 to 2026-12-13",
+      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 628 turns with token counts from 7 T3 Code users, 2026-11-14 to 2026-12-13"
+    }
+  },
+  {
+    "model": "Hy4",
+    "effort": "High",
+    "turnCost": 0.48337664700000005,
+    "turnSource": "https://t3.codes",
+    "turnObservedAt": "2026-12-14",
+    "turnSample": {
+      "users": 11,
+      "turns": 119,
+      "perTurn": {
+        "fresh": 127642,
+        "cached": 7974141,
+        "written": 0,
+        "output": 16797
+      },
+      "window": "2026-11-14 to 2026-12-13",
+      "note": "API list price (Artificial Analysis: $0.834 in, $2.501 out per 1M) on the average turn's tokens by kind; 119 turns with token counts from 11 T3 Code users, 2026-11-14 to 2026-12-13"
+    }
+  },
+  {
+    "model": "Qwen 3.8 27B",
+    "effort": "Default",
+    "turnCost": 0.5916056000000001,
+    "turnSource": "https://t3.codes",
+    "turnObservedAt": "2026-12-14",
+    "turnSample": {
+      "users": 6,
+      "turns": 108,
+      "perTurn": {
+        "fresh": 440633,
+        "cached": 2705431,
+        "written": 0,
+        "output": 33582
+      },
+      "window": "2026-11-14 to 2026-12-13",
+      "note": "API list price (Artificial Analysis: $0.5 in, $3 out per 1M) on the average turn's tokens by kind; 108 turns with token counts from 6 T3 Code users, 2026-11-14 to 2026-12-13"
+    }
+  },
+  {
+    "model": "Hy4",
+    "effort": "Default",
+    "aaScore": 34.5713610139983,
+    "aaTask": 1.0311060706397974,
+    "aaSource": "https://artificialanalysis.ai/models/tencent-hy4",
+    "pass": 31.2183838383838,
+    "fcTask": 1.3856655351292202,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Hy4 Flash",
+    "effort": "High",
+    "aaScore": 24.3039032635036,
+    "aaTask": 0.05620102992965146,
+    "aaSource": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+    "pass": 19.955353535353503,
+    "fcTask": 0.05779000628961559,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+    "model": "Step 5",
+    "effort": "Default",
+    "aaScore": 40.3986490634184,
+    "aaTask": 1.4778679694074635,
+    "aaSource": "https://artificialanalysis.ai/models/step-5",
+    "pass": 25.050227272727298,
+    "fcTask": 1.4747399409393938,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
   }
 ]

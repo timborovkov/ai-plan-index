@@ -4158,6 +4158,7 @@ function renderScoreFigure(
           : i === axisTicks.length - 1
             ? "axis-end"
             : "") +
+        (t.position > 96 ? " tick-right" : t.position < 4 ? " tick-left" : "") +
         '" style="left:' +
         t.position +
         '%">' +

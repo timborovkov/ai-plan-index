@@ -223,16 +223,16 @@
     "model": "Sonnet 5.5",
     "source": "https://www.mypriors.com/models/claude-sonnet-5.5",
     "terms": "https://claude.com/pricing",
-    "checked": "2026-12-06",
-    "period": "28 Nov–4 Dec 2026",
-    "sample": "T3 Code usage in Claude Code, medium confidence",
-    "tokenMix": "97.3% cache read, 0.05% fresh input, 2.19% cache write, 0.42% output",
-    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. Separate API credits are excluded. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Pro/Max/Ultra ratios match Opus 5.5's published figures but were copied from Sonnet's own page, not borrowed from Opus.",
+    "checked": "2026-12-14",
+    "period": "7–13 Dec 2026",
+    "sample": "T3 Code usage in Claude Code, medium confidence. The MyPriors snapshot (generated 2026-12-14T13:09:36Z) dates the plan measurements 6–8 Dec 2026 and marks Claude Pro medium confidence and Max 5x/Ultra low confidence.",
+    "tokenMix": "96.9% cache read, 0.13% fresh input, 2.52% cache write, 0.46% output",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. Separate API credits are excluded. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Refreshed 14 Dec 2026: Priors now publishes 40× for Claude Pro (64× on 6 Dec); Max 77× and Ultra 66× are unchanged and are Sonnet's own published figures, not borrowed from Opus.",
     "plans": [
       {
         "plan": "Claude Pro",
         "monthlyFee": 20,
-        "apiValueRatio": 64
+        "apiValueRatio": 40
       },
       {
         "plan": "Claude Max",
@@ -243,6 +243,97 @@
         "plan": "Claude Ultra",
         "monthlyFee": 200,
         "apiValueRatio": 66
+      }
+    ]
+  },
+  {
+    "model": "Haiku 5.5",
+    "source": "https://www.mypriors.com/models/claude-haiku-5.5",
+    "terms": "https://claude.com/pricing",
+    "checked": "2026-12-14",
+    "period": "7–13 Dec 2026 token mix; plan measurements dated 29 Sep–3 Oct 2026",
+    "sample": "T3 Code usage in Claude Code, medium confidence for the token mix. The MyPriors snapshot (generated 2026-12-14T13:09:36Z) marks the Claude Pro, Max 5x and Ultra plan measurements low confidence.",
+    "tokenMix": "94.6% cache read, 0.11% fresh input, 4.36% cache write, 0.90% output",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Separate API credits are excluded. Priors marks all three Claude plan rows low confidence; the schema has no confidence field, so that status is recorded here and in the sample. Ratios are Haiku's own published figures, not borrowed from Opus or Sonnet.",
+    "plans": [
+      {
+        "plan": "Claude Pro",
+        "monthlyFee": 20,
+        "apiValueRatio": 46
+      },
+      {
+        "plan": "Claude Max",
+        "monthlyFee": 100,
+        "apiValueRatio": 55
+      },
+      {
+        "plan": "Claude Ultra",
+        "monthlyFee": 200,
+        "apiValueRatio": 47
+      }
+    ]
+  },
+  {
+    "model": "GPT-6 Luna",
+    "source": "https://www.mypriors.com/models/gpt-6-luna",
+    "terms": "https://learn.chatgpt.com/docs/pricing",
+    "checked": "2026-12-14",
+    "period": "7–13 Dec 2026 token mix; plan measurements dated 27–28 Sep 2026",
+    "sample": "T3 Code usage in Codex, medium confidence for the token mix. The MyPriors snapshot (generated 2026-12-14T13:09:36Z) marks ChatGPT Plus high confidence and the Pro tiers medium confidence.",
+    "tokenMix": "96.5% cache read, 2.97% fresh input, 0.10% cache write, 0.47% output",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Fast mode and separate API credits are excluded. The underlying plan measurements date from late September 2026, before OpenAI's November billing changes for the GPT-6.2 line; Priors still publishes them as current for GPT-6 Luna.",
+    "plans": [
+      {
+        "plan": "ChatGPT Plus",
+        "monthlyFee": 20,
+        "apiValueRatio": 6.8
+      },
+      {
+        "plan": "ChatGPT Pro 100",
+        "monthlyFee": 100,
+        "apiValueRatio": 14
+      },
+      {
+        "plan": "ChatGPT Pro 200",
+        "monthlyFee": 200,
+        "apiValueRatio": 14
+      },
+      {
+        "plan": "ChatGPT Pro 500",
+        "monthlyFee": 500,
+        "apiValueRatio": 14
+      }
+    ]
+  },
+  {
+    "model": "Kimi K3",
+    "source": "https://www.mypriors.com/models/kimi-k3",
+    "terms": "https://www.kimi.ai/resources/coding-plan",
+    "checked": "2026-12-14",
+    "period": "Plan measurements dated 27 Oct 2026",
+    "sample": "MyPriors subscription/API value ratios for Kimi K3 (snapshot generated 2026-12-14T13:09:36Z, source Real API Pricing, medium confidence on every Kimi tier). No measured T3 Code token mix for this model.",
+    "tokenMix": "Assumed 97.0% cache read, 2.50% fresh input, 0.00% cache write, 0.50% output; Priors has no measured T3 Code usage for Kimi K3",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. The token mix is Priors' standard assumption, not a measurement. The ratios are for Kimi K3 only and must not be applied to Kimi K3.1 Pro, whose allowance on these plans remains unknown. Measured 27 October 2026; Kimi's shared credits and rolling five-hour limits may have changed since. Legacy Allegretto, Allegro and Moderato rows on the source are not imported.",
+    "plans": [
+      {
+        "plan": "Kimi Plus",
+        "monthlyFee": 19,
+        "apiValueRatio": 4.5
+      },
+      {
+        "plan": "Kimi Pro",
+        "monthlyFee": 39,
+        "apiValueRatio": 11
+      },
+      {
+        "plan": "Kimi Max",
+        "monthlyFee": 99,
+        "apiValueRatio": 8.5
+      },
+      {
+        "plan": "Kimi Ultra",
+        "monthlyFee": 199,
+        "apiValueRatio": 8.4
       }
     ]
   }

@@ -158,13 +158,21 @@ try {
       /editorial|unquantified|contender|review due|Sample date unknown|configuration/,
     );
     await page.locator(".value-evidence-note summary").click();
-    assert(
+    // Max-effort Luna and Haiku runs exist only in their vendors' own agents.
+    assert.deepEqual(
       await page.evaluate(() =>
-        plottedScorePoints.every(
-          (p) => p.context?.toLowerCase() === "mini-swe-agent",
-        ),
+        plottedScorePoints
+          .filter((p) => p.context?.toLowerCase() !== "mini-swe-agent")
+          .map((p) => [p.model, p.effort, p.context].join(" | "))
+          .sort(),
       ),
-      "same harness for all default Terminal points",
+      ["GPT-6 Luna | Max | Codex", "Haiku 5.5 | Max | Claude Code"],
+      "only the two vendor-harness runs leave the shared Terminal agent",
+    );
+    assert.match(
+      (await page.locator(".plot-method").textContent()) ?? "",
+      /These runs used different agents/,
+      "mixed agents are disclosed on the chart",
     );
     assert(
       await page.evaluate(

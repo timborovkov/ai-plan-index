@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" id="themeColor" content="#fafafa">
+<meta name="theme-color" id="themeColor" content="#f3f5f8">
 __THEME_ENTRY__
 <title>Tim's AI Plan Index</title>
 <meta name="description" content="Compare AI coding subscriptions by price, model allowances, API rates, benchmark costs, and hosted or external agent access.">
@@ -40,8 +40,8 @@ __STYLE_ENTRY__
 <body>
 <header class="top" id="top">
   <div class="shell masthead">
-    <a class="brand" href="#compare">Tim's AI Plan Index</a>
-    <nav class="section-tabs" aria-label="Primary views"><a href="#compare" aria-current="page">Compare</a><a href="#plans">Plans</a><a href="#rates">Models</a></nav>
+    <a class="brand" href="#decide"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5h10.2L21 12l-7.8 7.5H3z"/><circle cx="8" cy="12" r="1.9"/></svg>Tim's AI Plan Index</a>
+    <nav class="section-tabs" aria-label="Primary views"><a href="#decide" aria-current="page">Decide</a><a href="#compare">Compare</a><a href="#plans">Plans</a><a href="#rates">Models</a></nav>
     <details id="moreViews" class="section-menu">
       <summary id="moreLabel">More</summary>
       <nav aria-label="Other views"><a href="#allowances">Allowances</a><a href="#cloud">Cloud agents</a><a href="#workload">Workload</a><a href="#sources">Sources</a><button type="button" id="copyPageLink" hidden>Copy page link</button></nav>
@@ -79,6 +79,69 @@ __STYLE_ENTRY__
   </div>
   <div class="workspace-columns">
   <div class="workspace-content">
+  <section id="decide" class="workspace-pane decide" aria-labelledby="decideTitle">
+    <div class="decide-hero">
+      <div class="decide-ask">
+        <h1 id="decideTitle">Which AI coding plan is worth your money?</h1>
+        <p class="decide-lede">Set what you can spend each month. Every plan you can afford is ranked by how capable its best model is and how much work the subscription covers.</p>
+        <div class="budget-picker">
+          <span class="budget-picker-label" id="decideBudgetLabel">I can spend up to</span>
+          <div class="budget-chips" role="group" aria-labelledby="decideBudgetLabel">
+            <button type="button" data-budget="20" aria-pressed="false">$20</button>
+            <button type="button" data-budget="50" aria-pressed="false">$50</button>
+            <button type="button" data-budget="100" aria-pressed="false">$100</button>
+            <button type="button" data-budget="200" aria-pressed="true">$200</button>
+          </div>
+          <label class="budget-custom field-shell"><span aria-hidden="true">$</span><input type="number" id="decideBudget" min="1" max="1000" step="1" value="200" inputmode="numeric" aria-label="Monthly budget in US dollars"><span aria-hidden="true">/ month</span></label>
+        </div>
+        <div class="priority-picker">
+          <span class="budget-picker-label" id="decidePriorityLabel">and I care most about</span>
+          <div class="priority-chips" role="group" aria-labelledby="decidePriorityLabel">
+            <button type="button" data-priority="balanced" aria-pressed="true">A balance</button>
+            <button type="button" data-priority="capable" aria-pressed="false">The most capable model</button>
+            <button type="button" data-priority="volume" aria-pressed="false">Getting the most work done</button>
+          </div>
+          <input type="hidden" id="decidePriority" value="balanced">
+        </div>
+        <p class="decide-currency">Prices are in US dollars before tax. In the euro area, expect to pay roughly the same number in euros once VAT is added.</p>
+      </div>
+      <div id="decidePick" class="decide-pick" aria-live="polite"><!--loading:pick--></div>
+    </div>
+    <section class="decide-block" aria-labelledby="decideTradeTitle">
+      <h2 id="decideTradeTitle">What you trade off</h2>
+      <div id="decideTradeoffs" class="decide-tradeoffs"></div>
+    </section>
+    <section class="decide-block" aria-labelledby="decideListTitle">
+      <div class="decide-list-head">
+        <div><h2 id="decideListTitle">Every plan within budget</h2><p id="decideListNote" class="decide-note"></p></div>
+        <div class="decide-list-tools">
+          <label class="field">Capability measured by<select class="control" id="decideBenchmark"><option value="frontier" selected>FrontierCode · repository coding</option><option value="codingIndex">AA Coding Agent Index</option><option value="terminal">Terminal-Bench · command line work</option><option value="intelligence">AA Intelligence Index · general reasoning</option></select></label>
+          <label class="field">Sort by<select class="control" id="decideSort"><option value="value" selected>Best match first</option><option value="score">Most capable first</option><option value="tasks">Most work per month</option><option value="unit">Lowest cost per task</option><option value="fee">Lowest monthly fee</option></select></label>
+          <label class="field">Show<select class="control" id="decideKind"><option value="" selected>All plans</option><option value="closed">Closed models</option><option value="open">Open-weight models</option></select></label>
+        </div>
+      </div>
+      <div id="decideList" class="decide-list" role="list"></div>
+      <button type="button" class="text-button decide-more" id="decideMore" aria-controls="decideList" hidden>Show all plans</button>
+      <p id="decideUnknown" class="decide-note"></p>
+    </section>
+    <section class="decide-block decide-open" id="decideOpen" aria-labelledby="decideOpenTitle">
+      <h2 id="decideOpenTitle">Would open-weight models be cheaper?</h2>
+      <div class="decide-open-grid">
+        <div id="decideOpenVerdict" class="decide-open-verdict"></div>
+        <div id="decideOpenChart" class="decide-open-chart"></div>
+      </div>
+    </section>
+    <section class="decide-block" aria-labelledby="decideHowTitle">
+      <h2 id="decideHowTitle">How to read these numbers</h2>
+      <dl class="decide-how">
+        <div><dt>Coding score</dt><dd>The share of a public coding benchmark the plan’s best available model completes. Higher means it handles harder work with fewer corrections. Change the benchmark above to see whether the ranking holds.</dd></div>
+        <div><dt>Usage you get</dt><dd>What the included monthly usage would cost if you bought the same tokens from the provider’s pay-per-token API. Providers rarely publish this, so most figures are measured from real accounts or modeled, and each one links to its evidence.</dd></div>
+        <div><dt>Times the fee</dt><dd>Usage you get divided by the monthly fee. Above 1× the provider is selling usage for less than its own API price. Pay-per-token access is always 1×.</dd></div>
+        <div><dt>Cost per task</dt><dd>The monthly fee divided by the number of benchmark tasks the included usage could attempt. It lets you compare a small fast model with a large slow one on equal terms. It counts attempts, not successes.</dd></div>
+      </dl>
+      <p class="decide-note">The pick is the plan covering the most work per month among those that clear a capability floor: 90% of the best affordable score for a balance, 99% for the most capable model and 70% for the most work. It uses each estimate’s cautious end. Per-seat team plans are left out. <a href="#sources">Sources and method</a> · <a href="#compare">Open the full comparison chart</a></p>
+    </section>
+  </section>
   <section id="compare" class="workspace-pane" aria-labelledby="planCompareTitle">
     <div class="comparison-views" role="group" aria-label="Comparison chart view">
       <button type="button" id="showScorePlot" aria-controls="scorePanel" aria-pressed="true">Coding performance</button>

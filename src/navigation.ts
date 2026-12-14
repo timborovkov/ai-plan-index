@@ -20,7 +20,7 @@ const guideModelPanels = new Map(
 const guideDesktop = window.matchMedia("(min-width: 1100px)");
 const guideRail = $("chartRail");
 const guideChart = $("usage-chart");
-let guideView = "compare";
+let guideView = "decide";
 
 function showGuideModelPanel(panelId: string) {
   if (panelId === "overviewPanel") renderModelOverview();
@@ -78,7 +78,7 @@ function showGuideRoute(hash = "", navigate = false) {
       ? "rates"
       : guidePanes.has(hash)
         ? hash
-        : "compare";
+        : "decide";
   document.documentElement.dataset.section =
     guideView === "rates" ? "models" : guideView;
   for (const [id, pane] of guidePanes) pane.hidden = id !== guideView;
@@ -150,7 +150,7 @@ const siteRoot = new URL(
   document.documentElement.dataset.root || "./",
   location.href,
 );
-const currentSection = document.documentElement.dataset.section || "compare";
+const currentSection = document.documentElement.dataset.section || "decide";
 let serializeGuide: (() => URLSearchParams) | undefined;
 
 function routeURL(route: string, params: URLSearchParams) {
@@ -183,7 +183,7 @@ function legacyRateView(params: URLSearchParams) {
   );
 }
 function activeRoute() {
-  if (offline) return location.hash.slice(1) || "compare";
+  if (offline) return location.hash.slice(1) || "decide";
   if (location.hash === "#usage-chart") return "usage-chart";
   if (
     currentSection === "plans" &&
@@ -249,6 +249,17 @@ function syncGuideURL() {
     }
     if (anchor.href !== target.href) anchor.href = target.href;
   }
+}
+// In-page moves between sections keep the current selections in the address.
+function openGuideRoute(route: string) {
+  if (offline) {
+    history.pushState(null, "", "#" + route);
+    showGuideRoute(route, true);
+    return;
+  }
+  location.assign(
+    routeURL(route, serializeGuide ? serializeGuide() : new URLSearchParams()),
+  );
 }
 function startGuide() {
   const legacy = location.hash.slice(1);

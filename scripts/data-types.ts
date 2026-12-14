@@ -191,7 +191,14 @@ export interface SharedAllowanceRule {
   assumption: string;
 }
 
+export interface OpenWeightRecord {
+  model: string;
+  openWeights: boolean;
+  license: string;
+  source: string;
+}
 export interface SourceIndex {
+  openWeights: { checked: string; models: OpenWeightRecord[] };
   index: {
     updated: string;
     planAliases: Record<string, string>;

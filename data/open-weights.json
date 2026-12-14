@@ -1,0 +1,395 @@
+{
+  "checked": "2026-12-14",
+  "models": [
+    {
+      "model": "GPT-6 Astra",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "model": "GPT-6 Luna",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "model": "GPT-5.6 Luna",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "model": "GPT-6.2 Astra",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "model": "Claude Fable 5.2",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "model": "Fable 5.2",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "model": "Opus 5.5",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "model": "Claude Sonnet 5.5",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "model": "Sonnet 5.5",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "model": "Claude Haiku 5.5",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "model": "Haiku 5.5",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "model": "Gemini 3.8 Flash",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "model": "Grok 4.5",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://docs.x.ai/developers/pricing"
+    },
+    {
+      "model": "Grok 4.6",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://docs.x.ai/developers/pricing"
+    },
+    {
+      "model": "Grok 4.7",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://docs.x.ai/developers/pricing"
+    },
+    {
+      "model": "Composer 2.5",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://cursor.com/docs/models-and-pricing"
+    },
+    {
+      "model": "Muse Wonder",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://openrouter.ai/meta/muse-wonder"
+    },
+    {
+      "model": "Muse Wonder Full",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://openrouter.ai/meta/muse-wonder"
+    },
+    {
+      "model": "Muse Ember",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://openrouter.ai/meta/muse-ember"
+    },
+    {
+      "model": "Muse Ember 1.0",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://openrouter.ai/meta/muse-ember"
+    },
+    {
+      "model": "Muse Spark 1.3",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://openrouter.ai/meta/muse-spark-1.3"
+    },
+    {
+      "model": "Muse Spark 1.3 Contributor",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://openrouter.ai/meta/muse-spark-1.3"
+    },
+    {
+      "model": "Qwen4-Max",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://openrouter.ai/qwen/qwen4-max"
+    },
+    {
+      "model": "Qwen4 Max",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://openrouter.ai/qwen/qwen4-max"
+    },
+    {
+      "model": "Qwen3.8 Max",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://openrouter.ai/qwen/qwen3.8-max-0902"
+    },
+    {
+      "model": "Qwen3.7 Plus",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://openrouter.ai/qwen/qwen3.7-plus"
+    },
+    {
+      "model": "MiniMax M4",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://openrouter.ai/minimax/minimax-m4"
+    },
+    {
+      "model": "Amazon Ergo 1.0",
+      "openWeights": true,
+      "license": "Amazon Ergo Open Weight License",
+      "source": "https://huggingface.co/Amazon-FMR/Ergo"
+    },
+    {
+      "model": "DeepSeek V4 Pro",
+      "openWeights": true,
+      "license": "MIT",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro"
+    },
+    {
+      "model": "DeepSeek V4 Pro 0813",
+      "openWeights": true,
+      "license": "MIT",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash",
+      "openWeights": true,
+      "license": "MIT",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "openWeights": true,
+      "license": "MIT",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "model": "GLM-5.2",
+      "openWeights": true,
+      "license": "MIT",
+      "source": "https://huggingface.co/zai-org/GLM-5.2"
+    },
+    {
+      "model": "GLM-5.3",
+      "openWeights": true,
+      "license": "GLM-5.3 License",
+      "source": "https://huggingface.co/zai-org/GLM-5.3"
+    },
+    {
+      "model": "GLM-5.3 Flash",
+      "openWeights": true,
+      "license": "MIT",
+      "source": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "openWeights": true,
+      "license": "MIT",
+      "source": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+    },
+    {
+      "model": "Hy3",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/tencent/Hy3"
+    },
+    {
+      "model": "Hy4",
+      "openWeights": true,
+      "license": "Tencent Hy License 1.0",
+      "source": "https://huggingface.co/tencent/Hy4"
+    },
+    {
+      "model": "Hy4 flash",
+      "openWeights": true,
+      "license": "Tencent Hy License 1.0",
+      "source": "https://huggingface.co/tencent/Hy4-flash"
+    },
+    {
+      "model": "Hy4 Flash",
+      "openWeights": true,
+      "license": "Tencent Hy License 1.0",
+      "source": "https://huggingface.co/tencent/Hy4-flash"
+    },
+    {
+      "model": "Hy4 preview",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/tencent/Hy4-preview"
+    },
+    {
+      "model": "Kimi K2.7 Code",
+      "openWeights": true,
+      "license": "Modified MIT",
+      "source": "https://huggingface.co/moonshotai/Kimi-K2.7-Code"
+    },
+    {
+      "model": "Kimi K3",
+      "openWeights": true,
+      "license": "Kimi K3 License",
+      "source": "https://huggingface.co/moonshotai/Kimi-K3"
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "openWeights": true,
+      "license": "Kimi K3.1-Pro License",
+      "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+    },
+    {
+      "model": "LongCat-2.5",
+      "openWeights": true,
+      "license": "MIT",
+      "source": "https://huggingface.co/meituan-longcat/LongCat-2.5"
+    },
+    {
+      "model": "MiMo V2.6 Flash",
+      "openWeights": true,
+      "license": "MIT",
+      "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL"
+    },
+    {
+      "model": "MiMo V2.6 Pro",
+      "openWeights": true,
+      "license": "MIT",
+      "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+    },
+    {
+      "model": "MiniMax M3",
+      "openWeights": true,
+      "license": "MiniMax Community License",
+      "source": "https://huggingface.co/MiniMaxAI/MiniMax-M3"
+    },
+    {
+      "model": "MiniMax M3.1 Flash",
+      "openWeights": true,
+      "license": "MiniMax Community License",
+      "source": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash"
+    },
+    {
+      "model": "Mistral Large 4",
+      "openWeights": true,
+      "license": "Mistral Ecosystem Open-Weight License",
+      "source": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+    },
+    {
+      "model": "Mistral Medium 3.5",
+      "openWeights": true,
+      "license": "Modified MIT",
+      "source": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B"
+    },
+    {
+      "model": "Mistral Small 4",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603"
+    },
+    {
+      "model": "Qwen 3.8 27B",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen3.8-27B"
+    },
+    {
+      "model": "Qwen 3.8 Flash Next",
+      "openWeights": true,
+      "license": "Qwen Community License 1.0",
+      "source": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+    },
+    {
+      "model": "Qwen3.8 Flash",
+      "openWeights": true,
+      "license": "Qwen Community License 1.0",
+      "source": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "openWeights": true,
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+    }
+  ]
+}

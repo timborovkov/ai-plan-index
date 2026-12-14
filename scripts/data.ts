@@ -27,6 +27,7 @@ const files = {
   additionalRuns: "benchmarks/terminal-additional",
   ramp: "benchmarks/ramp",
   deepswe: "benchmarks/deepswe",
+  openWeights: "open-weights",
 } satisfies Record<keyof SourceIndex, string>;
 
 function requireData(condition: unknown, message: string): asserts condition {
@@ -96,6 +97,7 @@ export async function loadIndex() {
     additionalRuns,
     ramp,
     deepswe,
+    openWeights,
   } = Object.fromEntries(entries) as SourceIndex;
   requireData(
     /^\d{4}-\d{2}-\d{2}$/.test(index.updated) &&
@@ -468,6 +470,32 @@ export async function loadIndex() {
   for (const note of methodology)
     for (const ref of note.links)
       source(ref.url || sources[ref.source ?? ""], note.title);
+  // Licence status decides which side of the subscription-versus-open-model
+  // comparison a model sits on, so every flag carries its own citation.
+  requireData(
+    /^\d{4}-\d{2}-\d{2}$/.test(openWeights.checked) &&
+      openWeights.checked <= index.updated &&
+      Array.isArray(openWeights.models),
+    "open-weights: invalid check date or model list",
+  );
+  // Alias spellings ("Opus 5.5", "Claude Opus 5.5") may both be listed, but
+  // they must agree.
+  const weightFlags = new Map<string, boolean>();
+  for (const row of openWeights.models) {
+    const key = modelEffort({ model: row.model, effort: "" });
+    requireData(
+      !weightFlags.has(key) || weightFlags.get(key) === row.openWeights,
+      "open-weights: conflicting records for " + row.model,
+    );
+    weightFlags.set(key, row.openWeights);
+  }
+  for (const row of openWeights.models) {
+    source(row.source, "open-weights/" + row.model);
+    requireData(
+      typeof row.openWeights === "boolean" && row.license,
+      "open-weights: incomplete record for " + row.model,
+    );
+  }
   const benchRows = additionalRuns.map((r) => {
     source(r.source, r.model);
     number(r.score, r.model);
@@ -643,6 +671,7 @@ export async function loadIndex() {
     aaTerminalRuns,
     ramp,
     deepswe,
+    openWeights,
     presets,
   };
 }
