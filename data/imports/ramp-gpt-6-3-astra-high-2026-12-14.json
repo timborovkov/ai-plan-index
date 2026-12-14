@@ -1,0 +1,25 @@
+{
+  "checked": "2026-12-14",
+  "source": "https://labs.ramp.com/swebench/v2/data/v21/results.csv.gz",
+  "leaderboard": "https://labs.ramp.com/swebench",
+  "csvSha256": "7a7b252c770c16602e514c60fd59e0c1fabdf0f42f4265b4eeca83ecff944101",
+  "modelId": "openai/gpt-6.3-astra-high",
+  "modelName": "GPT-6.3 Astra",
+  "effort": "High",
+  "harness": "codex",
+  "category": "ramp",
+  "note": "Independent native-agent CSV row only. passed is resolved True minus resolved True AND reward_hacking True (382 resolved, 3 of those flagged, 379 passed). costPerAttempt is mean agent_cost_usd over all 500 trials, rounded to 8 decimals to match existing Ramp rows. Did not import Muse Ember 1.1 or other CSV drift, and did not import the MyPriors bash / mini-swe-agent observation.",
+  "trials": {
+    "minTimestamp": "2026-12-12T17:34:11Z",
+    "maxTimestamp": "2026-12-12T23:47:40Z"
+  },
+  "observation": {
+    "resolved": 382,
+    "rewardHackingResolved": 3,
+    "passed": 379,
+    "attempts": 500,
+    "costSumUsd": 1744.109697,
+    "costPerAttemptExact": 3.488219394,
+    "costPerAttempt": 3.48821939
+  }
+}
