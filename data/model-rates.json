@@ -264,8 +264,8 @@
     "ratesNote": "Standard service. Fast ($16/$0.80/$80) has separate rates. Above 272K input tokens the whole request is $16/$0.80/$60. Ultrafast is not supported.",
     "aa": 64,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-    "arena": 1829,
-    "arenaSource": "https://x.com/arena/status/2131473765905363080",
+    "arena": 1951,
+    "arenaSource": "https://arena.ai/leaderboard/code/webdev",
     "routeKind": "provider",
     "routerSlug": "openai/gpt-6.3-astra"
   },

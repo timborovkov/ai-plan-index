@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-14",
+  "leaderboardPublishDate": "2026-12-13",
+  "modelId": "gpt-6-3-astra-max",
+  "modelName": "GPT-6.3 Astra (Max)",
+  "category": "webdev",
+  "note": "Replaces the launch-day Arena X figure (1829 from https://x.com/arena/status/2131473765905363080) with the official WebDev leaderboard dataset rating. Other indexed Arena Elo values were left unchanged even though several drift a few points on this board.",
+  "dataset": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/webdev/latest-00000-of-00001.parquet",
+  "datasetRevision": "8e9e86d276a5d1c4cce4e28798bf0d486053e2af",
+  "leaderboard": "https://arena.ai/leaderboard/code/webdev",
+  "observation": {
+    "rating": 1951.279963,
+    "ratingLower": 1929.470268,
+    "ratingUpper": 1973.089659,
+    "rank": 1,
+    "voteCount": 1576,
+    "indexedArena": 1951
+  }
+}
