@@ -80,8 +80,6 @@ Terminal-Bench scores on this page count only runs in the shared mini-swe-agent 
 
 “Would open-weight models save money?” compares four ways to spend the same budget: the picked subscription, the same model at API prices, the best open-weight subscription within budget and the best open-weight model at API prices. Open or proprietary status comes from `data/open-weights.json`, where every record carries a licence, a source and a check date; a model missing from that file is never labelled. The verdict sentence is computed from the rendered numbers, not written by hand.
 
-Budgets are in US dollars, the currency plans are listed in. The page says so and does not convert.
-
 `scripts/check-decide.ts` recomputes the rule for four benchmarks, four budgets and three priorities at 320, 390, 768 and 1440 pixels, and checks shared URL state (`budget`, `priority`, `by`, `order`, `kind`), row details, the hand-off to Compare and the option menus. It is part of `bun test`.
 
 ### Plan value explorer

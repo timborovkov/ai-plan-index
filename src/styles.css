@@ -2139,7 +2139,6 @@ select.control[data-menu-open] { background-image: url("data:image/svg+xml,%3Csv
 .budget-chips button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: var(--page); }
 .budget-custom.field-shell { inline-size: 11.5rem; block-size: 52px; min-block-size: 52px; border-width: 1.5px; border-radius: 12px; font-size: var(--text-ui); white-space: nowrap; }
 .budget-custom input { font: var(--weight-emphasis) 1.25rem/1 var(--headline) !important; font-stretch: 88%; letter-spacing: -.02em; }
-.decide-currency { max-inline-size: 52ch; margin-block-start: 14px; color: var(--muted); font-size: var(--text-caption); }
 
 .shelf-label {
   position: relative; padding: clamp(20px, 2.4vw, 30px); border-radius: 8px;

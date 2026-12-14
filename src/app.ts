@@ -131,7 +131,7 @@ const stages: {
     name: "Monthly plan fee",
     unit: "USD / month",
     fmt: "price",
-    desc: "Listed fee for one seat before tax. API top-ups are labeled separately.",
+    desc: "Listed fee for one seat. API top-ups are labeled separately.",
     calc: "Monthly subscription fee",
   },
   {
