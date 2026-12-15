@@ -188,7 +188,7 @@ const stages: {
     name: "Estimated T3 turns per month",
     unit: "Coding turns / month",
     fmt: "count",
-    desc: "Uses the average API cost of a turn in recorded T3 Code sessions. A coding task can take several turns.",
+    desc: "Uses the average API cost of a turn in recorded T3 Code sessions. A coding task can take several turns. Turns per month use the real T3 Code cost per turn, while cost per benchmark task uses that benchmark’s own token usage per task, so the two measure different work and can rank models differently.",
     calc: "API value with resets ÷ measured API cost per turn",
     source: "t3",
   },

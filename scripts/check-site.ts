@@ -1500,7 +1500,7 @@ try {
         ],
       );
       assert(group.every((p) => p[2] === p[1] + " effort"));
-      assert.equal(group[0][3], 3686 / 0.396474);
+      assert.equal(group[0][3], 3686 / 0.44348260000000006);
       await page.locator("#showLevels").uncheck();
       assert.match(
         (await page.locator(".score-y-title").textContent()) ?? "",
@@ -1542,10 +1542,10 @@ try {
         .locator("#chart .chart-series")
         .allInnerTexts();
       for (const [i, pattern] of [
-        /GPT-6.2 Sol.*Medium effort[\s\S]*≈ 9,300/,
+        /GPT-6.2 Sol.*Medium effort[\s\S]*≈ 8,300/,
         /Grok 4.7.*Xhigh effort[\s\S]*≈ 2,200/,
-        /Gemini 4 Neon.*Medium effort[\s\S]*≈ 13,000/,
-        /Opus 5.5.*Medium effort[\s\S]*≈ 15,000/,
+        /Gemini 4 Neon.*Medium effort[\s\S]*≈ 16,000/,
+        /Opus 5.5.*Medium effort[\s\S]*≈ 14,000/,
       ].entries())
         assert.match(turnRows[i], pattern);
       await page.evaluate(() =>

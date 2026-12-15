@@ -73,7 +73,7 @@ try {
       data.subscriptionProjections = []; // isolate from live Priors value ratios
       for (const row of [...data.capacity, ...data.subscriptionProjections])
         row.evidence = { ...row.evidence, blockers: [], eligible: true };
-      // Synthetic fixed pool keeps this UI fixture's 5.5× comparison stable;
+      // Synthetic fixed pool keeps this UI fixture's 3.9× comparison stable;
       // the real mixed-effort Google sample must remain ineligible for a pick.
       Object.assign(data.capacity.find((r) => r.id === "p60")!, {
         low: 204,
@@ -98,7 +98,7 @@ try {
     );
     assert.match(
       await page.locator(".value-insight").innerText(),
-      /Claude Pro[\s\S]*2 score points[\s\S]*5\.5×[\s\S]*estimated turns per dollar versus Google AI Pro/,
+      /Claude Pro[\s\S]*2 score points[\s\S]*3\.9×[\s\S]*estimated turns per dollar versus Google AI Pro/,
     );
     assert.equal(
       await page.locator(".is-value-pick").count(),

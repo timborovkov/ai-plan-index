@@ -372,7 +372,7 @@ try {
     );
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /47 pts[\s\S]*6,600/,
+      /47 pts[\s\S]*5,200/,
     );
     await page.locator("#scoreReadout .selected-calculation > summary").click();
     assert.match(

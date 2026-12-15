@@ -8,6 +8,7 @@
   "terminalSource": "https://www.tbench.ai/?efforts=all&version=4.1",
   "priors": "https://mypriors.com/subsidies",
   "t3": "https://mypriors.com/benchmarks/t3-cost-per-turn",
+  "priorsSnapshot": "https://www.mypriors.com/api/snapshot",
   "frontier": "https://www.mypriors.com/benchmarks/aa-frontiercode-2-0",
   "frontierBenchmark": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
   "archive": "https://www.mypriors.com/tools#export",

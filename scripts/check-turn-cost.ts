@@ -175,7 +175,7 @@ try {
     );
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /123,384 turns \/ 8,715 users · 2026-12-05 to 2026-12-11/,
+      /2,295,626 turns \/ 42,183 users · 2026-12-07 to 2026-12-13/,
       "comparison details cite the measured T3 sample",
     );
     assert.doesNotMatch(
