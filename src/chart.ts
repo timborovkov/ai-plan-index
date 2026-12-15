@@ -3166,7 +3166,7 @@ function subscriptionProjectionMethod(row: ComparableAllowance) {
     esc(row.period) +
     "); checked " +
     esc(row.checked) +
-    ".</p>" +
+    ". MyPriors is the default allowance source; tokenusage and SemiAnalysis figures are cross-checks.</p>" +
     "<p>Estimated cost = benchmark API cost ÷ " +
     esc(String(row.apiValueRatio)) +
     " ÷ allowance-use fraction. The source publishes a rounded ratio; no uncertainty interval is available.</p>" +

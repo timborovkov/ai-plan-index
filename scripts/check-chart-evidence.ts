@@ -231,6 +231,60 @@ try {
       "alternative allowances never silently enter the curve",
     );
     assert(
+      await page.evaluate(
+        () =>
+          !scoreAllowanceCandidates(planByName.get("Claude Ultra")!).some(
+            (r) => r.id === "p75" || r.alternativeTo,
+          ) &&
+          !scoreAllowanceCandidates(planByName.get("Claude Pro")!).some(
+            (r) => r.id === "p72",
+          ) &&
+          !scoreAllowanceCandidates(planByName.get("Claude Max")!).some(
+            (r) => r.id === "p73",
+          ),
+      ),
+      "Claude tokenusage rows stay cross-checks, not primary picks",
+    );
+    assert.deepEqual(
+      await page.evaluate(() => {
+        const pick = (name: string, model: string, effort: string) => {
+          const plan = planByName.get(name)!;
+          const { rows } = scoreCandidates(plan, { model, effort });
+          const row = rows.find(
+            (r) =>
+              r.projectionBasis === "subscription-value-ratio" &&
+              (r.workloadModel === model || r.model === model),
+          );
+          const amounts = row
+            ? plotAmounts(
+                budgetScenario(row, effort),
+                "frontier",
+                "turns",
+                plan.price,
+              )
+            : null;
+          return {
+            ratio: row?.apiValueRatio,
+            low: row?.low,
+            hasTurns: !!amounts,
+          };
+        };
+        return {
+          ultra: pick("Claude Ultra", "Opus 5.5", "Medium"),
+          pro: pick("Claude Pro", "Opus 5.5", "Medium"),
+          max: pick("Claude Max", "Opus 5.5", "Medium"),
+          team: pick("Claude Team Premium", "Opus 5.5", "Medium"),
+        };
+      }),
+      {
+        ultra: { ratio: 66, low: 13200, hasTurns: true },
+        pro: { ratio: 64, low: 1280, hasTurns: true },
+        max: { ratio: 77, low: 7700, hasTurns: true },
+        team: { ratio: 42, low: 5250, hasTurns: true },
+      },
+      "Claude Opus Medium turns use MyPriors ratios, not tokenusage",
+    );
+    assert(
       await page.evaluate(() =>
         data.capacity.some(
           (r) => r.id === "neon-medium-tokenusage-ultra20" && r.low === 10000,

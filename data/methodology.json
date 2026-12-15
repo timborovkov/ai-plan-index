@@ -29,7 +29,7 @@
   },
   {
     "title": "Dollars and evidence",
-    "text": "API equivalent is the value of included inference at the source’s rate and workload. A published cap, one account’s usage, and a modeled extrapolation are labeled separately. The range shows the scenario endpoints given by its source. Separate API grants, cloud credits and platform balances have their own table.",
+    "text": "API equivalent is the value of included inference at the source’s rate and workload. A published cap, one account’s usage, and a modeled extrapolation are labeled separately. The range shows the scenario endpoints given by its source. MyPriors is the default allowance source across plans; tokenusage and SemiAnalysis figures are cross-checks, not the primary pick. Separate API grants, cloud credits and platform balances have their own table.",
     "links": [
       {
         "label": "Measurement ledger",
