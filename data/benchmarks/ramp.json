@@ -147,6 +147,14 @@
     "costPerAttempt": 1.04996478
   },
   {
+    "model": "GPT-6.3 Astra",
+    "effort": "High",
+    "harness": "codex",
+    "passed": 379,
+    "attempts": 500,
+    "costPerAttempt": 3.48821939
+  },
+  {
     "model": "Grok 4.7",
     "effort": "High",
     "harness": "grok-build",
