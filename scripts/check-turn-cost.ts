@@ -184,10 +184,6 @@ try {
       "measured T3 costs are not labeled as copied 6.2 values",
     );
     await page.locator(".plot-method > summary").click();
-    assert.match(
-      await page.locator(".plot-method").innerText(),
-      /Turns per month use the real T3 Code cost per turn, while cost per benchmark task uses that benchmark’s own token usage per task/,
-    );
     assert.equal(
       (await page.locator("#t3ProvisionalNote").innerText()).trim(),
       "",

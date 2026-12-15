@@ -3089,7 +3089,7 @@ function subscriptionCostMethod(
     return (
       '<p class="score-note"><b>T3 turn = one coding turn in the T3 Code dataset.</b> A benchmark task can take several turns. The score uses the selected benchmark; the turn cost uses the selected model and reasoning level’s T3 Code sample.<span id="t3ProvisionalNote">' +
       t3ProvisionalQualifier(coding) +
-      '</span></p><p class="score-note">Monthly T3 turns = usable monthly API-equivalent allowance ÷ average T3 API cost per turn. Estimated subscription cost per T3 turn = monthly plan fee ÷ monthly T3 turns. The full fee is paid even when only part of the model allowance is used. Changing the score benchmark does not change this calculation for the same model, reasoning level and allowance source. Turns per month use the real T3 Code cost per turn, while cost per benchmark task uses that benchmark’s own token usage per task, so the two measure different work and can rank models differently.</p><p class="score-note">Quota estimates and shared-pool assumptions are inherited from the selected allowance source. These are estimated coding-turn costs, not a guaranteed message quota. Costs decrease from left to right on a log scale; ranges reflect allowance uncertainty. Select a point for its calculation and sources.</p>'
+      '</span></p><p class="score-note">Monthly T3 turns = usable monthly API-equivalent allowance ÷ average T3 API cost per turn. Estimated subscription cost per T3 turn = monthly plan fee ÷ monthly T3 turns. The full fee is paid even when only part of the model allowance is used. Changing the score benchmark does not change this calculation for the same model, reasoning level and allowance source.</p><p class="score-note">Quota estimates and shared-pool assumptions are inherited from the selected allowance source. These are estimated coding-turn costs, not a guaranteed message quota. Costs decrease from left to right on a log scale; ranges reflect allowance uncertainty. Select a point for its calculation and sources.</p>'
     );
 
   return (
@@ -4366,7 +4366,7 @@ function renderScoreFigure(
         ".</p>"
       : "") +
     (metric === "turns"
-      ? '<p class="score-note">Monthly turns divide the plan’s usable API value by the average cost of a T3 Code turn at the labeled effort. A task can take several turns. Turns per month use the real T3 Code cost per turn, while cost per benchmark task uses that benchmark’s own token usage per task, so the two measure different work and can rank models differently.</p>'
+      ? '<p class="score-note">Monthly turns divide the plan’s usable API value by the average cost of a T3 Code turn at the labeled effort. A task can take several turns.</p>'
       : "") +
     (showsAllowance
       ? '<p class="score-note">Select a point to see its allowance basis and benchmark source.</p>'
