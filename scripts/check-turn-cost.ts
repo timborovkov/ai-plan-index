@@ -175,7 +175,7 @@ try {
     );
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /123,384 turns \/ 8,715 users · 2026-12-05 to 2026-12-11/,
+      /2,295,626 turns \/ 42,183 users · 2026-12-07 to 2026-12-13/,
       "comparison details cite the measured T3 sample",
     );
     assert.doesNotMatch(
@@ -184,6 +184,10 @@ try {
       "measured T3 costs are not labeled as copied 6.2 values",
     );
     await page.locator(".plot-method > summary").click();
+    assert.match(
+      await page.locator(".plot-method").innerText(),
+      /Turns per month use the real T3 Code cost per turn, while cost per benchmark task uses that benchmark’s own token usage per task/,
+    );
     assert.equal(
       (await page.locator("#t3ProvisionalNote").innerText()).trim(),
       "",
