@@ -169,6 +169,15 @@ assert.equal(
   10000,
   "retain conflicting source instead of rewriting it",
 );
+assert.equal(data.capacity.find((r) => r.id === "p72")?.alternativeTo, "p58");
+assert.equal(data.capacity.find((r) => r.id === "p73")?.alternativeTo, "p74");
+assert.equal(
+  data.capacity.find((r) => r.id === "p75")?.alternativeTo,
+  "claude-ultra-opus-2x-max",
+);
+assert.equal(data.capacity.find((r) => r.id === "p72")?.low, 990);
+assert.equal(data.capacity.find((r) => r.id === "p73")?.low, 4900);
+assert.equal(data.capacity.find((r) => r.id === "p75")?.low, 9900);
 console.log(
   "Neon original-token arithmetic, mixed effort provenance and alternative estimates verified.",
 );

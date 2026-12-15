@@ -1414,8 +1414,8 @@
     "model": "Opus 5.5",
     "low": 990,
     "high": 990,
-    "basis": "Tokenusage · full-use estimate",
-    "method": "Tokenusage repriced a ten-turn Opus coding simulation, then scaled measured weekly quota use across 4.35 weeks. The $990 assumes this workload fills each week’s allowance. Pro includes Claude Code. API calls are billed separately.",
+    "basis": "Alternative estimate · Tokenusage · full-use",
+    "method": "Tokenusage repriced a ten-turn Opus coding simulation, then scaled measured weekly quota use across 4.35 weeks. The $990 assumes this workload fills each week’s allowance. Pro includes Claude Code. API calls are billed separately. Retained for comparison of sources; the default uses MyPriors’ T3 Code real-usage ratio (Claude Pro 64×). Tokenusage measures one scripted ten-turn session on a Claude Pro account.",
     "source": "https://tokenusage.dev/",
     "methodSource": "https://tokenusage.dev/method",
     "category": "modeled",
@@ -1426,15 +1426,16 @@
     "provider": "Anthropic",
     "workloadModel": "Opus 5.5",
     "fixedAllowance": false,
-    "scenarioEffort": "Medium"
+    "scenarioEffort": "Medium",
+    "alternativeTo": "p58"
   },
   {
     "plan": "Claude Max",
     "model": "Opus 5.5",
     "low": 4900,
     "high": 4900,
-    "basis": "Modeled from usage",
-    "method": "Independent estimate. The Opus share of this pool depends on your actual workload.",
+    "basis": "Alternative estimate · Tokenusage · scaled from Pro",
+    "method": "Independent estimate. The Opus share of this pool depends on your actual workload. Retained for comparison of sources; the default uses MyPriors’ T3 Code real-usage ratio (Claude Max 77×). Tokenusage measures one scripted ten-turn session on a Claude Pro account and scales Max by Anthropic’s stated 5× Pro multiple.",
     "source": "https://tokenusage.dev/",
     "methodSource": "https://tokenusage.dev/method",
     "category": "modeled",
@@ -1445,7 +1446,8 @@
     "provider": "Anthropic",
     "workloadModel": "Opus 5.5",
     "fixedAllowance": false,
-    "scenarioEffort": "Medium"
+    "scenarioEffort": "Medium",
+    "alternativeTo": "p74"
   },
   {
     "plan": "Claude Max",
@@ -1471,8 +1473,8 @@
     "model": "Opus 5.5",
     "low": 9900,
     "high": 9900,
-    "basis": "Modeled from usage",
-    "method": "Independent estimate at full use. Verified accounts have no five-hour constraint.",
+    "basis": "Alternative estimate · Tokenusage · scaled from Pro",
+    "method": "Independent estimate at full use. Verified accounts have no five-hour constraint. Retained for comparison of sources; the default uses MyPriors’ T3 Code real-usage ratio (Claude Ultra 66×). Tokenusage measures one scripted ten-turn session on a Claude Pro account and scales Ultra by Anthropic’s stated 10× Pro multiple.",
     "source": "https://tokenusage.dev/",
     "methodSource": "https://tokenusage.dev/method",
     "category": "modeled",
@@ -1483,7 +1485,8 @@
     "provider": "Anthropic",
     "workloadModel": "Opus 5.5",
     "fixedAllowance": false,
-    "scenarioEffort": "Medium"
+    "scenarioEffort": "Medium",
+    "alternativeTo": "claude-ultra-opus-2x-max"
   },
   {
     "plan": "Kimi Plus",
