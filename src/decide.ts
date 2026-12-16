@@ -148,12 +148,16 @@ function decidePlanOptions(plan: PublishedPlan, evaluation: string) {
   }
   return options;
 }
-// The best score on each blended benchmark, over every indexed plan.
+// The best score on each blended benchmark, over every indexed plan. Usage
+// estimates play no part, so the scale does not move when one is switched off.
 function decideOverallBest() {
   return new Map(
     decideOverallParts.map((part) => [
       part,
-      decideTop([...decideOptions(part).values()].flat()),
+      Math.max(
+        -1,
+        ...[...decideOptions(part).values()].flat().map((o) => o.score),
+      ),
     ]),
   );
 }
@@ -413,12 +417,17 @@ function decideModelRun(
   const best = decideOverallBest();
   const runs = decideOverallParts
     .map((part) => ({
+      part,
       top: best.get(part) ?? 0,
       ...decideSingleRun(model, effort, part),
     }))
+    // The same shared-harness rule as the subscription path.
     .filter(
       (run): run is typeof run & { score: number } =>
-        finite(run.score) && run.top > 0,
+        finite(run.score) &&
+        run.top > 0 &&
+        (run.part !== "terminal" ||
+          run.context?.toLowerCase() === "mini-swe-agent"),
     );
   if (runs.length < decideOverallMinimum) return {};
   const costs = runs.map((run) => run.cost);
