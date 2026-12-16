@@ -345,7 +345,8 @@
     "trials": 330,
     "cost": 184.89,
     "displayModel": "DeepSeek V4.1 Flash 1017 · Max",
-    "displayHarness": "Claude Code harness"
+    "displayHarness": "Claude Code harness",
+    "historicalSnapshot": true
   },
   {
     "model": "Hy4",

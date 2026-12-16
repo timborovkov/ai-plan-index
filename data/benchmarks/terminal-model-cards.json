@@ -448,7 +448,16 @@
     "fraction": 0.297979797979798,
     "harness": "mini-SWE-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": 0.7829744053109795
+    "costPerTrial": 0.7829744053109795,
+    "historicalSnapshot": true
+  },
+  {
+    "model": "DeepSeek V4.1 Flash 1214",
+    "effort": "Max",
+    "fraction": 0.53,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": null
   },
   {
     "model": "Gemini 4 Hydrogen",
@@ -724,7 +733,8 @@
     "fraction": 0.0909090909090909,
     "costPerTrial": 0.48146705866011585,
     "harness": "mini-SWE-agent",
-    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "historicalSnapshot": true
   },
   {
     "model": "Qwen 3.8 27B",

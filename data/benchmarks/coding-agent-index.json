@@ -918,6 +918,23 @@
     "costPerTask": 0.32,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/deepseek-harness-vs-grok-build",
     "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents",
+    "historicalSnapshot": true
+  },
+  {
+    "model": "DeepSeek V4.1 Flash 1214",
+    "effort": "Max",
+    "harness": "DeepSeek Harness",
+    "settings": "",
+    "score": 49,
+    "components": {
+      "frontier": 29,
+      "terminal": 54,
+      "atlas": 63
+    },
+    "costPerTask": 0.43,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/deepseek-harness-vs-grok-build",
+    "checked": "2026-12-16",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {

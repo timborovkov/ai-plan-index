@@ -667,7 +667,7 @@
   },
   {
     "id": "deepseek-v4-1-flash-max",
-    "name": "DeepSeek V4.1 Flash",
+    "name": "DeepSeek V4.1 Flash 1214",
     "effort": "Max",
     "provider": "DeepSeek",
     "routeLabel": "DeepSeek peak",
@@ -675,17 +675,17 @@
     "cache": 0.006,
     "output": 1.2,
     "rateSource": "https://api-docs.deepseek.com/quick_start/pricing/",
-    "ratesNote": "Direct peak rate for the 1017 release. Published off-peak rates are half of these rates.",
-    "aa": 32,
-    "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
-    "arena": 1659,
-    "arenaSource": "https://arena.ai/leaderboard/code/webdev",
+    "ratesNote": "Direct peak rate for the 1214 release. Checked 2026-12-16. Changelog: API call and pricing unchanged from 1017. Published off-peak rates are half of these rates.",
+    "aa": 41,
+    "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+    "arena": null,
+    "arenaSource": null,
     "routeKind": "provider",
-    "routerSlug": "deepseek/deepseek-v4.1-flash-1017"
+    "routerSlug": "deepseek/deepseek-v4.1-flash-1214"
   },
   {
     "id": "deepseek-v4-1-flash-max-off-peak",
-    "name": "DeepSeek V4.1 Flash",
+    "name": "DeepSeek V4.1 Flash 1214",
     "effort": "Max off-peak",
     "provider": "DeepSeek",
     "routeLabel": "DeepSeek off-peak",
@@ -693,13 +693,13 @@
     "cache": 0.003,
     "output": 0.6,
     "rateSource": "https://api-docs.deepseek.com/quick_start/pricing/",
-    "ratesNote": "Direct off-peak rate for the same 1017 release. Valid hours are published in DeepSeek pricing.",
-    "aa": 32,
-    "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
-    "arena": 1659,
-    "arenaSource": "https://arena.ai/leaderboard/code/webdev",
+    "ratesNote": "Direct off-peak rate for the same 1214 release. Checked 2026-12-16. Valid hours are published in DeepSeek pricing.",
+    "aa": 41,
+    "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+    "arena": null,
+    "arenaSource": null,
     "routeKind": "provider",
-    "routerSlug": "deepseek/deepseek-v4.1-flash-1017"
+    "routerSlug": "deepseek/deepseek-v4.1-flash-1214"
   },
   {
     "id": "m33",
@@ -1182,9 +1182,9 @@
     "cache": 0.006,
     "output": 1.2,
     "rateSource": "https://commandcode.ai/docs/resources/pricing-limits",
-    "ratesNote": "Rates for the latest Flash route. Cloud compute and subscription processing fees are separate.",
+    "ratesNote": "Rates for the latest Flash route (1214). Checked 2026-12-16. Cloud compute and subscription processing fees are separate.",
     "routeKind": "provider",
-    "routerSlug": "deepseek/deepseek-v4.1-flash-1017"
+    "routerSlug": "deepseek/deepseek-v4.1-flash-1214"
   },
   {
     "id": "budget-rate-5",
@@ -1195,9 +1195,9 @@
     "cache": 0.003,
     "output": 0.6,
     "rateSource": "https://commandcode.ai/docs/resources/pricing-limits",
-    "ratesNote": "Latest Flash route at half the peak token rates.",
+    "ratesNote": "Latest Flash route (1214) at half the peak token rates. Checked 2026-12-16.",
     "routeKind": "provider",
-    "routerSlug": "deepseek/deepseek-v4.1-flash-1017"
+    "routerSlug": "deepseek/deepseek-v4.1-flash-1214"
   },
   {
     "id": "budget-rate-6",
@@ -1634,6 +1634,20 @@
     "rateSource": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017/providers",
     "routerSlug": "deepseek/deepseek-v4.1-flash-1017",
     "ratesNote": "Exact 1017 checkpoint, SiliconFlow FP8. This tuple equals DeepSeek direct off-peak at the snapshot. The September Flash checkpoint has a separate ID."
+  },
+  {
+    "id": "router-rate-44",
+    "name": "DeepSeek V4.1 Flash 1214",
+    "effort": "Endpoint quote",
+    "provider": "OpenRouter",
+    "routeLabel": "OpenRouter via DeepSeek · deepseek",
+    "routeKind": "openrouter",
+    "input": 0.15,
+    "cache": 0.003,
+    "output": 0.6,
+    "rateSource": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+    "routerSlug": "deepseek/deepseek-v4.1-flash-1214",
+    "ratesNote": "Exact 1214 checkpoint, DeepSeek endpoint. Checked 2026-12-16. This tuple equals DeepSeek direct off-peak. The 1017 checkpoint has a separate ID."
   },
   {
     "id": "router-rate-20",

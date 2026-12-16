@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "planAliases": {
     "Google AI Ultra": "Google AI Ultra 20×",
     "X / Cursor Free": "Grok Free",
@@ -34,7 +34,7 @@
     "gemini4neon": "google/gemini-4-neon",
     "gemini4hydrogen": "google/gemini-4-hydrogen",
     "gemini4argon": "google/gemini-4-argon",
-    "deepseekv41flash": "deepseek/deepseek-v4.1-flash-1017",
+    "deepseekv41flash": "deepseek/deepseek-v4.1-flash-1214",
     "deepseekv4pro": "deepseek/deepseek-v4-pro-0813",
     "minimaxm31flash": "minimax/minimax-m3.1-flash",
     "minimaxm4": "minimax/minimax-m4",
@@ -53,6 +53,7 @@
     "mimov26flash": "xiaomi/mimo-v2.6-flash",
     "qwen3827b": "qwen/qwen3.8-27b",
     "deepseekv41flash1017": "deepseek/deepseek-v4.1-flash-1017",
+    "deepseekv41flash1214": "deepseek/deepseek-v4.1-flash-1214",
     "musespark13contributor": "meta/muse-spark-1.3-contributor",
     "musespark13": "meta/muse-spark-1.3",
     "musewonder": "meta/muse-wonder",

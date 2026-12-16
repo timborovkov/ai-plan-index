@@ -45,7 +45,8 @@
     "harness": "deepseek-harness",
     "passed": 274,
     "attempts": 500,
-    "costPerAttempt": 0.21955505
+    "costPerAttempt": 0.21955505,
+    "historicalSnapshot": true
   },
   {
     "model": "Gemini 4 Carbon",

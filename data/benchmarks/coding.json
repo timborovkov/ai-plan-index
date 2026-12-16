@@ -915,7 +915,21 @@
     "aaTask": 0.602105,
     "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017",
     "sampleNote": "Exact 1017 release. The T3 sample labelled generic V4.1 Flash is a different source entry.",
-    "aaScore": 32
+    "aaScore": 32,
+    "historicalSnapshot": true
+  },
+  {
+    "model": "DeepSeek V4.1 Flash 1214",
+    "effort": "Max",
+    "turnCost": null,
+    "turnSource": null,
+    "fcTask": null,
+    "pass": 28.4,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "aaTask": 0.86,
+    "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+    "sampleNote": "Exact 1214 release. Checked 2026-12-16. FrontierCode-AA 2.0 is 28.4; Intelligence Index v5.0.2 (Max) is 41 (40.64) at $0.86 per index task. T3 turn cost is not yet published for this release.",
+    "aaScore": 41
   },
   {
     "model": "DeepSeek V4.1 Flash 1017",
@@ -928,6 +942,7 @@
     "aaTask": null,
     "aaSource": null,
     "sampleNote": "Exact 1017 release. The T3 source does not state a reasoning effort beyond Default.",
+    "historicalSnapshot": true,
     "turnObservedAt": "2026-12-14",
     "turnSample": {
       "users": 196,
@@ -1611,7 +1626,8 @@
     "aaTask": 0.456194,
     "aaScore": 28.744749,
     "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017-high",
-    "sampleNote": "Exact 1017 release. T3’s generically labeled V4.1 Flash rows are distinct."
+    "sampleNote": "Exact 1017 release. T3’s generically labeled V4.1 Flash rows are distinct.",
+    "historicalSnapshot": true
   },
   {
     "model": "DeepSeek V4.1 Flash 1017",
@@ -1624,7 +1640,8 @@
     "aaTask": 0.42542,
     "aaScore": 18.513159,
     "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017-non-reasoning",
-    "sampleNote": "Exact 1017 release. T3’s generically labeled V4.1 Flash rows are distinct."
+    "sampleNote": "Exact 1017 release. T3’s generically labeled V4.1 Flash rows are distinct.",
+    "historicalSnapshot": true
   },
   {
     "model": "DeepSeek V4 Pro 0813",
@@ -2406,7 +2423,8 @@
     "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017-non-reasoning",
     "pass": 6.0984595959596,
     "fcTask": 0.8724562106421885,
-    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "historicalSnapshot": true
   },
   {
     "model": "Qwen 3.8 27B",
