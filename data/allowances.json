@@ -1983,13 +1983,13 @@
     "high": 10,
     "basis": "$10 metered comparison budget",
     "source": "https://api-docs.deepseek.com/quick_start/pricing/",
-    "method": "One-for-one pay-as-you-go baseline. The deepseek-flash alias serves build 1017. Fresh input, cache reads and output all cost half as much off-peak, so this budget buys twice as many tokens at that time.",
+    "method": "One-for-one pay-as-you-go baseline. The deepseek-flash alias serves build 1214. Fresh input, cache reads and output all cost half as much off-peak, so this budget buys twice as many tokens at that time.",
     "methodSource": "https://api-docs.deepseek.com/quick_start/pricing/",
     "category": "published",
     "provider": "DeepSeek",
     "metered": true,
     "id": "p102",
-    "workloadModel": "DeepSeek V4.1 Flash 1017",
+    "workloadModel": "DeepSeek V4.1 Flash 1214",
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": "Max"
@@ -2007,7 +2007,7 @@
     "provider": "Command Code",
     "metered": false,
     "id": "p103",
-    "workloadModel": "DeepSeek V4.1 Flash",
+    "workloadModel": "DeepSeek V4.1 Flash 1214",
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": "Max"
@@ -2025,7 +2025,7 @@
     "provider": "Command Code",
     "metered": false,
     "id": "p104",
-    "workloadModel": "DeepSeek V4.1 Flash",
+    "workloadModel": "DeepSeek V4.1 Flash 1214",
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": "Max"
@@ -2043,7 +2043,7 @@
     "provider": "Command Code",
     "metered": false,
     "id": "p105",
-    "workloadModel": "DeepSeek V4.1 Flash",
+    "workloadModel": "DeepSeek V4.1 Flash 1214",
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": "Max"
@@ -2062,7 +2062,7 @@
     "provider": "Command Code",
     "metered": false,
     "id": "command-max-10x-flash",
-    "workloadModel": "DeepSeek V4.1 Flash",
+    "workloadModel": "DeepSeek V4.1 Flash 1214",
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": "Max"
@@ -2100,7 +2100,7 @@
     "provider": "Command Code",
     "metered": false,
     "id": "command-max-20x-flash",
-    "workloadModel": "DeepSeek V4.1 Flash",
+    "workloadModel": "DeepSeek V4.1 Flash 1214",
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": "Max"

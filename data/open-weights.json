@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-14",
+  "checked": "2026-12-16",
   "models": [
     {
       "model": "GPT-6 Astra",
@@ -246,6 +246,12 @@
       "openWeights": true,
       "license": "MIT",
       "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1214",
+      "openWeights": true,
+      "license": "MIT",
+      "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
     },
     {
       "model": "GLM-5.2",
