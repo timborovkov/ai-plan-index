@@ -37,9 +37,10 @@ function decideBudgetValue() {
 }
 // "Overall" blends three benchmarks so a visitor does not have to choose one.
 // Each score is taken as a share of the best indexed score on that benchmark
-// and the shares are averaged; a configuration needs at least two of them.
+// and the shares are averaged. A configuration needs all of them: averaging
+// over fewer would flatter one that skipped the benchmark it is weakest on.
 const decideOverallParts = ["frontier", "terminal", "intelligence"];
-const decideOverallMinimum = 2;
+const decideOverallMinimum = decideOverallParts.length;
 const decideEvaluationNames: Record<string, string> = {
   overall: "overall",
   frontier: "FrontierCode",
@@ -236,31 +237,31 @@ const decidePriorities: Record<
   }
 > = {
   balanced: {
-    floor: 0.9,
+    floor: 0.85,
     kicker: "Best balance",
     title: "If you want a balance",
     hint: "Near-top capability with the most work per month.",
-    why: "It covers the most work per month among plans scoring at least 90% of the best score you can afford.",
+    why: "It covers the most work per month among plans scoring at least 85% of the best score you can afford.",
     plain:
-      "Stays within 10% of the best score your budget reaches, then takes whatever covers the most work.",
+      "Stays within 15% of the best score your budget reaches, then takes whatever covers the most work.",
   },
   capable: {
-    floor: 0.99,
+    floor: 0.95,
     kicker: "Most capable",
     title: "If you want the most capable model",
     hint: "Choose this when the hardest problems matter more than volume.",
-    why: "It has the highest score you can afford. Where plans tie, this one covers the most work.",
+    why: "It covers the most work per month among plans scoring within 5% of the best score you can afford.",
     plain:
-      "Takes the highest score your budget reaches. Top models at high reasoning levels use up a plan quickly.",
+      "Stays within 5% of the best score your budget reaches. Top models at high reasoning levels use up a plan quickly.",
   },
   volume: {
-    floor: 0.8,
+    floor: 0.75,
     kicker: "Most work",
     title: "If you want the most work done",
     hint: "Choose this for a high volume of routine tasks.",
-    why: "It covers the most work per month among plans scoring at least 80% of the best score you can afford.",
+    why: "It covers the most work per month among plans scoring at least 75% of the best score you can afford.",
     plain:
-      "Accepts a model within 20% of the best score, then takes whatever covers the most work.",
+      "Accepts a model within 25% of the best score, then takes whatever covers the most work.",
   },
 };
 function decidePriority() {
@@ -338,9 +339,9 @@ function decideBest(options: DecideOption[], top: number, priority: string) {
 // The three capability levels every plan is compared at. They are the three
 // priorities: a level is a floor on the score, on one scale for every plan.
 const decideLevels: [string, string, string][] = [
-  ["capable", "Top", "the best score in budget"],
-  ["balanced", "Strong", "within 10% of the best"],
-  ["volume", "Good enough", "within 20% of the best"],
+  ["capable", "Top", "within 5% of the best"],
+  ["balanced", "Strong", "within 15% of the best"],
+  ["volume", "Good enough", "within 25% of the best"],
 ];
 type DecidePlanRow = {
   plan: PublishedPlan;
