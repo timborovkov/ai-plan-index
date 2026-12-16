@@ -1,0 +1,16 @@
+{
+  "checked": "2026-12-16",
+  "source": "https://commandcode.ai/docs/resources/pricing-limits",
+  "rateId": "budget-rate-8",
+  "modelId": "deepseek-v4.1-flash-ultrafast",
+  "modelName": "DeepSeek V4.1 Flash Ultrafast",
+  "effort": "Command Code Ultrafast",
+  "provider": "Command Code",
+  "note": "Live Command Code pricing table lists columns Model, Context, Input/M, Output/M, Cache Read, Cache Write, Caps. The DeepSeek V4.1 Flash Ultrafast row is 1M, $1.20 input, $4.80 output, $0.024 cache read. Embedded page data has id deepseek-v4.1-flash-ultrafast with inputCost 1.2, outputCost 4.8, cacheReadCost 0.024. Stored budget-rate-8 values 2.4 / 0.048 / 9.6 were exactly double. No other indexed rates were changed.",
+  "observation": {
+    "context": "1M",
+    "inputCost": 1.2,
+    "outputCost": 4.8,
+    "cacheReadCost": 0.024
+  }
+}
