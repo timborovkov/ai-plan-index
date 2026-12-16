@@ -2222,6 +2222,21 @@ select.control[data-menu-open] { background-image: url("data:image/svg+xml,%3Csv
 .tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; font-size: var(--text-small); font-weight: var(--weight-medium); white-space: nowrap; }
 .tag-pick { background: var(--tag); color: var(--tag-ink); }
 .tag-open { background: var(--soft); color: var(--muted); }
+.tag:not([class*=tag-]) { background: var(--soft); color: var(--ink); }
+.tag-value { background: color-mix(in srgb, var(--good) 16%, var(--surface)); color: var(--good); }
+.decide-runs { margin-block-end: 14px; max-inline-size: 60rem; }
+.decide-runs-title { margin-block-end: 8px; color: var(--muted); max-inline-size: 78ch; }
+.decide-runs-title b { display: block; color: var(--ink); font-weight: var(--weight-emphasis); }
+.decide-run { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, .7fr) minmax(0, 1.5fr) minmax(0, 1.1fr); gap: 4px 14px; align-items: center; inline-size: 100%; min-block-size: 44px; padding: 8px 12px; border: 0; border-block-start: 1px solid var(--rule); background: transparent; font-size: var(--text-ui); font-variant-numeric: tabular-nums; text-align: start; }
+.decide-run-head { min-block-size: 0; padding-block: 6px; border-block-start: 0; color: var(--muted); font-size: var(--text-caption); }
+button.decide-run:hover { background: var(--hover); }
+button.decide-run:focus-visible { outline-offset: -3px; }
+button.decide-run[aria-pressed=true] { background: var(--soft); box-shadow: inset 3px 0 var(--ink); }
+.decide-run-name { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-inline-size: 0; }
+.decide-run-name b { font-weight: var(--weight-medium); }
+.decide-run small { display: block; color: var(--muted); font-size: var(--text-caption); }
+.decide-runs > .text-button { margin-block-start: 10px; }
+.priority-hint { flex-basis: 100%; color: var(--muted); font-size: var(--text-ui); max-inline-size: 52ch; }
 .decide-detail { padding: 4px 18px 18px calc(18px + 1.75rem + 18px); font-size: var(--text-ui); }
 .decide-detail dl { display: grid; gap: 0; margin: 0; max-inline-size: 78ch; }
 .decide-detail dl > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 12px; padding-block: 8px; border-block-start: 1px solid var(--rule); }
@@ -2272,6 +2287,10 @@ select.control[data-menu-open] { background-image: url("data:image/svg+xml,%3Csv
   .decide-cell::before { content: attr(data-label); color: var(--muted); font-size: var(--text-small); }
   .decide-score { grid-template-columns: minmax(0, 1fr); }
   .decide-detail { padding-inline-start: 14px; padding-inline-end: 14px; }
+  .decide-run-head { display: none; }
+  .decide-run { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; padding-inline: 8px; }
+  .decide-run-name { grid-column: 1 / -1; }
+  .decide-run > span[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: var(--text-small); }
   .decide-detail dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .trade, .trade + .trade { padding-inline: 0; border-inline-start: 0; }
   .trade + .trade { border-block-start: 1px solid var(--rule); }

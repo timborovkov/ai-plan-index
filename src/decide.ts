@@ -35,15 +35,37 @@ function decideBudgetValue() {
   const value = Number($("decideBudget").value);
   return finite(value) && value > 0 ? value : 200;
 }
+// "Overall" blends three benchmarks so a visitor does not have to choose one.
+// Each score is taken as a share of the best indexed score on that benchmark
+// and the shares are averaged; a configuration needs at least two of them.
+const decideOverallParts = ["frontier", "terminal", "intelligence"];
+const decideOverallMinimum = 2;
+const decideEvaluationNames: Record<string, string> = {
+  overall: "overall",
+  frontier: "FrontierCode",
+  codingIndex: "AA Coding Agent Index",
+  terminal: "Terminal-Bench",
+  intelligence: "AA Intelligence Index",
+};
 function decideScoreSuffix(evaluation: string) {
-  return ["codingIndex", "intelligence"].includes(evaluation) ? "" : "%";
+  return ["overall", "codingIndex", "intelligence"].includes(evaluation)
+    ? ""
+    : "%";
 }
 function decideScoreText(score: number, evaluation: string) {
   return (
-    score.toFixed(["codingIndex", "atlas"].includes(evaluation) ? 0 : 1) +
-    decideScoreSuffix(evaluation)
+    score.toFixed(
+      ["overall", "codingIndex", "atlas"].includes(evaluation) ? 0 : 1,
+    ) + decideScoreSuffix(evaluation)
   );
 }
+function decideScoreLabel(evaluation: string) {
+  return evaluation === "overall" ? "Overall score" : "Coding score";
+}
+const decideGeoMean = (values: number[]) =>
+  Math.exp(values.reduce((sum, n) => sum + Math.log(n), 0) / values.length);
+const decideRunKey = (o: { model: string; effort: string }) =>
+  o.model + "|" + o.effort;
 function decideCount(n: number) {
   if (n < 10) return n.toFixed(1).replace(/\.0$/, "");
   if (n < 1000) return String(Math.round(n));
@@ -125,6 +147,57 @@ function decidePlanOptions(plan: PublishedPlan, evaluation: string) {
   }
   return options;
 }
+// The best score on each blended benchmark, over every indexed plan.
+function decideOverallBest() {
+  return new Map(
+    decideOverallParts.map((part) => [
+      part,
+      decideTop([...decideOptions(part).values()].flat()),
+    ]),
+  );
+}
+function decideOverallOptions(plan: PublishedPlan) {
+  const best = decideOverallBest();
+  const runs = new Map<string, { part: string; option: DecideOption }[]>();
+  for (const part of decideOverallParts)
+    for (const option of decideOptions(part).get(plan.name) ?? []) {
+      const key = decideRunKey(option);
+      runs.set(key, [...(runs.get(key) ?? []), { part, option }]);
+    }
+  const options: DecideOption[] = [];
+  for (const entries of runs.values()) {
+    const scored = entries.filter(({ part }) => (best.get(part) ?? 0) > 0);
+    if (scored.length < decideOverallMinimum) continue;
+    const first = scored[0].option;
+    // Work is only stated when every blended benchmark has a usage estimate.
+    const priced = scored.every(({ option }) => option.tasks && option.unit);
+    const tasks: ValueRange | null = priced
+      ? [
+          decideGeoMean(scored.map(({ option }) => option.tasks?.[0] ?? 1)),
+          decideGeoMean(scored.map(({ option }) => option.tasks?.[1] ?? 1)),
+        ]
+      : null;
+    const costs = scored.map(({ option }) => option.apiCost);
+    options.push({
+      ...first,
+      score:
+        (100 *
+          scored.reduce(
+            (sum, { part, option }) =>
+              sum + option.score / (best.get(part) ?? 1),
+            0,
+          )) /
+        scored.length,
+      source: null,
+      apiCost: costs.every(positive) ? decideGeoMean(costs) : null,
+      value: tasks ? first.value : null,
+      unit: tasks ? [plan.price / tasks[1], plan.price / tasks[0]] : null,
+      tasks,
+      multiple: tasks ? first.multiple : null,
+    });
+  }
+  return options;
+}
 const decideCache = new Map<string, Map<string, DecideOption[]>>();
 function decideOptions(evaluation: string) {
   const key = [
@@ -138,7 +211,12 @@ function decideOptions(evaluation: string) {
     plans = new Map(
       data.catalog
         .filter((plan) => plan.billingUnit !== "seat")
-        .map((plan) => [plan.name, decidePlanOptions(plan, evaluation)]),
+        .map((plan) => [
+          plan.name,
+          evaluation === "overall"
+            ? decideOverallOptions(plan)
+            : decidePlanOptions(plan, evaluation),
+        ]),
     );
     decideCache.set(key, plans);
   }
@@ -148,7 +226,14 @@ function decideOptions(evaluation: string) {
 // can buy. Above the floor, the configuration covering the most work wins.
 const decidePriorities: Record<
   string,
-  { floor: number; kicker: string; title: string; hint: string; why: string }
+  {
+    floor: number;
+    kicker: string;
+    title: string;
+    hint: string;
+    why: string;
+    plain: string;
+  }
 > = {
   balanced: {
     floor: 0.9,
@@ -156,6 +241,8 @@ const decidePriorities: Record<
     title: "If you want a balance",
     hint: "Near-top capability with the most work per month.",
     why: "It covers the most work per month among plans scoring at least 90% of the best score you can afford.",
+    plain:
+      "Stays within 10% of the best score your budget reaches, then takes whatever covers the most work.",
   },
   capable: {
     floor: 0.99,
@@ -163,6 +250,8 @@ const decidePriorities: Record<
     title: "If you want the most capable model",
     hint: "Choose this when the hardest problems matter more than volume.",
     why: "It has the highest score you can afford. Where plans tie, this one covers the most work.",
+    plain:
+      "Takes the highest score your budget reaches. Top models at high reasoning levels use up a plan quickly.",
   },
   volume: {
     floor: 0.8,
@@ -170,6 +259,8 @@ const decidePriorities: Record<
     title: "If you want the most work done",
     hint: "Choose this for a high volume of routine tasks.",
     why: "It covers the most work per month among plans scoring at least 80% of the best score you can afford.",
+    plain:
+      "Accepts a model within 20% of the best score, then takes whatever covers the most work.",
   },
 };
 function decidePriority() {
@@ -244,7 +335,24 @@ function decideBest(options: DecideOption[], top: number, priority: string) {
     (a, b) => b.score - a.score || decideWork(b) - decideWork(a),
   )[0];
 }
-function decideModelRun(model: string, effort: string, evaluation: string) {
+// The best-value run on one plan: the same rule as the pick, with the floor
+// measured against the best score that plan itself offers.
+function decidePlanBest(options: DecideOption[], priority: string) {
+  return decideBest(options, decideTop(options), priority);
+}
+// A visitor's own model and level for a plan, keyed by plan name.
+const decideChosen = new Map<string, string>();
+function decideChosenText() {
+  return [...decideChosen].map(([plan, run]) => plan + "~" + run).join(";");
+}
+function decideChoose(text: string) {
+  decideChosen.clear();
+  for (const entry of text.split(";")) {
+    const cut = entry.indexOf("~");
+    if (cut > 0) decideChosen.set(entry.slice(0, cut), entry.slice(cut + 1));
+  }
+}
+function decideSingleRun(model: string, effort: string, evaluation: string) {
   const key = frontierKey(model, effort);
   const benchmark = budgetBenchmarks.get(key);
   const terminal = terminalByEffort.get(key);
@@ -259,6 +367,32 @@ function decideModelRun(model: string, effort: string, evaluation: string) {
     },
     evaluation,
   );
+}
+function decideModelRun(
+  model: string,
+  effort: string,
+  evaluation: string,
+): ScoreResult {
+  if (evaluation !== "overall")
+    return decideSingleRun(model, effort, evaluation);
+  const best = decideOverallBest();
+  const runs = decideOverallParts
+    .map((part) => ({
+      top: best.get(part) ?? 0,
+      ...decideSingleRun(model, effort, part),
+    }))
+    .filter(
+      (run): run is typeof run & { score: number } =>
+        finite(run.score) && run.top > 0,
+    );
+  if (runs.length < decideOverallMinimum) return {};
+  const costs = runs.map((run) => run.cost);
+  return {
+    score:
+      (100 * runs.reduce((sum, run) => sum + run.score / run.top, 0)) /
+      runs.length,
+    cost: costs.every(positive) ? decideGeoMean(costs) : null,
+  };
 }
 // Pay-per-token reference: the best-scoring measured effort of each open model.
 function decideOpenApiRuns(evaluation: string) {
@@ -378,8 +512,12 @@ function renderDecidePick(
     "<div><dt>Model</dt><dd>" +
     decideModelLabel(pick) +
     "</dd></div>" +
-    "<div><dt>Coding score</dt><dd>" +
-    link(pick.source, decideScoreText(pick.score, evaluation)) +
+    "<div><dt>" +
+    decideScoreLabel(evaluation) +
+    "</dt><dd>" +
+    (link(pick.source, decideScoreText(pick.score, evaluation)) ||
+      esc(decideScoreText(pick.score, evaluation)) +
+        (evaluation === "overall" ? " of 100" : "")) +
     " <small>" +
     esc(decideTier(pick.score, ceiling)) +
     "</small>" +
@@ -573,6 +711,65 @@ function renderDecideTradeoffs(
     .join("");
 }
 
+// Every model and level the plan offers, so the shown one can be changed and
+// the cost of a higher reasoning level is visible next to its score.
+function decideRunList(
+  option: DecideOption,
+  planOptions: DecideOption[],
+  best: DecideOption | undefined,
+  evaluation: string,
+) {
+  const name = option.plan.name;
+  const rows = planOptions
+    .map((run) => {
+      const shown = run === option;
+      let against = "";
+      if (!shown && run.tasks && option.tasks) {
+        const ratio = run.tasks[0] / option.tasks[0];
+        against =
+          ratio >= 1.05
+            ? (ratio < 10 ? ratio.toFixed(1) : Math.round(ratio)) + "× the work"
+            : ratio <= 0.95
+              ? Math.max(1, Math.round(ratio * 100)) + "% of the work"
+              : "same work";
+      }
+      return (
+        '<button type="button" class="decide-run" data-decide-run="' +
+        esc(decideRunKey(run)) +
+        '" aria-pressed="' +
+        shown +
+        '"><span class="decide-run-name"><b>' +
+        decideModelLabel(run) +
+        "</b>" +
+        (run === best ? '<span class="tag tag-value">Best value</span>' : "") +
+        (shown ? '<span class="tag">Shown</span>' : "") +
+        '</span><span data-label="Score">' +
+        esc(decideScoreText(run.score, evaluation)) +
+        '</span><span data-label="Work per month">' +
+        (run.tasks ? "≈ " + esc(decideCountRange(run.tasks)) : "—") +
+        (against ? "<small>" + esc(against) + "</small>" : "") +
+        '</span><span data-label="Cost per task">' +
+        esc(decideUnitText(run.unit)) +
+        "</span></button>"
+      );
+    })
+    .join("");
+  return (
+    '<div class="decide-runs" role="group" aria-label="Models and reasoning levels on ' +
+    esc(name) +
+    '"><p class="decide-runs-title"><b>Models and reasoning levels on this plan</b> Select one to show it in the list. Higher levels think longer, so they score more and use the plan up faster.</p>' +
+    '<div class="decide-run decide-run-head" aria-hidden="true"><span>Model · level</span><span>Score</span><span>Work per month</span><span>Cost per task</span></div>' +
+    rows +
+    (best && option !== best
+      ? '<button type="button" class="text-button" data-decide-reset="' +
+        esc(name) +
+        '">Back to best value: ' +
+        decideModelLabel(best) +
+        "</button>"
+      : "") +
+    "</div>"
+  );
+}
 function decideRow(
   option: DecideOption,
   index: number,
@@ -580,6 +777,8 @@ function decideRow(
   evaluation: string,
   ceiling: number,
   maxTasks: number,
+  planOptions: DecideOption[],
+  best: DecideOption | undefined,
 ) {
   const name = option.plan.name;
   const open = decideExpanded === name;
@@ -590,6 +789,7 @@ function decideRow(
       : "";
   const detail = open
     ? '<div class="decide-detail">' +
+      decideRunList(option, planOptions, best, evaluation) +
       "<dl>" +
       "<div><dt>Models</dt><dd>" +
       esc(option.plan.models || "See provider") +
@@ -639,12 +839,17 @@ function decideRow(
     decideModelLabel(option) +
     "</small></span>" +
     (option === pick ? '<span class="tag tag-pick">The pick</span>' : "") +
+    (decideChosen.has(name) && option !== best
+      ? '<span class="tag">Your choice</span>'
+      : "") +
     kind +
     "</span>" +
     '<span class="decide-cell decide-fee" data-label="Fee">' +
     esc(planPrice(option.plan)) +
     "</span>" +
-    '<span class="decide-cell decide-score" data-label="Coding score"><b>' +
+    '<span class="decide-cell decide-score" data-label="' +
+    decideScoreLabel(evaluation) +
+    '"><b>' +
     esc(decideScoreText(option.score, evaluation)) +
     "</b>" +
     decideMeter(
@@ -892,20 +1097,36 @@ function renderDecide() {
       : undefined,
   );
   renderDecideTradeoffs(options, pick, evaluation, priority);
-  // One row per plan: its strongest configuration for the chosen priority,
-  // or its highest score when the list is sorted by capability.
-  const perPlan = plans.map((planOptions) =>
-    pick && planOptions[0].plan === pick.plan
-      ? pick
-      : sort === "score"
+  // One row per plan: the model and level the visitor chose for it, otherwise
+  // its best-value run for the chosen priority (the pick itself on the picked
+  // plan), or its highest score when the list is sorted by capability.
+  const bestOf = new Map<DecideOption, DecideOption | undefined>();
+  const optionsOf = new Map<DecideOption, DecideOption[]>();
+  const perPlan = plans.map((planOptions) => {
+    const best =
+      pick && planOptions[0].plan === pick.plan
+        ? pick
+        : decidePlanBest(planOptions, priority);
+    const chosen = decideChosen.get(planOptions[0].plan.name);
+    const shown =
+      (chosen && planOptions.find((o) => decideRunKey(o) === chosen)) ||
+      (sort === "score" && best !== pick
         ? [...planOptions].sort(
             (a, b) =>
               Number(Boolean(b.tasks)) - Number(Boolean(a.tasks)) ||
               b.score - a.score ||
               decideWork(b) - decideWork(a),
           )[0]
-        : decideBest(planOptions, top, priority),
-  );
+        : best);
+    bestOf.set(shown, best);
+    optionsOf.set(shown, planOptions);
+    return shown;
+  });
+  $("decidePriorityHint").textContent = decidePriorities[priority].plain;
+  $("decideScoreHow").textContent =
+    evaluation === "overall"
+      ? "How capable the model is, out of 100. It averages three public benchmarks (FrontierCode for repository coding, Terminal-Bench for command line work and the AA Intelligence Index for general reasoning), each counted as a share of the best score any indexed model reaches. Higher means it handles harder work with fewer corrections. Choose a single benchmark above to see whether the ranking holds."
+      : "The plan’s result on the benchmark chosen above. Higher means it handles harder work with fewer corrections. Change the benchmark to see whether the ranking holds.";
   const ranked = decideRank(
     perPlan.filter((o) => !kind || o.open === (kind === "open")),
     sort,
@@ -915,9 +1136,22 @@ function renderDecide() {
   const shown = decideShowAll ? ranked : ranked.slice(0, decidePreview);
   const maxTasks = Math.max(1, ...ranked.map((o) => o.tasks?.[0] ?? 0));
   $("decideList").innerHTML = ranked.length
-    ? '<div class="decide-row decide-row-head" aria-hidden="true"><span></span><span>Plan and model</span><span>Fee</span><span>Coding score</span><span>Work per month</span><span>Cost per task</span><span></span></div>' +
+    ? '<div class="decide-row decide-row-head" aria-hidden="true"><span></span><span>Plan and best-value model</span><span>Fee</span><span>' +
+      decideScoreLabel(evaluation) +
+      "</span><span>Work per month</span><span>Cost per task</span><span></span></div>" +
       shown
-        .map((o, i) => decideRow(o, i, pick, evaluation, ceiling, maxTasks))
+        .map((o, i) =>
+          decideRow(
+            o,
+            i,
+            pick,
+            evaluation,
+            ceiling,
+            maxTasks,
+            optionsOf.get(o) ?? [o],
+            bestOf.get(o),
+          ),
+        )
         .join("")
     : '<p class="empty">No plans match. Raise the budget or show all plans.</p>';
   const more = $("decideMore");
@@ -937,9 +1171,11 @@ function renderDecide() {
     affordable.length +
     " plans up to " +
     moneyRounded(budget) +
-    " have a " +
-    plotEvaluations[evaluation].name +
-    " score. Each row shows the plan’s best model and setting for your priority. Select a row for details." +
+    " have " +
+    (evaluation === "overall"
+      ? "an overall score"
+      : "a " + decideEvaluationNames[evaluation] + " score") +
+    ". Each row shows the model and reasoning level that is the best value on that plan for your priority, not its most expensive one. Open a row to compare or switch models." +
     (evaluation === "terminal"
       ? " Only runs in the shared mini-swe-agent harness count here, so every model is scored the same way."
       : "");
@@ -978,6 +1214,24 @@ for (const id of ["decideBenchmark", "decideSort", "decideKind"] as const)
   $(id).addEventListener("change", renderDecide);
 $("decide").addEventListener("click", (event) => {
   const target = eventElement(event);
+  const run = target?.closest<HTMLElement>("[data-decide-run]");
+  const reset = target?.closest<HTMLElement>("[data-decide-reset]");
+  if (run || reset) {
+    const name =
+      (run || reset)?.closest<HTMLElement>("[data-plan]")?.dataset.plan ?? "";
+    if (run) decideChosen.set(name, run.dataset.decideRun ?? "");
+    else decideChosen.delete(name);
+    renderDecide();
+    document
+      .querySelector<HTMLElement>(
+        '.decide-row[data-plan="' +
+          CSS.escape(name) +
+          '"] ' +
+          (run ? '.decide-run[aria-pressed="true"]' : ".decide-row-main"),
+      )
+      ?.focus();
+    return;
+  }
   const add = target?.closest<HTMLElement>("[data-decide-add]");
   if (add) {
     toggleComparedPlan(add.dataset.decideAdd ?? "");
@@ -987,7 +1241,7 @@ $("decide").addEventListener("click", (event) => {
   if (target?.closest("[data-decide-compare]")) {
     const { plans, top, priority, pick } = decideState();
     const names = decideRank(
-      plans.map((options) => decideBest(options, top, priority)),
+      plans.map((options) => decidePlanBest(options, priority)),
       "value",
       top,
       priority,

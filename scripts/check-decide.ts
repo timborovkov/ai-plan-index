@@ -73,7 +73,13 @@ try {
       "no horizontal overflow at " + width,
     );
 
+    assert.equal(
+      await page.locator("#decideBenchmark").inputValue(),
+      "overall",
+      "the blended score is the default, so no benchmark has to be chosen",
+    );
     for (const benchmark of [
+      "overall",
       "frontier",
       "codingIndex",
       "terminal",
@@ -199,6 +205,89 @@ try {
     await page.keyboard.press("Enter");
     assert.equal(await page.locator(".decide-detail").count(), 0);
 
+    // Each row names the best-value run on its own plan, and the visitor can
+    // switch to any other model or level the plan offers.
+    await page.locator('[data-budget="200"]').click();
+    await page.locator('[data-priority="volume"]').click();
+    await page.locator("#decideBenchmark").selectOption("overall");
+    await page.locator("#decideSort").selectOption("fee");
+    if (await page.locator("#decideMore").isVisible())
+      await page.locator("#decideMore").click();
+    const claude = page.locator('.decide-row[data-plan="Claude Ultra"]');
+    await claude.locator(".decide-row-main").click();
+    const runs = await claude
+      .locator("button.decide-run")
+      .evaluateAll((nodes) =>
+        nodes.map((node) => ({
+          key: node.getAttribute("data-decide-run") ?? "",
+          shown: node.getAttribute("aria-pressed") === "true",
+          best: Boolean(node.querySelector(".tag-value")),
+        })),
+      );
+    assert(runs.length > 5, "every model and level on the plan is listed");
+    assert.equal(runs.filter((run) => run.shown).length, 1);
+    assert.equal(runs.filter((run) => run.best).length, 1);
+    assert.deepEqual(
+      runs.find((run) => run.shown),
+      runs.find((run) => run.best),
+      "the row starts on the plan's best-value run",
+    );
+    const bestValue = await page.evaluate(() => {
+      const options = decideState().options.filter(
+        (o) => o.plan.name === "Claude Ultra" && o.tasks,
+      );
+      const top = Math.max(...options.map((o) => o.score));
+      const floor = decidePriorities.volume.floor;
+      const near = options
+        .filter((o) => o.score >= top * floor - 1e-9)
+        .sort((a, b) => (b.tasks?.[0] ?? 0) - (a.tasks?.[0] ?? 0));
+      return {
+        key: near[0].model + "|" + near[0].effort,
+        costliest: options.sort((a, b) => b.score - a.score)[0].effort,
+      };
+    });
+    assert.equal(
+      runs.find((run) => run.best)?.key,
+      bestValue.key,
+      "best value is the most work within the plan's own floor",
+    );
+    const other = runs.find((run) => !run.shown && !run.best)?.key ?? "";
+    await claude.locator(`[data-decide-run="${other}"]`).click();
+    assert.equal(
+      await claude.locator(".decide-plan small").innerText(),
+      other.replace("|", " · "),
+    );
+    assert.match(
+      new URL(page.url()).searchParams.get("shown") ?? "",
+      /^Claude Ultra~/,
+    );
+    const chosenLink = page.url();
+    await page.goto(chosenLink);
+    if (await page.locator("#decideMore").isVisible())
+      await page.locator("#decideMore").click();
+    assert.equal(
+      await page
+        .locator('.decide-row[data-plan="Claude Ultra"] .decide-plan small')
+        .innerText(),
+      other.replace("|", " · "),
+      "a chosen model is restored from a shared link",
+    );
+    await page
+      .locator('.decide-row[data-plan="Claude Ultra"] .decide-row-main')
+      .click();
+    await page.locator("[data-decide-reset]").click();
+    assert.equal(
+      await page
+        .locator('.decide-row[data-plan="Claude Ultra"] .decide-plan small')
+        .innerText(),
+      bestValue.key.replace("|", " · "),
+    );
+    assert.equal(new URL(page.url()).searchParams.get("shown"), null);
+    await page
+      .locator('.decide-row[data-plan="Claude Ultra"] .decide-row-main')
+      .click();
+    await page.locator("#decideSort").selectOption("value");
+
     // The open-weight comparison only uses sourced licence flags.
     await page.locator('[data-budget="200"]').click();
     await page.locator('[data-priority="balanced"]').click();
@@ -251,8 +340,11 @@ try {
       assert.equal(await select.getAttribute("aria-expanded"), "true");
       assert.equal(
         await menu.locator('[role="option"]').count(),
-        await select.locator("option").count(),
+        await select.locator("option:not([hidden])").count(),
       );
+      // Benchmarks with nothing to plot for these plans are not offered.
+      assert.doesNotMatch(await menu.innerText(), /no (cost )?data for/);
+      assert.doesNotMatch(await menu.innerText(), /\b0\/\d+ |\b0 points/);
       assert.equal(
         await menu.locator('[aria-selected="true"]').count(),
         1,
@@ -269,7 +361,10 @@ try {
       assert(await menu.isHidden());
       assert.equal(
         await select.inputValue(),
-        await select.locator("option").first().getAttribute("value"),
+        await select
+          .locator("option:not([hidden])")
+          .first()
+          .getAttribute("value"),
       );
       assert.equal(
         new URL(page.url()).searchParams.get("benchmark") ??
@@ -303,7 +398,7 @@ try {
     await page.close();
   }
   console.log(
-    "Budget picks follow the disclosed rule on four benchmarks, four budgets and three priorities; shared state, open-weight comparison and option menus verified.",
+    "Budget picks follow the disclosed rule on five capability measures, four budgets and three priorities; shared state, open-weight comparison and option menus verified.",
   );
 } finally {
   await browser.close();
