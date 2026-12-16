@@ -205,88 +205,97 @@ try {
     await page.keyboard.press("Enter");
     assert.equal(await page.locator(".decide-detail").count(), 0);
 
-    // Each row names the best-value run on its own plan, and the visitor can
-    // switch to any other model or level the plan offers.
+    // Every plan is compared at the same three capability levels: the run
+    // covering the most work at or above each floor, or nothing below it.
     await page.locator('[data-budget="200"]').click();
-    await page.locator('[data-priority="volume"]').click();
     await page.locator("#decideBenchmark").selectOption("overall");
-    await page.locator("#decideSort").selectOption("fee");
-    if (await page.locator("#decideMore").isVisible())
-      await page.locator("#decideMore").click();
+    for (const priority of ["balanced", "capable", "volume"]) {
+      await page.locator(`[data-priority="${priority}"]`).click();
+      if (
+        (await page.locator("#decideMore").getAttribute("aria-expanded")) ===
+        "false"
+      )
+        await page.locator("#decideMore").click();
+      const levels = await page.evaluate(() => {
+        const state = decideState();
+        const problems: string[] = [];
+        const rows = [
+          ...document.querySelectorAll<HTMLElement>(
+            ".decide-row:not(.decide-row-head)",
+          ),
+        ];
+        for (const row of rows) {
+          const name = row.dataset.plan ?? "";
+          const options = state.options.filter((o) => o.plan.name === name);
+          let previous = -1;
+          for (const level of ["capable", "balanced", "volume"]) {
+            const cell = row.querySelector<HTMLElement>(
+              `[data-level="${level}"]`,
+            );
+            const floor = state.top * decidePriorities[level].floor - 1e-9;
+            const reach = options.filter((o) => o.score >= floor);
+            const priced = reach.filter((o) => o.tasks);
+            const guarded = priced.filter((o) => !state.weak.has(o));
+            const pool = guarded.length ? guarded : priced;
+            const text = cell?.textContent ?? "";
+            if (!reach.length) {
+              if (!cell?.classList.contains("is-none"))
+                problems.push(name + " " + level + ": invented a level");
+              continue;
+            }
+            if (cell?.classList.contains("is-none"))
+              problems.push(name + " " + level + ": missing level");
+            if (!pool.length) {
+              if (!/not published/.test(text))
+                problems.push(name + " " + level + ": invented usage");
+              continue;
+            }
+            const best = pool.sort(
+              (a, b) => (b.tasks?.[0] ?? 0) - (a.tasks?.[0] ?? 0),
+            )[0];
+            const work = best.tasks?.[0] ?? 0;
+            if (!text.includes(best.model + " · " + best.effort))
+              problems.push(name + " " + level + ": not the most work");
+            // A lower bar can never cover less work.
+            if (work < previous) problems.push(name + " " + level + ": order");
+            previous = work;
+          }
+        }
+        return {
+          problems,
+          rows: rows.length,
+          active: [...document.querySelectorAll(".decide-level.is-active")].map(
+            (cell) => cell.getAttribute("data-level"),
+          ),
+        };
+      });
+      assert.deepEqual(levels.problems, [], priority + " at " + width);
+      assert(levels.rows > 12);
+      assert(
+        levels.active.filter(Boolean).every((level) => level === priority),
+        "the chosen priority is the highlighted level",
+      );
+    }
+    // A model capped at part of the allowance says so, and the open row lists
+    // every model and level the plan offers.
+    await page.locator('[data-priority="capable"]').click();
     const claude = page.locator('.decide-row[data-plan="Claude Ultra"]');
     await claude.locator(".decide-row-main").click();
-    const runs = await claude
-      .locator("button.decide-run")
-      .evaluateAll((nodes) =>
-        nodes.map((node) => ({
-          key: node.getAttribute("data-decide-run") ?? "",
-          shown: node.getAttribute("aria-pressed") === "true",
-          best: Boolean(node.querySelector(".tag-value")),
-        })),
-      );
-    assert(runs.length > 5, "every model and level on the plan is listed");
-    assert.equal(runs.filter((run) => run.shown).length, 1);
-    assert.equal(runs.filter((run) => run.best).length, 1);
-    assert.deepEqual(
-      runs.find((run) => run.shown),
-      runs.find((run) => run.best),
-      "the row starts on the plan's best-value run",
-    );
-    const bestValue = await page.evaluate(() => {
-      const options = decideState().options.filter(
-        (o) => o.plan.name === "Claude Ultra" && o.tasks,
-      );
-      const top = Math.max(...options.map((o) => o.score));
-      const floor = decidePriorities.volume.floor;
-      const near = options
-        .filter((o) => o.score >= top * floor - 1e-9)
-        .sort((a, b) => (b.tasks?.[0] ?? 0) - (a.tasks?.[0] ?? 0));
-      return {
-        key: near[0].model + "|" + near[0].effort,
-        costliest: options.sort((a, b) => b.score - a.score)[0].effort,
-      };
-    });
-    assert.equal(
-      runs.find((run) => run.best)?.key,
-      bestValue.key,
-      "best value is the most work within the plan's own floor",
-    );
-    const other = runs.find((run) => !run.shown && !run.best)?.key ?? "";
-    await claude.locator(`[data-decide-run="${other}"]`).click();
-    assert.equal(
-      await claude.locator(".decide-plan small").innerText(),
-      other.replace("|", " · "),
-    );
     assert.match(
-      new URL(page.url()).searchParams.get("shown") ?? "",
-      /^Claude Ultra~/,
+      await claude.locator(".decide-cap").innerText(),
+      /Fable 5\.2 can use up to 50% of this plan’s weekly allowance/,
     );
-    const chosenLink = page.url();
-    await page.goto(chosenLink);
-    if (await page.locator("#decideMore").isVisible())
-      await page.locator("#decideMore").click();
-    assert.equal(
-      await page
-        .locator('.decide-row[data-plan="Claude Ultra"] .decide-plan small')
-        .innerText(),
-      other.replace("|", " · "),
-      "a chosen model is restored from a shared link",
+    assert(
+      (await claude.locator('.decide-run[role="row"]').count()) > 6,
+      "every model and level on the plan is listed",
     );
-    await page
-      .locator('.decide-row[data-plan="Claude Ultra"] .decide-row-main')
-      .click();
-    await page.locator("[data-decide-reset]").click();
-    assert.equal(
-      await page
-        .locator('.decide-row[data-plan="Claude Ultra"] .decide-plan small')
-        .innerText(),
-      bestValue.key.replace("|", " · "),
+    assert(
+      (await claude.locator(".decide-run .tag-value").count()) >= 2,
+      "the runs chosen for each level are marked",
     );
-    assert.equal(new URL(page.url()).searchParams.get("shown"), null);
-    await page
-      .locator('.decide-row[data-plan="Claude Ultra"] .decide-row-main')
-      .click();
-    await page.locator("#decideSort").selectOption("value");
+    await claude.locator(".decide-row-main").click();
+    await page.locator("#decideMore").click();
+    await page.locator('[data-priority="balanced"]').click();
 
     // The open-weight comparison only uses sourced licence flags.
     await page.locator('[data-budget="200"]').click();

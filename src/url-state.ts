@@ -111,7 +111,6 @@ function setupSharedState() {
       if (["values", "score"].includes(value)) showComparisonFigure(value);
     },
   );
-  field("shown", decideChosenText, decideChoose);
   field(
     "exactModel",
     () => exactModel,

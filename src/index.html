@@ -83,7 +83,7 @@ __STYLE_ENTRY__
     <div class="decide-hero">
       <div class="decide-ask">
         <h1 id="decideTitle">Which AI coding plan is worth your money?</h1>
-        <p class="decide-lede">Set what you can spend each month. Every plan you can afford is ranked by how capable its best-value model is and how much work the subscription covers. You don’t need the smartest model for everything.</p>
+        <p class="decide-lede">Set what you can spend each month. Every plan you can afford is compared on the same terms: how much work a month covers at each level of capability. You don’t need the smartest model for everything.</p>
         <div class="budget-picker">
           <span class="budget-picker-label" id="decideBudgetLabel">I can spend up to</span>
           <div class="budget-chips" role="group" aria-labelledby="decideBudgetLabel">
@@ -116,7 +116,7 @@ __STYLE_ENTRY__
         <div><h2 id="decideListTitle">Every plan within budget</h2><p id="decideListNote" class="decide-note"></p></div>
         <div class="decide-list-tools">
           <label class="field">Capability measured by<select class="control" id="decideBenchmark"><option value="overall" selected>Overall · average of three benchmarks</option><option value="frontier">FrontierCode · repository coding</option><option value="codingIndex">AA Coding Agent Index · fewer models covered</option><option value="terminal">Terminal-Bench · command line work</option><option value="intelligence">AA Intelligence Index · general reasoning</option></select></label>
-          <label class="field">Sort by<select class="control" id="decideSort"><option value="value" selected>Best match first</option><option value="score">Most capable first</option><option value="tasks">Most work per month</option><option value="unit">Lowest cost per task</option><option value="fee">Lowest monthly fee</option></select></label>
+          <label class="field">Sort by<select class="control" id="decideSort"><option value="value" selected>Most work at your level</option><option value="score">Most capable first</option><option value="tasks">Most work when good enough</option><option value="unit">Lowest cost per task</option><option value="fee">Lowest monthly fee</option></select></label>
           <label class="field">Show<select class="control" id="decideKind"><option value="" selected>All plans</option><option value="closed">Closed models</option><option value="open">Open-weight models</option></select></label>
         </div>
       </div>
@@ -135,12 +135,12 @@ __STYLE_ENTRY__
       <h2 id="decideHowTitle">How to read these numbers</h2>
       <dl class="decide-how">
         <div><dt>Score</dt><dd id="decideScoreHow"></dd></div>
-        <div><dt>Best-value model</dt><dd>Each plan offers several models and reasoning levels. Higher levels think longer, score more and use the plan up faster. The row shows the one that covers the most work while staying near the best score that plan can reach. Open the row to see every model and level, and switch to the one you use.</dd></div>
+        <div><dt>Top, strong, good enough</dt><dd>Three levels of capability, measured against the best score your budget can reach: the best itself, within 10% of it and within 20% of it. For each level the plan shows the model and reasoning level that covers the most work there, as if the whole month went to that one setting. A plan that cannot reach a level says so. Your priority highlights one of the three and ranks the list by it.</dd></div>
         <div><dt>Usage you get</dt><dd>What the included monthly usage would cost if you bought the same tokens from the provider’s pay-per-token API. Providers rarely publish this, so most figures are measured from real accounts or modeled, and each one links to its evidence.</dd></div>
         <div><dt>Times the fee</dt><dd>Usage you get divided by the monthly fee. Above 1× the provider is selling usage for less than its own API price. Pay-per-token access is always 1×.</dd></div>
         <div><dt>Cost per task</dt><dd>The monthly fee divided by the number of benchmark tasks the included usage could attempt. It lets you compare a small fast model with a large slow one on equal terms. It counts attempts, not successes.</dd></div>
       </dl>
-      <p class="decide-note">The pick is the plan covering the most work per month among those that clear a capability floor: 90% of the best affordable score for a balance, 99% for the most capable model and 80% for the most work. Each other plan’s row applies the same floor to the best score that plan itself offers. A configuration that falls below 70% of the best affordable score on another coding benchmark is passed over, so one flattering benchmark cannot decide the pick. It uses each estimate’s cautious end. Per-seat team plans are left out. <a href="#sources">Sources and method</a> · <a href="#compare">Open the full comparison chart</a></p>
+      <p class="decide-note">The pick is the plan covering the most work per month among those that clear a capability floor: 90% of the best affordable score for a balance, 99% for the most capable model and 80% for the most work. Every plan in the list is measured against those same three floors. Where a provider caps a model at part of the allowance, as Anthropic does with Fable, the figures stop at the cap. A configuration that falls below 70% of the best affordable score on another coding benchmark is passed over, so one flattering benchmark cannot decide the pick. It uses each estimate’s cautious end. Per-seat team plans are left out. <a href="#sources">Sources and method</a> · <a href="#compare">Open the full comparison chart</a></p>
     </section>
   </section>
   <section id="compare" class="workspace-pane" aria-labelledby="planCompareTitle">
