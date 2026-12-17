@@ -217,7 +217,8 @@ try {
       "workload tables use the same mixed-sample projection",
     );
     for (const p of neon) {
-      assert.equal(p.allowance, 199.99 * 48);
+      // The cautious end of two readings: Priors 48× and DevForth’s main-model limit.
+      assert.equal(p.allowance, Math.min(199.99 * 48, 3479));
       assert(p.allowance != null && p.cost != null);
       assert(Math.abs(p.tasks - (p.allowance * p.score) / 100 / p.cost) < 1e-8);
     }
@@ -266,6 +267,7 @@ try {
           return {
             ratio: row?.apiValueRatio,
             low: row?.low,
+            high: row?.high,
             hasTurns: !!amounts,
           };
         };
@@ -277,10 +279,12 @@ try {
         };
       }),
       {
-        ultra: { ratio: 66, low: 13200, hasTurns: true },
-        pro: { ratio: 64, low: 1280, hasTurns: true },
-        max: { ratio: 77, low: 7700, hasTurns: true },
-        team: { ratio: 42, low: 5250, hasTurns: true },
+        // The range runs from the lower to the higher of the MyPriors ratio
+        // and DevForth's measured plan limit.
+        ultra: { ratio: 66, low: 11462, high: 13200, hasTurns: true },
+        pro: { ratio: 64, low: 1146, high: 1280, hasTurns: true },
+        max: { ratio: 77, low: 5731, high: 7700, hasTurns: true },
+        team: { ratio: 42, low: 5250, high: 6279, hasTurns: true },
       },
       "Claude Opus Medium turns use MyPriors ratios, not tokenusage",
     );

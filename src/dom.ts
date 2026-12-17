@@ -42,6 +42,7 @@ type WorkspaceElements = Record<"clearScoreHighlights", HTMLButtonElement> &
     | "metricSelect"
     | "compareSort"
     | "decideBenchmark"
+    | "decideWork"
     | "decideSort"
     | "decideKind",
     HTMLSelectElement

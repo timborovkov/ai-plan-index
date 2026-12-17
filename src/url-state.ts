@@ -77,6 +77,7 @@ function setupSharedState() {
     "decideBudget",
     "decidePriority",
     "decideBenchmark",
+    "decideWork",
     "decideSort",
     "decideKind",
   ] as const;
@@ -84,6 +85,7 @@ function setupSharedState() {
     decideBudget: "budget",
     decidePriority: "priority",
     decideBenchmark: "by",
+    decideWork: "work",
     decideSort: "order",
     decideKind: "kind",
     plotBenchmark: "benchmark",

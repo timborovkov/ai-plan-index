@@ -32,6 +32,7 @@ type ComparableAllowance = Partial<CapacityRow> & {
   transferEffort?: string | null;
   transferBasis?: string;
   apiValueRatio?: number;
+  crossCheck?: import("../scripts/data-types.ts").CrossCheck;
   sample?: string;
   period?: string;
   checked?: string;

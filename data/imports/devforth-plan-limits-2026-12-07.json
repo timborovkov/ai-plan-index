@@ -1,0 +1,120 @@
+{
+  "source": "https://devforth.io/agents-for-code.md",
+  "page": "https://devforth.io/agents-for-code/",
+  "fetchedAt": "2026-12-17",
+  "planLimitsUpdated": "2026-12-07",
+  "sha256": "d0355f04ae888f30ca5d03ea257625e844e900f171efaa153b36348c0930ace6",
+  "sha256Note": "SHA-256 of the Markdown export fetched 2026-12-17. The export is regenerated on every request, so a later fetch will not match.",
+  "policy": "Imported as a second reading (crossCheck) on subscription-estimates.json plan entries: the plan’s estimated included API-equivalent value per month. Google uses the main-model window only. Fable uses its own 7-day window. Nothing replaces a Priors ratio. DevForth’s per-task costs and coding score are not imported: the task is a single task on one codebase and several models use a vendor-average token mix.",
+  "monthFactor": "365.2425 / 12 / 7",
+  "plans": {
+    "Claude Pro": {
+      "monthlyValue": 1146,
+      "basis": "derived",
+      "confirmed": "2026-12-07",
+      "window": "All models: ~$264 per 7 days, derived as Ultra ÷10 per Anthropic’s tiers"
+    },
+    "Claude Max": {
+      "monthlyValue": 5731,
+      "basis": "derived",
+      "confirmed": "2026-12-07",
+      "window": "All models: ~$1,318 per 7 days, derived as Pro ×5 per Anthropic’s tiers"
+    },
+    "Claude Ultra": {
+      "monthlyValue": 11462,
+      "basis": "measured",
+      "confirmed": "2026-12-07",
+      "window": "All models: ~$2,636 per 7 days, measured on this plan"
+    },
+    "Claude Team Premium": {
+      "monthlyValue": 6279,
+      "basis": "measured",
+      "confirmed": "2026-12-07",
+      "window": "All models: ~$1,444 per 7 days per seat, measured on this plan"
+    },
+    "ChatGPT Plus": {
+      "monthlyValue": 394,
+      "basis": "measured",
+      "confirmed": "2026-12-07",
+      "window": "Shared models: ~$91 per 7 days, measured on this plan"
+    },
+    "ChatGPT Pro 100": {
+      "monthlyValue": 3944,
+      "basis": "derived",
+      "confirmed": "2026-12-07",
+      "window": "Shared models: ~$907 per 7 days, derived as Plus ×10 per OpenAI’s tiers"
+    },
+    "ChatGPT Pro 200": {
+      "monthlyValue": 7887,
+      "basis": "derived",
+      "confirmed": "2026-12-07",
+      "window": "Shared models: ~$1,814 per 7 days, derived as Plus ×20 per OpenAI’s tiers"
+    },
+    "ChatGPT Pro 500": {
+      "monthlyValue": 19719,
+      "basis": "derived",
+      "confirmed": "2026-12-07",
+      "window": "Shared models: ~$4,535 per 7 days, derived as Plus ×50 per OpenAI’s tiers"
+    },
+    "Google AI Pro": {
+      "monthlyValue": 174,
+      "basis": "measured",
+      "confirmed": null,
+      "window": "Main models: ~$40 per 7 days. The separate ~$10 per 7 days for other models is left out. DevForth records no confirmation date for this plan"
+    },
+    "Google AI Ultra 20×": {
+      "monthlyValue": 3479,
+      "basis": "measured",
+      "confirmed": null,
+      "window": "Main models: ~$800 per 7 days. The separate ~$200 per 7 days for other models is left out. DevForth records no confirmation date for this plan"
+    },
+    "Grok Plus": {
+      "monthlyValue": 242,
+      "basis": "derived",
+      "confirmed": "2026-12-07",
+      "window": "Shared models: ~$56 per 7 days, derived as Premium ÷4 per xAI’s tiers"
+    },
+    "Grok Premium": {
+      "monthlyValue": 967,
+      "basis": "measured",
+      "confirmed": "2026-12-07",
+      "window": "Shared models: ~$222 per 7 days, measured on this plan"
+    },
+    "Grok Super": {
+      "monthlyValue": 3626,
+      "basis": "derived",
+      "confirmed": "2026-12-07",
+      "window": "Shared models: ~$834 per 7 days, derived as Plus ×15 per xAI’s tiers"
+    },
+    "Grok Ultra": {
+      "monthlyValue": 12088,
+      "basis": "derived",
+      "confirmed": "2026-12-07",
+      "window": "Shared models: ~$2,780 per 7 days, derived as Plus ×50 per xAI’s tiers"
+    }
+  },
+  "fable": {
+    "Claude Ultra": {
+      "monthlyValue": 2365,
+      "basis": "measured",
+      "window": "Fable models: ~$544 per 7 days within the all-models allowance, measured on this plan"
+    },
+    "Claude Max": {
+      "monthlyValue": 1204,
+      "basis": "derived",
+      "window": "Fable models: ~$277 per 7 days within the all-models allowance, derived as 1/4.76 of Max’s all-models limit, the share measured on Ultra"
+    }
+  },
+  "notImported": {
+    "taskCostUsd": {
+      "Claude Fable 5.2": 15.1,
+      "Claude Opus 5.5": 4.38,
+      "Claude Sonnet 5.5": 2.73,
+      "GPT-6.3 Astra": 0.546,
+      "GPT-6.2 Sol": 0.259,
+      "Gemini 4 Neon": 0.437
+    },
+    "reason": "Cross-check only. See policy."
+  },
+  "fableNote": "Recorded, not applied. Fable usage on Claude plans is modeled as a capped share of the weekly pool (Priors: $705 a week on Ultra), not as a monthly ratio, so a second monthly reading has nowhere to attach. DevForth’s $544 per 7 days on Ultra is about 23% below that cap."
+}

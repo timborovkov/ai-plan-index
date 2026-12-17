@@ -55,6 +55,21 @@ assert.equal(fable.apiValueRatio, 13.6);
 assert.equal(fable.low, 2720);
 assert.equal(fable.reading, "own");
 assert(!fable.evidence.eligible);
+// Claude Max has no Fable measurement: it is Ultra's reading at half the fee,
+// flagged as an estimate, and never replaces the measured row.
+const fableMax = data.subscriptionProjections.find(
+  (r) => r.model === "Fable 5.2" && r.plan === "Claude Max",
+);
+assert(fableMax);
+assert.equal(fable.plan, "Claude Ultra");
+assert(!fable.provisional);
+assert(fableMax.provisional);
+assert.equal(fableMax.low, fable.low / 2);
+assert.match(fableMax.basis, /Not measured on Claude Max/);
+assert.equal(
+  fableMax.mixedUsage?.components[0].weeklyApiValue,
+  (fable.mixedUsage?.components[0].weeklyApiValue ?? 0) / 2,
+);
 const source: {
   observations: {
     variantId: string;

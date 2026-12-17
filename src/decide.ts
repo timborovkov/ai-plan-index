@@ -13,6 +13,8 @@ type DecideOption = {
   multiple: ValueRange | null;
   row?: ComparableAllowance;
   open: boolean | null;
+  // The plan's usage is known but T3 Code has no turn data for this model.
+  noTurnData?: boolean;
 };
 type DecideApiRun = {
   model: string;
@@ -63,6 +65,26 @@ function decideScoreText(score: number, evaluation: string) {
 function decideScoreLabel(evaluation: string) {
   return evaluation === "overall" ? "Overall score" : "Coding score";
 }
+// Work is counted in one of two units. A benchmark task is the same piece of
+// work for every model, so it is the default. A coding turn is an average T3
+// Code turn: real usage, but its size follows the session, not the work.
+function decideWorkUnit() {
+  return $("decideWork").value === "turns" ? "turns" : "tasks";
+}
+function decideNoun() {
+  return decideWorkUnit() === "turns"
+    ? { one: "turn", many: "turns", long: "coding turn", Long: "Coding turns" }
+    : {
+        one: "task",
+        many: "tasks",
+        long: "benchmark task",
+        Long: "Benchmark tasks",
+      };
+}
+function decideTurnCost(model: string, effort: string) {
+  const cost = budgetBenchmarks.get(frontierKey(model, effort))?.turnCost;
+  return positive(cost) ? cost : null;
+}
 const decideGeoMean = (values: number[]) =>
   Math.exp(values.reduce((sum, n) => sum + Math.log(n), 0) / values.length);
 const decideRunKey = (o: { model: string; effort: string }) =>
@@ -98,6 +120,7 @@ function decideMultipleText(pair: ValueRange | null) {
 // when it has a score on this benchmark, otherwise the best scored alternative.
 function decidePlanOptions(plan: PublishedPlan, evaluation: string) {
   const options: DecideOption[] = [];
+  const turns = decideWorkUnit() === "turns";
   for (const model of comparisonModels(plan)) {
     for (const effort of modelEfforts(plan, model)) {
       const candidates = scoreCandidates(plan, { model, effort })
@@ -108,7 +131,12 @@ function decidePlanOptions(plan: PublishedPlan, evaluation: string) {
             row,
             item,
             result,
-            unit: plotAmounts(item, evaluation, "subscriptionCost", plan.price),
+            unit: plotAmounts(
+              item,
+              evaluation,
+              turns ? "turnCost" : "subscriptionCost",
+              plan.price,
+            ),
           };
         })
         // One agent for every Terminal-Bench score, so a vendor harness cannot win the ranking.
@@ -127,22 +155,38 @@ function decidePlanOptions(plan: PublishedPlan, evaluation: string) {
       const best = candidates[0];
       if (!best || !finite(best.result.score)) continue;
       const unit = best.unit?.every(positive) ? best.unit : null;
+      // Turns can count observed resets (Compare's setting). Show the usage
+      // those turns were computed from, not the base allowance alone.
+      const extra =
+        turns && usageIncludesResets ? (best.row.reset || 0) * share : 0;
+      const usage: ValueRange | null = best.item.value
+        ? [best.item.value[0] + extra, best.item.value[1] + extra]
+        : null;
       options.push({
         plan,
         model,
         effort,
         score: best.result.score,
         source: best.result.source,
-        apiCost: positive(best.result.cost) ? best.result.cost : null,
-        value: unit ? best.item.value : null,
+        apiCost: turns
+          ? decideTurnCost(model, effort)
+          : positive(best.result.cost)
+            ? best.result.cost
+            : null,
+        value: unit ? usage : null,
         unit,
         tasks: unit ? [plan.price / unit[1], plan.price / unit[0]] : null,
         multiple:
-          unit && best.item.value
-            ? [best.item.value[0] / plan.price, best.item.value[1] / plan.price]
-            : null,
+          unit && usage ? [usage[0] / plan.price, usage[1] / plan.price] : null,
         row: best.row,
         open: decideOpenWeight(model),
+        noTurnData:
+          turns &&
+          !unit &&
+          !decideTurnCost(model, effort) &&
+          Boolean(
+            plotAmounts(best.item, evaluation, "subscriptionCost", plan.price),
+          ),
       });
     }
   }
@@ -207,6 +251,7 @@ const decideCache = new Map<string, Map<string, DecideOption[]>>();
 function decideOptions(evaluation: string) {
   const key = [
     evaluation,
+    decideWorkUnit(),
     share,
     $("allowEffortEstimates").checked,
     usageIncludesResets,
@@ -354,7 +399,9 @@ type DecidePlanRow = {
   best: DecideOption;
 };
 // The run on one plan that covers the most work at a level. Without a usage
-// estimate the plan can still reach the level; its work then stays unknown.
+// estimate the plan can still reach the level; its work then stays unknown,
+// and the cheapest run at the level is named, which is the one more usage
+// would favour too.
 function decideLevelBest(options: DecideOption[], top: number, level: string) {
   let eligible = options.filter((o) => decideEligible(o, top, level));
   if (!eligible.length)
@@ -367,7 +414,11 @@ function decideLevelBest(options: DecideOption[], top: number, level: string) {
     .filter(
       (o) => !o.tasks && o.score >= top * decidePriorities[level].floor - 1e-9,
     )
-    .sort((a, b) => b.score - a.score)[0];
+    .sort(
+      (a, b) =>
+        (a.apiCost ?? Number.POSITIVE_INFINITY) -
+          (b.apiCost ?? Number.POSITIVE_INFINITY) || b.score - a.score,
+    )[0];
 }
 function decidePlanRow(options: DecideOption[], top: number): DecidePlanRow {
   return {
@@ -412,8 +463,12 @@ function decideModelRun(
   effort: string,
   evaluation: string,
 ): ScoreResult {
-  if (evaluation !== "overall")
-    return decideSingleRun(model, effort, evaluation);
+  const turnCost =
+    decideWorkUnit() === "turns" ? decideTurnCost(model, effort) : undefined;
+  if (evaluation !== "overall") {
+    const run = decideSingleRun(model, effort, evaluation);
+    return turnCost === undefined ? run : { ...run, cost: turnCost };
+  }
   const best = decideOverallBest();
   const runs = decideOverallParts
     .map((part) => ({
@@ -435,7 +490,12 @@ function decideModelRun(
     score:
       (100 * runs.reduce((sum, run) => sum + run.score / run.top, 0)) /
       runs.length,
-    cost: costs.every(positive) ? decideGeoMean(costs) : null,
+    cost:
+      turnCost !== undefined
+        ? turnCost
+        : costs.every(positive)
+          ? decideGeoMean(costs)
+          : null,
   };
 }
 // Pay-per-token reference: the best-scoring measured effort of each open model.
@@ -514,8 +574,9 @@ function decideModelLabel(option: DecideOption) {
 function decideEvidenceLabel(option: DecideOption) {
   const row = option.row;
   if (!row) return "";
-  const kind =
-    row.projectionBasis === "subscription-value-ratio"
+  const kind = row.provisional
+    ? "Provisional estimate, not measured yet"
+    : row.projectionBasis === "subscription-value-ratio"
       ? "Modeled from measured accounts"
       : row.projectionBasis
         ? "Estimated from a related measurement"
@@ -524,7 +585,23 @@ function decideEvidenceLabel(option: DecideOption) {
           : row.category === "observed"
             ? "Measured on a real account"
             : "Modeled estimate";
-  return link(row.source, kind) || esc(kind);
+  const main = link(row.source, kind) || esc(kind);
+  const cross = row.crossCheck;
+  if (!cross || !row.apiValueRatio) return main;
+  // Two independent readings of the same plan: show both, rank on the lower.
+  const first = (row.price ?? 0) * row.apiValueRatio;
+  return (
+    main +
+    ". Two sources: Priors about " +
+    money(first) +
+    " and " +
+    link(cross.source, esc(cross.publisher)) +
+    " about " +
+    money(cross.monthlyValue) +
+    " of usage a month" +
+    (cross.basis === "derived" ? " (scaled from another tier)" : "") +
+    "; the lower one is used"
+  );
 }
 
 function renderDecidePick(
@@ -534,6 +611,7 @@ function renderDecidePick(
   ceiling: number,
   priority: string,
   balanced?: DecideOption,
+  close: DecideOption[] = [],
 ) {
   const host = $("decidePick");
   if (!pick) {
@@ -572,7 +650,9 @@ function renderDecidePick(
         " the fee</small></dd></div>" +
         "<div><dt>Work it covers</dt><dd>≈ " +
         esc(decideCountRange(pick.tasks)) +
-        " benchmark tasks a month</dd></div>"
+        " " +
+        decideNoun().long +
+        "s a month</dd></div>"
       : "<div><dt>Usage you get</dt><dd>Not published or measured yet</dd></div>") +
     "</dl>";
   host.innerHTML =
@@ -595,8 +675,12 @@ function renderDecidePick(
     (pick.unit
       ? '<p class="shelf-unit"><b>' +
         esc(decideUnitText(pick.unit)) +
-        "</b><span>per benchmark task</span></p>"
-      : '<p class="shelf-unit is-unknown"><b>?</b><span>cost per task unknown</span></p>') +
+        "</b><span>per " +
+        decideNoun().long +
+        "</span></p>"
+      : '<p class="shelf-unit is-unknown"><b>?</b><span>cost per ' +
+        decideNoun().one +
+        " unknown</span></p>") +
     facts +
     "</div>" +
     '<p class="shelf-why">' +
@@ -608,13 +692,32 @@ function renderDecidePick(
     (balanced?.tasks && pick.tasks && balanced.tasks[0] >= pick.tasks[0] * 10
       ? " <b>That buys very little here: about " +
         esc(decideCountRange(pick.tasks)) +
-        " tasks a month. " +
+        " " +
+        decideNoun().many +
+        " a month. " +
         esc(balanced.plan.name) +
         " covers " +
         Math.round(balanced.tasks[0] / pick.tasks[0]) +
         "× the work for " +
         (pick.score - balanced.score).toFixed(1) +
         " points less.</b>"
+      : "") +
+    // These are estimates, so a narrow lead is not a real one.
+    (close.length
+      ? " <b>It is a close call: " +
+        close
+          .map(
+            (o) =>
+              esc(o.plan.name) +
+              " covers about " +
+              esc(decideCountRange(o.tasks)) +
+              " " +
+              decideNoun().many +
+              " on " +
+              decideModelLabel(o),
+          )
+          .join(" and ") +
+        ", within 15%.</b>"
       : "") +
     (pick.row
       ? " Usage: " +
@@ -780,7 +883,9 @@ function decideRunList(row: DecidePlanRow, evaluation: string) {
           (restRun?.apiCost
             ? ", roughly " +
               esc(decideCount(restValue / restRun.apiCost)) +
-              " more tasks on " +
+              " more " +
+              decideNoun().many +
+              " on " +
               decideModelLabel(restRun)
             : "") +
           "."
@@ -804,7 +909,9 @@ function decideRunList(row: DecidePlanRow, evaluation: string) {
         esc(decideScoreText(run.score, evaluation)) +
         '</span><span role="cell" data-label="Work per month">' +
         (run.tasks ? "≈ " + esc(decideCountRange(run.tasks)) : "—") +
-        '</span><span role="cell" data-label="Cost per task">' +
+        '</span><span role="cell" data-label="Cost per ' +
+        decideNoun().one +
+        '">' +
         esc(decideUnitText(run.unit)) +
         '</span><span role="cell" data-label="Usage at API prices">' +
         (run.value
@@ -823,7 +930,9 @@ function decideRunList(row: DecidePlanRow, evaluation: string) {
     '<div class="decide-runs" role="table" aria-label="Models and reasoning levels on ' +
     esc(name) +
     '"><p class="decide-runs-title"><b>Every model and reasoning level on this plan</b> Each line is the whole month spent on that one setting. Higher levels think longer, so they score more and use the plan up faster. How much usage you get also depends on the model.</p>' +
-    '<div class="decide-run decide-run-head" role="row"><span role="columnheader">Model · level</span><span role="columnheader">Score</span><span role="columnheader">Work per month</span><span role="columnheader">Cost per task</span><span role="columnheader">Usage at API prices</span></div>' +
+    '<div class="decide-run decide-run-head" role="row"><span role="columnheader">Model · level</span><span role="columnheader">Score</span><span role="columnheader">Work per month</span><span role="columnheader">Cost per ' +
+    decideNoun().one +
+    '</span><span role="columnheader">Usage at API prices</span></div>' +
     runs +
     "</div>"
   );
@@ -838,6 +947,11 @@ function decideLevelCell(
 ) {
   const option = row.levels[level];
   const share = decideCapShare(option);
+  // A plan below every level still says what its best model is.
+  const below =
+    level === "volume" && decideLevels.every(([key]) => !row.levels[key])
+      ? row.best
+      : undefined;
   return (
     '<span class="decide-cell decide-level' +
     (active ? " is-active" : "") +
@@ -851,8 +965,12 @@ function decideLevelCell(
       ? (option.tasks
           ? "<b>≈ " +
             esc(decideCountRange(option.tasks)) +
-            " <small>tasks</small></b>"
-          : "<b><small>Usage not published</small></b>") +
+            " <small>" +
+            decideNoun().many +
+            "</small></b>"
+          : "<b><small>" +
+            (option.noTurnData ? "No turn data yet" : "Usage not published") +
+            "</small></b>") +
         '<span class="decide-level-model">' +
         decideModelLabel(option) +
         " <small>" +
@@ -864,7 +982,20 @@ function decideLevelCell(
             Math.max(1.5, (100 * option.tasks[0]) / maxTasks).toFixed(1) +
             '%"></i></span>'
           : "")
-      : "<small>No model at this level</small>") +
+      : below
+        ? "<small>Below these levels</small>" +
+          '<span class="decide-level-model">' +
+          decideModelLabel(below) +
+          " <small>" +
+          esc(decideScoreText(below.score, evaluation)) +
+          (below.tasks
+            ? " · ≈ " +
+              esc(decideCountRange(below.tasks)) +
+              " " +
+              decideNoun().many
+            : "") +
+          "</small></span>"
+        : "<small>No model at this level</small>") +
     "</span>"
   );
 }
@@ -902,9 +1033,13 @@ function decideRow(
           "</dd></div>"
         : "") +
       (shown.apiCost
-        ? "<div><dt>Same task on the API</dt><dd>" +
+        ? "<div><dt>Same " +
+          decideNoun().one +
+          " on the API</dt><dd>" +
           esc(taskCostMoney(shown.apiCost)) +
-          " per task at list prices on " +
+          " per " +
+          decideNoun().one +
+          " at list prices on " +
           decideModelLabel(shown) +
           "</dd></div>"
         : "") +
@@ -1030,7 +1165,9 @@ function renderDecideOpen(
     });
   const max = Math.max(...bars.map((b) => b.tasks));
   $("decideOpenChart").innerHTML =
-    '<p class="open-chart-title">Benchmark tasks ' +
+    '<p class="open-chart-title">' +
+    decideNoun().Long +
+    " " +
     esc(moneyRounded(budget)) +
     " covers in a month</p>" +
     bars
@@ -1046,7 +1183,9 @@ function renderDecideOpen(
           Math.max(0.004, bar.tasks / max).toFixed(4) +
           '"><i></i><span>≈ ' +
           esc(decideCount(bar.tasks)) +
-          ' tasks</span></div><p class="open-meta"><span>Score ' +
+          " " +
+          decideNoun().many +
+          '</span></div><p class="open-meta"><span>Score ' +
           esc(decideScoreText(bar.score, evaluation)) +
           "</span><span>" +
           esc(bar.multiple) +
@@ -1072,7 +1211,9 @@ function renderDecideOpen(
   const times = (n: number) => (n < 10 ? n.toFixed(1) : String(Math.round(n)));
   const headline =
     workRatio >= 1 && points >= 0
-      ? "No. At this budget the open route costs more per task and scores lower."
+      ? "No. At this budget the open route costs more per " +
+        decideNoun().one +
+        " and scores lower."
       : workRatio >= 1
         ? "Not at this budget. The open model scores higher here, but covers far less work."
         : points >= 0
@@ -1114,7 +1255,11 @@ function renderDecideOpen(
     "<p>Open models still make sense when you need to run the model yourself, keep data on your own hardware, or avoid a single vendor. They are not the cheaper way to get the same work done.</p>" +
     '<p class="decide-note">Open-weight status checked ' +
     esc(data.openWeights.checked) +
-    ". Pay-per-token bars use the measured API cost of a benchmark task at the provider’s list prices.</p>";
+    ". Pay-per-token bars use the " +
+    (decideWorkUnit() === "turns"
+      ? "API cost of an average T3 Code turn on that model"
+      : "measured API cost of a benchmark task") +
+    " at the provider’s list prices.</p>";
 }
 
 let decideShowAll = false;
@@ -1162,6 +1307,9 @@ function renderDecide() {
     );
   const everything = [...decideOptions(evaluation).values()].flat();
   const ceiling = Math.max(1, ...everything.map((o) => o.score));
+  // One row per plan, compared at the same three capability levels.
+  const rows = plans.map((planOptions) => decidePlanRow(planOptions, top));
+  const lead = pick?.tasks?.[0];
   renderDecidePick(
     pick,
     budget,
@@ -1171,11 +1319,27 @@ function renderDecide() {
     priority === "capable" && options.length
       ? decideBest(options, top, "balanced")
       : undefined,
+    lead
+      ? rows
+          .filter((row) => row.plan !== pick.plan)
+          .map((row) => row.levels[priority])
+          .filter(
+            (o): o is DecideOption =>
+              Boolean(o?.tasks) && decideWork(o as DecideOption) >= lead * 0.85,
+          )
+          .sort((a, b) => decideWork(b) - decideWork(a))
+          .slice(0, 2)
+      : [],
   );
   renderDecideTradeoffs(options, pick, evaluation, priority);
-  // One row per plan, compared at the same three capability levels.
-  const rows = plans.map((planOptions) => decidePlanRow(planOptions, top));
   $("decidePriorityHint").textContent = decidePriorities[priority].plain;
+  const turns = decideWorkUnit() === "turns";
+  $("decideUnitTerm").textContent = "Cost per " + decideNoun().one;
+  $("decideUnitHow").textContent = turns
+    ? "The monthly fee divided by the number of coding turns the included usage covers. A turn is one request and everything the agent does to answer it, priced at the average size T3 Code users ran on that model and reasoning level in the latest week. It tells you how many prompts a typical user of that tool sends before the limit. It is not a fixed amount of work: a turn’s cost mostly follows how much context the session carries, so it does not compare one tool with another. Switch “Work measured in” to benchmark tasks for that."
+    : "The monthly fee divided by the number of benchmark tasks the included usage could attempt. A task is the same piece of work for every model, which is why plans are ranked on it. It runs in a benchmark harness, not the provider’s own agent, so its token use can differ from everyday use; nobody yet publishes the same tasks measured inside each agent. It counts attempts, not successes. Switch “Work measured in” to coding turns to see how many prompts a typical user gets.";
+  const unitSort = $("decideSort").querySelector('option[value="unit"]');
+  if (unitSort) unitSort.textContent = "Lowest cost per " + decideNoun().one;
   $("decideScoreHow").textContent =
     evaluation === "overall"
       ? "How capable the model is, out of 100. It averages three public benchmarks (FrontierCode for repository coding, Terminal-Bench for command line work and the AA Intelligence Index for general reasoning), each counted as a share of the best score any indexed model reaches. Higher means it handles harder work with fewer corrections. Choose a single benchmark above to see whether the ranking holds."
@@ -1272,7 +1436,12 @@ $("decideMore").addEventListener("click", () => {
   decideShowAll = !decideShowAll;
   renderDecide();
 });
-for (const id of ["decideBenchmark", "decideSort", "decideKind"] as const)
+for (const id of [
+  "decideBenchmark",
+  "decideWork",
+  "decideSort",
+  "decideKind",
+] as const)
   $(id).addEventListener("change", renderDecide);
 $("decide").addEventListener("click", (event) => {
   const target = eventElement(event);

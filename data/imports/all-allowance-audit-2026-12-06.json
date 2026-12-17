@@ -7586,6 +7586,282 @@
         "low",
         "high"
       ]
+    },
+    {
+      "id": "windsurf-pro-access",
+      "plan": "Windsurf Pro",
+      "model": "Windsurf model picker",
+      "status": "unquantified",
+      "finding": "Added 17 Dec 2026 from the provider’s pricing page. Pro lists increased quotas with frontier models from OpenAI, Claude, Gemini and SpaceXAI, and extra usage at API pricing. Windsurf publishes no quota amount, so no dollar allowance is assigned.",
+      "sources": [
+        "https://windsurf.com/pricing"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "windsurf-max-access",
+      "plan": "Windsurf Max",
+      "model": "Windsurf model picker",
+      "status": "unquantified",
+      "finding": "Added 17 Dec 2026 from the provider’s pricing page. Max lists significantly higher quotas than Pro. Windsurf publishes no quota amount, so no dollar allowance is assigned.",
+      "sources": [
+        "https://windsurf.com/pricing"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "amazon-q-pro-access",
+      "plan": "Amazon Q Developer Pro",
+      "model": "Amazon Q Developer agent",
+      "status": "unquantified",
+      "finding": "Added 17 Dec 2026 from the provider’s pricing page. Pro lists increased limits of agentic requests and access to the latest Claude models. AWS publishes the Free tier’s 50 requests a month but no Pro number and no token conversion, so no dollar allowance is assigned.",
+      "sources": [
+        "https://aws.amazon.com/q/developer/pricing/"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "kilo-pass-starter-access",
+      "plan": "Kilo Pass Starter",
+      "model": "Kilo model picker",
+      "status": "unquantified",
+      "finding": "Added 17 Dec 2026 from the provider’s pricing page. Starter is $19 of monthly credits, up to $26.60 with bonus credits. Whether credits spend at each model’s list API rate has not been verified, so the credits are described on the plan and no comparable dollar allowance is assigned.",
+      "sources": [
+        "https://kilo.ai/pricing"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "kilo-pass-pro-access",
+      "plan": "Kilo Pass Pro",
+      "model": "Kilo model picker",
+      "status": "unquantified",
+      "finding": "Added 17 Dec 2026 from the provider’s pricing page. Pro is $49 of monthly credits, up to $68.60 with bonus credits. Whether credits spend at each model’s list API rate has not been verified, so no comparable dollar allowance is assigned.",
+      "sources": [
+        "https://kilo.ai/pricing"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "kilo-pass-expert-access",
+      "plan": "Kilo Pass Expert",
+      "model": "Kilo model picker",
+      "status": "unquantified",
+      "finding": "Added 17 Dec 2026 from the provider’s pricing page. Expert is $199 of monthly credits, up to $278.60 with bonus credits. Whether credits spend at each model’s list API rate has not been verified, so no comparable dollar allowance is assigned.",
+      "sources": [
+        "https://kilo.ai/pricing"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "nanogpt-pro-access",
+      "plan": "NanoGPT Pro",
+      "model": "Open-source text models",
+      "status": "unquantified",
+      "finding": "Added 17 Dec 2026 from the provider’s pricing page. Pro includes 60M input tokens a week on open-source text models, with cached input counted in full, free output and 19 models counted double. That is a token cap, not a dollar value at any one model’s rates, so no dollar allowance is assigned.",
+      "sources": [
+        "https://nano-gpt.com/pricing"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "replit-core-access",
+      "plan": "Replit Core",
+      "model": "Replit Agent",
+      "status": "unquantified",
+      "finding": "Added 17 Dec 2026 from the provider’s pricing page. Core includes $20 a month towards more powerful models. Replit prices agent work by effort, not by published token rates, so no comparable dollar allowance is assigned.",
+      "sources": [
+        "https://replit.com/pricing"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "replit-pro-access",
+      "plan": "Replit Pro",
+      "model": "Replit Agent",
+      "status": "unquantified",
+      "finding": "Added 17 Dec 2026 from the provider’s pricing page. Pro includes $100 a month towards the most powerful models. Replit prices agent work by effort, not by published token rates, so no comparable dollar allowance is assigned.",
+      "sources": [
+        "https://replit.com/pricing"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "opendesign-go-access",
+      "plan": "OpenDesign Go",
+      "model": "Coding Plan models",
+      "status": "unquantified",
+      "finding": "Added 17 Dec 2026 from the provider’s pricing page. Go lists Coding Plan credits of up to $220 a month across models including Claude Haiku 5.5, GPT-6 Luna, MiniMax M4 and Kimi K2.7 Code. “Up to” is not a fixed grant and the debit rates have not been verified, so no dollar allowance is assigned.",
+      "sources": [
+        "https://opendesign.ai/pricing"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "opendesign-go-plus-access",
+      "plan": "OpenDesign Go Plus",
+      "model": "Coding Plan models",
+      "status": "unquantified",
+      "finding": "Added 17 Dec 2026 from the provider’s pricing page. Go Plus lists up to $310 of monthly credits: Coding Plan up to $290 and Top Models $20. “Up to” is not a fixed grant and the debit rates have not been verified, so no dollar allowance is assigned.",
+      "sources": [
+        "https://opendesign.ai/pricing"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "opendesign-go-pro-access",
+      "plan": "OpenDesign Go Pro",
+      "model": "Coding Plan models",
+      "status": "unquantified",
+      "finding": "Added 17 Dec 2026 from the provider’s pricing page. Go Pro lists up to $780 of monthly credits: Coding Plan up to $660 and Top Models $120. “Up to” is not a fixed grant and the debit rates have not been verified, so no dollar allowance is assigned.",
+      "sources": [
+        "https://opendesign.ai/pricing"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
     }
   ],
   "projections": [
@@ -7682,6 +7958,16 @@
       "sources": [
         "https://www.mypriors.com/models/kimi-k3",
         "https://www.mypriors.com/api/snapshot"
+      ]
+    },
+    {
+      "model": "Grok 4.7",
+      "status": "source-limited",
+      "finding": "Added 17 Dec 2026: MyPriors’ 7 Dec reading of the Grok plans (Plus 24.4×, Premium 26.1×, Super 17.4×, Ultra 17.3×). Premium is one subscriber’s full weekly pool over four weeks, medium confidence; the other three tiers are low confidence and sit below the 15× and 50× tier multiples xAI publishes. DevForth’s measured Premium limit (about $222 per 7 days, confirmed 7 Dec 2026) and its tier-scaled values are kept as a second reading on each plan, so Super and Ultra are wide ranges. The ledger’s legacy SuperGrok rows are unchanged.",
+      "sources": [
+        "https://www.mypriors.com/api/snapshot",
+        "https://devforth.io/agents-for-code/",
+        "https://grok.com/pricing"
       ]
     }
   ]

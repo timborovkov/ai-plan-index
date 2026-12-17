@@ -159,6 +159,17 @@ export interface MethodNote {
   ))[];
 }
 
+// A second, independent reading of the same plan's monthly usage at API
+// prices. The projection then spans both readings instead of trusting one.
+export interface CrossCheck {
+  monthlyValue: number;
+  source: string;
+  publisher: string;
+  // The date the publisher last confirmed the limit, or null if it gives none.
+  confirmed: string | null;
+  basis: "measured" | "derived";
+  note: string;
+}
 export interface MixedUsage {
   label: string;
   note: string;
@@ -254,7 +265,19 @@ export interface SourceIndex {
     provisional?: boolean;
     basis?: string;
     historicalSnapshot?: boolean;
-    plans: { plan: string; monthlyFee: number; apiValueRatio: number }[];
+    // A plan entry may carry its own provenance when it is scaled from
+    // another tier instead of measured; it must then be provisional.
+    plans: {
+      plan: string;
+      monthlyFee: number;
+      apiValueRatio: number;
+      provisional?: boolean;
+      basis?: string;
+      sample?: string;
+      limitations?: string;
+      mixedUsage?: MixedUsage;
+      crossCheck?: CrossCheck;
+    }[];
   }[];
   benchmarkCosts: BenchmarkCost[];
   codingAgentIndex: CodingAgentRun[];
