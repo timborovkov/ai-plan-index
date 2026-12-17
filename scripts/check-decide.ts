@@ -73,7 +73,13 @@ try {
       "no horizontal overflow at " + width,
     );
 
+    assert.equal(
+      await page.locator("#decideBenchmark").inputValue(),
+      "overall",
+      "the blended score is the default, so no benchmark has to be chosen",
+    );
     for (const benchmark of [
+      "overall",
       "frontier",
       "codingIndex",
       "terminal",
@@ -199,6 +205,98 @@ try {
     await page.keyboard.press("Enter");
     assert.equal(await page.locator(".decide-detail").count(), 0);
 
+    // Every plan is compared at the same three capability levels: the run
+    // covering the most work at or above each floor, or nothing below it.
+    await page.locator('[data-budget="200"]').click();
+    await page.locator("#decideBenchmark").selectOption("overall");
+    for (const priority of ["balanced", "capable", "volume"]) {
+      await page.locator(`[data-priority="${priority}"]`).click();
+      if (
+        (await page.locator("#decideMore").getAttribute("aria-expanded")) ===
+        "false"
+      )
+        await page.locator("#decideMore").click();
+      const levels = await page.evaluate(() => {
+        const state = decideState();
+        const problems: string[] = [];
+        const rows = [
+          ...document.querySelectorAll<HTMLElement>(
+            ".decide-row:not(.decide-row-head)",
+          ),
+        ];
+        for (const row of rows) {
+          const name = row.dataset.plan ?? "";
+          const options = state.options.filter((o) => o.plan.name === name);
+          let previous = -1;
+          for (const level of ["capable", "balanced", "volume"]) {
+            const cell = row.querySelector<HTMLElement>(
+              `[data-level="${level}"]`,
+            );
+            const floor = state.top * decidePriorities[level].floor - 1e-9;
+            const reach = options.filter((o) => o.score >= floor);
+            const priced = reach.filter((o) => o.tasks);
+            const guarded = priced.filter((o) => !state.weak.has(o));
+            const pool = guarded.length ? guarded : priced;
+            const text = cell?.textContent ?? "";
+            if (!reach.length) {
+              if (!cell?.classList.contains("is-none"))
+                problems.push(name + " " + level + ": invented a level");
+              continue;
+            }
+            if (cell?.classList.contains("is-none"))
+              problems.push(name + " " + level + ": missing level");
+            if (!pool.length) {
+              if (!/not published/.test(text))
+                problems.push(name + " " + level + ": invented usage");
+              continue;
+            }
+            const best = pool.sort(
+              (a, b) => (b.tasks?.[0] ?? 0) - (a.tasks?.[0] ?? 0),
+            )[0];
+            const work = best.tasks?.[0] ?? 0;
+            if (!text.includes(best.model + " · " + best.effort))
+              problems.push(name + " " + level + ": not the most work");
+            // A lower bar can never cover less work.
+            if (work < previous) problems.push(name + " " + level + ": order");
+            previous = work;
+          }
+        }
+        return {
+          problems,
+          rows: rows.length,
+          active: [...document.querySelectorAll(".decide-level.is-active")].map(
+            (cell) => cell.getAttribute("data-level"),
+          ),
+        };
+      });
+      assert.deepEqual(levels.problems, [], priority + " at " + width);
+      assert(levels.rows > 12);
+      assert(
+        levels.active.filter(Boolean).every((level) => level === priority),
+        "the chosen priority is the highlighted level",
+      );
+    }
+    // A model capped at part of the allowance says so, and the open row lists
+    // every model and level the plan offers.
+    await page.locator('[data-priority="capable"]').click();
+    const claude = page.locator('.decide-row[data-plan="Claude Ultra"]');
+    await claude.locator(".decide-row-main").click();
+    assert.match(
+      await claude.locator(".decide-cap").innerText(),
+      /Fable 5\.2 can use up to 50% of this plan’s weekly allowance/,
+    );
+    assert(
+      (await claude.locator('.decide-run[role="row"]').count()) > 6,
+      "every model and level on the plan is listed",
+    );
+    assert(
+      (await claude.locator(".decide-run .tag-value").count()) >= 2,
+      "the runs chosen for each level are marked",
+    );
+    await claude.locator(".decide-row-main").click();
+    await page.locator("#decideMore").click();
+    await page.locator('[data-priority="balanced"]').click();
+
     // The open-weight comparison only uses sourced licence flags.
     await page.locator('[data-budget="200"]').click();
     await page.locator('[data-priority="balanced"]').click();
@@ -251,8 +349,11 @@ try {
       assert.equal(await select.getAttribute("aria-expanded"), "true");
       assert.equal(
         await menu.locator('[role="option"]').count(),
-        await select.locator("option").count(),
+        await select.locator("option:not([hidden])").count(),
       );
+      // Benchmarks with nothing to plot for these plans are not offered.
+      assert.doesNotMatch(await menu.innerText(), /no (cost )?data for/);
+      assert.doesNotMatch(await menu.innerText(), /\b0\/\d+ |\b0 points/);
       assert.equal(
         await menu.locator('[aria-selected="true"]').count(),
         1,
@@ -269,7 +370,10 @@ try {
       assert(await menu.isHidden());
       assert.equal(
         await select.inputValue(),
-        await select.locator("option").first().getAttribute("value"),
+        await select
+          .locator("option:not([hidden])")
+          .first()
+          .getAttribute("value"),
       );
       assert.equal(
         new URL(page.url()).searchParams.get("benchmark") ??
@@ -303,7 +407,7 @@ try {
     await page.close();
   }
   console.log(
-    "Budget picks follow the disclosed rule on four benchmarks, four budgets and three priorities; shared state, open-weight comparison and option menus verified.",
+    "Budget picks follow the disclosed rule on five capability measures, four budgets and three priorities; shared state, open-weight comparison and option menus verified.",
   );
 } finally {
   await browser.close();

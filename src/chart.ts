@@ -1171,46 +1171,53 @@ function codingAgentRun(item: { model: string; effort: string }) {
 }
 const plotEvaluations: Record<
   string,
-  { name: string; axis: string; unit: string; source: string }
+  { name: string; measures: string; axis: string; unit: string; source: string }
 > = {
   codingIndex: {
     name: "AA Coding Agent Index v2.1",
+    measures: "blend of three coding benchmarks",
     axis: "Coding Index points",
     unit: "benchmark attempts",
     source: codingIndexSource,
   },
   atlas: {
     name: "SWE-Atlas-QnA-AA",
+    measures: "questions about a codebase",
     axis: "Repository understanding score",
     unit: "full-credit task equivalents",
     source: codingIndexSource,
   },
   ramp: {
     name: "Ramp SWE-Bench v2.1",
+    measures: "real repository fixes",
     axis: "Ramp task pass rate",
     unit: "resolved tasks",
     source: data.sources.ramp,
   },
   deepswe: {
     name: "DeepSWE v1.1",
+    measures: "repository engineering tasks",
     axis: "DeepSWE pass@1",
     unit: "resolved tasks",
     source: data.sources.deepswe,
   },
   frontier: {
     name: "FrontierCode-AA 2.0",
+    measures: "repository coding",
     axis: "Repository coding score",
     unit: "full-credit task equivalents",
     source: data.sources.frontierBenchmark,
   },
   terminal: {
     name: "Terminal-Bench 4.1",
+    measures: "command line work",
     axis: "Trials resolved",
     unit: "resolved tasks",
     source: data.sources.terminalSource,
   },
   intelligence: {
     name: "AA Intelligence Index",
+    measures: "general reasoning",
     axis: "Intelligence Index points",
     unit: "weighted task attempts",
     source: data.sources.aa,
@@ -3726,19 +3733,28 @@ function renderScoreFigure(
   $("scoreSettingsSummary").textContent = usesAllowance
     ? Math.round(share * 100) + "% model allowance use"
     : "Usage assumptions";
+  // Say what each benchmark measures, and only list the ones with something to
+  // plot for these plans and this axis. The selected one always stays listed.
   for (const option of $("plotBenchmark").options) {
     const count = comparisonCoverage(plans, option.value, metric);
+    const empty = !count && !benchmarkPointCount(plans, option.value, metric);
+    option.hidden = empty && !option.selected;
     option.textContent =
       plotEvaluations[option.value].name +
       " · " +
-      count +
-      "/" +
-      plans.length +
-      " " +
-      (isSubscriptionCost(metric) ? "cost estimates" : "plans") +
-      ($("showLevels").checked
-        ? " · " + benchmarkPointCount(plans, option.value, metric) + " points"
-        : "");
+      plotEvaluations[option.value].measures +
+      (empty
+        ? " · no " +
+          (isSubscriptionCost(metric) ? "cost data" : "data") +
+          " for these plans"
+        : count < plans.length
+          ? " · " +
+            count +
+            "/" +
+            plans.length +
+            " " +
+            (isSubscriptionCost(metric) ? "cost estimates" : "plans")
+          : "");
   }
   scoreFigure.classList.toggle("subscription-cost", subscriptionCost);
   function paired(run: Run) {
