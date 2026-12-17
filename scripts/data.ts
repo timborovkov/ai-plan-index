@@ -281,6 +281,18 @@ export async function loadIndex() {
       !row.validFrom || !row.validThrough || row.validFrom <= row.validThrough,
       row.id + ": inverted allowance dates",
     );
+    if (row.publishedRequests) {
+      const requests = row.publishedRequests;
+      number(requests.fiveHour, row.id + "/publishedRequests.fiveHour");
+      number(requests.monthly, row.id + "/publishedRequests.monthly");
+      source(requests.source, row.id + "/publishedRequests");
+      requireData(
+        requests.fiveHour > 0 &&
+          requests.monthly >= requests.fiveHour &&
+          /^\d{4}-\d{2}-\d{2}$/.test(requests.checked),
+        row.id + ": invalid published request estimate",
+      );
+    }
     if (row.alternativeTo) {
       const primary = allowances.find((r) => r.id === row.alternativeTo);
       requireData(

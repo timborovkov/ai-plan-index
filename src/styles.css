@@ -2249,6 +2249,7 @@ select.control[data-menu-open] { background-image: url("data:image/svg+xml,%3Csv
 .decide-run-name { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-inline-size: 0; }
 .decide-run-name b { font-weight: var(--weight-medium); }
 .decide-run small { color: var(--muted); font-size: var(--text-caption); }
+.decide-run .decide-run-sub { display: block; }
 .priority-hint { flex-basis: 100%; color: var(--muted); font-size: var(--text-ui); max-inline-size: 52ch; }
 .decide-detail { padding: 4px 18px 18px calc(18px + 1.75rem + 18px); font-size: var(--text-ui); }
 .decide-detail dl { display: grid; gap: 0; margin: 0; max-inline-size: 78ch; }
