@@ -311,7 +311,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 98,
+      "monthly": 490,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -330,7 +336,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 392,
+      "monthly": 1960,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -348,7 +360,13 @@
     "workloadModel": "Grok 4.7",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "High"
+    "scenarioEffort": "High",
+    "publishedRequests": {
+      "fiveHour": 169,
+      "monthly": 845,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -366,7 +384,13 @@
     "workloadModel": "Grok 4.7",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "High"
+    "scenarioEffort": "High",
+    "publishedRequests": {
+      "fiveHour": 676,
+      "monthly": 3380,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -384,7 +408,13 @@
     "workloadModel": "Gemini 4 Argon",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "High"
+    "scenarioEffort": "High",
+    "publishedRequests": {
+      "fiveHour": 142,
+      "monthly": 710,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -402,7 +432,13 @@
     "workloadModel": "Gemini 4 Argon",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "High"
+    "scenarioEffort": "High",
+    "publishedRequests": {
+      "fiveHour": 566,
+      "monthly": 2830,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -460,7 +496,13 @@
     "workloadModel": "Qwen4 Max",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "Xhigh"
+    "scenarioEffort": "Xhigh",
+    "publishedRequests": {
+      "fiveHour": 463,
+      "monthly": 2315,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -478,7 +520,13 @@
     "workloadModel": "Qwen4 Max",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "Xhigh"
+    "scenarioEffort": "Xhigh",
+    "publishedRequests": {
+      "fiveHour": 1850,
+      "monthly": 9250,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -577,7 +625,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 1040,
+      "monthly": 5200,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -596,7 +650,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 4180,
+      "monthly": 20900,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -654,7 +714,13 @@
     "workloadModel": "GPT-6 Luna",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "publishedRequests": {
+      "fiveHour": 4230,
+      "monthly": 21150,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -672,7 +738,13 @@
     "workloadModel": "GPT-6 Luna",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "publishedRequests": {
+      "fiveHour": 16900,
+      "monthly": 84500,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -730,7 +802,13 @@
     "workloadModel": "MiniMax M3.1 Flash",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "publishedRequests": {
+      "fiveHour": 3880,
+      "monthly": 19400,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -748,7 +826,13 @@
     "workloadModel": "MiniMax M3.1 Flash",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "publishedRequests": {
+      "fiveHour": 15500,
+      "monthly": 77500,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -766,7 +850,13 @@
     "workloadModel": "GLM-5.3 Flash",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "publishedRequests": {
+      "fiveHour": 6320,
+      "monthly": 31600,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -784,7 +874,13 @@
     "workloadModel": "GLM-5.3 Flash",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "publishedRequests": {
+      "fiveHour": 18900,
+      "monthly": 94500,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -803,7 +899,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 5400,
+      "monthly": 27000,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -822,7 +924,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 16200,
+      "monthly": 81000,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -841,7 +949,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 2710,
+      "monthly": 13550,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -860,7 +974,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 10800,
+      "monthly": 54000,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -879,7 +999,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 30100,
+      "monthly": 150500,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -898,7 +1024,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 60200,
+      "monthly": 301000,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -917,7 +1049,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 3850,
+      "monthly": 19250,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -936,7 +1074,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 15400,
+      "monthly": 77000,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "Z.ai Coding Lite",
@@ -1524,7 +1668,13 @@
     "provider": "OpenCode",
     "workloadModel": "Kimi K3.1 Pro",
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "publishedRequests": {
+      "fiveHour": 588,
+      "monthly": 2940,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -1543,11 +1693,17 @@
     "provider": "OpenCode",
     "workloadModel": "Kimi K3.1 Pro",
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "publishedRequests": {
+      "fiveHour": 1180,
+      "monthly": 5900,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
-    "model": "DeepSeek V4.1 Flash",
+    "model": "DeepSeek V4.1 Flash 1214",
     "low": 100,
     "high": 100,
     "basis": "Published model cap",
@@ -1560,13 +1716,19 @@
     "metered": false,
     "id": "p79",
     "provider": "OpenCode",
-    "workloadModel": "DeepSeek V4.1 Flash",
+    "workloadModel": "DeepSeek V4.1 Flash 1214",
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "publishedRequests": {
+      "fiveHour": 43300,
+      "monthly": 216500,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
-    "model": "DeepSeek V4.1 Flash",
+    "model": "DeepSeek V4.1 Flash 1214",
     "low": 200,
     "high": 200,
     "basis": "Published model cap",
@@ -1579,9 +1741,15 @@
     "metered": false,
     "id": "p80",
     "provider": "OpenCode",
-    "workloadModel": "DeepSeek V4.1 Flash",
+    "workloadModel": "DeepSeek V4.1 Flash 1214",
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "publishedRequests": {
+      "fiveHour": 86700,
+      "monthly": 433500,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -2614,7 +2782,7 @@
   },
   {
     "plan": "OpenCode Go Teams",
-    "model": "DeepSeek V4.1 Flash",
+    "model": "DeepSeek V4.1 Flash 1214",
     "low": 105,
     "high": 105,
     "basis": "Published model cap per seat",
@@ -2624,7 +2792,7 @@
     "metered": false,
     "id": "p132",
     "provider": "OpenCode",
-    "workloadModel": "DeepSeek V4.1 Flash",
+    "workloadModel": "DeepSeek V4.1 Flash 1214",
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": "Max"
@@ -3501,7 +3669,13 @@
     "workloadModel": "GLM-5.4",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "Default"
+    "scenarioEffort": "Default",
+    "publishedRequests": {
+      "fiveHour": 198,
+      "monthly": 990,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -3519,7 +3693,13 @@
     "workloadModel": "GLM-5.4",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "Default"
+    "scenarioEffort": "Default",
+    "publishedRequests": {
+      "fiveHour": 792,
+      "monthly": 3960,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -3538,7 +3718,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 1700,
+      "monthly": 8500,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -3557,7 +3743,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 5110,
+      "monthly": 25550,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -3575,7 +3767,13 @@
     "workloadModel": "MiniMax M4",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "publishedRequests": {
+      "fiveHour": 790,
+      "monthly": 3950,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -3593,7 +3791,13 @@
     "workloadModel": "MiniMax M4",
     "sampleEffort": null,
     "fixedAllowance": true,
-    "scenarioEffort": "Max"
+    "scenarioEffort": "Max",
+    "publishedRequests": {
+      "fiveHour": 3160,
+      "monthly": 15800,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -3652,7 +3856,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 3260,
+      "monthly": 16300,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -3671,7 +3881,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 13000,
+      "monthly": 65000,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -3730,7 +3946,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 4310,
+      "monthly": 21550,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -3749,7 +3971,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 12900,
+      "monthly": 64500,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -3768,7 +3996,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 11400,
+      "monthly": 57000,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -3787,7 +4021,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 45700,
+      "monthly": 228500,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go",
@@ -3806,7 +4046,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 60700,
+      "monthly": 303500,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "OpenCode Go Plus",
@@ -3825,7 +4071,13 @@
     "sampleEffort": null,
     "fixedAllowance": true,
     "scenarioEffort": null,
-    "taskCostComparable": false
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 121000,
+      "monthly": 605000,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-17"
+    }
   },
   {
     "plan": "Grok Plus",

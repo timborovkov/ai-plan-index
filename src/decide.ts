@@ -385,6 +385,24 @@ function decideBest(options: DecideOption[], top: number, priority: string) {
     (a, b) => b.score - a.score || decideWork(b) - decideWork(a),
   )[0];
 }
+// Plans sold for open-weight models, such as OpenCode Go, also list a few
+// models from the frontier labs with small caps. Nobody buys them for those,
+// so picks and levels on such a plan come from its other models when it has any.
+const decideFrontierLab = /^(GPT|Gemini|Grok|Claude|Haiku|Sonnet|Opus|Fable)\b/;
+function decideLikely(options: DecideOption[]) {
+  if (options[0]?.plan.cat !== "Coding models") return options;
+  const likely = options.filter((o) => !decideFrontierLab.test(o.model));
+  return likely.length ? likely : options;
+}
+// The provider's own estimate of the requests a month covers on this model.
+function decideRequests(option: DecideOption | undefined) {
+  const monthly = option?.row?.publishedRequests?.monthly;
+  return monthly ? monthly * share : null;
+}
+function decideRequestsText(option: DecideOption | undefined) {
+  const requests = decideRequests(option);
+  return requests ? "≈ " + decideCount(requests) + " requests" : "";
+}
 // The three capability levels every plan is compared at. They are the three
 // priorities: a level is a floor on the score, on one scale for every plan.
 const decideLevels: [string, string, string][] = [
@@ -421,16 +439,22 @@ function decideLevelBest(options: DecideOption[], top: number, level: string) {
     )[0];
 }
 function decidePlanRow(options: DecideOption[], top: number): DecidePlanRow {
+  const likely = decideLikely(options);
   return {
     plan: options[0].plan,
-    options,
+    // Likely models first, each model's levels together, best score on top.
+    options: [...options].sort(
+      (a, b) =>
+        Number(likely.includes(b)) - Number(likely.includes(a)) ||
+        b.score - a.score,
+    ),
     levels: Object.fromEntries(
       decideLevels.map(([level]) => [
         level,
-        decideLevelBest(options, top, level),
+        decideLevelBest(likely, top, level),
       ]),
     ),
-    best: [...options].sort(
+    best: [...likely].sort(
       (a, b) => b.score - a.score || decideWork(b) - decideWork(a),
     )[0],
   };
@@ -648,11 +672,20 @@ function renderDecidePick(
         " at API prices <small>" +
         esc(decideMultipleText(pick.multiple)) +
         " the fee</small></dd></div>" +
-        "<div><dt>Work it covers</dt><dd>≈ " +
-        esc(decideCountRange(pick.tasks)) +
-        " " +
-        decideNoun().long +
-        "s a month</dd></div>"
+        "<div><dt>Work it covers</dt><dd>" +
+        (decideRequests(pick)
+          ? esc(decideRequestsText(pick)) +
+            " a month <small>provider’s estimate · ≈ " +
+            esc(decideCountRange(pick.tasks)) +
+            " " +
+            decideNoun().long +
+            "s</small>"
+          : "≈ " +
+            esc(decideCountRange(pick.tasks)) +
+            " " +
+            decideNoun().long +
+            "s a month") +
+        "</dd></div>"
       : "<div><dt>Usage you get</dt><dd>Not published or measured yet</dd></div>") +
     "</dl>";
   host.innerHTML =
@@ -673,7 +706,9 @@ function renderDecidePick(
     "</p></div>" +
     '<div class="shelf-body">' +
     (pick.unit
-      ? '<p class="shelf-unit"><b>' +
+      ? '<p class="shelf-unit' +
+        (decideUnitText(pick.unit).includes("–") ? " is-range" : "") +
+        '"><b>' +
         esc(decideUnitText(pick.unit)) +
         "</b><span>per " +
         decideNoun().long +
@@ -908,7 +943,18 @@ function decideRunList(row: DecidePlanRow, evaluation: string) {
         '</span><span role="cell" data-label="Score">' +
         esc(decideScoreText(run.score, evaluation)) +
         '</span><span role="cell" data-label="Work per month">' +
-        (run.tasks ? "≈ " + esc(decideCountRange(run.tasks)) : "—") +
+        (decideRequests(run)
+          ? esc(decideRequestsText(run)) +
+            (run.tasks
+              ? ' <small class="decide-run-sub">≈ ' +
+                esc(decideCountRange(run.tasks)) +
+                " " +
+                decideNoun().many +
+                "</small>"
+              : "")
+          : run.tasks
+            ? "≈ " + esc(decideCountRange(run.tasks))
+            : "—") +
         '</span><span role="cell" data-label="Cost per ' +
         decideNoun().one +
         '">' +
@@ -929,7 +975,13 @@ function decideRunList(row: DecidePlanRow, evaluation: string) {
     cap +
     '<div class="decide-runs" role="table" aria-label="Models and reasoning levels on ' +
     esc(name) +
-    '"><p class="decide-runs-title"><b>Every model and reasoning level on this plan</b> Each line is the whole month spent on that one setting. Higher levels think longer, so they score more and use the plan up faster. How much usage you get also depends on the model.</p>' +
+    '"><p class="decide-runs-title"><b>Every model and reasoning level on this plan</b> Each line is the whole month spent on that one setting. Higher levels think longer, so they score more and use the plan up faster. How much usage you get also depends on the model.' +
+    (row.options.some((o) => decideRequests(o))
+      ? " Requests are the provider’s own estimate for typical use of that model, the same at every level; a " +
+        decideNoun().long +
+        " is many requests."
+      : "") +
+    "</p>" +
     '<div class="decide-run decide-run-head" role="row"><span role="columnheader">Model · level</span><span role="columnheader">Score</span><span role="columnheader">Work per month</span><span role="columnheader">Cost per ' +
     decideNoun().one +
     '</span><span role="columnheader">Usage at API prices</span></div>' +
@@ -962,20 +1014,30 @@ function decideLevelCell(
     label +
     '">' +
     (option
-      ? (option.tasks
+      ? (decideRequests(option)
           ? "<b>≈ " +
-            esc(decideCountRange(option.tasks)) +
-            " <small>" +
-            decideNoun().many +
-            "</small></b>"
-          : "<b><small>" +
-            (option.noTurnData ? "No turn data yet" : "Usage not published") +
-            "</small></b>") +
+            esc(decideCount(decideRequests(option) ?? 0)) +
+            " <small>requests</small></b>"
+          : option.tasks
+            ? "<b>≈ " +
+              esc(decideCountRange(option.tasks)) +
+              " <small>" +
+              decideNoun().many +
+              "</small></b>"
+            : "<b><small>" +
+              (option.noTurnData ? "No turn data yet" : "Usage not published") +
+              "</small></b>") +
         '<span class="decide-level-model">' +
         decideModelLabel(option) +
         " <small>" +
         esc(decideScoreText(option.score, evaluation)) +
         (share ? " · " + Math.round(share * 100) + "% of allowance" : "") +
+        (decideRequests(option) && option.tasks
+          ? " · ≈ " +
+            esc(decideCountRange(option.tasks)) +
+            " " +
+            decideNoun().many
+          : "") +
         "</small></span>" +
         (option.tasks
           ? '<span class="decide-meter is-work" aria-hidden="true"><i style="inline-size:' +
@@ -1271,7 +1333,7 @@ function decideState() {
   const plans = [...decideOptions(evaluation).values()].filter(
     (options) => options.length && options[0].plan.price <= budget,
   );
-  const options = plans.flat();
+  const options = plans.flatMap(decideLikely);
   const top = decideTop(options);
   decideWeak = decideGuard(options, evaluation, budget);
   const pick = options.length ? decideBest(options, top, priority) : undefined;

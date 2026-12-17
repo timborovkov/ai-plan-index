@@ -65,6 +65,13 @@ export interface AllowanceRecord {
   units?: number;
   modelSource?: string;
   provisional?: boolean;
+  // The provider's own estimate of requests the allowance covers on this model.
+  publishedRequests?: {
+    fiveHour: number;
+    monthly: number;
+    source: string;
+    checked: string;
+  };
 }
 
 export interface ModelRun {
