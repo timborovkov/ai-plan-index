@@ -326,8 +326,11 @@ export async function loadIndex() {
   const subscriptionProjections = subscriptionEstimates.flatMap((estimate) => {
     source(estimate.source, estimate.model);
     source(estimate.terms, estimate.model);
-    if (estimate.mixedUsage) {
-      const mix = estimate.mixedUsage;
+    for (const mix of [
+      estimate.mixedUsage,
+      ...estimate.plans.map((entry) => entry.mixedUsage),
+    ]) {
+      if (!mix) continue;
       requireData(
         mix.label &&
           mix.note &&
@@ -372,6 +375,18 @@ export async function loadIndex() {
         Number.isFinite(entry.apiValueRatio) && entry.apiValueRatio > 0,
         entry.plan + ": invalid subscription value ratio",
       );
+      // A tier-scaled entry overrides the estimate's provenance, and has to
+      // say that it is not a measurement.
+      const overrides = entry.basis || entry.sample || entry.mixedUsage;
+      requireData(
+        !overrides ||
+          (entry.provisional &&
+            entry.basis?.trim() &&
+            entry.sample?.trim() &&
+            entry.limitations?.trim()),
+        entry.plan +
+          ": a plan-level subscription estimate must be provisional with its own basis, sample and limitations",
+      );
       const allowance = entry.monthlyFee * entry.apiValueRatio;
       return applyAllowanceReview(
         {
@@ -387,7 +402,7 @@ export async function loadIndex() {
           sampleEffort: null,
           low: allowance,
           high: allowance,
-          basis: estimate.basis || "Priors · " + estimate.period,
+          basis: entry.basis || estimate.basis || "Priors · " + estimate.period,
         },
         reviews.get("projection:" + estimate.model),
         index.updated,
@@ -415,9 +430,14 @@ export async function loadIndex() {
   }
   requireData(
     subscriptionProjections.filter((row) => row.provisional).length ===
-      subscriptionEstimates
-        .filter((estimate) => estimate.provisional)
-        .reduce((count, estimate) => count + estimate.plans.length, 0),
+      subscriptionEstimates.reduce(
+        (count, estimate) =>
+          count +
+          estimate.plans.filter(
+            (entry) => estimate.provisional || entry.provisional,
+          ).length,
+        0,
+      ),
     "provisional subscription estimates must keep the flag on every plan projection",
   );
   requireData(

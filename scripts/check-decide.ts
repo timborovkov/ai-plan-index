@@ -78,13 +78,37 @@ try {
       "overall",
       "the blended score is the default, so no benchmark has to be chosen",
     );
-    for (const benchmark of [
-      "overall",
-      "frontier",
-      "codingIndex",
-      "terminal",
-      "intelligence",
+    // Work is counted in T3 Code turns unless a visitor asks for benchmark
+    // tasks, and every label follows the unit.
+    assert.equal(await page.locator("#decideWork").inputValue(), "turns");
+    assert.match(
+      await page.locator("#decidePick").innerText(),
+      /per coding turn[\s\S]*coding turns a month/,
+    );
+    assert.doesNotMatch(
+      await page.locator("#decideList").innerText(),
+      /\btasks?\b/,
+    );
+    await page.locator("#decideWork").selectOption("tasks");
+    assert.equal(new URL(page.url()).searchParams.get("work"), "tasks");
+    assert.match(
+      await page.locator("#decidePick").innerText(),
+      /per benchmark task[\s\S]*benchmark tasks a month/,
+    );
+    assert.doesNotMatch(
+      await page.locator("#decideList").innerText(),
+      /\bturns\b/,
+    );
+    for (const [work, benchmark] of [
+      ["turns", "overall"],
+      ["turns", "frontier"],
+      ["turns", "codingIndex"],
+      ["turns", "terminal"],
+      ["turns", "intelligence"],
+      ["tasks", "overall"],
+      ["tasks", "frontier"],
     ]) {
+      await page.locator("#decideWork").selectOption(work);
       await page.locator("#decideBenchmark").selectOption(benchmark);
       for (const budget of [20, 50, 100, 200]) {
         await page.locator(`[data-budget="${budget}"]`).click();
@@ -134,7 +158,7 @@ try {
               pickRows: document.querySelectorAll(".decide-row.is-pick").length,
             };
           });
-          const context = [benchmark, budget, priority, width].join("/");
+          const context = [work, benchmark, budget, priority, width].join("/");
           assert.equal(result.budget, budget, context);
           assert.equal(result.overBudget, 0, context + ": plan over budget");
           assert.equal(result.invented, 0, context + ": invented usage");
@@ -156,6 +180,7 @@ try {
     }
 
     // A custom amount works like a preset and is restored from a shared link.
+    await page.locator("#decideWork").selectOption("turns");
     await page.locator("#decideBenchmark").selectOption("frontier");
     await page.locator('[data-priority="balanced"]').click();
     await page.locator("#decideBudget").fill("35");
@@ -246,7 +271,7 @@ try {
             if (cell?.classList.contains("is-none"))
               problems.push(name + " " + level + ": missing level");
             if (!pool.length) {
-              if (!/not published/.test(text))
+              if (!/not published|No turn data yet/.test(text))
                 problems.push(name + " " + level + ": invented usage");
               continue;
             }
@@ -294,6 +319,28 @@ try {
       "the runs chosen for each level are marked",
     );
     await claude.locator(".decide-row-main").click();
+    // Claude Max has the same models; its Fable usage is scaled from Ultra's
+    // and says that it is not a measurement.
+    const max = page.locator('.decide-row[data-plan="Claude Max"]');
+    assert.match(
+      await max.locator('[data-level="capable"]').innerText(),
+      /≈ [\d,]+ turns\s+Fable 5\.2 · High[\s\S]*50% of allowance/,
+    );
+    assert.equal(
+      await max
+        .locator('[data-level="capable"] .decide-level-model')
+        .innerText(),
+      await claude
+        .locator('[data-level="capable"] .decide-level-model')
+        .innerText(),
+      "the same model and level on both Claude tiers",
+    );
+    await max.locator(".decide-row-main").click();
+    assert.match(
+      await max.locator(".decide-detail").innerText(),
+      /Provisional estimate, not measured yet/,
+    );
+    await max.locator(".decide-row-main").click();
     await page.locator("#decideMore").click();
     await page.locator('[data-priority="balanced"]').click();
 
@@ -407,7 +454,7 @@ try {
     await page.close();
   }
   console.log(
-    "Budget picks follow the disclosed rule on five capability measures, four budgets and three priorities; shared state, open-weight comparison and option menus verified.",
+    "Budget picks follow the disclosed rule in both work units, on five capability measures, four budgets and three priorities; shared state, the scaled Claude Max estimate, open-weight comparison and option menus verified.",
   );
 } finally {
   await browser.close();

@@ -254,7 +254,18 @@ export interface SourceIndex {
     provisional?: boolean;
     basis?: string;
     historicalSnapshot?: boolean;
-    plans: { plan: string; monthlyFee: number; apiValueRatio: number }[];
+    // A plan entry may carry its own provenance when it is scaled from
+    // another tier instead of measured; it must then be provisional.
+    plans: {
+      plan: string;
+      monthlyFee: number;
+      apiValueRatio: number;
+      provisional?: boolean;
+      basis?: string;
+      sample?: string;
+      limitations?: string;
+      mixedUsage?: MixedUsage;
+    }[];
   }[];
   benchmarkCosts: BenchmarkCost[];
   codingAgentIndex: CodingAgentRun[];

@@ -80,6 +80,32 @@
         "plan": "Claude Ultra",
         "monthlyFee": 200,
         "apiValueRatio": 13.6
+      },
+      {
+        "plan": "Claude Max",
+        "monthlyFee": 100,
+        "apiValueRatio": 13.6,
+        "provisional": true,
+        "basis": "Provisional · half of Claude Ultra’s measured Fable allowance. Not measured on Claude Max. Anthropic publishes Max at 5× and Ultra at 10× the Pro allowance, with Fable limited to half the weekly pool on both, so the Ultra reading is halved: the same 13.6× at half the fee.",
+        "sample": "No Claude Max account measured. Scaled from one Claude Ultra account’s Fable-only reading of the shared weekly limit (source allowance dated 11 Nov 2026) by Anthropic’s published 5× to 10× tier ratio.",
+        "limitations": "Tier scaling, not a measurement. Measured Opus 5.5 usage on Max is more than half of Ultra’s (77× against 66× of the fee), so halving may understate Max. The Ultra reading it rests on is one account with no published uncertainty interval. Fable has a separate weekly limit capped at half the shared pool; this Fable-only estimate charges the full subscription fee to Fable and leaves the other half unused.",
+        "mixedUsage": {
+          "label": "Fable + Opus · shared weekly pool",
+          "weeksPerMonth": 4,
+          "components": [
+            {
+              "model": "Fable 5.2",
+              "quotaShare": 0.5,
+              "weeklyApiValue": 352.5
+            },
+            {
+              "model": "Opus 5.5",
+              "quotaShare": 0.5,
+              "weeklyApiValue": 962.5
+            }
+          ],
+          "note": "Not measured on Claude Max. The Fable half is half of the Ultra account’s $705/week. The Opus half is half of Max’s own Opus 5.5 estimate (77× the $100 fee, $7,700 a month, $1,925 a week). Four weeks per month, no resets or separate API credits. No mixed-workflow benchmark score or error bound is available."
+        }
       }
     ],
     "reading": "own",
