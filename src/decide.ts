@@ -1397,15 +1397,22 @@ function renderDecide() {
   $("decidePriorityHint").textContent = decidePriorities[priority].plain;
   const turns = decideWorkUnit() === "turns";
   $("decideUnitTerm").textContent = "Cost per " + decideNoun().one;
+  $("decideUnitLead").textContent = turns
+    ? "The monthly fee divided by the coding turns the included usage covers."
+    : "The monthly fee divided by the benchmark tasks the included usage could attempt.";
   $("decideUnitHow").textContent = turns
-    ? "The monthly fee divided by the number of coding turns the included usage covers. A turn is one request and everything the agent does to answer it, priced at the average size T3 Code users ran on that model and reasoning level in the latest week. It tells you how many prompts a typical user of that tool sends before the limit. It is not a fixed amount of work: a turn’s cost mostly follows how much context the session carries, so it does not compare one tool with another. Switch “Work measured in” to benchmark tasks for that."
-    : "The monthly fee divided by the number of benchmark tasks the included usage could attempt. A task is the same piece of work for every model, which is why plans are ranked on it. It runs in a benchmark harness, not the provider’s own agent, so its token use can differ from everyday use; nobody yet publishes the same tasks measured inside each agent. It counts attempts, not successes. Switch “Work measured in” to coding turns to see how many prompts a typical user gets.";
+    ? "A turn is one request and everything the agent does to answer it, priced at the average size T3 Code users ran on that model and reasoning level in the latest week. Its cost mostly follows how much context the session carries, so turns do not compare one tool with another. Switch “Work measured in” to benchmark tasks for that."
+    : "A task is the same piece of work for every model, which is why plans are ranked on it. It counts attempts, not successes, and runs in a benchmark harness, not the provider’s own agent, so everyday token use can differ. Switch “Work measured in” to coding turns to see how many prompts a typical user gets.";
   const unitSort = $("decideSort").querySelector('option[value="unit"]');
   if (unitSort) unitSort.textContent = "Lowest cost per " + decideNoun().one;
+  $("decideScoreLead").textContent =
+    evaluation === "overall"
+      ? "How capable the model is, out of 100. Higher means it handles harder work with fewer corrections."
+      : "The plan’s result on the benchmark chosen above. Higher means it handles harder work with fewer corrections.";
   $("decideScoreHow").textContent =
     evaluation === "overall"
-      ? "How capable the model is, out of 100. It averages three public benchmarks (FrontierCode for repository coding, Terminal-Bench for command line work and the AA Intelligence Index for general reasoning), each counted as a share of the best score any indexed model reaches. Higher means it handles harder work with fewer corrections. Choose a single benchmark above to see whether the ranking holds."
-      : "The plan’s result on the benchmark chosen above. Higher means it handles harder work with fewer corrections. Change the benchmark to see whether the ranking holds.";
+      ? "It averages three public benchmarks, each counted as a share of the best score any indexed model reaches: FrontierCode for repository coding, Terminal-Bench for command line work and the AA Intelligence Index for general reasoning. Choose a single benchmark above to see whether the ranking holds."
+      : "Change the benchmark to see whether the ranking holds.";
   const ranked = decideRank(
     rows.filter(
       (row) =>
