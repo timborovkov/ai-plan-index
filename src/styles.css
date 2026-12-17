@@ -2142,7 +2142,7 @@ select.control[data-menu-open] { background-image: url("data:image/svg+xml,%3Csv
 
 .shelf-label {
   position: relative; padding: clamp(20px, 2.4vw, 30px); border-radius: 8px;
-  background: var(--tag); color: var(--tag-ink); color-scheme: light;
+  background: var(--tag); color: var(--tag-ink); color-scheme: light; container-type: inline-size;
   box-shadow: 0 1px 0 var(--tag-deep), var(--shadow-md);
 }
 .shelf-label::before { content: ""; position: absolute; inset-block-start: 14px; inset-inline-end: 16px; inline-size: 14px; block-size: 14px; border-radius: 50%; background: var(--page); box-shadow: inset 0 1px 2px #0003; }
@@ -2153,16 +2153,19 @@ select.control[data-menu-open] { background-image: url("data:image/svg+xml,%3Csv
 .shelf-head h2 { display: flex; align-items: center; gap: 10px; font: 700 clamp(1.75rem, 3vw, 2.5rem)/1 var(--headline); font-stretch: 84%; letter-spacing: -.035em; }
 .shelf-head .provider-mark { inline-size: 28px; block-size: 28px; filter: none !important; }
 .shelf-fee { font: var(--weight-emphasis) 1.25rem/1 var(--headline); font-stretch: 88%; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.shelf-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px clamp(18px, 2.5vw, 34px); align-items: start; padding-block: 16px; }
-.shelf-unit { display: grid; gap: 4px; }
-.shelf-unit b { font: 800 clamp(3rem, 6vw, 4.75rem)/.86 var(--headline); font-stretch: 76%; letter-spacing: -.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.shelf-body { display: grid; gap: 20px; padding-block: 20px 18px; }
+.shelf-unit { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
+.shelf-unit b { font: 800 clamp(2.75rem, 15cqi, 4.75rem)/.86 var(--headline); font-stretch: 76%; letter-spacing: -.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* A range is twice as long, so it is set smaller to stay on one line. */
+.shelf-unit.is-range b { font-size: clamp(1.75rem, 10.5cqi, 4rem); }
 .shelf-unit span { font-size: var(--text-ui); font-weight: var(--weight-medium); }
-.shelf-label dl { display: grid; gap: 0; margin: 0; font-size: var(--text-ui); }
-.shelf-label dl > div { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 10px; padding-block: 7px; border-block-start: 1px solid color-mix(in srgb, var(--tag-ink) 22%, transparent); }
-.shelf-label dl > div:first-child { border-block-start: 0; padding-block-start: 0; }
-.shelf-label dt { color: var(--tag-muted); }
+.shelf-label dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 0; font-size: var(--text-ui); }
+@container (min-width: 46rem) { .shelf-label dl { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (max-width: 21rem) { .shelf-label dl { grid-template-columns: minmax(0, 1fr); } }
+.shelf-label dl > div { display: grid; align-content: start; gap: 3px; padding-block: 10px 12px; border-block-start: 1px solid color-mix(in srgb, var(--tag-ink) 22%, transparent); }
+.shelf-label dt { color: var(--tag-muted); font-size: var(--text-caption); }
 .shelf-label dd { margin: 0; font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
-.shelf-label dd small { font-weight: var(--weight-regular); color: var(--tag-muted); font-size: var(--text-caption); }
+.shelf-label dd small { display: block; font-weight: var(--weight-regular); color: var(--tag-muted); font-size: var(--text-caption); }
 .shelf-label .decide-meter { margin-block-start: 6px; background: color-mix(in srgb, var(--tag-ink) 16%, transparent); }
 .shelf-label .decide-meter i { background: var(--tag-ink); }
 .shelf-why { padding-block-start: 14px; border-block-start: 2px solid var(--tag-ink); font-size: var(--text-ui); }
@@ -2303,8 +2306,6 @@ select.control[data-menu-open] { background-image: url("data:image/svg+xml,%3Csv
   .trade + .trade { border-block-start: 1px solid var(--rule); }
 }
 @media (max-width: 560px) {
-  .shelf-body { grid-template-columns: minmax(0, 1fr); }
-  .shelf-label dl > div { grid-template-columns: 6.4rem minmax(0, 1fr); }
   .budget-chips { flex: 1 1 100%; }
   .budget-chips button { flex: 1; min-inline-size: 0; }
   .budget-custom.field-shell { inline-size: 100%; }

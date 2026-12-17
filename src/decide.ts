@@ -673,7 +673,9 @@ function renderDecidePick(
     "</p></div>" +
     '<div class="shelf-body">' +
     (pick.unit
-      ? '<p class="shelf-unit"><b>' +
+      ? '<p class="shelf-unit' +
+        (decideUnitText(pick.unit).includes("–") ? " is-range" : "") +
+        '"><b>' +
         esc(decideUnitText(pick.unit)) +
         "</b><span>per " +
         decideNoun().long +
