@@ -3189,6 +3189,24 @@ function subscriptionProjectionMethod(row: ComparableAllowance) {
     "<p>Estimated cost = benchmark API cost ÷ " +
     esc(String(row.apiValueRatio)) +
     " ÷ allowance-use fraction. The source publishes a rounded ratio; no uncertainty interval is available.</p>" +
+    (row.crossCheck && row.price
+      ? "<p><b>Second reading.</b> " +
+        link(row.crossCheck.source, esc(row.crossCheck.publisher)) +
+        " puts this plan at about " +
+        moneyRounded(row.crossCheck.monthlyValue) +
+        " of API-equivalent usage a month (" +
+        (row.crossCheck.basis === "derived"
+          ? "scaled from another tier"
+          : "measured on this plan") +
+        (row.crossCheck.confirmed
+          ? ", confirmed " + esc(row.crossCheck.confirmed)
+          : ", no confirmation date") +
+        "), against " +
+        moneyRounded(row.price * (row.apiValueRatio ?? 0)) +
+        " from the ratio above. The range shown runs between the two, so its other end is benchmark API cost × monthly fee ÷ that reading ÷ allowance-use fraction. " +
+        esc(row.crossCheck.note) +
+        "</p>"
+      : "") +
     "<p>Source token mix: " +
     esc(row.tokenMix) +
     ". We assume this ratio transfers to the selected benchmark and effort. " +

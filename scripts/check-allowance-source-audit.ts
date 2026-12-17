@@ -136,6 +136,30 @@ assert.deepEqual(
   audit.projections.map((r) => r.model).sort(),
   projections.map((r) => r.model).sort(),
 );
+// A second reading sets one end of a projection's range, so each one must match
+// the archived import for the same plan, not merely look valid.
+const secondReadings = await read<{
+  page: string;
+  plans: Record<
+    string,
+    { monthlyValue: number; basis: string; confirmed: string | null }
+  >;
+}>("imports/devforth-plan-limits-2026-12-07");
+let reconciled = 0;
+for (const estimate of projections)
+  for (const entry of estimate.plans) {
+    const cross = entry.crossCheck;
+    if (!cross) continue;
+    const archived = secondReadings.plans[entry.plan];
+    const label = entry.plan + "/" + estimate.model + " cross-check";
+    assert(archived, label + ": no archived reading for this plan");
+    assert.equal(cross.source, secondReadings.page, label + ": source");
+    assert.equal(cross.monthlyValue, archived.monthlyValue, label + ": value");
+    assert.equal(cross.basis, archived.basis, label + ": basis");
+    assert.equal(cross.confirmed, archived.confirmed, label + ": date");
+    reconciled++;
+  }
+assert(reconciled > 0, "second readings are reconciled against their import");
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0),
   dot = (a: number[], b: number[]) => sum(a.map((v, i) => v * b[i]));
 const close = (
