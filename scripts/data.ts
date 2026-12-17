@@ -388,6 +388,23 @@ export async function loadIndex() {
           ": a plan-level subscription estimate must be provisional with its own basis, sample and limitations",
       );
       const allowance = entry.monthlyFee * entry.apiValueRatio;
+      const cross = entry.crossCheck;
+      if (cross) {
+        source(cross.source, entry.plan + " cross-check");
+        requireData(
+          Number.isFinite(cross.monthlyValue) &&
+            cross.monthlyValue > 0 &&
+            cross.publisher?.trim() &&
+            cross.note?.trim() &&
+            ["measured", "derived"].includes(cross.basis) &&
+            (cross.confirmed === null ||
+              (/^\d{4}-\d{2}-\d{2}$/.test(cross.confirmed) &&
+                cross.confirmed <= index.updated)),
+          entry.plan + "/" + estimate.model + ": invalid cross-check",
+        );
+      }
+      // Two sourced readings bound the estimate; neither end is invented.
+      const readings = cross ? [allowance, cross.monthlyValue] : [allowance];
       return applyAllowanceReview(
         {
           ...estimate,
@@ -400,8 +417,8 @@ export async function loadIndex() {
           projectionBasis: "subscription-value-ratio" as const,
           fixedAllowance: false,
           sampleEffort: null,
-          low: allowance,
-          high: allowance,
+          low: Math.min(...readings),
+          high: Math.max(...readings),
           basis: entry.basis || estimate.basis || "Priors · " + estimate.period,
         },
         reviews.get("projection:" + estimate.model),

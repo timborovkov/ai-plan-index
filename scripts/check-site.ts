@@ -565,10 +565,11 @@ try {
           "chart appears before secondary setup",
         );
       const initialCost = Number(
-        (await page.locator(".score-facts dd").nth(1).innerText()).replace(
-          /[≈$,\s]/g,
-          "",
-        ),
+        (await page.locator(".score-facts dd").nth(1).innerText())
+          .replace(/[≈$,\s]/g, "")
+          // Two usage sources make this a range; compare its cautious end.
+          .split("–")
+          .at(-1),
       );
       if (!(await page.locator("#scoreScenario").isVisible()))
         await page.locator("#scoreOptions > summary").click();
@@ -582,10 +583,11 @@ try {
       await page.locator("#scenarioDialog button").click();
       assert.equal(await page.locator("#scoreScenario").textContent(), "50%");
       const reducedUseCost = Number(
-        (await page.locator(".score-facts dd").nth(1).innerText()).replace(
-          /[≈$,\s]/g,
-          "",
-        ),
+        (await page.locator(".score-facts dd").nth(1).innerText())
+          .replace(/[≈$,\s]/g, "")
+          // Two usage sources make this a range; compare its cautious end.
+          .split("–")
+          .at(-1),
       );
       assert(
         Math.abs(reducedUseCost / initialCost - 2) < 0.01,
@@ -1243,27 +1245,12 @@ try {
       ];
       reported.searchParams.set("runs", JSON.stringify(choices));
       await page.goto(reported.href);
-      await page.locator(".score-recovery").waitFor();
+      await page.locator(".score-label").first().waitFor();
+      // Grok now has a subscription estimate of its own, so all four runs
+      // plot and no recovery prompt is needed.
       assert.equal(await page.locator(".score-area").count(), 1);
-      assert.equal(await page.locator(".score-label").count(), 3);
-      assert.deepEqual(
-        (
-          await page
-            .locator(".score-label")
-            .evaluateAll((nodes) =>
-              nodes.map((node) => node.getAttribute("data-score-plan")),
-            )
-        ).sort(),
-        ["ChatGPT Pro 200", "Claude Ultra", "Google AI Ultra 20×"],
-      );
-      assert.match(
-        await page.locator(".score-recovery").innerText(),
-        /3 of 4 subscription estimates/,
-      );
-      assert.match(
-        await page.locator("#plotBenchmark option:checked").innerText(),
-        /3\/4 cost estimates/,
-      );
+      assert.equal(await page.locator(".score-label").count(), 4);
+      assert.equal(await page.locator(".score-recovery").count(), 0);
       assert.doesNotMatch(
         await model("Claude Ultra").locator("option:checked").innerText(),
         /unavailable/,
@@ -1273,11 +1260,9 @@ try {
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       );
-      await page.locator('[data-score-recover="attemptCost"]').click();
-      assert.equal(
-        await page.locator("#plotValue").inputValue(),
-        "attemptCost",
-      );
+      if (!(await page.locator("#plotValue").isVisible()))
+        await page.locator("#scoreOptions > summary").click();
+      await page.locator("#plotValue").selectOption("attemptCost");
       assert.equal(await page.locator(".score-label").count(), 4);
       assert.equal(
         await page.locator("#scoreFigureTitle").innerText(),
@@ -1794,6 +1779,10 @@ try {
             full,
             half,
             ratio: row.apiValueRatio,
+            price: row.price,
+            low: row.low,
+            high: row.high,
+            cross: row.crossCheck?.monthlyValue,
             fixed: row.fixedAllowance,
             sample: row.sampleEffort,
             apiCost: data.codingAgentIndex.find((run) => {
@@ -1834,6 +1823,7 @@ try {
           "GPT-6.2 Sol",
           "GPT-6.3 Astra",
           "Gemini 4 Neon",
+          "Grok 4.7",
           "Haiku 5.5",
           "Kimi K3",
           "Opus 5.5",
@@ -1849,9 +1839,18 @@ try {
         );
         if (row.apiCost == null) continue;
         assert(row.full !== undefined);
+        // The range is bounded by the plan's own sourced ratio and, where one
+        // exists, a second publisher's reading of the same plan. Nothing else.
+        assert(row.ratio && row.price);
+        const readings = [
+          row.price * row.ratio,
+          ...(row.cross ? [row.cross] : []),
+        ];
+        assert.equal(row.low, Math.min(...readings));
+        assert.equal(row.high, Math.max(...readings));
         assert(
-          Math.abs(row.full - row.apiCost / row.ratio) < 1e-10,
-          row.plan + " " + row.model + " uses its own sourced ratio",
+          Math.abs(row.full - (row.apiCost * row.price) / row.high) < 1e-10,
+          row.plan + " " + row.model + " uses its own sourced readings",
         );
         assert.equal(
           row.half,

@@ -65,11 +65,11 @@ function decideScoreText(score: number, evaluation: string) {
 function decideScoreLabel(evaluation: string) {
   return evaluation === "overall" ? "Overall score" : "Coding score";
 }
-// Work is counted in one of two units. A coding turn is priced from the same
-// T3 Code usage the subscription ratios are measured on, so it is the default;
-// a benchmark task is a fixed piece of work run through a benchmark harness.
+// Work is counted in one of two units. A benchmark task is the same piece of
+// work for every model, so it is the default. A coding turn is an average T3
+// Code turn: real usage, but its size follows the session, not the work.
 function decideWorkUnit() {
-  return $("decideWork").value === "tasks" ? "tasks" : "turns";
+  return $("decideWork").value === "turns" ? "turns" : "tasks";
 }
 function decideNoun() {
   return decideWorkUnit() === "turns"
@@ -580,7 +580,23 @@ function decideEvidenceLabel(option: DecideOption) {
           : row.category === "observed"
             ? "Measured on a real account"
             : "Modeled estimate";
-  return link(row.source, kind) || esc(kind);
+  const main = link(row.source, kind) || esc(kind);
+  const cross = row.crossCheck;
+  if (!cross || !row.apiValueRatio) return main;
+  // Two independent readings of the same plan: show both, rank on the lower.
+  const first = (row.price ?? 0) * row.apiValueRatio;
+  return (
+    main +
+    ". Two sources: Priors about " +
+    money(first) +
+    " and " +
+    link(cross.source, esc(cross.publisher)) +
+    " about " +
+    money(cross.monthlyValue) +
+    " of usage a month" +
+    (cross.basis === "derived" ? " (scaled from another tier)" : "") +
+    "; the lower one is used"
+  );
 }
 
 function renderDecidePick(
@@ -1315,8 +1331,8 @@ function renderDecide() {
   const turns = decideWorkUnit() === "turns";
   $("decideUnitTerm").textContent = "Cost per " + decideNoun().one;
   $("decideUnitHow").textContent = turns
-    ? "The monthly fee divided by the number of coding turns the included usage covers. A turn is one request and everything the agent does to answer it, priced at the average size T3 Code users ran on that model and reasoning level in the latest week. The usage estimates come from the same T3 Code measurements, so the two fit together. A turn is not a fixed amount of work: people hand bigger jobs to some models and agents than others. Switch “Work measured in” to benchmark tasks for a fixed unit."
-    : "The monthly fee divided by the number of benchmark tasks the included usage could attempt. A task is the same piece of work for every model, but it runs in a benchmark harness whose token use and caching differ from everyday use in the provider’s own agent, which is where the usage estimates were measured. It counts attempts, not successes.";
+    ? "The monthly fee divided by the number of coding turns the included usage covers. A turn is one request and everything the agent does to answer it, priced at the average size T3 Code users ran on that model and reasoning level in the latest week. It tells you how many prompts a typical user of that tool sends before the limit. It is not a fixed amount of work: a turn’s cost mostly follows how much context the session carries, so it does not compare one tool with another. Switch “Work measured in” to benchmark tasks for that."
+    : "The monthly fee divided by the number of benchmark tasks the included usage could attempt. A task is the same piece of work for every model, which is why plans are ranked on it. It runs in a benchmark harness, not the provider’s own agent, so its token use can differ from everyday use; nobody yet publishes the same tasks measured inside each agent. It counts attempts, not successes. Switch “Work measured in” to coding turns to see how many prompts a typical user gets.";
   const unitSort = $("decideSort").querySelector('option[value="unit"]');
   if (unitSort) unitSort.textContent = "Lowest cost per " + decideNoun().one;
   $("decideScoreHow").textContent =

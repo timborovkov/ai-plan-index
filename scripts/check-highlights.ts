@@ -324,7 +324,9 @@ try {
     );
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      /1\.5 percentage points lower/,
+      // Google AI Ultra's two usage readings are far apart, so the score gap
+      // is stated and the cost gap is honestly left open.
+      /Google AI Ultra 20× scores higher: \+1\.5 percentage points, cost difference unclear/,
       "points from different plans compare on the same benchmark",
     );
     assert(

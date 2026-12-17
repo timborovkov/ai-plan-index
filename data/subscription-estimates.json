@@ -14,22 +14,54 @@
       {
         "plan": "ChatGPT Plus",
         "monthlyFee": 20,
-        "apiValueRatio": 23
+        "apiValueRatio": 23,
+        "crossCheck": {
+          "monthlyValue": 394,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "measured",
+          "note": "Shared models: ~$91 per 7 days, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "ChatGPT Pro 100",
         "monthlyFee": 100,
-        "apiValueRatio": 46
+        "apiValueRatio": 46,
+        "crossCheck": {
+          "monthlyValue": 3944,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$907 per 7 days, derived as Plus ×10 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "ChatGPT Pro 200",
         "monthlyFee": 200,
-        "apiValueRatio": 46
+        "apiValueRatio": 46,
+        "crossCheck": {
+          "monthlyValue": 7887,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$1,814 per 7 days, derived as Plus ×20 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "ChatGPT Pro 500",
         "monthlyFee": 500,
-        "apiValueRatio": 46
+        "apiValueRatio": 46,
+        "crossCheck": {
+          "monthlyValue": 19719,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$4,535 per 7 days, derived as Plus ×50 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       }
     ]
   },
@@ -140,22 +172,54 @@
       {
         "plan": "ChatGPT Plus",
         "monthlyFee": 20,
-        "apiValueRatio": 9.7
+        "apiValueRatio": 9.7,
+        "crossCheck": {
+          "monthlyValue": 394,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "measured",
+          "note": "Shared models: ~$91 per 7 days, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "ChatGPT Pro 100",
         "monthlyFee": 100,
-        "apiValueRatio": 19
+        "apiValueRatio": 19,
+        "crossCheck": {
+          "monthlyValue": 3944,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$907 per 7 days, derived as Plus ×10 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "ChatGPT Pro 200",
         "monthlyFee": 200,
-        "apiValueRatio": 19
+        "apiValueRatio": 19,
+        "crossCheck": {
+          "monthlyValue": 7887,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$1,814 per 7 days, derived as Plus ×20 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "ChatGPT Pro 500",
         "monthlyFee": 500,
-        "apiValueRatio": 19
+        "apiValueRatio": 19,
+        "crossCheck": {
+          "monthlyValue": 19719,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$4,535 per 7 days, derived as Plus ×50 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       }
     ]
   },
@@ -172,22 +236,54 @@
       {
         "plan": "Claude Pro",
         "monthlyFee": 20,
-        "apiValueRatio": 64
+        "apiValueRatio": 64,
+        "crossCheck": {
+          "monthlyValue": 1146,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "All models: ~$264 per 7 days, derived as Ultra ÷10 per Anthropic’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "Claude Max",
         "monthlyFee": 100,
-        "apiValueRatio": 77
+        "apiValueRatio": 77,
+        "crossCheck": {
+          "monthlyValue": 5731,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "All models: ~$1,318 per 7 days, derived as Pro ×5 per Anthropic’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "Claude Ultra",
         "monthlyFee": 200,
-        "apiValueRatio": 66
+        "apiValueRatio": 66,
+        "crossCheck": {
+          "monthlyValue": 11462,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "measured",
+          "note": "All models: ~$2,636 per 7 days, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "Claude Team Premium",
         "monthlyFee": 125,
-        "apiValueRatio": 42
+        "apiValueRatio": 42,
+        "crossCheck": {
+          "monthlyValue": 6279,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "measured",
+          "note": "All models: ~$1,444 per 7 days per seat, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       }
     ]
   },
@@ -204,12 +300,28 @@
       {
         "plan": "Google AI Pro",
         "monthlyFee": 19.99,
-        "apiValueRatio": 21
+        "apiValueRatio": 21,
+        "crossCheck": {
+          "monthlyValue": 174,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": null,
+          "basis": "measured",
+          "note": "Main models: ~$40 per 7 days. The separate ~$10 per 7 days for other models is left out. DevForth records no confirmation date for this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "Google AI Ultra 20×",
         "monthlyFee": 199.99,
-        "apiValueRatio": 48
+        "apiValueRatio": 48,
+        "crossCheck": {
+          "monthlyValue": 3479,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": null,
+          "basis": "measured",
+          "note": "Main models: ~$800 per 7 days. The separate ~$200 per 7 days for other models is left out. DevForth records no confirmation date for this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       }
     ]
   },
@@ -226,22 +338,54 @@
       {
         "plan": "ChatGPT Plus",
         "monthlyFee": 20,
-        "apiValueRatio": 11
+        "apiValueRatio": 11,
+        "crossCheck": {
+          "monthlyValue": 394,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "measured",
+          "note": "Shared models: ~$91 per 7 days, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "ChatGPT Pro 100",
         "monthlyFee": 100,
-        "apiValueRatio": 21
+        "apiValueRatio": 21,
+        "crossCheck": {
+          "monthlyValue": 3944,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$907 per 7 days, derived as Plus ×10 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "ChatGPT Pro 200",
         "monthlyFee": 200,
-        "apiValueRatio": 23
+        "apiValueRatio": 23,
+        "crossCheck": {
+          "monthlyValue": 7887,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$1,814 per 7 days, derived as Plus ×20 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "ChatGPT Pro 500",
         "monthlyFee": 500,
-        "apiValueRatio": 21
+        "apiValueRatio": 21,
+        "crossCheck": {
+          "monthlyValue": 19719,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$4,535 per 7 days, derived as Plus ×50 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       }
     ]
   },
@@ -258,17 +402,41 @@
       {
         "plan": "Claude Pro",
         "monthlyFee": 20,
-        "apiValueRatio": 40
+        "apiValueRatio": 40,
+        "crossCheck": {
+          "monthlyValue": 1146,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "All models: ~$264 per 7 days, derived as Ultra ÷10 per Anthropic’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "Claude Max",
         "monthlyFee": 100,
-        "apiValueRatio": 77
+        "apiValueRatio": 77,
+        "crossCheck": {
+          "monthlyValue": 5731,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "All models: ~$1,318 per 7 days, derived as Pro ×5 per Anthropic’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "Claude Ultra",
         "monthlyFee": 200,
-        "apiValueRatio": 66
+        "apiValueRatio": 66,
+        "crossCheck": {
+          "monthlyValue": 11462,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "measured",
+          "note": "All models: ~$2,636 per 7 days, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       }
     ]
   },
@@ -285,17 +453,41 @@
       {
         "plan": "Claude Pro",
         "monthlyFee": 20,
-        "apiValueRatio": 46
+        "apiValueRatio": 46,
+        "crossCheck": {
+          "monthlyValue": 1146,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "All models: ~$264 per 7 days, derived as Ultra ÷10 per Anthropic’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "Claude Max",
         "monthlyFee": 100,
-        "apiValueRatio": 55
+        "apiValueRatio": 55,
+        "crossCheck": {
+          "monthlyValue": 5731,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "All models: ~$1,318 per 7 days, derived as Pro ×5 per Anthropic’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "Claude Ultra",
         "monthlyFee": 200,
-        "apiValueRatio": 47
+        "apiValueRatio": 47,
+        "crossCheck": {
+          "monthlyValue": 11462,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "measured",
+          "note": "All models: ~$2,636 per 7 days, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       }
     ]
   },
@@ -312,22 +504,54 @@
       {
         "plan": "ChatGPT Plus",
         "monthlyFee": 20,
-        "apiValueRatio": 6.8
+        "apiValueRatio": 6.8,
+        "crossCheck": {
+          "monthlyValue": 394,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "measured",
+          "note": "Shared models: ~$91 per 7 days, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "ChatGPT Pro 100",
         "monthlyFee": 100,
-        "apiValueRatio": 14
+        "apiValueRatio": 14,
+        "crossCheck": {
+          "monthlyValue": 3944,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$907 per 7 days, derived as Plus ×10 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "ChatGPT Pro 200",
         "monthlyFee": 200,
-        "apiValueRatio": 14
+        "apiValueRatio": 14,
+        "crossCheck": {
+          "monthlyValue": 7887,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$1,814 per 7 days, derived as Plus ×20 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       },
       {
         "plan": "ChatGPT Pro 500",
         "monthlyFee": 500,
-        "apiValueRatio": 14
+        "apiValueRatio": 14,
+        "crossCheck": {
+          "monthlyValue": 19719,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$4,535 per 7 days, derived as Plus ×50 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       }
     ]
   },
@@ -360,6 +584,70 @@
         "plan": "Kimi Ultra",
         "monthlyFee": 199,
         "apiValueRatio": 8.4
+      }
+    ]
+  },
+  {
+    "model": "Grok 4.7",
+    "source": "https://www.mypriors.com/api/snapshot",
+    "terms": "https://grok.com/pricing",
+    "checked": "2026-12-17",
+    "period": "Plan measurement dated 7 Dec 2026",
+    "sample": "MyPriors subscription/API value ratios for Grok 4.7 (snapshot generated 2026-12-17T01:36:38Z). About $782 a month of Grok at xAI’s API rates on the $30 plan: one subscriber’s full weekly pool over four weeks, from usage exports. Priors marks that plan medium confidence and the Plus, Super and Ultra rows low confidence.",
+    "tokenMix": "Assumed 97.0% cache read, 2.50% fresh input, 0.00% cache write, 0.50% output; Priors has no measured T3 Code usage mix for Grok 4.7",
+    "limitations": "One subscriber on one tier. xAI publishes only each tier’s multiple of Plus (4×, 15× and 50×) and meters the pool at each model’s API price. Priors’ Super and Ultra rows are low confidence and sit far below those published multiples; DevForth applies the multiples to its own Premium measurement and lands about twice and three and a half times higher, so those two tiers are a wide range. The pool is shared between Grok and Grok Build. Usage depends on context, caching, tools and reasoning. The rounded ratios have no published uncertainty interval. Replaces the September legacy SuperGrok sample for the home page and Compare; the ledger rows keep that sample.",
+    "plans": [
+      {
+        "plan": "Grok Plus",
+        "monthlyFee": 8,
+        "apiValueRatio": 24.4,
+        "crossCheck": {
+          "monthlyValue": 242,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$56 per 7 days, derived as Premium ÷4 per xAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
+      },
+      {
+        "plan": "Grok Premium",
+        "monthlyFee": 30,
+        "apiValueRatio": 26.1,
+        "crossCheck": {
+          "monthlyValue": 967,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "measured",
+          "note": "Shared models: ~$222 per 7 days, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
+      },
+      {
+        "plan": "Grok Super",
+        "monthlyFee": 100,
+        "apiValueRatio": 17.4,
+        "crossCheck": {
+          "monthlyValue": 3626,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$834 per 7 days, derived as Plus ×15 per xAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
+      },
+      {
+        "plan": "Grok Ultra",
+        "monthlyFee": 200,
+        "apiValueRatio": 17.3,
+        "crossCheck": {
+          "monthlyValue": 12088,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "Shared models: ~$2,780 per 7 days, derived as Plus ×50 per xAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
       }
     ]
   }

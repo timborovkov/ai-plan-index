@@ -882,7 +882,19 @@ function selectedPointComparison() {
             costMetric,
             p.plan.metered ? null : p.plan.price,
           );
-  const ratio = comparisonCostRatio(costs(a), costs(b));
+  const costA = costs(a),
+    costB = costs(b);
+  const independent = comparisonCostRatio(costA, costB);
+  // Two runs priced from the same allowance row share its uncertainty: if the
+  // plan's usage is at the low end for one, it is for the other too. Pair the
+  // ends instead of treating them as two independent ranges.
+  const paired: ValueRange | null =
+    independent && costA && costB && a.row === b.row
+      ? [costB[0] / costA[0], costB[1] / costA[1]]
+      : null;
+  const ratio = paired?.every((n) => Number.isFinite(n) && n > 0)
+    ? ([Math.min(...paired), Math.max(...paired)] as ValueRange)
+    : independent;
   const delta = b.score - a.score;
   const unit = ["intelligence", "codingIndex"].includes(evaluation)
     ? "points"

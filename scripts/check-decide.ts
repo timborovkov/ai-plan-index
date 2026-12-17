@@ -78,19 +78,9 @@ try {
       "overall",
       "the blended score is the default, so no benchmark has to be chosen",
     );
-    // Work is counted in T3 Code turns unless a visitor asks for benchmark
-    // tasks, and every label follows the unit.
-    assert.equal(await page.locator("#decideWork").inputValue(), "turns");
-    assert.match(
-      await page.locator("#decidePick").innerText(),
-      /per coding turn[\s\S]*coding turns a month/,
-    );
-    assert.doesNotMatch(
-      await page.locator("#decideList").innerText(),
-      /\btasks?\b/,
-    );
-    await page.locator("#decideWork").selectOption("tasks");
-    assert.equal(new URL(page.url()).searchParams.get("work"), "tasks");
+    // Work is counted in benchmark tasks unless a visitor asks for T3 Code
+    // turns, and every label follows the unit.
+    assert.equal(await page.locator("#decideWork").inputValue(), "tasks");
     assert.match(
       await page.locator("#decidePick").innerText(),
       /per benchmark task[\s\S]*benchmark tasks a month/,
@@ -99,14 +89,24 @@ try {
       await page.locator("#decideList").innerText(),
       /\bturns\b/,
     );
+    await page.locator("#decideWork").selectOption("turns");
+    assert.equal(new URL(page.url()).searchParams.get("work"), "turns");
+    assert.match(
+      await page.locator("#decidePick").innerText(),
+      /per coding turn[\s\S]*coding turns a month/,
+    );
+    assert.doesNotMatch(
+      await page.locator("#decideList").innerText(),
+      /\btasks?\b/,
+    );
     for (const [work, benchmark] of [
-      ["turns", "overall"],
-      ["turns", "frontier"],
-      ["turns", "codingIndex"],
-      ["turns", "terminal"],
-      ["turns", "intelligence"],
       ["tasks", "overall"],
       ["tasks", "frontier"],
+      ["tasks", "codingIndex"],
+      ["tasks", "terminal"],
+      ["tasks", "intelligence"],
+      ["turns", "overall"],
+      ["turns", "frontier"],
     ]) {
       await page.locator("#decideWork").selectOption(work);
       await page.locator("#decideBenchmark").selectOption(benchmark);
@@ -180,7 +180,7 @@ try {
     }
 
     // A custom amount works like a preset and is restored from a shared link.
-    await page.locator("#decideWork").selectOption("turns");
+    await page.locator("#decideWork").selectOption("tasks");
     await page.locator("#decideBenchmark").selectOption("frontier");
     await page.locator('[data-priority="balanced"]').click();
     await page.locator("#decideBudget").fill("35");
@@ -324,7 +324,7 @@ try {
     const max = page.locator('.decide-row[data-plan="Claude Max"]');
     assert.match(
       await max.locator('[data-level="capable"]').innerText(),
-      /≈ [\d,]+ turns\s+Fable 5\.2 · High[\s\S]*50% of allowance/,
+      /≈ [\d,–]+ tasks\s+Fable 5\.2 · High[\s\S]*50% of allowance/,
     );
     assert.equal(
       await max
