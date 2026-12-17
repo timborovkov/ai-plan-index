@@ -155,6 +155,13 @@ function decidePlanOptions(plan: PublishedPlan, evaluation: string) {
       const best = candidates[0];
       if (!best || !finite(best.result.score)) continue;
       const unit = best.unit?.every(positive) ? best.unit : null;
+      // Turns can count observed resets (Compare's setting). Show the usage
+      // those turns were computed from, not the base allowance alone.
+      const extra =
+        turns && usageIncludesResets ? (best.row.reset || 0) * share : 0;
+      const usage: ValueRange | null = best.item.value
+        ? [best.item.value[0] + extra, best.item.value[1] + extra]
+        : null;
       options.push({
         plan,
         model,
@@ -166,13 +173,11 @@ function decidePlanOptions(plan: PublishedPlan, evaluation: string) {
           : positive(best.result.cost)
             ? best.result.cost
             : null,
-        value: unit ? best.item.value : null,
+        value: unit ? usage : null,
         unit,
         tasks: unit ? [plan.price / unit[1], plan.price / unit[0]] : null,
         multiple:
-          unit && best.item.value
-            ? [best.item.value[0] / plan.price, best.item.value[1] / plan.price]
-            : null,
+          unit && usage ? [usage[0] / plan.price, usage[1] / plan.price] : null,
         row: best.row,
         open: decideOpenWeight(model),
         noTurnData:
