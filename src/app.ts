@@ -865,6 +865,7 @@ $("findHostedBudget").addEventListener("click", () => {
   $("budgetModel").value = "";
   $("budgetPublished").checked = false;
   $("planCloud").checked = true;
+  $("planAgent").checked = false;
   $("planCategory").value = "";
   renderPlans();
   renderBudgetExplorer();
@@ -895,7 +896,13 @@ $("modelBody").addEventListener("click", (event) => {
 });
 $("benchmarkSearch").addEventListener("input", renderBenchmarkCosts);
 $("cloudSearch").addEventListener("input", renderCloud);
-for (const id of ["planSearch", "budgetMax", "planCategory", "planCloud"]) {
+for (const id of [
+  "planSearch",
+  "budgetMax",
+  "planCategory",
+  "planCloud",
+  "planAgent",
+]) {
   $(id).addEventListener(
     ["planSearch", "budgetMax"].includes(id) ? "input" : "change",
     () => {
@@ -922,6 +929,7 @@ $("tierGroups").addEventListener("click", (event) => {
   $("budgetMax").value = "";
   $("planCategory").value = "";
   $("planCloud").checked = false;
+  $("planAgent").checked = false;
   renderPlans();
   renderBudgetExplorer();
   $("planBody").closest(".tablebox")?.scrollIntoView({ block: "nearest" });

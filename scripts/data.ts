@@ -1,4 +1,5 @@
 import { sharedAllowanceProjections } from "./shared-allowances.ts";
+import { planCategories } from "./data-types.ts";
 import type { ModelRun, SourceIndex } from "./data-types.ts";
 import { readFile } from "node:fs/promises";
 import {
@@ -107,6 +108,17 @@ export async function loadIndex() {
     "Invalid snapshot date",
   );
   unique(catalog, (r) => r.name, "plans");
+  for (const plan of catalog) {
+    requireData(
+      (planCategories as readonly string[]).includes(plan.cat),
+      plan.name + ": unknown category " + plan.cat,
+    );
+    requireData(
+      plan.personalAgent === undefined ||
+        (typeof plan.personalAgent === "string" && plan.personalAgent !== ""),
+      plan.name + ": invalid personal agent",
+    );
+  }
   unique(allowances, (r) => r.id, "allowances");
   unique(allowanceReviews, (r) => r.id, "allowance-reviews");
   for (const review of allowanceReviews) {

@@ -228,7 +228,7 @@ function syncGuideURL() {
     }
     if (anchor.dataset.modelPlan) {
       target.searchParams.set("planSearch", anchor.dataset.modelPlan);
-      for (const key of ["planCategory", "planCloud", "budgetMax"])
+      for (const key of ["planCategory", "planCloud", "planAgent", "budgetMax"])
         target.searchParams.delete(key);
     }
     if (anchor.dataset.planAllowances) {
@@ -242,6 +242,7 @@ function syncGuideURL() {
       for (const key of [
         "planSearch",
         "planCategory",
+        "planAgent",
         "budgetProvider",
         "budgetModel",
         "budgetPublished",

@@ -94,17 +94,34 @@ try {
       .getByRole("button", { name: "Done", exact: true })
       .click();
     await page.evaluate(() => showGuideRoute("plans"));
-    await page.locator("#planCategory").selectOption("Coding + personal agent");
+    await page.locator("#planAgent").check();
     const personalPlans = await page.locator("#planBody").innerText();
-    for (const name of ["ChatGPT Plus", "Grok Premium", "Kimi Pro"])
+    for (const name of [
+      "ChatGPT Plus",
+      "Grok Premium",
+      "Kimi Pro",
+      "Claude Pro",
+    ])
       assert(personalPlans.includes(name), `${name} includes a personal agent`);
     for (const name of ["Grok Plus", "ChatGPT Go", "Muse Code", "Kimi Plus"])
       assert(!personalPlans.includes(name), `${name} is not mislabeled`);
-    assert(
-      !(await page.locator("#planCategory").innerText()).includes(
-        "Coding + Grok",
-      ),
+    assert.deepEqual(
+      await page
+        .locator("#planCategory option")
+        .evaluateAll((nodes) => nodes.map((n) => n.textContent)),
+      [
+        "All coding options",
+        "AI company subscriptions",
+        "Coding tools",
+        "Model subscriptions",
+      ],
+      "pay-per-token APIs have no monthly fee, so the plan list omits them",
     );
+    await page.locator("#planAgent").uncheck();
+    await page.locator("#planCategory").selectOption("Model subscriptions");
+    const modelPlans = await page.locator("#planBody").innerText();
+    for (const name of ["Venice Max", "DeepRelay Plus", "Z.ai Coding Pro"])
+      assert(modelPlans.includes(name), `${name} is a model subscription`);
     await page.locator("#planCategory").selectOption("");
     await page.locator("#planSearch").fill("Google AI");
     await page.locator("#planCloud").check();
@@ -167,6 +184,20 @@ try {
       results.unrelatedVersion,
       false,
       "model version stays intact instead of matching a score digit",
+    );
+    // Links from before the four categories keep working.
+    await page.goto(
+      "http://search.invalid/plans/?planCategory=Coding+%2B+personal+agent",
+    );
+    assert.equal(
+      await page.locator("#planCategory").inputValue(),
+      "AI company subscriptions",
+    );
+    assert(await page.locator("#planAgent").isChecked());
+    await page.goto("http://search.invalid/plans/?planCategory=Coding+models");
+    assert.equal(
+      await page.locator("#planCategory").inputValue(),
+      "Model subscriptions",
     );
     assert.deepEqual(errors, []);
     await page.close();
