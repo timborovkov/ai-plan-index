@@ -95,14 +95,11 @@ try {
     });
     assert.equal(
       evidence.text,
-      "Provisional · MyPriors Preliminary (3× GPT-6.2 Astra)",
+      "Provisional · OpenAI’s stated 3× of GPT-6.2 Astra",
     );
-    assert.match(evidence.title || "", /Not yet measured/);
+    assert.match(evidence.title || "", /Outside tests on Pro/);
     assert.equal(evidence.title, evidence.aria);
-    assert.match(
-      evidence.details,
-      /Pro 200 monthly fee × MyPriors Preliminary api-value ratio 46/,
-    );
+    assert.match(evidence.details, /Pro 200 monthly fee × 46/);
     assert.equal(
       await page
         .locator('.level-point[data-level-plan="Google AI Ultra 20×"]')

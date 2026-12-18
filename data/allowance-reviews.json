@@ -433,7 +433,7 @@
   },
   {
     "id": "p174",
-    "reviewedOn": "2026-12-13",
+    "reviewedOn": "2026-12-18",
     "sampledOn": "2026-11-27",
     "samplePlan": "ChatGPT Pro 100",
     "status": "limited",
@@ -444,12 +444,12 @@
       "MyPriors Preliminary · OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage; not yet measured on 6.3.",
       "Derived through the subscription-estimate pipeline (fee × rounded Preliminary ratio), not a direct Pro 200 probe.",
       "Underlying GPT-6.2 figure was itself scaled from Pro 100.",
-      "Replace when MyPriors publishes a measured 6.3 quota."
+      "18 Dec 2026: kept at OpenAI’s stated 3×. MyPriors now shows SemiAnalysis’s 14 Dec Pro 200 measurement (52×); Codex logs in https://github.com/openai/codex/issues/67942 give about 24× before 15 Dec and about 48× after (Pro 200), 42–46× (Pro 500). Revisit when MyPriors measures 6.3 after 15 Dec."
     ]
   },
   {
     "id": "projection:GPT-6.3 Astra",
-    "reviewedOn": "2026-12-13",
+    "reviewedOn": "2026-12-18",
     "sampledOn": "2026-11-27",
     "samplePlan": "ChatGPT Pro 100",
     "status": "limited",
@@ -461,7 +461,7 @@
       "Ratio is transferred to another workload and reasoning level.",
       "No uncertainty bound for the Preliminary 3× ratio.",
       "ChatGPT Business, Free and Go left without a 6.3 estimate: no MyPriors listing and no OpenAI-stated numeric tier multiple.",
-      "Replace when MyPriors publishes measured 6.3 ratios."
+      "18 Dec 2026: kept at OpenAI’s stated 3×. MyPriors now shows SemiAnalysis’s 14 Dec Pro 200 measurement (52×); Codex logs in https://github.com/openai/codex/issues/67942 give about 24× before 15 Dec and about 48× after (Pro 200), 42–46× (Pro 500). Revisit when MyPriors measures 6.3 after 15 Dec."
     ]
   },
   {
