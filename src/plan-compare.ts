@@ -435,6 +435,7 @@ function matchesPlanSearch(plan: Plan, query: string) {
   const fields = [
     plan.name,
     plan.cat,
+    plan.personalAgent,
     plan.models,
     plan.usage,
     plan.extras,

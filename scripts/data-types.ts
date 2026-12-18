@@ -1,6 +1,16 @@
+export const planCategories = [
+  "AI company subscriptions",
+  "Coding tools",
+  "Model subscriptions",
+  "Pay-per-token APIs",
+] as const;
+export type PlanCategory = (typeof planCategories)[number];
+
 export interface Plan {
   name: string;
-  cat: string;
+  cat: PlanCategory;
+  /** The provider's own personal agent bot included in the plan, if any. */
+  personalAgent?: string;
   price: number | null;
   src: string;
   currency?: string;

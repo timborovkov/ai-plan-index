@@ -390,7 +390,7 @@ function decideBest(options: DecideOption[], top: number, priority: string) {
 // so picks and levels on such a plan come from its other models when it has any.
 const decideFrontierLab = /^(GPT|Gemini|Grok|Claude|Haiku|Sonnet|Opus|Fable)\b/;
 function decideLikely(options: DecideOption[]) {
-  if (options[0]?.plan.cat !== "Coding models") return options;
+  if (options[0]?.plan.cat !== "Model subscriptions") return options;
   const likely = options.filter((o) => !decideFrontierLab.test(o.model));
   return likely.length ? likely : options;
 }

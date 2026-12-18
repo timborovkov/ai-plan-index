@@ -334,6 +334,7 @@ function renderBudgetExplorer() {
       r.price <= maxFee &&
       (!$("planCategory").value ||
         planByName.get(r.plan)?.cat === $("planCategory").value) &&
+      (!$("planAgent").checked || !!planByName.get(r.plan)?.personalAgent) &&
       (!provider || planProvider(r) === provider) &&
       (!model || budgetModelName(r) === model) &&
       includes(query, r.plan, r.provider, r.model, r.workloadModel) &&

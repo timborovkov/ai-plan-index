@@ -1,8 +1,13 @@
 [
   {
     "date": "2026-12-18",
+    "subject": "Plan categories",
+    "change": "now four groups, with a personal agent filter"
+  },
+  {
+    "date": "2026-12-18",
     "subject": "Claude plans",
-    "change": "Claude Duet added; Pro, Max, Ultra and Team now count as including a personal agent",
+    "change": "Claude Duet added as a personal agent",
     "plan": "Claude Max"
   },
   {

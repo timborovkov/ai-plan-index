@@ -61,6 +61,7 @@ type WorkspaceElements = Record<"clearScoreHighlights", HTMLButtonElement> &
     | "planSearch"
     | "budgetMax"
     | "planCloud"
+    | "planAgent"
     | "budgetPublished"
     | "compareSearch"
     | "compareHosted"

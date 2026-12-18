@@ -69,6 +69,7 @@ function setupSharedState() {
     "planSearch",
     "planCategory",
     "planCloud",
+    "planAgent",
     "budgetMix",
     "cacheMix",
     "compareSearch",
@@ -315,6 +316,18 @@ function setupSharedState() {
     if (oldBudget && params.has(oldKey))
       params.set(key, params.get(oldKey) ?? "");
   }
+  // Older links used the five categories that came before the current four.
+  const oldCategory = params.get("planCategory");
+  if (oldCategory === "Coding + personal agent") params.set("planAgent", "1");
+  const renamedCategory: Record<string, string> = {
+    "General + coding": "AI company subscriptions",
+    "Coding + personal agent": "AI company subscriptions",
+    "Coding agents": "Coding tools",
+    "Coding models": "Model subscriptions",
+    "API routing": "Pay-per-token APIs",
+  };
+  if (oldCategory && Object.hasOwn(renamedCategory, oldCategory))
+    params.set("planCategory", renamedCategory[oldCategory]);
   // Older comparison links used API value divided by the monthly fee.
   if (params.get("x") === "multiple") params.set("x", "value");
   if (params.get("budgetMetric") === "multiple")

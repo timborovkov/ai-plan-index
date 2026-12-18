@@ -478,11 +478,13 @@ function catalogPlans(maxFee = monthlyFeeLimit()) {
   const query = $("planSearch").value;
   const category = $("planCategory").value;
   const hosted = $("planCloud").checked;
+  const agent = $("planAgent").checked;
   return data.catalog.filter(
     (plan) =>
       plan.price <= maxFee &&
       (!category || category === plan.cat) &&
       (!hosted || plan.cloud === "Hosted") &&
+      (!agent || !!plan.personalAgent) &&
       matchesPlanSearch(plan, query),
   );
 }
@@ -784,6 +786,7 @@ function renderGuideCatalog() {
           planNameLink(plan.name) +
           "</b><small>" +
           esc(plan.audience || plan.cat) +
+          (plan.personalAgent ? " · " + esc(plan.personalAgent) : "") +
           "</small>" +
           catalogCloud(plan) +
           "</td>" +

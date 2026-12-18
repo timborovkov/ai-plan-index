@@ -1,7 +1,7 @@
 [
   {
     "name": "ChatGPT Free",
-    "cat": "General + coding",
+    "cat": "AI company subscriptions",
     "price": 0,
     "src": "https://chatgpt.com/pricing/",
     "currency": "USD",
@@ -15,7 +15,8 @@
   },
   {
     "name": "ChatGPT Plus",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Dots",
     "price": 20,
     "src": "https://chatgpt.com/pricing/",
     "currency": "USD",
@@ -29,7 +30,8 @@
   },
   {
     "name": "ChatGPT Pro 100",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Dots",
     "price": 100,
     "src": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
     "currency": "USD",
@@ -43,7 +45,8 @@
   },
   {
     "name": "ChatGPT Pro 200",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Dots",
     "price": 200,
     "src": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
     "currency": "USD",
@@ -57,7 +60,8 @@
   },
   {
     "name": "ChatGPT Pro 500",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Dots",
     "price": 500,
     "src": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
     "currency": "USD",
@@ -71,7 +75,8 @@
   },
   {
     "name": "Claude Pro",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Claude Duet",
     "price": 20,
     "src": "https://claude.com/pricing",
     "currency": "USD",
@@ -98,7 +103,8 @@
   },
   {
     "name": "Claude Max",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Claude Duet",
     "price": 100,
     "src": "https://claude.com/pricing",
     "currency": "USD",
@@ -124,7 +130,8 @@
   },
   {
     "name": "Claude Ultra",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Claude Duet",
     "price": 200,
     "src": "https://claude.com/pricing",
     "currency": "USD",
@@ -150,7 +157,7 @@
   },
   {
     "name": "Kimi Plus",
-    "cat": "General + coding",
+    "cat": "AI company subscriptions",
     "price": 19,
     "src": "https://www.kimi.ai/resources/coding-plan",
     "currency": "USD",
@@ -165,7 +172,8 @@
   },
   {
     "name": "Kimi Pro",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Kimi Claw",
     "price": 39,
     "src": "https://www.kimi.ai/resources/coding-plan",
     "currency": "USD",
@@ -180,7 +188,8 @@
   },
   {
     "name": "Kimi Max",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Kimi Claw",
     "price": 99,
     "src": "https://www.kimi.ai/resources/coding-plan",
     "currency": "USD",
@@ -195,7 +204,8 @@
   },
   {
     "name": "Kimi Ultra",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Kimi Claw",
     "price": 199,
     "src": "https://www.kimi.ai/resources/coding-plan",
     "currency": "USD",
@@ -210,7 +220,7 @@
   },
   {
     "name": "Google AI Pro",
-    "cat": "General + coding",
+    "cat": "AI company subscriptions",
     "price": 19.99,
     "src": "https://gemini.google/us/subscriptions/?hl=en",
     "currency": "USD",
@@ -240,7 +250,7 @@
   },
   {
     "name": "Google AI Ultra 5×",
-    "cat": "General + coding",
+    "cat": "AI company subscriptions",
     "price": 99.99,
     "src": "https://gemini.google/us/subscriptions/?hl=en",
     "currency": "USD",
@@ -270,7 +280,7 @@
   },
   {
     "name": "Google AI Ultra 20×",
-    "cat": "General + coding",
+    "cat": "AI company subscriptions",
     "price": 199.99,
     "src": "https://gemini.google/us/subscriptions/?hl=en",
     "currency": "USD",
@@ -300,7 +310,7 @@
   },
   {
     "name": "GitHub Copilot Free",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 0,
     "src": "https://github.com/features/copilot/plans",
     "currency": "USD",
@@ -314,7 +324,7 @@
   },
   {
     "name": "GitHub Copilot Pro",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 10,
     "src": "https://github.com/features/copilot/plans",
     "currency": "USD",
@@ -328,7 +338,7 @@
   },
   {
     "name": "GitHub Copilot Pro+",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 39,
     "src": "https://github.com/features/copilot/plans",
     "currency": "USD",
@@ -342,7 +352,7 @@
   },
   {
     "name": "GitHub Copilot Max",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 100,
     "src": "https://github.com/features/copilot/plans",
     "currency": "USD",
@@ -356,7 +366,7 @@
   },
   {
     "name": "Devin Free",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 0,
     "src": "https://devin.ai/pricing",
     "currency": "USD",
@@ -370,7 +380,7 @@
   },
   {
     "name": "Devin Pro",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 20,
     "src": "https://devin.ai/pricing",
     "currency": "USD",
@@ -384,7 +394,7 @@
   },
   {
     "name": "Devin Max",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 200,
     "src": "https://devin.ai/pricing",
     "currency": "USD",
@@ -398,7 +408,7 @@
   },
   {
     "name": "Factory Free",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 0,
     "src": "https://docs.factory.com/pricing/individuals",
     "currency": "USD",
@@ -412,7 +422,7 @@
   },
   {
     "name": "Factory Pro",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 20,
     "src": "https://docs.factory.com/pricing/individuals",
     "currency": "USD",
@@ -426,7 +436,7 @@
   },
   {
     "name": "Factory Plus",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 100,
     "src": "https://docs.factory.com/pricing/individuals",
     "currency": "USD",
@@ -440,7 +450,7 @@
   },
   {
     "name": "Factory Max",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 200,
     "src": "https://docs.factory.com/pricing/individuals",
     "currency": "USD",
@@ -454,7 +464,7 @@
   },
   {
     "name": "Z.ai Coding Lite",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 18,
     "src": "https://zcode.z.ai/pricing.html",
     "currency": "USD",
@@ -468,7 +478,7 @@
   },
   {
     "name": "Z.ai Coding Pro",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 80,
     "src": "https://zcode.z.ai/pricing.html",
     "currency": "USD",
@@ -482,7 +492,7 @@
   },
   {
     "name": "Z.ai Coding Max",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 168,
     "src": "https://zcode.z.ai/pricing.html",
     "currency": "USD",
@@ -496,7 +506,7 @@
   },
   {
     "name": "OpenRouter Standard PAYG",
-    "cat": "API routing",
+    "cat": "Pay-per-token APIs",
     "price": 0,
     "src": "https://openrouter.ai/pricing",
     "currency": "USD",
@@ -511,7 +521,7 @@
   },
   {
     "name": "OpenCode Go",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 10,
     "src": "https://opencode.ai/console/go",
     "currency": "USD",
@@ -563,7 +573,7 @@
   },
   {
     "name": "OpenCode Go Plus",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 40,
     "src": "https://opencode.ai/console/go",
     "currency": "USD",
@@ -615,7 +625,7 @@
   },
   {
     "name": "DeepSeek direct API",
-    "cat": "API routing",
+    "cat": "Pay-per-token APIs",
     "price": 0,
     "src": "https://api-docs.deepseek.com/quick_start/pricing/",
     "currency": "USD",
@@ -630,7 +640,7 @@
   },
   {
     "name": "Kimi direct API",
-    "cat": "API routing",
+    "cat": "Pay-per-token APIs",
     "price": 0,
     "src": "https://platform.kimi.ai/docs/pricing/chat",
     "currency": "USD",
@@ -645,7 +655,7 @@
   },
   {
     "name": "Zed Pro",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 10,
     "src": "https://zed.dev/pricing",
     "currency": "USD",
@@ -659,7 +669,7 @@
   },
   {
     "name": "Amp Hobby",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 0,
     "src": "https://ampcode.com/docs/pricing",
     "currency": "USD",
@@ -673,7 +683,7 @@
   },
   {
     "name": "Perplexity Pro",
-    "cat": "Coding agents",
+    "cat": "AI company subscriptions",
     "price": 20,
     "src": "https://www.perplexity.ai/pro",
     "currency": "USD",
@@ -687,7 +697,7 @@
   },
   {
     "name": "Perplexity Max",
-    "cat": "Coding agents",
+    "cat": "AI company subscriptions",
     "price": 200,
     "src": "https://www.perplexity.ai/max",
     "currency": "USD",
@@ -701,7 +711,7 @@
   },
   {
     "name": "Mistral Vibe Pro",
-    "cat": "General + coding",
+    "cat": "AI company subscriptions",
     "price": 14.99,
     "src": "https://mistral.ai/pricing/",
     "currency": "USD",
@@ -715,7 +725,7 @@
   },
   {
     "name": "Poe entry subscription",
-    "cat": "API routing",
+    "cat": "Model subscriptions",
     "price": 4.99,
     "src": "https://poe.com/subscription_plans",
     "currency": "USD",
@@ -729,7 +739,7 @@
   },
   {
     "name": "MiniMax M Plan Go",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 22,
     "cloud": "—",
     "models": "MiniMax M4, MiniMax M3.1 Flash",
@@ -751,7 +761,7 @@
   },
   {
     "name": "MiniMax M Plan Explore",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 55,
     "cloud": "—",
     "models": "MiniMax M4, MiniMax M3.1 Flash",
@@ -773,7 +783,7 @@
   },
   {
     "name": "MiniMax M Plan Build",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 132,
     "cloud": "—",
     "models": "MiniMax M4, MiniMax M3.1 Flash",
@@ -795,7 +805,7 @@
   },
   {
     "name": "Kiro Pro",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 20,
     "cloud": "Hosted",
     "models": "Managed picker. Grok 4.7 in experimental U.S. availability.",
@@ -807,7 +817,7 @@
   },
   {
     "name": "Kiro Pro+",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 40,
     "cloud": "Hosted",
     "models": "Managed picker. Grok 4.7 in experimental U.S. availability.",
@@ -819,7 +829,7 @@
   },
   {
     "name": "Kiro Pro Max",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 100,
     "cloud": "Hosted",
     "models": "Managed picker. Grok 4.7 in experimental U.S. availability.",
@@ -831,7 +841,7 @@
   },
   {
     "name": "Kiro Power",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 200,
     "cloud": "Hosted",
     "models": "Managed picker. Grok 4.7 in experimental U.S. availability.",
@@ -843,7 +853,7 @@
   },
   {
     "name": "Command Code Go",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 1,
     "cloud": "API and CLI",
     "models": "DeepSeek V4.1 Flash 1214 and other model-specific pools",
@@ -855,7 +865,7 @@
   },
   {
     "name": "Command Code GOAT",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 10,
     "cloud": "Hosted",
     "models": "DeepSeek V4.1 Flash 1214 and other model-specific pools",
@@ -867,7 +877,7 @@
   },
   {
     "name": "Command Code Pro",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 20,
     "cloud": "Hosted",
     "models": "DeepSeek V4.1 Flash 1214 and other model-specific pools",
@@ -879,7 +889,7 @@
   },
   {
     "name": "DeepRelay Base",
-    "cat": "API routing",
+    "cat": "Model subscriptions",
     "price": 0.99,
     "cloud": "API only",
     "models": "DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro and GLM-5.3 Flash",
@@ -891,7 +901,7 @@
   },
   {
     "name": "DeepRelay Plus",
-    "cat": "API routing",
+    "cat": "Model subscriptions",
     "price": 4.99,
     "cloud": "API only",
     "models": "DeepSeek V4.1 Flash 1017, Kimi K3.1 Pro and GLM-5.3 Flash",
@@ -903,7 +913,7 @@
   },
   {
     "name": "MiMo Token Plan Lite",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 6,
     "cloud": "API only",
     "models": "Xiaomi MiMo V2.6 Pro and MiMo V2.6 Flash",
@@ -915,7 +925,7 @@
   },
   {
     "name": "MiMo Token Plan Standard",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 16,
     "cloud": "API only",
     "models": "Xiaomi MiMo V2.6 Pro and MiMo V2.6 Flash",
@@ -927,7 +937,7 @@
   },
   {
     "name": "MiMo Token Plan Pro",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 50,
     "cloud": "API only",
     "models": "Xiaomi MiMo V2.6 Pro and MiMo V2.6 Flash",
@@ -939,7 +949,7 @@
   },
   {
     "name": "MiMo Token Plan Max",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 100,
     "cloud": "API only",
     "models": "Xiaomi MiMo V2.6 Pro and MiMo V2.6 Flash",
@@ -951,7 +961,7 @@
   },
   {
     "name": "ChatGPT Go",
-    "cat": "General + coding",
+    "cat": "AI company subscriptions",
     "price": 8,
     "cloud": "—",
     "dictation": "In-app",
@@ -962,7 +972,8 @@
   },
   {
     "name": "ChatGPT Business",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Dots",
     "price": 25,
     "billingUnit": "seat",
     "cloud": "Hosted",
@@ -974,7 +985,7 @@
   },
   {
     "name": "Google Antigravity Free",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 0,
     "cloud": "Verify",
     "dictation": "—",
@@ -986,7 +997,8 @@
   },
   {
     "name": "Claude Team Standard",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Claude Duet",
     "price": 25,
     "billingUnit": "seat",
     "cloud": "Hosted",
@@ -1012,7 +1024,8 @@
   },
   {
     "name": "Claude Team Premium",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Claude Duet",
     "price": 125,
     "billingUnit": "seat",
     "cloud": "Hosted",
@@ -1038,7 +1051,7 @@
   {
     "name": "Amp Megawatt",
     "price": 20,
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "cloud": "Hosted",
     "models": "Amp model modes and supported linked subscriptions",
     "dictation": "—",
@@ -1050,7 +1063,7 @@
   {
     "name": "Amp Megawatt 50",
     "price": 50,
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "cloud": "Hosted",
     "models": "Amp model modes and supported linked subscriptions",
     "dictation": "—",
@@ -1062,7 +1075,7 @@
   {
     "name": "Amp Gigawatt",
     "price": 200,
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "cloud": "Hosted",
     "models": "Amp model modes and supported linked subscriptions",
     "dictation": "—",
@@ -1074,7 +1087,7 @@
   {
     "name": "Warp Build",
     "price": 20,
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "cloud": "Hosted",
     "models": "Warp’s managed frontier and open-model picker",
     "dictation": "—",
@@ -1086,7 +1099,7 @@
   {
     "name": "Warp Max",
     "price": 200,
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "cloud": "Hosted",
     "models": "Warp’s managed frontier and open-model picker",
     "dictation": "—",
@@ -1098,7 +1111,7 @@
   {
     "name": "Warp Business",
     "price": 50,
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "cloud": "Hosted",
     "models": "Warp’s managed frontier and open-model picker",
     "dictation": "—",
@@ -1112,7 +1125,7 @@
   {
     "name": "Warp Factories Scale",
     "price": 250,
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "cloud": "Hosted",
     "models": "Warp and supported third-party agent harnesses",
     "dictation": "—",
@@ -1125,7 +1138,7 @@
   {
     "name": "Augment Code Standard",
     "price": 20,
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "cloud": "Hosted",
     "models": "Augment coding agents, Code Review and Context Engine",
     "dictation": "—",
@@ -1138,7 +1151,7 @@
   {
     "name": "Augment Code Business",
     "price": 100,
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "cloud": "Hosted",
     "models": "Augment coding agents, Code Review and Context Engine",
     "dictation": "—",
@@ -1151,7 +1164,7 @@
   {
     "name": "Command Code Max 10×",
     "price": 100,
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "cloud": "Hosted",
     "models": "Command Code’s standard and premium coding models",
     "dictation": "—",
@@ -1163,7 +1176,7 @@
   {
     "name": "Command Code Max 20×",
     "price": 200,
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "cloud": "Hosted",
     "models": "Command Code’s standard and premium coding models",
     "dictation": "—",
@@ -1175,7 +1188,7 @@
   {
     "name": "OpenCode Go Teams",
     "price": 20,
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "cloud": "API only",
     "models": "OpenCode Go’s eligible coding models",
     "dictation": "—",
@@ -1189,7 +1202,7 @@
   {
     "name": "JetBrains AI Pro",
     "price": 10,
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "cloud": "—",
     "models": "Junie and eligible agents via JetBrains AI",
     "dictation": "—",
@@ -1202,7 +1215,7 @@
   {
     "name": "JetBrains AI Ultimate",
     "price": 30,
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "cloud": "—",
     "models": "Junie and eligible agents via JetBrains AI",
     "dictation": "—",
@@ -1215,7 +1228,7 @@
   {
     "name": "Ollama Pro",
     "price": 20,
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "cloud": "API only",
     "models": "Ollama-hosted open models including DeepSeek, Kimi, GLM and MiniMax",
     "dictation": "—",
@@ -1227,7 +1240,7 @@
   {
     "name": "Ollama Max",
     "price": 100,
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "cloud": "API only",
     "models": "Ollama-hosted open models including DeepSeek, Kimi, GLM and MiniMax",
     "dictation": "—",
@@ -1239,7 +1252,7 @@
   {
     "name": "Qwen Token Plan Standard",
     "price": 18,
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "cloud": "API only",
     "models": "Qwen4-Max, Qwen 3.8 Max, Qwen 3.8 Flash, Qwen 3.7 Max, Qwen 3.7 Plus, Qwen 3.6 Flash, DeepSeek V4 Pro, DeepSeek V4 Pro 0813, DeepSeek V4 Flash 0731, DeepSeek V4.1 Flash, DeepSeek V4.1 Flash 1017, GLM 5.4, GLM-5.3, GLM-5.2",
     "dictation": "—",
@@ -1273,7 +1286,7 @@
   {
     "name": "Synthetic Go",
     "price": 9,
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "cloud": "API only",
     "models": "DeepSeek V4.1 Flash, Kimi K3.1 Pro, GLM and other models",
     "dictation": "—",
@@ -1285,7 +1298,7 @@
   {
     "name": "Synthetic Standard",
     "price": 30,
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "cloud": "API only",
     "models": "DeepSeek V4.1 Flash, Kimi K3.1 Pro, GLM and other models",
     "dictation": "—",
@@ -1297,7 +1310,7 @@
   {
     "name": "Synthetic Big",
     "price": 90,
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "cloud": "API only",
     "models": "DeepSeek V4.1 Flash, Kimi K3.1 Pro, GLM and other models",
     "dictation": "—",
@@ -1309,7 +1322,7 @@
   {
     "name": "Synthetic Bigger",
     "price": 300,
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "cloud": "API only",
     "models": "DeepSeek V4.1 Flash, Kimi K3.1 Pro, GLM and other models",
     "dictation": "—",
@@ -1320,7 +1333,7 @@
   },
   {
     "name": "Linear Cloud Coding",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "audience": "Metered cloud agent",
     "price": 0,
     "metered": true,
@@ -1336,7 +1349,7 @@
     "name": "OpenAI direct API",
     "models": "GPT coding and reasoning models on the OpenAI API",
     "src": "https://developers.openai.com/api/docs/pricing",
-    "cat": "API routing",
+    "cat": "Pay-per-token APIs",
     "price": 0,
     "cloud": "API only",
     "dictation": "—",
@@ -1348,7 +1361,7 @@
     "name": "Claude direct API",
     "models": "Eligible Claude models on Claude Platform",
     "src": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "cat": "API routing",
+    "cat": "Pay-per-token APIs",
     "price": 0,
     "cloud": "API only",
     "dictation": "—",
@@ -1360,7 +1373,7 @@
     "name": "Gemini direct API",
     "models": "Gemini models on the Gemini API",
     "src": "https://aistudio.google.com/docs/pricing",
-    "cat": "API routing",
+    "cat": "Pay-per-token APIs",
     "price": 0,
     "cloud": "API only",
     "dictation": "—",
@@ -1372,7 +1385,7 @@
     "name": "Grok direct API",
     "models": "Grok models on the xAI API",
     "src": "https://docs.x.ai/developers/pricing",
-    "cat": "API routing",
+    "cat": "Pay-per-token APIs",
     "price": 0,
     "cloud": "API only",
     "dictation": "—",
@@ -1382,7 +1395,7 @@
   },
   {
     "name": "Grok Free",
-    "cat": "General + coding",
+    "cat": "AI company subscriptions",
     "price": 0,
     "src": "https://grok.com/pricing",
     "feature": "https://cursor.com/docs/models-and-pricing",
@@ -1395,7 +1408,7 @@
   },
   {
     "name": "Grok Plus",
-    "cat": "General + coding",
+    "cat": "AI company subscriptions",
     "price": 8,
     "src": "https://grok.com/pricing",
     "feature": "https://cursor.com/docs/models-and-pricing",
@@ -1420,7 +1433,8 @@
   },
   {
     "name": "Grok Premium",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Grok Bot",
     "price": 30,
     "src": "https://grok.com/pricing",
     "feature": "https://cursor.com/docs/cloud-agent",
@@ -1445,7 +1459,8 @@
   },
   {
     "name": "Grok Super",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Grok Bot",
     "price": 100,
     "src": "https://grok.com/pricing",
     "feature": "https://cursor.com/docs/cloud-agent",
@@ -1470,7 +1485,8 @@
   },
   {
     "name": "Grok Ultra",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Grok Bot",
     "price": 200,
     "src": "https://grok.com/pricing",
     "feature": "https://cursor.com/docs/cloud-agent",
@@ -1496,7 +1512,8 @@
   },
   {
     "name": "Grok Teams Premium",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Grok Bot",
     "price": 30,
     "src": "https://docs.grok.com/x-subscription/pricing",
     "feature": "https://docs.x.ai/x-subscription/team-plans",
@@ -1523,7 +1540,8 @@
   },
   {
     "name": "Grok Teams Super",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Grok Bot",
     "price": 100,
     "src": "https://docs.grok.com/x-subscription/pricing",
     "feature": "https://docs.x.ai/x-subscription/team-plans",
@@ -1550,7 +1568,8 @@
   },
   {
     "name": "Grok Teams Ultra",
-    "cat": "Coding + personal agent",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Grok Bot",
     "price": 200,
     "src": "https://docs.grok.com/x-subscription/pricing",
     "feature": "https://docs.x.ai/x-subscription/team-plans",
@@ -1577,7 +1596,7 @@
   },
   {
     "name": "Grok Enterprise",
-    "cat": "General + coding",
+    "cat": "AI company subscriptions",
     "price": null,
     "src": "https://grok.com/pricing",
     "feature": "https://x.ai/contact-sales",
@@ -1603,7 +1622,7 @@
   },
   {
     "name": "Muse Code Everyday",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 5,
     "src": "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription",
     "feature": "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription",
@@ -1615,7 +1634,7 @@
   },
   {
     "name": "Muse Code High",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 15,
     "src": "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription",
     "feature": "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription",
@@ -1627,7 +1646,7 @@
   },
   {
     "name": "Muse Code Power",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 50,
     "src": "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription",
     "feature": "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription",
@@ -1639,7 +1658,7 @@
   },
   {
     "name": "Muse Code Maximum",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 200,
     "src": "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription",
     "feature": "https://dev.meta.ai/help/subscriptions/what-is-a-muse-code-subscription",
@@ -1651,7 +1670,7 @@
   },
   {
     "name": "Qwen Token Plan Lite",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 6,
     "src": "https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview",
     "feature": "https://docs.qwencloud.com/token-plan/token-plan-usage-quota",
@@ -1685,7 +1704,7 @@
   },
   {
     "name": "Qwen Token Plan Essential",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 10,
     "src": "https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview",
     "feature": "https://docs.qwencloud.com/token-plan/token-plan-usage-quota",
@@ -1719,7 +1738,7 @@
   },
   {
     "name": "Qwen Token Plan Pro",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 43,
     "src": "https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview",
     "feature": "https://docs.qwencloud.com/token-plan/token-plan-usage-quota",
@@ -1753,7 +1772,7 @@
   },
   {
     "name": "Qwen Token Plan Team Standard",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 20,
     "src": "https://docs.qwencloud.com/token-plan/team/token-plan-team-overview",
     "feature": "https://docs.qwencloud.com/token-plan/token-plan-usage-quota",
@@ -1766,7 +1785,7 @@
   },
   {
     "name": "Qwen Token Plan Team Pro",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 75,
     "src": "https://docs.qwencloud.com/token-plan/team/token-plan-team-overview",
     "feature": "https://docs.qwencloud.com/token-plan/token-plan-usage-quota",
@@ -1779,7 +1798,7 @@
   },
   {
     "name": "Qwen Token Plan Team Max",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 180,
     "src": "https://docs.qwencloud.com/token-plan/team/token-plan-team-overview",
     "feature": "https://docs.qwencloud.com/token-plan/token-plan-usage-quota",
@@ -1794,7 +1813,7 @@
     "name": "Z.ai Coding Team Standard",
     "price": 88,
     "billingUnit": "seat",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "src": "https://z.ai/subscribe",
     "feature": "https://docs.z.ai/devpack/teamplan.md",
     "models": "GLM-5.4, GLM-5.3 and GLM-5.3-Flash",
@@ -1807,7 +1826,7 @@
     "name": "Z.ai Coding Team Premium",
     "price": 188,
     "billingUnit": "seat",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "src": "https://z.ai/subscribe",
     "feature": "https://docs.z.ai/devpack/teamplan.md",
     "models": "GLM-5.4, GLM-5.3 and GLM-5.3-Flash",
@@ -1818,7 +1837,7 @@
   },
   {
     "name": "Venice Pro Plus",
-    "cat": "API routing",
+    "cat": "Model subscriptions",
     "price": 68,
     "currency": "USD",
     "src": "https://venice.ai/venice-api",
@@ -1831,7 +1850,7 @@
   },
   {
     "name": "Venice Max",
-    "cat": "API routing",
+    "cat": "Model subscriptions",
     "price": 200,
     "currency": "USD",
     "src": "https://venice.ai/venice-api",
@@ -1844,7 +1863,7 @@
   },
   {
     "name": "Windsurf Pro",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 20,
     "src": "https://windsurf.com/pricing",
     "currency": "USD",
@@ -1858,7 +1877,7 @@
   },
   {
     "name": "Windsurf Max",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 200,
     "src": "https://windsurf.com/pricing",
     "currency": "USD",
@@ -1872,7 +1891,7 @@
   },
   {
     "name": "Amazon Q Developer Pro",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 19,
     "src": "https://aws.amazon.com/q/developer/pricing/",
     "currency": "USD",
@@ -1886,7 +1905,7 @@
   },
   {
     "name": "Kilo Pass Starter",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 19,
     "src": "https://kilo.ai/pricing",
     "currency": "USD",
@@ -1900,7 +1919,7 @@
   },
   {
     "name": "Kilo Pass Pro",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 49,
     "src": "https://kilo.ai/pricing",
     "currency": "USD",
@@ -1914,7 +1933,7 @@
   },
   {
     "name": "Kilo Pass Expert",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 199,
     "src": "https://kilo.ai/pricing",
     "currency": "USD",
@@ -1928,7 +1947,7 @@
   },
   {
     "name": "NanoGPT Pro",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 12,
     "src": "https://nano-gpt.com/pricing",
     "currency": "USD",
@@ -1942,7 +1961,7 @@
   },
   {
     "name": "Replit Core",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 20,
     "src": "https://replit.com/pricing",
     "currency": "USD",
@@ -1956,7 +1975,7 @@
   },
   {
     "name": "Replit Pro",
-    "cat": "Coding agents",
+    "cat": "Coding tools",
     "price": 100,
     "src": "https://replit.com/pricing",
     "currency": "USD",
@@ -1970,7 +1989,7 @@
   },
   {
     "name": "OpenDesign Go",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 10,
     "src": "https://opendesign.ai/pricing",
     "currency": "USD",
@@ -1984,7 +2003,7 @@
   },
   {
     "name": "OpenDesign Go Plus",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 20,
     "src": "https://opendesign.ai/pricing",
     "currency": "USD",
@@ -1998,7 +2017,7 @@
   },
   {
     "name": "OpenDesign Go Pro",
-    "cat": "Coding models",
+    "cat": "Model subscriptions",
     "price": 100,
     "src": "https://opendesign.ai/pricing",
     "currency": "USD",
