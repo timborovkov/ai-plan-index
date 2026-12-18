@@ -227,13 +227,14 @@
     "credit": null,
     "cloud": "Hosted",
     "dictation": "—",
-    "models": "Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
+    "models": "Gemini 4 Neon, Gemini Helium, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
     "usage": "Expanded limits; $10 Google Cloud credits.",
     "extras": "5 TB, Flow, NotebookLM. Remote Agents are rolling out to personal accounts.",
     "feature": "https://antigravity.google/docs/remote-agents",
     "modelAccess": {
       "included": [
         "Gemini 4 Neon",
+        "Gemini Helium",
         "Gemini 4 Hydrogen",
         "Gemini 4 Carbon"
       ],
@@ -243,8 +244,8 @@
         "Gemini 3.8 Flash"
       ],
       "source": "https://antigravity.google/docs/models/",
-      "checked": "2026-12-06",
-      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
+      "checked": "2026-12-18",
+      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Helium, Hydrogen and Carbon share the Gemini quota (Helium added 18 December 2026). Helium, Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
     },
     "cloudNote": "Gradual rollout · personal accounts"
   },
@@ -257,13 +258,14 @@
     "credit": null,
     "cloud": "Hosted",
     "dictation": "—",
-    "models": "Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
+    "models": "Gemini 4 Neon, Gemini Helium, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
     "usage": "Higher Antigravity and Gemini usage; $40 Google Cloud credits.",
     "extras": "20 TB, higher Flow limits. Remote Agents are rolling out.",
     "feature": "https://antigravity.google/docs/remote-agents",
     "modelAccess": {
       "included": [
         "Gemini 4 Neon",
+        "Gemini Helium",
         "Gemini 4 Hydrogen",
         "Gemini 4 Carbon"
       ],
@@ -273,8 +275,8 @@
         "Gemini 3.8 Flash"
       ],
       "source": "https://antigravity.google/docs/models/",
-      "checked": "2026-12-06",
-      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
+      "checked": "2026-12-18",
+      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Helium, Hydrogen and Carbon share the Gemini quota (Helium added 18 December 2026). Helium, Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
     },
     "cloudNote": "Gradual rollout · personal accounts"
   },
@@ -287,13 +289,14 @@
     "credit": null,
     "cloud": "Hosted",
     "dictation": "—",
-    "models": "Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
+    "models": "Gemini 4 Neon, Gemini Helium, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
     "usage": "Highest Antigravity agent limits among the listed Google AI plans.",
     "extras": "30 TB and $100 Google Cloud credits. Remote Agents are rolling out.",
     "feature": "https://antigravity.google/docs/remote-agents",
     "modelAccess": {
       "included": [
         "Gemini 4 Neon",
+        "Gemini Helium",
         "Gemini 4 Hydrogen",
         "Gemini 4 Carbon"
       ],
@@ -303,8 +306,8 @@
         "Gemini 3.8 Flash"
       ],
       "source": "https://antigravity.google/docs/models/",
-      "checked": "2026-12-06",
-      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
+      "checked": "2026-12-18",
+      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Helium, Hydrogen and Carbon share the Gemini quota (Helium added 18 December 2026). Helium, Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
     },
     "cloudNote": "Gradual rollout · personal accounts"
   },
@@ -989,7 +992,7 @@
     "price": 0,
     "cloud": "Verify",
     "dictation": "—",
-    "models": "Eligible Antigravity agent models",
+    "models": "Gemini Helium (default) and Gemini 4 Hydrogen",
     "usage": "Baseline agent quota refreshes weekly.",
     "extras": "Use the Antigravity app, CLI, IDE extensions or Python SDK.",
     "src": "https://antigravity.google/pricing",
@@ -1248,6 +1251,19 @@
     "extras": "Use supported coding clients such as Claude Code or OpenCode. Your client supplies execution.",
     "src": "https://ollama.com/pricing",
     "feature": "https://ollama.com/blog/launch"
+  },
+  {
+    "name": "Ollama Team",
+    "price": 500,
+    "cat": "Model subscriptions",
+    "audience": "Team workspace",
+    "cloud": "API only",
+    "models": "Ollama-hosted open models including DeepSeek, Kimi, GLM and MiniMax",
+    "dictation": "—",
+    "usage": "$1,000 of monthly cloud inference credits at Ollama’s published model rates, shared by unlimited team members. Ten concurrent requests.",
+    "extras": "Flat team price with centralized billing and administration. Purchased credits are used after the included credits; unused included credits do not roll over.",
+    "src": "https://ollama.com/pricing",
+    "feature": "https://docs.ollama.com/teams/usage"
   },
   {
     "name": "Qwen Token Plan Standard",

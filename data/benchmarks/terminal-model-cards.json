@@ -281,6 +281,14 @@
     "costPerTrial": 8.820361115926918
   },
   {
+    "model": "Gemini Helium",
+    "effort": "Xhigh",
+    "fraction": 0.616,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/models/gemini-helium",
+    "costPerTrial": null
+  },
+  {
     "model": "Gemini 4 Hydrogen",
     "effort": "High",
     "fraction": 0.560606060606061,
@@ -507,6 +515,22 @@
     "harness": "mini-SWE-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
     "costPerTrial": 2.8864046506717114
+  },
+  {
+    "model": "Mistral 5 Flash",
+    "effort": "Max",
+    "fraction": 0.444444444444444,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 0.9029995317507875
+  },
+  {
+    "model": "Mistral 5 Nano",
+    "effort": "Max",
+    "fraction": 0.328282828282828,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 0.7534507618231665
   },
   {
     "model": "GPT-6 Luna",

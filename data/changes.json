@@ -1,6 +1,24 @@
 [
   {
     "date": "2026-12-18",
+    "subject": "Ollama Team",
+    "change": "added at $500 a month with $1,000 of shared credits",
+    "plan": "Ollama Team"
+  },
+  {
+    "date": "2026-12-18",
+    "subject": "Gemini Helium",
+    "change": "added with API rates, early scores and shared Gemini quota access",
+    "plan": "Google AI Pro"
+  },
+  {
+    "date": "2026-12-18",
+    "subject": "Mistral 5 Flash and Nano",
+    "change": "preview scores, API rates and a Vibe Pro usage estimate added",
+    "plan": "Mistral Vibe Pro"
+  },
+  {
+    "date": "2026-12-18",
     "subject": "Plan categories",
     "change": "now four groups, with a personal agent filter"
   },

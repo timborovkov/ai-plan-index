@@ -648,6 +648,58 @@
     "routerSlug": "google/gemini-4-neon"
   },
   {
+    "id": "gemini-helium-low",
+    "provider": "Google",
+    "name": "Gemini Helium",
+    "effort": "Low",
+    "input": 1.5,
+    "cache": 0.075,
+    "output": 7.5,
+    "rateSource": "https://aistudio.google.com/docs/pricing",
+    "ratesNote": "Google AI Studio Standard, text rates in USD per million tokens. Same as Gemini 4 Hydrogen; no prompt-length tiers and implicit caching only.",
+    "routeKind": "provider",
+    "routerSlug": "google/gemini-helium"
+  },
+  {
+    "id": "gemini-helium-medium",
+    "provider": "Google",
+    "name": "Gemini Helium",
+    "effort": "Medium",
+    "input": 1.5,
+    "cache": 0.075,
+    "output": 7.5,
+    "rateSource": "https://aistudio.google.com/docs/pricing",
+    "ratesNote": "Google AI Studio Standard, text rates in USD per million tokens. Same as Gemini 4 Hydrogen; no prompt-length tiers and implicit caching only.",
+    "routeKind": "provider",
+    "routerSlug": "google/gemini-helium"
+  },
+  {
+    "id": "gemini-helium-high",
+    "provider": "Google",
+    "name": "Gemini Helium",
+    "effort": "High",
+    "input": 1.5,
+    "cache": 0.075,
+    "output": 7.5,
+    "rateSource": "https://aistudio.google.com/docs/pricing",
+    "ratesNote": "Google AI Studio Standard, text rates in USD per million tokens. Same as Gemini 4 Hydrogen; no prompt-length tiers and implicit caching only.",
+    "routeKind": "provider",
+    "routerSlug": "google/gemini-helium"
+  },
+  {
+    "id": "gemini-helium-xhigh",
+    "provider": "Google",
+    "name": "Gemini Helium",
+    "effort": "Xhigh",
+    "input": 1.5,
+    "cache": 0.075,
+    "output": 7.5,
+    "rateSource": "https://aistudio.google.com/docs/pricing",
+    "ratesNote": "Google AI Studio Standard, text rates in USD per million tokens. Same as Gemini 4 Hydrogen; no prompt-length tiers and implicit caching only.",
+    "routeKind": "provider",
+    "routerSlug": "google/gemini-helium"
+  },
+  {
     "id": "gemini-4-hydrogen-xhigh",
     "name": "Gemini 4 Hydrogen",
     "effort": "Xhigh",
@@ -1356,6 +1408,32 @@
     "routerSlug": "xiaomi/mimo-v2.6-pro"
   },
   {
+    "id": "budget-rate-18",
+    "name": "Mistral 5 Flash",
+    "effort": "Standard",
+    "provider": "Mistral",
+    "input": 0.21,
+    "cache": 0.025,
+    "output": 0.6,
+    "rateSource": "https://docs.mistral.ai/inference/pricing",
+    "ratesNote": "Preview pricing announced 17 December 2026. Regional inference is listed at 10% extra. Reasoning effort changes token consumption.",
+    "routeKind": "provider",
+    "routerSlug": "mistralai/mistral-5-flash"
+  },
+  {
+    "id": "budget-rate-19",
+    "name": "Mistral 5 Nano",
+    "effort": "Standard",
+    "provider": "Mistral",
+    "input": 0.105,
+    "cache": 0.0125,
+    "output": 0.3,
+    "rateSource": "https://docs.mistral.ai/inference/pricing",
+    "ratesNote": "Preview pricing announced 17 December 2026. Regional inference is listed at 10% extra. Reasoning effort changes token consumption.",
+    "routeKind": "provider",
+    "routerSlug": "mistralai/mistral-5-nano"
+  },
+  {
     "id": "router-rate-0",
     "name": "GPT-6.2 Sol",
     "effort": "Endpoint quote",
@@ -1605,6 +1683,20 @@
     "output": 7.5,
     "rateSource": "https://openrouter.ai/google/gemini-4-hydrogen/providers",
     "routerSlug": "google/gemini-4-hydrogen",
+    "ratesNote": ""
+  },
+  {
+    "id": "router-rate-45",
+    "name": "Gemini Helium",
+    "effort": "Endpoint quote",
+    "provider": "OpenRouter",
+    "routeLabel": "OpenRouter · google/gemini-helium",
+    "routeKind": "openrouter",
+    "input": 1.5,
+    "cache": 0.075,
+    "output": 7.5,
+    "rateSource": "https://openrouter.ai/google/gemini-helium",
+    "routerSlug": "google/gemini-helium",
     "ratesNote": ""
   },
   {
