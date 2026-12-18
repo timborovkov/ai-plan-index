@@ -60,8 +60,8 @@
     ]
   },
   {
-    "title": "Provisional values (13 Dec 2026)",
-    "text": "GPT-6.3 Astra still has no measured subscription allowances on MyPriors. ChatGPT Plus (23×) and Pro 100/200/500 (46×) use MyPriors’ live Preliminary figures from the 13 December 2026 snapshot (generated 2026-12-13T01:02:49Z) and /subsidies. MyPriors still labels them as OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage, not yet measured on 6.3. Exact snapshot multiples were 22.9679 (Plus) and 45.9369 (Pro); this index keeps its usual rounding. The Pro 200 ledger row (p174, $9,200) is recomputed as fee × that Preliminary Pro ratio through the subscription-estimate pipeline. As a cross-check, SemiAnalysis estimated on 14 December 2026 that ChatGPT Pro 200’s limit is worth $10,474 a month of GPT-6.3 Astra at API prices (52× the fee), using its own full-weekly-limit, list-price method; its figures run higher than MyPriors for OpenAI and Google plans and lower for Anthropic, so the index keeps MyPriors for every plan to stay comparable. Token mix is the measured T3 Codex window 5–11 December 2026 (98.1% cache read, 1.63% fresh input, 0.00% cache write, 0.25% output). ChatGPT Business, Free and Go stay without a 6.3 estimate: MyPriors lists none, and OpenAI states no numeric tier multiple to scale from Plus. T3 turn costs are the 7–13 December 2026 T3 Code samples from the MyPriors snapshot generated 15 December 2026. Terminal-Bench 4.1 lists an independent Codex max row on the official leaderboard, checked 12 December 2026 (225 / 330, $1,653.02). Ramp SWE-bench v2.1 now has an independent codex High row for GPT-6.3 Astra (379 / 500 after excluding reward-hacked resolutions, $3.49 mean cost per attempt, trials 12 December 2026, checked 14 December 2026), and DeepSWE still has no 6.3 row.",
+    "title": "Provisional values (18 Dec 2026)",
+    "text": "GPT-6.3 Astra’s ChatGPT allowances are estimates: Plus at 23× and Pro 100/200/500 at 46× the fee, which is OpenAI’s stated 3× applied to GPT-6.2 Astra’s measured usage (MyPriors, 13 December 2026). Outside tests on Pro since 14 December land between 40× and 57×: SemiAnalysis measured 52× on Pro 200, and Codex usage logs from 16–17 December work out to about 48× on Pro 200 and 42–46× on Pro 500. The figures assume the whole weekly quota goes to coding; chat use shares it. ChatGPT Business, Free and Go have no figure. T3 turn costs are the 7–13 December 2026 T3 Code samples from the MyPriors snapshot generated 15 December 2026. Terminal-Bench 4.1 lists an independent Codex max row on the official leaderboard, checked 12 December 2026 (225 / 330, $1,653.02). Ramp SWE-bench v2.1 now has an independent codex High row for GPT-6.3 Astra (379 / 500 after excluding reward-hacked resolutions, $3.49 mean cost per attempt, trials 12 December 2026, checked 14 December 2026), and DeepSWE still has no 6.3 row.",
     "links": [
       {
         "label": "MyPriors live snapshot",
@@ -94,6 +94,10 @@
       {
         "label": "Ramp SWE-bench v2.1 results",
         "source": "rampResults"
+      },
+      {
+        "label": "Codex weekly-limit measurements",
+        "url": "https://github.com/openai/codex/issues/67942"
       }
     ]
   },

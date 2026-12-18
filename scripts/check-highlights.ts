@@ -49,16 +49,16 @@ try {
     });
     assert.equal(
       await headline.innerText(),
-      "Provisional · MyPriors Preliminary (3× GPT-6.2 Astra)",
+      "Provisional · OpenAI’s stated 3× of GPT-6.2 Astra",
     );
     assert.match(
       (await headline.getAttribute("title")) || "",
-      /Not yet measured/,
+      /Outside tests on Pro/,
     );
     await page.locator(".selected-calculation summary").click();
     assert.match(
       await page.locator(".selected-calculation").innerText(),
-      /MyPriors publishes these as OpenAI.s stated 3× of GPT-6\.2 Astra.s measured usage/,
+      /Outside tests on Pro since 14 Dec land between 40× and 57×/,
     );
     assert(
       await page.locator(".score-models").isVisible(),
