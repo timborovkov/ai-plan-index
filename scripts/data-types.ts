@@ -157,6 +157,15 @@ export interface ModelRate {
   basis?: string;
 }
 
+// One dated line for the "recent changes" strip. Newest first in the file.
+export interface ChangeNote {
+  date: string;
+  subject: string;
+  change: string;
+  // A catalog plan the line is about; the strip links to it.
+  plan?: string;
+}
+
 export interface MethodNote {
   title: string;
   text: string;
@@ -258,6 +267,7 @@ export interface SourceIndex {
   }[];
   sources: Record<string, string>;
   methodology: MethodNote[];
+  changes: ChangeNote[];
   subscriptionEstimates: {
     model: string;
     source: string;

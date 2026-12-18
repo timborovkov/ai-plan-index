@@ -18,6 +18,7 @@ const files = {
   agents: "cloud-agents",
   sources: "sources",
   methodology: "methodology",
+  changes: "changes",
   subscriptionEstimates: "subscription-estimates",
   sharedAllowances: "shared-allowances",
   benchmarkCosts: "benchmarks/coding",
@@ -88,6 +89,7 @@ export async function loadIndex() {
     agents,
     sources,
     methodology,
+    changes,
     benchmarkCosts,
     codingAgentIndex,
     subscriptionEstimates,
@@ -516,6 +518,34 @@ export async function loadIndex() {
       );
   }
   for (const url of Object.values(sources)) source(url, "sources");
+  // The change log is hand-written: every line is dated within the snapshot,
+  // newest first, and any plan it names must exist.
+  requireData(Array.isArray(changes), "changes: expected a list");
+  changes.forEach((note, i) => {
+    const record = "changes[" + i + "]";
+    requireData(
+      /^\d{4}-\d{2}-\d{2}$/.test(note.date) &&
+        new Date(note.date).toISOString().slice(0, 10) === note.date &&
+        note.date <= index.updated,
+      record + ": invalid or future date " + note.date,
+    );
+    requireData(
+      i === 0 || note.date <= changes[i - 1].date,
+      record + ": list changes newest first",
+    );
+    for (const key of ["subject", "change"] as const)
+      requireData(
+        typeof note[key] === "string" &&
+          note[key].trim() === note[key] &&
+          note[key],
+        record + ": missing " + key,
+      );
+    requireData(
+      note.plan === undefined ||
+        catalog.some((plan) => plan.name === note.plan),
+      record + ": unknown plan " + note.plan,
+    );
+  });
   for (const note of methodology)
     for (const ref of note.links)
       source(ref.url || sources[ref.source ?? ""], note.title);
@@ -710,6 +740,11 @@ export async function loadIndex() {
     cloud,
     sources,
     methodology,
+    changes: changes.map((note) =>
+      note.plan && !publishedNames.has(note.plan)
+        ? { ...note, plan: undefined }
+        : note,
+    ),
     subscriptionProjections: subscriptionProjections.filter((row) =>
       publishedNames.has(row.plan),
     ),

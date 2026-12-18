@@ -49,8 +49,11 @@ new IntersectionObserver(([entry]) => {
 
 function placeGuideChart() {
   const featured = guideView === "compare";
+  // The subscription list carries its own usage bars, so it takes the full width.
   const floating =
-    ["plans", "allowances"].includes(guideView) && guideDesktop.matches;
+    (guideView === "allowances" ||
+      (guideView === "plans" && $("planCatalog").hidden)) &&
+    guideDesktop.matches;
   const destination = featured ? $("featuredChart") : guideRail;
   if (guideChart.parentElement !== destination) destination.append(guideChart);
   guideWorkspace.dataset.chartFloating = String(floating);

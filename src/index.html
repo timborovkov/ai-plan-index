@@ -80,6 +80,7 @@ __STYLE_ENTRY__
   <div class="workspace-columns">
   <div class="workspace-content">
   <section id="decide" class="workspace-pane decide" aria-labelledby="decideTitle">
+    <p id="recentChanges" class="recent-changes" hidden></p>
     <div class="decide-hero">
       <div class="decide-ask">
         <h1 id="decideTitle">Which AI coding plan is worth your money?</h1>
@@ -235,12 +236,32 @@ __STYLE_ENTRY__
     <nav class="view-switch" id="planViews" aria-label="Plan views"><a class="stage" href="#plans" aria-controls="planCatalog">Subscriptions</a><a class="stage" href="#workloadRankings" aria-controls="workloadRankings">Workload rankings</a></nav>
     <div class="filters plan-filters">
       <label class="field search">Search<input class="control" id="planSearch" type="search" placeholder="Plans or models" aria-label="Search plans"></label>
-      <label class="budget-ceiling">Monthly budget<span class="budget-limit field-shell"><span aria-hidden="true">$</span><input type="number" id="budgetMax" min="0" step="any" placeholder="Any" aria-label="Maximum monthly plan fee"></span></label>
+      <div class="plan-budget">
+        <span id="planBudgetLabel">Monthly budget</span>
+        <div class="plan-budgets" id="planBudgets" role="group" aria-labelledby="planBudgetLabel">
+          <button type="button" data-plan-budget="" aria-pressed="true">Any <span></span></button>
+          <button type="button" data-plan-budget="20" aria-pressed="false">≤ $20 <span></span></button>
+          <button type="button" data-plan-budget="50" aria-pressed="false">≤ $50 <span></span></button>
+          <button type="button" data-plan-budget="100" aria-pressed="false">≤ $100 <span></span></button>
+          <button type="button" data-plan-budget="200" aria-pressed="false">≤ $200 <span></span></button>
+          <label class="budget-limit field-shell"><span aria-hidden="true">$</span><input type="number" id="budgetMax" min="0" step="any" placeholder="Other" aria-label="Maximum monthly plan fee"></label>
+        </div>
+      </div>
       <label class="field category">Category<select id="planCategory" class="control" aria-label="Plan category"><option value="">All coding options</option></select></label>
       <label class="check"><input type="checkbox" id="planCloud"> Cloud agents</label>
     </div>
     <div id="planCatalog">
-    <div class="tablebox" tabindex="0" role="region" aria-label="Full plan catalog"><table class="catalog-table"><thead><tr><th scope="col">Plan</th><th scope="col">Monthly fee</th><th scope="col">Est. monthly API value</th><th scope="col">Cloud agents</th><th scope="col">Plan details</th><th scope="col"><span class="sr">Compare</span></th></tr></thead><tbody id="planBody"><!--loading:table 6--></tbody></table></div>
+    <section class="tier-chart" aria-labelledby="tierChartTitle">
+      <div class="tier-head">
+        <div><h2 id="tierChartTitle">Same price, different providers</h2><p id="tierChartNote"></p></div>
+        <div class="tier-measure" id="tierMeasure" role="group" aria-label="Bar height shows">
+          <button type="button" data-tier-measure="multiple" aria-pressed="true">Times the fee</button>
+          <button type="button" data-tier-measure="value" aria-pressed="false">API value</button>
+        </div>
+      </div>
+      <div class="tier-groups" id="tierGroups"></div>
+    </section>
+    <div class="tablebox" tabindex="0" role="region" aria-label="Full plan catalog"><table class="catalog-table"><thead><tr><th scope="col">Plan</th><th scope="col">Monthly fee</th><th scope="col">Est. monthly API value</th><th scope="col">Times the fee</th><th scope="col" class="catalog-terms-head">Sources and terms</th><th scope="col"><span class="sr">Compare</span></th></tr></thead><tbody id="planBody"><!--loading:table 6--></tbody></table></div>
     <p class="count-note" id="planCount" aria-live="polite"></p>
     </div>
     <div class="budget-view" id="workloadRankings" hidden>
@@ -285,6 +306,7 @@ __STYLE_ENTRY__
   <section id="sources" class="workspace-pane" hidden>
     <div class="section-head"><div><h1>Sources and assumptions</h1></div></div>
     <div class="guide-note"><p><b>Data snapshot</b> · <time datetime="__SNAPSHOT_ISO__">__SNAPSHOT_DISPLAY__</time></p><p>My Grok Bot reviews this guide weekly.</p></div>
+    <section id="changeLog" class="change-log" aria-labelledby="changeLogTitle" hidden><h2 id="changeLogTitle">What changed</h2><ul id="changeLogList"></ul></section>
     <div class="method-grid" id="methods"><!--loading:cards--></div>
   </section>
   <footer>

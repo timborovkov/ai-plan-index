@@ -1,0 +1,50 @@
+[
+  {
+    "date": "2026-12-17",
+    "subject": "Grok plans",
+    "change": "Grok 4.7 usage estimates added",
+    "plan": "Grok Super"
+  },
+  {
+    "date": "2026-12-17",
+    "subject": "Claude Max",
+    "change": "provisional Fable 5.2 estimate added",
+    "plan": "Claude Max"
+  },
+  {
+    "date": "2026-12-17",
+    "subject": "12 plans added",
+    "change": "including Windsurf, Replit and Kilo Pass"
+  },
+  {
+    "date": "2026-12-17",
+    "subject": "DevForth plan limits",
+    "change": "added as a second usage source"
+  },
+  {
+    "date": "2026-12-16",
+    "subject": "DeepSeek V4.1 Flash",
+    "change": "the 1214 release replaces 1017 as the current line"
+  },
+  {
+    "date": "2026-12-16",
+    "subject": "Command Code Ultrafast",
+    "change": "DeepSeek V4.1 Flash rates corrected to $1.20 in, $4.80 out"
+  },
+  {
+    "date": "2026-12-15",
+    "subject": "T3 turn costs",
+    "change": "refreshed to the 7–13 December sample window"
+  },
+  {
+    "date": "2026-12-15",
+    "subject": "Claude plans",
+    "change": "MyPriors is now the default usage source"
+  },
+  {
+    "date": "2026-12-10",
+    "subject": "OpenCode Go",
+    "change": "Step 5 caps raised for a limited time",
+    "plan": "OpenCode Go"
+  }
+]

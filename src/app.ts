@@ -818,6 +818,45 @@ function renderMethods() {
   window.planIndexViews.renderMethods(data.methodology, data.sources);
 }
 
+const changeDay = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+function changeLine(note: IndexData["changes"][number]) {
+  const text =
+    '<time datetime="' +
+    esc(note.date) +
+    '">' +
+    esc(changeDay.format(new Date(note.date))) +
+    "</time> <b>" +
+    esc(note.subject) +
+    "</b> " +
+    esc(note.change);
+  return note.plan
+    ? '<a href="#plans" data-model-plan="' +
+        esc(note.plan) +
+        '">' +
+        text +
+        "</a>"
+    : "<span>" + text + "</span>";
+}
+// The home page shows the last two weeks; Sources keeps the whole log.
+function renderChanges() {
+  const snapshot = new Date(data.updated).getTime();
+  const recent = data.changes.filter(
+    (note) => snapshot - new Date(note.date).getTime() <= 14 * 864e5,
+  );
+  $("recentChanges").hidden = !recent.length;
+  $("recentChanges").innerHTML =
+    '<span class="recent-changes-label">Recent changes</span>' +
+    recent.slice(0, 3).map(changeLine).join("") +
+    '<a class="recent-changes-all" href="#sources">All changes</a>';
+  $("changeLog").hidden = !data.changes.length;
+  $("changeLogList").innerHTML =
+    "<li>" + data.changes.map(changeLine).join("</li><li>") + "</li>";
+}
+
 $("findHostedBudget").addEventListener("click", () => {
   $("planSearch").value = "";
   $("budgetMax").value = "";
@@ -865,6 +904,35 @@ for (const id of ["planSearch", "budgetMax", "planCategory", "planCloud"]) {
     },
   );
 }
+$("tierMeasure").addEventListener("click", (event) => {
+  const button = eventElement(event)?.closest<HTMLElement>(
+    "[data-tier-measure]",
+  );
+  if (!button) return;
+  setTierMeasure(button.dataset.tierMeasure);
+  renderTierChart();
+});
+// A bar opens its plan in the list below, with its sources unfolded.
+$("tierGroups").addEventListener("click", (event) => {
+  const name =
+    eventElement(event)?.closest<HTMLElement>("[data-tier-plan]")?.dataset
+      .tierPlan;
+  if (!name) return;
+  $("planSearch").value = name;
+  $("budgetMax").value = "";
+  $("planCategory").value = "";
+  $("planCloud").checked = false;
+  renderPlans();
+  renderBudgetExplorer();
+  $("planBody").closest(".tablebox")?.scrollIntoView({ block: "nearest" });
+});
+$("planBudgets").addEventListener("click", (event) => {
+  const chip = eventElement(event)?.closest<HTMLElement>("[data-plan-budget]");
+  if (!chip) return;
+  $("budgetMax").value = chip.dataset.planBudget ?? "";
+  renderPlans();
+  renderBudgetExplorer();
+});
 for (const button of document.querySelectorAll<HTMLButtonElement>(
   "[data-sort]",
 ))
@@ -989,6 +1057,7 @@ $("planCategory").insertAdjacentHTML(
     .join(""),
 );
 renderCredits();
+renderChanges();
 configureMix("mixed");
 renderMethods();
 
