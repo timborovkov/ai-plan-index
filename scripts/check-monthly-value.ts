@@ -151,7 +151,7 @@ try {
     );
     assert.match(
       (await summary.getAttribute("aria-label")) || "",
-      /Models and terms\. Fable: at most 50% of weekly quota/,
+      /Sources and terms\. Fable: at most 50% of weekly quota/,
     );
     await summary.click();
     assert.match(

@@ -6,6 +6,8 @@ interface PlainTableConfig {
   columns: number[];
   numeric: number[];
   initial: Sort<number>;
+  // Columns whose first click should put the largest value on top.
+  descending?: number[];
   search?: string;
 }
 interface PlainTable {
@@ -50,7 +52,12 @@ const plainGuideTables: Record<string, PlainTableConfig> = {
     initial: [2, -1],
     search: "Search models or harnesses",
   },
-  planBody: { columns: [0, 1, 2, 3], numeric: [1, 2], initial: [0, 1] },
+  planBody: {
+    columns: [0, 1, 2, 3],
+    numeric: [1, 2, 3],
+    initial: [2, -1],
+    descending: [2, 3],
+  },
 };
 
 function setupMobileTables() {
@@ -125,9 +132,11 @@ function setupPlainGuideTable(
 ) {
   const plain: PlainTable = { sort: config.initial, config, records: [] };
   state.plain = plain;
+  const descending = new Set(config.descending);
   for (const index of config.columns) {
     if (!state.columns[index]) continue;
     const { header, label } = state.columns[index];
+    const first = descending.has(index) ? -1 : 1;
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.tableSort = String(index);
@@ -142,7 +151,7 @@ function setupPlainGuideTable(
           ? -direction
           : index === config.initial[0]
             ? config.initial[1]
-            : 1,
+            : first,
       ];
       updatePlainGuideTable(state);
     });
@@ -449,18 +458,272 @@ function catalogAllowance(plan: Plan) {
   );
 }
 
-function renderGuideCatalog() {
+function usageAmounts(allowance?: ComparableAllowance) {
+  return positive(allowance?.low) && positive(allowance?.high)
+    ? ([allowance.low, allowance.high] as const)
+    : null;
+}
+// Usage divided by the fee, across the same range as the usage estimate.
+function feeMultiple(plan: Plan, allowance?: ComparableAllowance) {
+  const amounts = usageAmounts(allowance);
+  if (plan.metered || !positive(plan.price) || !amounts) return null;
+  return [amounts[0] / plan.price, amounts[1] / plan.price] as const;
+}
+const feeMultipleNumber = (n: number) =>
+  n < 10 ? String(Number(n.toFixed(1))) : int.format(Math.round(n));
+function feeMultipleText(pair: readonly [number, number] | null) {
+  return pair ? budgetRange(pair, feeMultipleNumber) + "×" : "—";
+}
+function catalogPlans(maxFee = monthlyFeeLimit()) {
   const query = $("planSearch").value;
   const category = $("planCategory").value;
   const hosted = $("planCloud").checked;
-  const maxFee = monthlyFeeLimit();
-  const filtered = data.catalog.filter(
+  return data.catalog.filter(
     (plan) =>
       plan.price <= maxFee &&
       (!category || category === plan.cat) &&
       (!hosted || plan.cloud === "Hosted") &&
       matchesPlanSearch(plan, query),
   );
+}
+// Each chip says how many plans the other filters leave at that budget.
+function renderPlanBudgets() {
+  const selected = monthlyFeeLimit();
+  for (const chip of $("planBudgets").querySelectorAll<HTMLButtonElement>(
+    "[data-plan-budget]",
+  )) {
+    const limit =
+      chip.dataset.planBudget === ""
+        ? Infinity
+        : Number(chip.dataset.planBudget);
+    const count = catalogPlans(limit).length;
+    chip.setAttribute("aria-pressed", String(limit === selected));
+    workspaceQuery("span", chip).textContent = String(count);
+    chip.setAttribute(
+      "aria-label",
+      (limit === Infinity
+        ? "Any monthly fee"
+        : "Up to $" + limit + " a month") +
+        ", " +
+        count +
+        (count === 1 ? " plan" : " plans"),
+    );
+  }
+}
+function catalogCloud(plan: Plan) {
+  const label =
+    plan.cloud === "Hosted"
+      ? "Hosted cloud agents"
+      : plan.cloud === "Verify"
+        ? "Cloud agents: verify access"
+        : "";
+  return label
+    ? '<small class="catalog-cloud">' +
+        esc(label) +
+        (plan.cloudNote ? " · " + esc(plan.cloudNote) : "") +
+        "</small>"
+    : "";
+}
+function catalogFact(title: string, body: string) {
+  return body
+    ? "<div><dt>" + esc(title) + "</dt><dd>" + body + "</dd></div>"
+    : "";
+}
+function catalogDetail(
+  plan: Plan,
+  allowance: ComparableAllowance | undefined,
+  open: boolean,
+) {
+  const restriction = data.planInclusions[plan.name]?.modelLimits;
+  const restrictionHint = restriction
+    ? ' title="' +
+      esc(restriction.label) +
+      '" aria-label="' +
+      esc("Sources and terms. " + restriction.label) +
+      '"'
+    : "";
+  const sampled = allowance?.evidence?.sampledOn;
+  const reviewed = allowance?.evidence?.reviewedOn;
+  const estimate = allowance
+    ? "<b>" +
+      esc(allowanceEvidence(allowance)) +
+      "</b>" +
+      (allowance.method ? "<p>" + esc(allowance.method) + "</p>" : "") +
+      (sampled || reviewed
+        ? "<p>" +
+          esc(
+            [
+              sampled && "Sampled " + sampled,
+              reviewed && "reviewed " + reviewed,
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          ) +
+          "</p>"
+        : "")
+    : "";
+  const links = [
+    link(plan.src, "Provider pricing"),
+    plan.src !== plan.feature && link(plan.feature, "Feature details"),
+    link(plan.checkout, "Open checkout"),
+    allowance?.source !== plan.src && link(allowance?.source, "Usage evidence"),
+    allowance?.methodSource !== allowance?.source &&
+      allowance?.methodSource !== plan.src &&
+      link(allowance?.methodSource, "Method"),
+  ].filter(Boolean);
+  return (
+    '<details class="inline catalog-detail"' +
+    (open ? " open" : "") +
+    "><summary" +
+    restrictionHint +
+    '>Sources and terms</summary><div class="catalog-strip"><dl>' +
+    catalogFact("Models", esc(plan.models)) +
+    catalogFact(
+      "Usage terms",
+      esc(plan.usage) +
+        (restriction
+          ? "<p>" +
+            esc(restriction.label) +
+            (restriction.detail ? ". " + esc(restriction.detail) : "") +
+            "</p>"
+          : ""),
+    ) +
+    catalogFact("How it was estimated", estimate) +
+    catalogFact(
+      "Also included",
+      [plan.extras, plan.auditNote]
+        .filter(Boolean)
+        .map((text) => "<p>" + esc(text) + "</p>")
+        .join(""),
+    ) +
+    '</dl><p class="catalog-links"><span>Sources</span>' +
+    links.join("") +
+    "</p></div></details>"
+  );
+}
+
+// The three preset price points, one bar per provider's plan at that price.
+let tierMeasure: "multiple" | "value" = "multiple";
+function setTierMeasure(value: string | undefined) {
+  if (value === "multiple" || value === "value") tierMeasure = value;
+}
+const tierMoney = (n: number) =>
+  n < 1000
+    ? "$" + int.format(n)
+    : "$" + Number((n / 1000).toFixed(n < 10000 ? 1 : 0)) + "K";
+function renderTierChart() {
+  const byMultiple = tierMeasure === "multiple";
+  for (const button of $("tierMeasure").querySelectorAll("button"))
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.tierMeasure === tierMeasure),
+    );
+  $("tierChartNote").textContent = byMultiple
+    ? "Included monthly usage at API prices, divided by the fee. Taller means more usage for each dollar."
+    : "What a month of included usage would cost at API prices. All three price points share one scale.";
+  const groups = (
+    [
+      ["Around $20 a month", data.comparisons.starter],
+      ["Around $100 a month", data.comparisons.midrange],
+      ["Around $200 a month", data.comparisons.premium],
+    ] as const
+  ).map(([title, names]) => ({
+    title,
+    bars: names
+      .map((name) => planByName.get(name))
+      .filter(present)
+      .map((plan) => {
+        const allowance = catalogAllowance(plan);
+        const multiple = feeMultiple(plan, allowance);
+        const amounts = usageAmounts(allowance);
+        return {
+          plan,
+          allowance,
+          multiple,
+          amounts,
+          shown: byMultiple ? multiple : amounts,
+        };
+      }),
+  }));
+  const scale = Math.max(
+    0,
+    ...groups.flatMap(({ bars }) => bars.map(({ shown }) => shown?.[1] ?? 0)),
+  );
+  $("tierGroups").innerHTML = groups
+    .map(({ title, bars }) => {
+      const columns = bars
+        .map(({ plan, allowance, multiple, amounts, shown }) => {
+          const usage = amounts
+            ? "≈ " + budgetRange(amounts, formats.money) + " of usage"
+            : "Usage not quantified";
+          const label = shown
+            ? byMultiple
+              ? feeMultipleText(multiple)
+              : "≈ " + budgetRange(shown, tierMoney)
+            : "—";
+          const facts = [
+            planPrice(plan),
+            usage,
+            multiple ? feeMultipleText(multiple) + " the fee" : "",
+            allowance?.model || "",
+          ].filter(Boolean);
+          return (
+            '<button type="button" class="tier-column" data-tier-plan="' +
+            esc(plan.name) +
+            '" style="--tier-ink:' +
+            planInk(plan.name) +
+            '" aria-label="' +
+            esc(plan.name + ": " + facts.join(", ") + ". Show this plan.") +
+            '"><span class="tier-value">' +
+            esc(label) +
+            "</span>" +
+            (shown && scale
+              ? '<span class="tier-bar" style="--tier-share:' +
+                shown[1] / scale +
+                '">' +
+                (shown[1] > shown[0]
+                  ? '<i style="block-size:' +
+                    ((shown[1] - shown[0]) / shown[1]) * 100 +
+                    '%"></i>'
+                  : "") +
+                "</span>"
+              : "") +
+            '<span class="tier-tip" aria-hidden="true"><b>' +
+            esc(plan.name) +
+            "</b>" +
+            facts.map((fact) => "<span>" + esc(fact) + "</span>").join("") +
+            "</span></button>"
+          );
+        })
+        .join("");
+      const names = bars
+        .map(
+          ({ plan }) =>
+            "<span>" + providerMark(plan.name) + esc(plan.name) + "</span>",
+        )
+        .join("");
+      return (
+        '<div class="tier-group" role="group" aria-label="' +
+        esc(title) +
+        '" style="--tier-count:' +
+        Math.max(1, bars.length) +
+        '"><div class="tier-plot">' +
+        columns +
+        '</div><div class="tier-names" aria-hidden="true">' +
+        names +
+        '</div><p class="tier-caption">' +
+        esc(title) +
+        "</p></div>"
+      );
+    })
+    .join("");
+}
+
+function renderGuideCatalog() {
+  const query = $("planSearch").value;
+  const filtered = catalogPlans();
+  renderPlanBudgets();
+  renderTierChart();
   const exactPlan = filtered.find(
     (plan) => plan.name.toLowerCase() === query.trim().toLowerCase(),
   );
@@ -471,19 +734,25 @@ function renderGuideCatalog() {
         .map((name) => planByName.get(name))
         .filter(present)
         .filter((plan) => available.has(plan));
-  const rows = exactPlan
-    ? [exactPlan]
-    : [...pinned, ...filtered.filter((plan) => !isComparedPlan(plan.name))];
+  const rows = (
+    exactPlan
+      ? [exactPlan]
+      : [...pinned, ...filtered.filter((plan) => !isComparedPlan(plan.name))]
+  ).map((plan) => ({ plan, allowance: catalogAllowance(plan) }));
+  // Bars share one scale: the largest estimate among the rows shown.
+  const scale = Math.max(
+    0,
+    ...rows.map(({ allowance }) => usageAmounts(allowance)?.[1] ?? 0),
+  );
   $("planBody").innerHTML =
     rows
-      .map((plan) => {
-        const allowance = catalogAllowance(plan);
-        const value = link(
-          allowance?.source,
-          allowance?.low == null
-            ? "Not quantified"
-            : shownRange(allowance.low, allowance.high, "money"),
-        );
+      .map(({ plan, allowance }) => {
+        const amounts = usageAmounts(allowance);
+        const figure = amounts
+          ? "≈ " + budgetRange(amounts, formats.money)
+          : "Not quantified";
+        const value =
+          link(allowance?.source, figure) || "<span>" + esc(figure) + "</span>";
         const scenario = [
           allowance?.model,
           allowance?.projectionBasis === "shared-pool"
@@ -492,41 +761,19 @@ function renderGuideCatalog() {
         ]
           .filter(Boolean)
           .join(" · ");
-        const detailLinks = withLinks(
-          link(plan.src, "Provider pricing"),
-          plan.src !== plan.feature && link(plan.feature, "Feature details"),
-          link(plan.checkout, "Open checkout"),
-        );
-        const restriction = data.planInclusions[plan.name]?.modelLimits;
-        const restrictionHint = restriction
-          ? ' title="' +
-            esc(restriction.label) +
-            '" aria-label="' +
-            esc("Models and terms. " + restriction.label) +
-            '"'
-          : "";
-        const restrictionNote = restriction
-          ? "<p>" +
-            esc(restriction.label) +
-            (restriction.detail ? ". " + esc(restriction.detail) : "") +
-            "</p>"
-          : "";
-        const detail =
-          '<details class="inline catalog-detail"' +
-          (plan === exactPlan ? " open" : "") +
-          "><summary" +
-          restrictionHint +
-          ">Models and terms</summary><b>" +
-          esc(plan.models) +
-          "</b><p>" +
-          esc(plan.usage) +
-          "</p>" +
-          (plan.extras ? "<p>" + esc(plan.extras) + "</p>" : "") +
-          (plan.auditNote ? "<p>" + esc(plan.auditNote) + "</p>" : "") +
-          restrictionNote +
-          "<p>" +
-          detailLinks +
-          "</p></details>";
+        const bar =
+          amounts && scale
+            ? '<span class="catalog-bar" aria-hidden="true"><i style="inline-size:' +
+              (amounts[0] / scale) * 100 +
+              '%"></i>' +
+              (amounts[1] > amounts[0]
+                ? '<i class="catalog-bar-range" style="inline-size:' +
+                  ((amounts[1] - amounts[0]) / scale) * 100 +
+                  '%"></i>'
+                : "") +
+              "</span>"
+            : "";
+        const multiple = feeMultiple(plan, allowance);
         return (
           "<tr" +
           (isComparedPlan(plan.name) ? ' class="is-compared"' : "") +
@@ -537,23 +784,29 @@ function renderGuideCatalog() {
           planNameLink(plan.name) +
           "</b><small>" +
           esc(plan.audience || plan.cat) +
-          "</small></td>" +
+          "</small>" +
+          catalogCloud(plan) +
+          "</td>" +
           '<td class="num" data-sort-value="' +
           esc(plan.metered ? "" : (plan.price ?? "")) +
           '">' +
           planPrice(plan) +
           "</td>" +
-          '<td class="catalog-value" data-sort-value="' +
-          esc(allowance?.low) +
+          '<td class="catalog-value' +
+          (amounts ? "" : " is-unknown") +
+          '" data-sort-value="' +
+          esc(amounts ? amounts[0] : "") +
           '">' +
           value +
+          bar +
           "<small>" +
           esc(scenario) +
-          '</small></td><td class="catalog-cloud">' +
-          esc(hostLabel(plan.cloud)) +
-          (plan.cloudNote ? "<small>" + esc(plan.cloudNote) + "</small>" : "") +
+          '</small></td><td class="catalog-multiple" data-sort-value="' +
+          esc(multiple ? multiple[0] : "") +
+          '">' +
+          (multiple ? "<b>" + esc(feeMultipleText(multiple)) + "</b>" : na) +
           '</td><td class="catalog-terms">' +
-          detail +
+          catalogDetail(plan, allowance, plan === exactPlan) +
           "</td>" +
           '<td class="catalog-action">' +
           guidePlanToggleMarkup(plan.name) +
