@@ -3510,8 +3510,8 @@
       ]
     },
     "benefits": {
-      "label": "Claude Design, Slides and Docs",
-      "detail": "Claude’s paid plans include Design, Slides, Docs and other productivity features listed in Claude pricing. Product usage can draw from your shared Claude allowance.",
+      "label": "Duet · Claude Design, Slides and Docs",
+      "detail": "Claude’s paid plans include Claude Duet, a proactive personal assistant that runs in the cloud, plus Design, Slides, Docs and other productivity features listed in Claude pricing. Duet has no extra fee and uses the same limits as the rest of the plan. It is not yet available on plans billed in the EEA, the UK or Switzerland. Product usage can draw from your shared Claude allowance.",
       "sources": [
         [
           "Claude plan comparison",
@@ -3520,6 +3520,14 @@
         [
           "Shared Claude usage",
           "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+        ],
+        [
+          "Claude Duet availability",
+          "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+        ],
+        [
+          "Claude Duet out of research preview",
+          "https://claude.com/changelog/claude-duet-out-of-research-preview"
         ]
       ]
     }
@@ -3619,8 +3627,8 @@
       ]
     },
     "benefits": {
-      "label": "Claude Design, Slides and Docs",
-      "detail": "Claude’s paid plans include Design, Slides, Docs and other productivity features listed in Claude pricing. Product usage can draw from your shared Claude allowance.",
+      "label": "Duet · Claude Design, Slides and Docs",
+      "detail": "Claude’s paid plans include Claude Duet, a proactive personal assistant that runs in the cloud, plus Design, Slides, Docs and other productivity features listed in Claude pricing. Duet has no extra fee and uses the same limits as the rest of the plan. It is not yet available on plans billed in the EEA, the UK or Switzerland. Product usage can draw from your shared Claude allowance.",
       "sources": [
         [
           "Claude plan comparison",
@@ -3629,6 +3637,14 @@
         [
           "Shared Claude usage",
           "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+        ],
+        [
+          "Claude Duet availability",
+          "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+        ],
+        [
+          "Claude Duet out of research preview",
+          "https://claude.com/changelog/claude-duet-out-of-research-preview"
         ]
       ]
     }
@@ -3728,8 +3744,8 @@
       ]
     },
     "benefits": {
-      "label": "Claude Design, Slides and Docs",
-      "detail": "Claude’s paid plans include Design, Slides, Docs and other productivity features listed in Claude pricing. Product usage can draw from your shared Claude allowance.",
+      "label": "Duet · Claude Design, Slides and Docs",
+      "detail": "Claude’s paid plans include Claude Duet, a proactive personal assistant that runs in the cloud, plus Design, Slides, Docs and other productivity features listed in Claude pricing. Duet has no extra fee and uses the same limits as the rest of the plan. It is not yet available on plans billed in the EEA, the UK or Switzerland. Product usage can draw from your shared Claude allowance.",
       "sources": [
         [
           "Claude plan comparison",
@@ -3738,6 +3754,14 @@
         [
           "Shared Claude usage",
           "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan"
+        ],
+        [
+          "Claude Duet availability",
+          "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+        ],
+        [
+          "Claude Duet out of research preview",
+          "https://claude.com/changelog/claude-duet-out-of-research-preview"
         ]
       ]
     }
@@ -4402,6 +4426,20 @@
           "https://claude.com/pricing?currency=USD"
         ]
       ]
+    },
+    "benefits": {
+      "label": "Claude Duet · owner setting",
+      "detail": "Team plans include Claude Duet, a proactive personal assistant that runs in the cloud, at no extra cost. It uses the same limits as the rest of the seat. Owners control it for the organization: it turned on by default on December 17, 2026, and owners can keep it off. Standard seats cannot pick Duet’s model; most Premium seats can switch to Fable 5.2 or choose an effort level. It is not yet available on plans billed in the EEA, the UK or Switzerland.",
+      "sources": [
+        [
+          "Claude Duet availability",
+          "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+        ],
+        [
+          "Claude Duet out of research preview",
+          "https://claude.com/changelog/claude-duet-out-of-research-preview"
+        ]
+      ]
     }
   },
   "Claude Team Premium": {
@@ -4454,6 +4492,20 @@
         [
           "Claude Team pricing",
           "https://claude.com/pricing?currency=USD"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Claude Duet · owner setting",
+      "detail": "Team plans include Claude Duet, a proactive personal assistant that runs in the cloud, at no extra cost. It uses the same limits as the rest of the seat. Owners control it for the organization: it turned on by default on December 17, 2026, and owners can keep it off. Standard seats cannot pick Duet’s model; most Premium seats can switch to Fable 5.2 or choose an effort level. It is not yet available on plans billed in the EEA, the UK or Switzerland.",
+      "sources": [
+        [
+          "Claude Duet availability",
+          "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+        ],
+        [
+          "Claude Duet out of research preview",
+          "https://claude.com/changelog/claude-duet-out-of-research-preview"
         ]
       ]
     }

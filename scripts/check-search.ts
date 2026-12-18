@@ -96,7 +96,12 @@ try {
     await page.evaluate(() => showGuideRoute("plans"));
     await page.locator("#planCategory").selectOption("Coding + personal agent");
     const personalPlans = await page.locator("#planBody").innerText();
-    for (const name of ["ChatGPT Plus", "Grok Premium", "Kimi Pro"])
+    for (const name of [
+      "ChatGPT Plus",
+      "Grok Premium",
+      "Kimi Pro",
+      "Claude Pro",
+    ])
       assert(personalPlans.includes(name), `${name} includes a personal agent`);
     for (const name of ["Grok Plus", "ChatGPT Go", "Muse Code", "Kimi Plus"])
       assert(!personalPlans.includes(name), `${name} is not mislabeled`);

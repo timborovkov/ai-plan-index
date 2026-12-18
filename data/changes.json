@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-18",
+    "subject": "Claude plans",
+    "change": "Claude Duet added; Pro, Max, Ultra and Team now count as including a personal agent",
+    "plan": "Claude Max"
+  },
+  {
     "date": "2026-12-17",
     "subject": "Grok plans",
     "change": "Grok 4.7 usage estimates added",

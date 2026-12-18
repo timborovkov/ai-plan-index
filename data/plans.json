@@ -71,7 +71,7 @@
   },
   {
     "name": "Claude Pro",
-    "cat": "General + coding",
+    "cat": "Coding + personal agent",
     "price": 20,
     "src": "https://claude.com/pricing",
     "currency": "USD",
@@ -80,7 +80,7 @@
     "dictation": "—",
     "models": "Opus 5.5, Sonnet 5.5, Haiku 5.5; Fable 5.2 with separately paid usage credits",
     "usage": "Five-hour and weekly allowances. Fable is offered through paid usage credits.",
-    "extras": "Code on web/cloud, Cowork, research and connectors.",
+    "extras": "Code on web/cloud, Cowork, research and connectors. Includes Claude Duet, a proactive personal assistant.",
     "feature": "https://code.claude.com/docs/en/claude-code-on-the-web",
     "modelAccess": {
       "included": [
@@ -98,7 +98,7 @@
   },
   {
     "name": "Claude Max",
-    "cat": "General + coding",
+    "cat": "Coding + personal agent",
     "price": 100,
     "src": "https://claude.com/pricing",
     "currency": "USD",
@@ -107,7 +107,7 @@
     "dictation": "—",
     "models": "Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2; Fable limited to half the weekly allowance",
     "usage": "5× Pro allowance; $100 eligible separate Claude API credit.",
-    "extras": "Code/Cowork; API credit requires eligible Claude Platform billing.",
+    "extras": "Code/Cowork; API credit requires eligible Claude Platform billing. Includes Claude Duet, a proactive personal assistant.",
     "feature": "https://code.claude.com/docs/en/claude-code-on-the-web",
     "modelAccess": {
       "included": [
@@ -124,7 +124,7 @@
   },
   {
     "name": "Claude Ultra",
-    "cat": "General + coding",
+    "cat": "Coding + personal agent",
     "price": 200,
     "src": "https://claude.com/pricing",
     "currency": "USD",
@@ -133,7 +133,7 @@
     "dictation": "—",
     "models": "Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2; Fable limited to half the weekly allowance",
     "usage": "10× Pro weekly usage; Fable can use up to half of that shared weekly pool; $200 eligible API credit.",
-    "extras": "Higher Code/Cowork limits; independent Claude Platform credit.",
+    "extras": "Higher Code/Cowork limits; independent Claude Platform credit. Includes Claude Duet, a proactive personal assistant.",
     "feature": "https://code.claude.com/docs/en/claude-code-on-the-web",
     "modelAccess": {
       "included": [
@@ -986,14 +986,14 @@
   },
   {
     "name": "Claude Team Standard",
-    "cat": "General + coding",
+    "cat": "Coding + personal agent",
     "price": 25,
     "billingUnit": "seat",
     "cloud": "Hosted",
     "dictation": "—",
     "models": "Opus 5.5, Sonnet 5.5, Haiku 5.5; Fable 5.2 with separately paid usage credits; Claude Code and Cowork",
     "usage": "Two or more seats. $25 per seat billed monthly or $20 per seat billed annually. 1.25× Pro per session; no official weekly multiplier. $20 eligible API credit per seat, pooled and capped at $500 per team per month.",
-    "extras": "Central billing, admin controls, SSO and enterprise search.",
+    "extras": "Central billing, admin controls, SSO and enterprise search. Includes Claude Duet, a proactive personal assistant that owners can turn off.",
     "src": "https://claude.com/pricing?currency=USD",
     "feature": "https://code.claude.com/docs/en/claude-code-on-the-web",
     "modelAccess": {
@@ -1012,14 +1012,14 @@
   },
   {
     "name": "Claude Team Premium",
-    "cat": "General + coding",
+    "cat": "Coding + personal agent",
     "price": 125,
     "billingUnit": "seat",
     "cloud": "Hosted",
     "dictation": "—",
     "models": "Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2; Fable limited to half the weekly allowance; Claude Code and Cowork",
     "usage": "Two or more seats. $125 per seat billed monthly or $100 per seat billed annually. 6.25× Pro per session (5× Standard); no official weekly multiplier. $100 eligible API credit per seat, pooled and capped at $500 per team per month.",
-    "extras": "Central billing, admin controls, SSO and enterprise search.",
+    "extras": "Central billing, admin controls, SSO and enterprise search. Includes Claude Duet, a proactive personal assistant that owners can turn off.",
     "src": "https://claude.com/pricing?currency=USD",
     "feature": "https://code.claude.com/docs/en/claude-code-on-the-web",
     "modelAccess": {
