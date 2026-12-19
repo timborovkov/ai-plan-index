@@ -2508,3 +2508,28 @@ select.control[data-menu-open] { background-image: url("data:image/svg+xml,%3Csv
 }
 @media (forced-colors: active) { .tier-bar { background: CanvasText; } }
 @media print { .tier-measure { display: none !important; } }
+
+/* Benchmarks & indexes: leaderboards and blends on the Models page. */
+.board-controls { align-items: end; }
+.board-controls .field { display: grid; gap: 6px; min-inline-size: min(100%, 260px); }
+.board-controls #boardPick { min-inline-size: min(100%, 320px); }
+.board-builder { margin-block: 4px 16px; }
+.board-builder #boardSet { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 20px; }
+.board-builder fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.board-builder legend { padding-block: 10px 2px; font-weight: var(--weight-emphasis); font-size: var(--text-caption); color: var(--muted); }
+.board-builder .check { display: flex; min-block-size: 36px; }
+.board-summary { margin-block: 14px 12px; max-inline-size: 820px; }
+.board-summary h2 { margin: 0 0 6px; font-family: var(--headline); }
+.board-summary p { margin-block: 4px; }
+.board-components { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.board-components span { display: inline-flex; align-items: baseline; gap: 4px; padding: 3px 9px; border: 1px solid var(--rule); border-radius: 999px; font-size: var(--text-caption); }
+.board-components small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.board-table td.board-score { min-inline-size: 150px; }
+.board-bar { display: block; block-size: 6px; margin-block-start: 5px; border-radius: 3px; background: var(--rule); overflow: hidden; }
+.board-bar > span { display: block; inline-size: var(--bar-width); block-size: 100%; border-radius: 3px; background: var(--accent-strong); }
+.board-table tbody tr:first-child .board-bar > span { background: var(--ink); }
+.board-parts { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--text-caption); }
+.board-parts small { color: var(--muted); }
+.board-table th:first-child, .board-table td:first-child { inline-size: 3.5ch; padding-inline-end: 4px; }
+.board-table td.board-score { inline-size: 32%; }
+.board-table td.board-score small { display: block; color: var(--muted); font-weight: var(--weight-regular); }

@@ -985,6 +985,7 @@ $("kimiMix").addEventListener("click", () => configureMix("budget"));
 // __ATLAS_NAVIGATION__
 // __ATLAS_COMPARATOR__
 // __ATLAS_DECIDE__
+// __ATLAS_BENCHMARKS__
 // __ATLAS_SELECT__
 $("openDockPicker").addEventListener("click", () => openComparePicker());
 setupMobileTables();

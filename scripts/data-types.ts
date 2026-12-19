@@ -146,6 +146,39 @@ export interface IntelligenceRun extends ModelRun {
   configuration: string;
 }
 
+// Benchmarks imported from the MyPriors snapshot (scripts/import-benchmarks.ts).
+export interface FeedBenchmark {
+  id: string;
+  name: string;
+  family: "index" | "work" | "gdpx" | "domain" | "agentic" | "reasoning";
+  unit: "percent" | "elo" | "score";
+  source: string;
+  measures: string;
+}
+export interface FeedResult extends ModelRun {
+  benchmark: string;
+  score: number;
+  cost: number | null;
+  source: string;
+  observedAt: string;
+  note?: string;
+}
+export interface BenchmarkFeed {
+  snapshot: { source: string; date: string; sha256: string };
+  benchmarks: FeedBenchmark[];
+  results: FeedResult[];
+}
+// This index's own blends of several benchmarks. Components name feed
+// benchmark IDs or the indexed benchmarks (frontier, terminal, atlas, ramp,
+// deepswe, codingIndex, intelligence, intelligence51).
+export interface BenchmarkBlend {
+  id: string;
+  name: string;
+  question: string;
+  components: string[];
+  minimum: number;
+}
+
 export interface PlanFeature {
   label: string;
   detail: string;
@@ -334,4 +367,6 @@ export interface SourceIndex {
   ramp: RepositoryRun[];
   deepswe: RepositoryRun[];
   intelligence51: IntelligenceRun[];
+  benchmarkFeed: BenchmarkFeed;
+  benchmarkBlends: BenchmarkBlend[];
 }

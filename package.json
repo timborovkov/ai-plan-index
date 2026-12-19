@@ -18,6 +18,7 @@
     "check": "bun lint && bun typecheck && bun format:check && bun run check:data && bun run react-doctor && bun test",
     "react-doctor:score": "react-doctor . --score",
     "import:priors": "bun scripts/import-priors.ts",
+    "import:benchmarks": "bun scripts/import-benchmarks.ts",
     "audit:allowances": "bun scripts/audit-allowances.ts"
   },
   "devDependencies": {

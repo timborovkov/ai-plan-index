@@ -10,6 +10,8 @@ The benchmark catalog and subscription allowance ledger are separate. A model's 
 6. Verify provider access independently. `modelAccess` in `plans.json` records included models, separately billed models, provider source, check date and limitations. Existing sampled model access remains available; `extraUsage` excludes separately billed models from included comparisons. When `modelAccess` is present, comparison charts, Auto, value picks and plan pickers use `included` only; catalog prose can mention partner access without plotting those models. Never transfer one model's allowance to another model.
 7. Update `data/index.json`'s review date and add a dated line to `data/changes.json` (newest first) describing what the import changed. Run `bun run test`. The coverage check produces `outputs/data-coverage-audit.json` for every listed plan, benchmark, model and effort, separating score coverage, API-cost coverage and subscription-cost coverage. Review this alongside the import report.
 
+The same snapshot also feeds the Benchmarks & indexes view: `bun run import:benchmarks /tmp/latest.json.gz --apply` regenerates `data/benchmarks/feed.json` from the benchmarks and model identities in `benchmark-feed-config.json`. That feed is display-only; it never fills the coding benchmark files above.
+
 Rerunning the same snapshot adds nothing. Tests cover conflicting observations, model identity changes, benchmark versions, zero scores, missing costs, configured variants and preserved fallbacks. The import report retains source observations and input hashes. Imports are additive, not an unattended replacement of historical measurements.
 
 See [the 6 December audit](coverage-audit-2026-12-06.md) for remaining provider-specific gaps.

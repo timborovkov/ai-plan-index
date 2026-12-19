@@ -30,6 +30,8 @@ const files = {
   ramp: "benchmarks/ramp",
   deepswe: "benchmarks/deepswe",
   intelligence51: "benchmarks/intelligence-v51",
+  benchmarkFeed: "benchmarks/feed",
+  benchmarkBlends: "benchmarks/blends",
   openWeights: "open-weights",
 } satisfies Record<keyof SourceIndex, string>;
 
@@ -102,6 +104,8 @@ export async function loadIndex() {
     ramp,
     deepswe,
     intelligence51,
+    benchmarkFeed,
+    benchmarkBlends,
     openWeights,
   } = Object.fromEntries(entries) as SourceIndex;
   requireData(
@@ -202,6 +206,66 @@ export async function loadIndex() {
       "Invalid Intelligence Index v5.1 result for " + row.model,
     );
     if (row.costPerTask != null) number(row.costPerTask, row.model);
+  }
+  const feedIds = new Set<string>();
+  for (const benchmark of benchmarkFeed.benchmarks) {
+    requireData(
+      !feedIds.has(benchmark.id) &&
+        ["index", "work", "gdpx", "domain", "agentic", "reasoning"].includes(
+          benchmark.family,
+        ) &&
+        ["percent", "elo", "score"].includes(benchmark.unit) &&
+        benchmark.name,
+      "benchmarks/feed: invalid benchmark " + benchmark.id,
+    );
+    source(benchmark.source, benchmark.id);
+    feedIds.add(benchmark.id);
+  }
+  unique(
+    benchmarkFeed.results,
+    (r) => [r.benchmark, r.model, r.effort].join("|"),
+    "benchmarks/feed",
+  );
+  for (const row of benchmarkFeed.results) {
+    const record = row.benchmark + " " + row.model + " " + row.effort;
+    const benchmark = benchmarkFeed.benchmarks.find(
+      (b) => b.id === row.benchmark,
+    );
+    requireData(benchmark, record + ": unknown benchmark");
+    number(row.score, record);
+    requireData(
+      benchmark.unit !== "percent" || row.score <= 100,
+      record + ": percentage above 100",
+    );
+    if (row.cost != null) number(row.cost, record);
+    source(row.source, record);
+  }
+  // Blend components name feed benchmarks or benchmarks indexed elsewhere.
+  const indexed = [
+    "frontier",
+    "terminal",
+    "atlas",
+    "ramp",
+    "deepswe",
+    "codingIndex",
+    "intelligence",
+    "intelligence51",
+  ];
+  unique(benchmarkBlends, (b) => b.id, "benchmarks/blends");
+  for (const blend of benchmarkBlends) {
+    requireData(
+      blend.name &&
+        blend.question &&
+        blend.components.length >= 2 &&
+        new Set(blend.components).size === blend.components.length &&
+        blend.components.every(
+          (id) => feedIds.has(id) || indexed.includes(id),
+        ) &&
+        Number.isInteger(blend.minimum) &&
+        blend.minimum >= 2 &&
+        blend.minimum <= blend.components.length,
+      "benchmarks/blends: invalid blend " + blend.id,
+    );
   }
   for (const [name, rows] of Object.entries({ ramp, deepswe })) {
     unique(rows, modelEffort, name);
@@ -781,6 +845,8 @@ export async function loadIndex() {
     ramp,
     deepswe,
     intelligence51,
+    benchmarkFeed,
+    benchmarkBlends,
     openWeights,
     presets,
   };

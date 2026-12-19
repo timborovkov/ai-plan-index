@@ -24,6 +24,7 @@ let guideView = "decide";
 
 function showGuideModelPanel(panelId: string) {
   if (panelId === "overviewPanel") renderModelOverview();
+  if (panelId === "boardPanel") renderBoard();
   for (const [id, button] of guideModelPanels) {
     if (id === panelId) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
@@ -144,6 +145,7 @@ guideDesktop.addEventListener("change", placeGuideChart);
 const offline = location.protocol === "file:";
 const modelViews: Record<string, string> = {
   overviewPanel: "overview",
+  boardPanel: "benchmarks",
   tokenPanel: "rates",
   benchmarkPanel: "costs",
   terminalPanel: "terminal",

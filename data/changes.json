@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-19",
+    "subject": "Benchmarks & indexes",
+    "change": "GDP and index leaderboards plus blends, on Models"
+  },
+  {
+    "date": "2026-12-19",
     "subject": "Grok Build",
     "change": "rate and allowance labels renamed from Cursor, which became Grok Build on 30 November",
     "plan": "Grok Super"

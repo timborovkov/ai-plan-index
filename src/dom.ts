@@ -35,6 +35,8 @@ type WorkspaceElements = Record<"clearScoreHighlights", HTMLButtonElement> &
     | "capType"
     | "modelRoute"
     | "repositoryBenchmark"
+    | "boardPick"
+    | "boardScale"
     | "planCategory"
     | "budgetProvider"
     | "budgetModel"
@@ -68,7 +70,8 @@ type WorkspaceElements = Record<"clearScoreHighlights", HTMLButtonElement> &
     | "useShare"
     | "useTaskResets"
     | "decideBudget"
-    | "decidePriority",
+    | "decidePriority"
+    | "boardLevels",
     HTMLInputElement
   > &
   Record<

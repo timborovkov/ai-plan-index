@@ -1,0 +1,82 @@
+[
+  {
+    "id": "work",
+    "name": "Economic work",
+    "question": "Which model finishes the most real knowledge-work deliverables: reports, spreadsheets, decks, filings and long professional assignments?",
+    "components": [
+      "aa-gdpval-aa",
+      "aa-gdp-pdf",
+      "bg-gdp-xlsx",
+      "gdpx",
+      "aa-briefcase",
+      "bg-mercor-apex",
+      "agents-last-exam",
+      "aa-analyst-agent"
+    ],
+    "minimum": 4
+  },
+  {
+    "id": "published",
+    "name": "Index of indexes",
+    "question": "Where do the published composite indexes agree?",
+    "components": [
+      "intelligence51",
+      "epoch-eci",
+      "singularity-index",
+      "vals-index-v2",
+      "codingIndex"
+    ],
+    "minimum": 3
+  },
+  {
+    "id": "coding",
+    "name": "Coding",
+    "question": "Which model resolves the most repository and command-line work?",
+    "components": ["frontier", "terminal", "atlas", "deepswe", "ramp"],
+    "minimum": 2
+  },
+  {
+    "id": "agents",
+    "name": "Agents and automation",
+    "question": "Which model completes multi-step tool use in business systems?",
+    "components": [
+      "aa-automationbench-aa",
+      "aa-tau3-banking",
+      "aa-enterprise-ops-gym-aa",
+      "terminal",
+      "agents-last-exam"
+    ],
+    "minimum": 3
+  },
+  {
+    "id": "professions",
+    "name": "Finance, law and medicine",
+    "question": "Which model handles domain specialist work best?",
+    "components": [
+      "vals-finance-agent-v2",
+      "vals-tax-agent",
+      "vals-excel-modeling",
+      "julius-deepfinance",
+      "ramp-accounting-bench",
+      "vals-harvey-legal-agent",
+      "vals-legal-research",
+      "aa-harvey-lab-aa",
+      "vals-medscribe",
+      "vals-medcode"
+    ],
+    "minimum": 5
+  },
+  {
+    "id": "reasoning",
+    "name": "Reasoning and science",
+    "question": "Which model solves the hardest reasoning and science questions?",
+    "components": [
+      "aa-humanitys-last-exam",
+      "aa-frontierphysics",
+      "arc-agi-2",
+      "aa-gpqa-diamond",
+      "aa-artificial-analysis-long-context-reasoning"
+    ],
+    "minimum": 3
+  }
+]
