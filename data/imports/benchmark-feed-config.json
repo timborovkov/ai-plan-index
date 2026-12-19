@@ -1,5 +1,5 @@
 {
-  "purpose": "Benchmarks and model identities imported into data/benchmarks/feed.json by scripts/import-benchmarks.ts. Model IDs and source names must match the snapshot exactly.",
+  "purpose": "Benchmarks and model identities imported into data/benchmarks/feed.json by scripts/import-benchmarks.ts. Model IDs and source names must match the snapshot exactly. Each benchmark must cover at least 10 of these models.",
   "models": [
     {
       "id": "claude-fable-5.2",
@@ -286,10 +286,6 @@
     },
     {
       "id": "aa-analyst-agent",
-      "family": "work"
-    },
-    {
-      "id": "bg-job-bench",
       "family": "work"
     },
     {

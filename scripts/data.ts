@@ -240,6 +240,15 @@ export async function loadIndex() {
     if (row.cost != null) number(row.cost, record);
     source(row.source, record);
   }
+  for (const benchmark of benchmarkFeed.benchmarks)
+    requireData(
+      new Set(
+        benchmarkFeed.results
+          .filter((r) => r.benchmark === benchmark.id)
+          .map((r) => r.model),
+      ).size >= 10,
+      "benchmarks/feed: " + benchmark.id + " covers fewer than 10 models",
+    );
   // Blend components name feed benchmarks or benchmarks indexed elsewhere.
   const indexed = [
     "frontier",

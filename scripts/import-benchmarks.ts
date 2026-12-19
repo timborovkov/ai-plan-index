@@ -56,6 +56,7 @@ const efforts: Record<string, string> = {
   reasoning: "Reasoning",
   "non-reasoning": "Non-reasoning",
 };
+export const minimumModels = 10;
 const units = new Set(["percent", "elo", "score"]);
 const https = (value: unknown): value is string =>
   typeof value === "string" &&
@@ -158,11 +159,20 @@ export function buildFeed(snapshot: Snapshot, config: FeedConfig) {
       a.model.localeCompare(b.model) ||
       a.effort.localeCompare(b.effort),
   );
-  const empty = benchmarks.filter(
-    (b) => !results.some((r) => r.benchmark === b.id),
+  // A leaderboard of a handful of models says little; drop the benchmark
+  // from the config instead of publishing it.
+  const thin = benchmarks.filter(
+    (b) =>
+      new Set(results.filter((r) => r.benchmark === b.id).map((r) => r.model))
+        .size < minimumModels,
   );
-  if (empty.length)
-    throw new Error("No results for " + empty.map((b) => b.id).join(", "));
+  if (thin.length)
+    throw new Error(
+      "Fewer than " +
+        minimumModels +
+        " indexed models for " +
+        thin.map((b) => b.id).join(", "),
+    );
   return { benchmarks, results, skipped };
 }
 

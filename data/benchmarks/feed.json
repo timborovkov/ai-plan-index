@@ -126,14 +126,6 @@
       "measures": "An agent works through multi-step financial and data analysis tasks, as an analyst would. Share of tasks passed."
     },
     {
-      "id": "bg-job-bench",
-      "name": "JobBench",
-      "family": "work",
-      "unit": "percent",
-      "source": "https://job-bench.github.io/",
-      "measures": "A dossier of messy real-work files for one of 35 occupations, and the professional deliverables to produce from it, such as a memo, a workbook and a source log. A weighted score from fact-based rubric criteria, judged by an AI model. Collected by Jake Boggs' benchmark dashboard."
-    },
-    {
       "id": "bg-dayjob-finance",
       "name": "DAYJOB: Finance",
       "family": "work",
@@ -9196,51 +9188,6 @@
       "score": 23.7,
       "cost": null,
       "source": "https://surgehq.ai/benchmarks/gdp-xlsx",
-      "observedAt": "2026-12-18"
-    },
-    {
-      "benchmark": "bg-job-bench",
-      "model": "Claude Opus 5.5",
-      "effort": "Default",
-      "score": 75.4,
-      "cost": null,
-      "source": "https://job-bench.github.io/",
-      "observedAt": "2026-12-18"
-    },
-    {
-      "benchmark": "bg-job-bench",
-      "model": "GLM-5.3",
-      "effort": "Default",
-      "score": 61.4,
-      "cost": null,
-      "source": "https://job-bench.github.io/",
-      "observedAt": "2026-12-18"
-    },
-    {
-      "benchmark": "bg-job-bench",
-      "model": "GPT-6 Astra",
-      "effort": "Default",
-      "score": 66.1,
-      "cost": null,
-      "source": "https://job-bench.github.io/",
-      "observedAt": "2026-12-18"
-    },
-    {
-      "benchmark": "bg-job-bench",
-      "model": "Kimi K3",
-      "effort": "Default",
-      "score": 54.29999999999999,
-      "cost": null,
-      "source": "https://job-bench.github.io/",
-      "observedAt": "2026-12-18"
-    },
-    {
-      "benchmark": "bg-job-bench",
-      "model": "Muse Spark 1.3",
-      "effort": "Default",
-      "score": 64.9,
-      "cost": null,
-      "source": "https://job-bench.github.io/",
       "observedAt": "2026-12-18"
     },
     {

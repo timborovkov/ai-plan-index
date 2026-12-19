@@ -434,6 +434,7 @@ function renderModelOverview() {
     ...data.ramp,
     ...data.deepswe,
     ...data.intelligence51,
+    ...gdpPdfResults(),
     ...data.aaTerminalRuns,
     ...data.codingAgentIndex,
   ])

@@ -1145,6 +1145,14 @@ const repositoryRuns: Record<string, Map<string, RepositoryRun>> = {
     data.deepswe.map((run) => [frontierKey(run.model, run.effort), run]),
   ),
 };
+// GDP.pdf v1.1 comes from the imported feed: AA states a per-task cost for
+// 69 of its 70 runs, so it can be priced like the coding benchmarks.
+function gdpPdfResults() {
+  return data.benchmarkFeed.results.filter((r) => r.benchmark === "aa-gdp-pdf");
+}
+const gdpPdfRuns = new Map(
+  gdpPdfResults().map((run) => [frontierKey(run.model, run.effort), run]),
+);
 const intelligence51Runs = new Map(
   data.intelligence51.map((run) => [frontierKey(run.model, run.effort), run]),
 );
@@ -1240,6 +1248,13 @@ const plotEvaluations: Record<
     unit: "weighted task attempts",
     source: data.sources.aa,
   },
+  gdpPdf: {
+    name: "GDP.pdf v1.1",
+    measures: "professional questions on work documents",
+    axis: "GDP.pdf score",
+    unit: "answered tasks",
+    source: "https://artificialanalysis.ai/evaluations/gdp-pdf",
+  },
   intelligence51: {
     name: "AA Intelligence Index v5.1",
     measures: "general reasoning, current version",
@@ -1295,6 +1310,10 @@ function plotScore(
       context: item.terminal?.harness,
       cost: item.terminal?.costPerTrial,
     };
+  if (evaluation === "gdpPdf") {
+    const run = gdpPdfRuns.get(frontierKey(item.model, item.effort));
+    return run ? { score: run.score, source: run.source, cost: run.cost } : {};
+  }
   if (evaluation === "intelligence51") {
     const run = intelligence51Runs.get(frontierKey(item.model, item.effort));
     return run
@@ -4450,6 +4469,8 @@ function renderScoreFigure(
             "Estimated resolutions use the measured pass rate and average inference cost per attempt.",
           intelligence:
             "Estimated attempts use the weighted average cost per Intelligence Index task.",
+          gdpPdf:
+            "Estimated answers weight attempts by the share of GDP.pdf tasks that met every expert criterion, at Artificial Analysis’ measured cost per task.",
           intelligence51:
             "Estimated attempts use the weighted average cost per Intelligence Index v5.1 task, where Artificial Analysis publishes one for that exact setting.",
           codingIndex:
@@ -4812,6 +4833,7 @@ function renderChart(names = comparedPlans) {
             terminal: "Terminal-Bench",
             intelligence: "AA Index v5.0.2",
             intelligence51: "AA Index v5.1",
+            gdpPdf: "GDP.pdf",
           } as Record<string, string>
         )[evaluation];
         const score =

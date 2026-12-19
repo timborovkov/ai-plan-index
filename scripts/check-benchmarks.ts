@@ -120,6 +120,18 @@ try {
     assert.equal(await page.locator("#boardPick").inputValue(), "custom");
     assert.deepEqual(await page.evaluate(rows), custom);
 
+    // GDP.pdf in Compare must stand on measured costs, like FrontierCode.
+    await page.evaluate(() => showGuideRoute("compare"));
+    await page.selectOption("#plotBenchmark", "gdpPdf");
+    for (const axis of ["attemptCost", "subscriptionCost"]) {
+      await page.selectOption("#plotValue", axis);
+      const gdp = await page.evaluate(() =>
+        plottedScorePoints.map((p) => plotScore(p, "gdpPdf").cost),
+      );
+      assert(gdp.length >= 40, "GDP.pdf plots most default runs on " + axis);
+      assert(gdp.every((cost) => typeof cost === "number" && cost > 0));
+    }
+
     if (width === 390)
       assert(
         await page.evaluate(
@@ -136,5 +148,5 @@ try {
   await browser.close();
 }
 console.log(
-  "Benchmark leaderboards, the Economic work blend, custom blends and shared links verified.",
+  "Benchmark leaderboards, the Economic work blend, custom blends, shared links and GDP.pdf costs in Compare verified.",
 );
