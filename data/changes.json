@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-12-19",
+    "subject": "Grok Build",
+    "change": "rate and allowance labels renamed from Cursor, which became Grok Build on 30 November",
+    "plan": "Grok Super"
+  },
+  {
+    "date": "2026-12-19",
     "subject": "Source links",
     "change": "moved or broken links updated, including Windsurf, OpenDesign, Factory, Cursor and xAI docs"
   },

@@ -182,7 +182,7 @@
     "text": "The workload estimate reflects the totals you enter. Include cloud usage alongside local usage for a fuller estimate. Some plans also charge separately for cloud execution.",
     "links": [
       {
-        "label": "Cursor usage and billing",
+        "label": "Grok Build models and pricing",
         "url": "https://docs.grok.com/build/agents-window/models-and-pricing"
       },
       {
