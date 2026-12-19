@@ -368,8 +368,9 @@ function renderBoard() {
   $("boardBuilder").hidden = !custom;
   $("boardScaleField").hidden = !(blend || custom);
   $("boardLevelsField").hidden = Boolean(blend || custom);
+  const chosen = new Set(boardCustom);
   for (const box of $("boardSet").querySelectorAll<HTMLInputElement>("input"))
-    box.checked = boardCustom.includes(box.value);
+    box.checked = chosen.has(box.value);
   if (blend || custom) {
     const ids = blend ? blend.components : boardCustom;
     const minimum = blend
