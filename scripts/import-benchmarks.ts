@@ -191,16 +191,21 @@ export function buildFeed(snapshot: Snapshot, config: FeedConfig) {
   );
   // A leaderboard of a handful of models says little; drop the benchmark
   // from the config instead of publishing it.
+  // Zeros count as results but rank nothing: a board where most models
+  // score 0 is a tie, not a leaderboard.
   const thin = benchmarks.filter(
     (b) =>
-      new Set(results.filter((r) => r.benchmark === b.id).map((r) => r.model))
-        .size < minimumModels,
+      new Set(
+        results
+          .filter((r) => r.benchmark === b.id && r.score > 0)
+          .map((r) => r.model),
+      ).size < minimumModels,
   );
   if (thin.length)
     throw new Error(
       "Fewer than " +
         minimumModels +
-        " indexed models for " +
+        " indexed models with a non-zero result for " +
         thin.map((b) => b.id).join(", "),
     );
   return { benchmarks, results, skipped };

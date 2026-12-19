@@ -244,10 +244,12 @@ export async function loadIndex() {
     requireData(
       new Set(
         benchmarkFeed.results
-          .filter((r) => r.benchmark === benchmark.id)
+          .filter((r) => r.benchmark === benchmark.id && r.score > 0)
           .map((r) => r.model),
       ).size >= 10,
-      "benchmarks/feed: " + benchmark.id + " covers fewer than 10 models",
+      "benchmarks/feed: " +
+        benchmark.id +
+        " has fewer than 10 models with a non-zero result",
     );
   // Blend components name feed benchmarks or benchmarks indexed elsewhere.
   const indexed = [

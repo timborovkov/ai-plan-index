@@ -1,5 +1,5 @@
 {
-  "purpose": "Benchmarks and model identities imported into data/benchmarks/feed.json by scripts/import-benchmarks.ts. Model IDs and source names must match the snapshot exactly. Each benchmark must cover at least 10 of these models.",
+  "purpose": "Benchmarks and model identities imported into data/benchmarks/feed.json by scripts/import-benchmarks.ts. Model IDs and source names must match the snapshot exactly. Each benchmark must have a non-zero result from at least 10 of these models.",
   "models": [
     {
       "id": "claude-fable-5.2",
@@ -303,14 +303,6 @@
     },
     {
       "id": "gdpx-software-engineering",
-      "family": "gdpx"
-    },
-    {
-      "id": "gdpx-finance",
-      "family": "gdpx"
-    },
-    {
-      "id": "gdpx-legal",
       "family": "gdpx"
     },
     {

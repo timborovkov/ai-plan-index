@@ -1248,19 +1248,19 @@ const plotEvaluations: Record<
     unit: "weighted task attempts",
     source: data.sources.aa,
   },
-  gdpPdf: {
-    name: "GDP.pdf v1.1",
-    measures: "professional questions on work documents",
-    axis: "GDP.pdf score",
-    unit: "answered tasks",
-    source: "https://artificialanalysis.ai/evaluations/gdp-pdf",
-  },
   intelligence51: {
     name: "AA Intelligence Index v5.1",
     measures: "general reasoning, current version",
     axis: "Intelligence Index v5.1 points",
     unit: "weighted task attempts",
     source: data.sources.aa,
+  },
+  gdpPdf: {
+    name: "GDP.pdf v1.1",
+    measures: "professional questions on work documents",
+    axis: "GDP.pdf score",
+    unit: "answered tasks",
+    source: "https://artificialanalysis.ai/evaluations/gdp-pdf",
   },
 };
 const plotNumber = new Intl.NumberFormat("en-US", {

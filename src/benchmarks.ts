@@ -261,6 +261,12 @@ function boardBlend(ids: string[], minimum: number, scale: string) {
   return { components, ranked, left };
 }
 
+// Standard competition ranking: tied scores share a rank (1, 2, 2, 4).
+function boardRanks(scores: number[]) {
+  return scores.map((score, i) =>
+    i > 0 && score === scores[i - 1] ? scores.indexOf(score) + 1 : i + 1,
+  );
+}
 function boardFormat(unit: string, score: number) {
   return unit === "percent"
     ? score.toFixed(1) + "%"
@@ -468,6 +474,7 @@ function renderBoardBenchmark(benchmark: BoardBenchmark) {
   const scores = rows.map((r) => r.score);
   const low = Math.min(...scores),
     high = Math.max(...scores);
+  const ranks = boardRanks(scores);
   const hasCost = rows.some((r) => r.cost != null);
   $("boardSummary").innerHTML =
     "<h2>" +
@@ -498,7 +505,7 @@ function renderBoardBenchmark(benchmark: BoardBenchmark) {
             : 100;
       return (
         '<tr><td class="num">' +
-        (i + 1) +
+        ranks[i] +
         "</td>" +
         boardModelCell(
           r.model,
@@ -580,6 +587,7 @@ function renderBoardBlend(
         ". This is this index's own blend, not a published score.",
     ) +
     "</p>";
+  const blendRanks = boardRanks(ranked.map((entry) => entry.score));
   $("boardBody").innerHTML = ranked
     .map((entry, i) => {
       const parts = entry.parts
@@ -605,7 +613,7 @@ function renderBoardBlend(
       );
       return (
         '<tr><td class="num">' +
-        (i + 1) +
+        blendRanks[i] +
         "</td>" +
         boardModelCell(
           entry.model,
