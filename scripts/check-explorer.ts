@@ -28,7 +28,7 @@ try {
     assert.equal(await page.locator("#plotBenchmark").inputValue(), "frontier");
     assert.equal(
       await page.locator(".point-toggle").count(),
-      56,
+      57,
       "default uses the broadest cost coverage",
     );
     const openaiDots = await page.evaluate(() => {
@@ -104,8 +104,8 @@ try {
       await page
         .locator('.level-point[data-level-plan="Google AI Ultra 20×"]')
         .count(),
-      10,
-      "Google has eleven model/level results including the selected point",
+      11,
+      "Google has twelve model/level results including the selected point",
     );
     assert.equal(
       await page

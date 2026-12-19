@@ -156,10 +156,19 @@ try {
         blockers: pointEvidenceBlockers(p),
       })),
     );
-    assert.equal(points.length, 11);
-    for (const model of ["Gemini 4 Hydrogen", "Gemini 4 Carbon"]) {
+    assert.equal(points.length, 12);
+    for (const model of [
+      "Gemini Helium",
+      "Gemini 4 Hydrogen",
+      "Gemini 4 Carbon",
+    ]) {
       const targets = points.filter((p) => p.model === model);
-      assert.equal(targets.length, model.endsWith("Hydrogen") ? 4 : 3);
+      assert.equal(
+        targets.length,
+        { "Gemini Helium": 1, "Gemini 4 Hydrogen": 4, "Gemini 4 Carbon": 3 }[
+          model
+        ],
+      );
       for (const p of targets) {
         assert.equal(p.projection, "shared-pool");
         assert.equal(

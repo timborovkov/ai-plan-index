@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-19",
+    "subject": "Benchmark costs",
+    "change": "rechecked against Artificial Analysis; nine scores and costs corrected or filled"
+  },
+  {
     "date": "2026-12-18",
     "subject": "Intelligence Index v5.1",
     "change": "added as a separate benchmark beside v5.0.2"

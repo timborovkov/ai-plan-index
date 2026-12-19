@@ -60,8 +60,8 @@
     "effort": "Max",
     "fraction": 0.590909090909091,
     "harness": "mini-swe-agent",
-    "source": "https://artificialanalysis.ai/models/claude-opus-5-5",
-    "costPerTrial": 13.109276120148785
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 14.223495876595814
   },
   {
     "model": "Claude Opus 5.5",
@@ -283,10 +283,10 @@
   {
     "model": "Gemini Helium",
     "effort": "Xhigh",
-    "fraction": 0.616,
+    "fraction": 0.616161616161616,
     "harness": "mini-SWE-agent",
-    "source": "https://artificialanalysis.ai/models/gemini-helium",
-    "costPerTrial": null
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 3.84748488150682
   },
   {
     "model": "Gemini 4 Hydrogen",
@@ -357,8 +357,8 @@
     "effort": "Xhigh",
     "fraction": 0.242424242424242,
     "harness": "mini-swe-agent",
-    "source": "https://artificialanalysis.ai/models/grok-4-7",
-    "costPerTrial": 12.426062537369733
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 20.442272140026233
   },
   {
     "model": "Gemini 4 Argon",
@@ -462,10 +462,10 @@
   {
     "model": "DeepSeek V4.1 Flash 1214",
     "effort": "Max",
-    "fraction": 0.53,
+    "fraction": 0.53030303030303,
     "harness": "mini-SWE-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": null
+    "costPerTrial": 1.257477209543897
   },
   {
     "model": "Gemini 4 Hydrogen",
