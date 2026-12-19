@@ -2,7 +2,7 @@
   {
     "model": "GPT-6.3 Astra",
     "source": "https://www.mypriors.com/api/snapshot",
-    "terms": "https://developers.openai.com/codex/pricing",
+    "terms": "https://learn.chatgpt.com/docs/pricing",
     "checked": "2026-12-13",
     "period": "13 Dec 2026 MyPriors Preliminary",
     "sample": "OpenAI’s stated 3× applied to GPT-6.2 Astra’s measured usage, from the MyPriors snapshot of 13 Dec 2026.",

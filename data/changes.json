@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-19",
+    "subject": "Source links",
+    "change": "moved or broken links updated, including Windsurf, OpenDesign, Factory, Cursor and xAI docs"
+  },
+  {
+    "date": "2026-12-19",
     "subject": "Prices and costs",
     "change": "all rechecked at source; ten benchmark costs and one API rate corrected"
   },

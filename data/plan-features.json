@@ -1852,7 +1852,7 @@
         ],
         [
           "Hermes Agent’s provider routes",
-          "https://hermes-agent.nousresearch.com/docs/integrations/providers"
+          "https://hermesagent.com/docs/integrations/providers"
         ]
       ],
       "summary": "Hermes, OpenClaw, OpenCode and more"
@@ -1895,11 +1895,11 @@
       "sources": [
         [
           "Purchased ChatGPT usage credits",
-          "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans"
+          "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business"
         ],
         [
           "Optional paid Codex weekly resets",
-          "https://help.openai.com/en/articles/20001507-paid-weekly-work-and-codex-rate-limit-resets"
+          "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex"
         ],
         [
           "Eligible routes for OpenAI API grants",
@@ -1971,7 +1971,7 @@
         ],
         [
           "Hermes Agent’s provider routes",
-          "https://hermes-agent.nousresearch.com/docs/integrations/providers"
+          "https://hermesagent.com/docs/integrations/providers"
         ]
       ],
       "summary": "Hermes, OpenClaw, OpenCode and more"
@@ -2010,11 +2010,11 @@
       "sources": [
         [
           "Purchased ChatGPT usage credits",
-          "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans"
+          "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business"
         ],
         [
           "Optional paid Codex weekly resets",
-          "https://help.openai.com/en/articles/20001507-paid-weekly-work-and-codex-rate-limit-resets"
+          "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex"
         ],
         [
           "Eligible routes for OpenAI API grants",
@@ -2100,7 +2100,7 @@
         ],
         [
           "Hermes Agent’s provider routes",
-          "https://hermes-agent.nousresearch.com/docs/integrations/providers"
+          "https://hermesagent.com/docs/integrations/providers"
         ]
       ],
       "summary": "Hermes, OpenClaw, OpenCode and more"
@@ -2139,11 +2139,11 @@
       "sources": [
         [
           "Purchased ChatGPT usage credits",
-          "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans"
+          "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business"
         ],
         [
           "Optional paid Codex weekly resets",
-          "https://help.openai.com/en/articles/20001507-paid-weekly-work-and-codex-rate-limit-resets"
+          "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex"
         ],
         [
           "Eligible routes for OpenAI API grants",
@@ -2229,7 +2229,7 @@
         ],
         [
           "Hermes Agent’s provider routes",
-          "https://hermes-agent.nousresearch.com/docs/integrations/providers"
+          "https://hermesagent.com/docs/integrations/providers"
         ]
       ],
       "summary": "Hermes, OpenClaw, OpenCode and more"
@@ -2268,11 +2268,11 @@
       "sources": [
         [
           "Purchased ChatGPT usage credits",
-          "https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans"
+          "https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business"
         ],
         [
           "Optional paid Codex weekly resets",
-          "https://help.openai.com/en/articles/20001507-paid-weekly-work-and-codex-rate-limit-resets"
+          "https://help.openai.com/en/articles/20001498-how-resets-work-in-codex"
         ],
         [
           "Eligible routes for OpenAI API grants",
@@ -2324,11 +2324,11 @@
       "sources": [
         [
           "Cursor Cloud Agents billing",
-          "https://cursor.com/docs/cloud-agent"
+          "https://docs.grok.com/build/agents-window/cloud-agent"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ]
       ]
     },
@@ -2338,11 +2338,11 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "Cursor Cloud Agents billing",
-          "https://cursor.com/docs/cloud-agent"
+          "https://docs.grok.com/build/agents-window/cloud-agent"
         ]
       ]
     },
@@ -2352,11 +2352,11 @@
       "sources": [
         [
           "Grok developer API billing",
-          "https://docs.x.ai/developers/faq/billing"
+          "https://docs.grok.com/developers/faq/billing"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ]
       ]
     },
@@ -2366,11 +2366,11 @@
       "sources": [
         [
           "Grok Bot on The X Subscription",
-          "https://docs.x.ai/x-subscription/grok-bot"
+          "https://docs.grok.com/x-subscription/grok-bot"
         ],
         [
           "Grok Bot FAQ",
-          "https://docs.x.ai/grok-bot/faq"
+          "https://docs.grok.com/grok-bot/faq"
         ]
       ]
     }
@@ -2382,11 +2382,11 @@
       "sources": [
         [
           "Cursor Cloud Agents billing",
-          "https://cursor.com/docs/cloud-agent"
+          "https://docs.grok.com/build/agents-window/cloud-agent"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ]
       ]
     },
@@ -2396,15 +2396,15 @@
       "sources": [
         [
           "Grok Build CLI and ACP",
-          "https://docs.x.ai/build/overview"
+          "https://docs.grok.com/build/overview"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X subscription usage and limits",
-          "https://docs.x.ai/x-subscription/usage-limits"
+          "https://docs.grok.com/x-subscription/usage-limits"
         ]
       ]
     },
@@ -2418,7 +2418,7 @@
         ],
         [
           "Grok developer API billing",
-          "https://docs.x.ai/developers/faq/billing"
+          "https://docs.grok.com/developers/faq/billing"
         ]
       ]
     },
@@ -2428,11 +2428,11 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X subscription usage and limits",
-          "https://docs.x.ai/x-subscription/usage-limits"
+          "https://docs.grok.com/x-subscription/usage-limits"
         ]
       ]
     },
@@ -2442,15 +2442,15 @@
       "sources": [
         [
           "X prepaid usage and top-ups",
-          "https://docs.x.ai/x-subscription/extra-usage"
+          "https://docs.grok.com/x-subscription/extra-usage"
         ],
         [
           "X subscription usage and limits",
-          "https://docs.x.ai/x-subscription/usage-limits"
+          "https://docs.grok.com/x-subscription/usage-limits"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ]
       ]
     },
@@ -2460,11 +2460,11 @@
       "sources": [
         [
           "Grok Bot on The X Subscription",
-          "https://docs.x.ai/x-subscription/grok-bot"
+          "https://docs.grok.com/x-subscription/grok-bot"
         ],
         [
           "Grok Bot FAQ",
-          "https://docs.x.ai/grok-bot/faq"
+          "https://docs.grok.com/grok-bot/faq"
         ]
       ]
     },
@@ -2478,7 +2478,7 @@
         ],
         [
           "How Cursor Tab works",
-          "https://prod.cursor.com/help/ai-features/tab"
+          "https://docs.grok.com/build/agents-window/help/ai-features/tab"
         ]
       ]
     }
@@ -2490,11 +2490,11 @@
       "sources": [
         [
           "Cursor Cloud Agents billing",
-          "https://cursor.com/docs/cloud-agent"
+          "https://docs.grok.com/build/agents-window/cloud-agent"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "Cursor staff on VM charges",
@@ -2508,19 +2508,19 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "Grok Build CLI and ACP",
-          "https://docs.x.ai/build/overview"
+          "https://docs.grok.com/build/overview"
         ],
         [
           "Cursor TypeScript SDK",
-          "https://cursor.com/docs/sdk/typescript"
+          "https://docs.grok.com/build/agents-window/sdk/typescript"
         ],
         [
           "Cursor Agent SDK cloud extension",
-          "https://cursor.com/docs/agent-sdk/guides/cloud-agents"
+          "https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents"
         ],
         [
           "X pricing and Grok API FAQ",
@@ -2538,7 +2538,7 @@
         ],
         [
           "Grok developer API billing",
-          "https://docs.x.ai/developers/faq/billing"
+          "https://docs.grok.com/developers/faq/billing"
         ]
       ]
     },
@@ -2548,15 +2548,15 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X subscription usage and limits",
-          "https://docs.x.ai/x-subscription/usage-limits"
+          "https://docs.grok.com/x-subscription/usage-limits"
         ],
         [
           "Grok Bot on The X Subscription",
-          "https://docs.x.ai/x-subscription/grok-bot"
+          "https://docs.grok.com/x-subscription/grok-bot"
         ]
       ]
     },
@@ -2566,19 +2566,19 @@
       "sources": [
         [
           "X prepaid usage and top-ups",
-          "https://docs.x.ai/x-subscription/extra-usage"
+          "https://docs.grok.com/x-subscription/extra-usage"
         ],
         [
           "X spending caps",
-          "https://docs.x.ai/x-subscription/spending-caps"
+          "https://docs.grok.com/x-subscription/spending-caps"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "Grok Bot on The X Subscription",
-          "https://docs.x.ai/x-subscription/grok-bot"
+          "https://docs.grok.com/x-subscription/grok-bot"
         ]
       ]
     },
@@ -2592,27 +2592,27 @@
         ],
         [
           "How Cursor Tab works",
-          "https://prod.cursor.com/help/ai-features/tab"
+          "https://docs.grok.com/build/agents-window/help/ai-features/tab"
         ],
         [
           "Grok Bot on The X Subscription",
-          "https://docs.x.ai/x-subscription/grok-bot"
+          "https://docs.grok.com/x-subscription/grok-bot"
         ],
         [
           "Grok Bot FAQ",
-          "https://docs.x.ai/grok-bot/faq"
+          "https://docs.grok.com/grok-bot/faq"
         ],
         [
           "Grok Bot usage meter",
-          "https://docs.x.ai/grok-bot/settings-and-notifications"
+          "https://docs.grok.com/grok-bot/settings-and-notifications"
         ],
         [
           "Grok Bot routine limits",
-          "https://docs.x.ai/grok-bot/skills-routines-and-automations"
+          "https://docs.grok.com/grok-bot/skills-routines-and-automations"
         ],
         [
           "Grok Bot approvals",
-          "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+          "https://docs.grok.com/grok-bot/approvals-security-and-privacy"
         ]
       ]
     }
@@ -2624,11 +2624,11 @@
       "sources": [
         [
           "Cursor Cloud Agents billing",
-          "https://cursor.com/docs/cloud-agent"
+          "https://docs.grok.com/build/agents-window/cloud-agent"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "Cursor staff on VM charges",
@@ -2642,19 +2642,19 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "Grok Build CLI and ACP",
-          "https://docs.x.ai/build/overview"
+          "https://docs.grok.com/build/overview"
         ],
         [
           "Cursor TypeScript SDK",
-          "https://cursor.com/docs/sdk/typescript"
+          "https://docs.grok.com/build/agents-window/sdk/typescript"
         ],
         [
           "Cursor Agent SDK cloud extension",
-          "https://cursor.com/docs/agent-sdk/guides/cloud-agents"
+          "https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents"
         ],
         [
           "X pricing and Grok API FAQ",
@@ -2672,7 +2672,7 @@
         ],
         [
           "Grok developer API billing",
-          "https://docs.x.ai/developers/faq/billing"
+          "https://docs.grok.com/developers/faq/billing"
         ]
       ]
     },
@@ -2682,15 +2682,15 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X subscription usage and limits",
-          "https://docs.x.ai/x-subscription/usage-limits"
+          "https://docs.grok.com/x-subscription/usage-limits"
         ],
         [
           "Grok Bot on The X Subscription",
-          "https://docs.x.ai/x-subscription/grok-bot"
+          "https://docs.grok.com/x-subscription/grok-bot"
         ]
       ]
     },
@@ -2700,19 +2700,19 @@
       "sources": [
         [
           "X prepaid usage and top-ups",
-          "https://docs.x.ai/x-subscription/extra-usage"
+          "https://docs.grok.com/x-subscription/extra-usage"
         ],
         [
           "X spending caps",
-          "https://docs.x.ai/x-subscription/spending-caps"
+          "https://docs.grok.com/x-subscription/spending-caps"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "Grok Bot on The X Subscription",
-          "https://docs.x.ai/x-subscription/grok-bot"
+          "https://docs.grok.com/x-subscription/grok-bot"
         ]
       ]
     },
@@ -2726,27 +2726,27 @@
         ],
         [
           "How Cursor Tab works",
-          "https://prod.cursor.com/help/ai-features/tab"
+          "https://docs.grok.com/build/agents-window/help/ai-features/tab"
         ],
         [
           "Grok Bot on The X Subscription",
-          "https://docs.x.ai/x-subscription/grok-bot"
+          "https://docs.grok.com/x-subscription/grok-bot"
         ],
         [
           "Grok Bot FAQ",
-          "https://docs.x.ai/grok-bot/faq"
+          "https://docs.grok.com/grok-bot/faq"
         ],
         [
           "Grok Bot usage meter",
-          "https://docs.x.ai/grok-bot/settings-and-notifications"
+          "https://docs.grok.com/grok-bot/settings-and-notifications"
         ],
         [
           "Grok Bot routine limits",
-          "https://docs.x.ai/grok-bot/skills-routines-and-automations"
+          "https://docs.grok.com/grok-bot/skills-routines-and-automations"
         ],
         [
           "Grok Bot approvals",
-          "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+          "https://docs.grok.com/grok-bot/approvals-security-and-privacy"
         ]
       ]
     }
@@ -2758,11 +2758,11 @@
       "sources": [
         [
           "Cursor Cloud Agents billing",
-          "https://cursor.com/docs/cloud-agent"
+          "https://docs.grok.com/build/agents-window/cloud-agent"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "Cursor staff on VM charges",
@@ -2776,19 +2776,19 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "Grok Build CLI and ACP",
-          "https://docs.x.ai/build/overview"
+          "https://docs.grok.com/build/overview"
         ],
         [
           "Cursor TypeScript SDK",
-          "https://cursor.com/docs/sdk/typescript"
+          "https://docs.grok.com/build/agents-window/sdk/typescript"
         ],
         [
           "Cursor Agent SDK cloud extension",
-          "https://cursor.com/docs/agent-sdk/guides/cloud-agents"
+          "https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents"
         ],
         [
           "X pricing and Grok API FAQ",
@@ -2806,7 +2806,7 @@
         ],
         [
           "Grok developer API billing",
-          "https://docs.x.ai/developers/faq/billing"
+          "https://docs.grok.com/developers/faq/billing"
         ]
       ]
     },
@@ -2816,15 +2816,15 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X subscription usage and limits",
-          "https://docs.x.ai/x-subscription/usage-limits"
+          "https://docs.grok.com/x-subscription/usage-limits"
         ],
         [
           "Grok Bot on The X Subscription",
-          "https://docs.x.ai/x-subscription/grok-bot"
+          "https://docs.grok.com/x-subscription/grok-bot"
         ]
       ]
     },
@@ -2834,19 +2834,19 @@
       "sources": [
         [
           "X prepaid usage and top-ups",
-          "https://docs.x.ai/x-subscription/extra-usage"
+          "https://docs.grok.com/x-subscription/extra-usage"
         ],
         [
           "X spending caps",
-          "https://docs.x.ai/x-subscription/spending-caps"
+          "https://docs.grok.com/x-subscription/spending-caps"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "Grok Bot on The X Subscription",
-          "https://docs.x.ai/x-subscription/grok-bot"
+          "https://docs.grok.com/x-subscription/grok-bot"
         ]
       ]
     },
@@ -2860,27 +2860,27 @@
         ],
         [
           "How Cursor Tab works",
-          "https://prod.cursor.com/help/ai-features/tab"
+          "https://docs.grok.com/build/agents-window/help/ai-features/tab"
         ],
         [
           "Grok Bot on The X Subscription",
-          "https://docs.x.ai/x-subscription/grok-bot"
+          "https://docs.grok.com/x-subscription/grok-bot"
         ],
         [
           "Grok Bot FAQ",
-          "https://docs.x.ai/grok-bot/faq"
+          "https://docs.grok.com/grok-bot/faq"
         ],
         [
           "Grok Bot usage meter",
-          "https://docs.x.ai/grok-bot/settings-and-notifications"
+          "https://docs.grok.com/grok-bot/settings-and-notifications"
         ],
         [
           "Grok Bot routine limits",
-          "https://docs.x.ai/grok-bot/skills-routines-and-automations"
+          "https://docs.grok.com/grok-bot/skills-routines-and-automations"
         ],
         [
           "Grok Bot approvals",
-          "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+          "https://docs.grok.com/grok-bot/approvals-security-and-privacy"
         ]
       ]
     }
@@ -2892,15 +2892,15 @@
       "sources": [
         [
           "Cursor Cloud Agents billing",
-          "https://cursor.com/docs/cloud-agent"
+          "https://docs.grok.com/build/agents-window/cloud-agent"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X Subscription team seats",
-          "https://docs.x.ai/x-subscription/team-plans"
+          "https://docs.grok.com/x-subscription/team-plans"
         ]
       ]
     },
@@ -2910,19 +2910,19 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "Grok Build CLI and ACP",
-          "https://docs.x.ai/build/overview"
+          "https://docs.grok.com/build/overview"
         ],
         [
           "Cursor TypeScript SDK",
-          "https://cursor.com/docs/sdk/typescript"
+          "https://docs.grok.com/build/agents-window/sdk/typescript"
         ],
         [
           "Cursor Agent SDK cloud extension",
-          "https://cursor.com/docs/agent-sdk/guides/cloud-agents"
+          "https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents"
         ],
         [
           "X pricing and Grok API FAQ",
@@ -2940,7 +2940,7 @@
         ],
         [
           "Grok developer API billing",
-          "https://docs.x.ai/developers/faq/billing"
+          "https://docs.grok.com/developers/faq/billing"
         ]
       ]
     },
@@ -2950,19 +2950,19 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X subscription usage and limits",
-          "https://docs.x.ai/x-subscription/usage-limits"
+          "https://docs.grok.com/x-subscription/usage-limits"
         ],
         [
           "X Subscription team seats",
-          "https://docs.x.ai/x-subscription/team-plans"
+          "https://docs.grok.com/x-subscription/team-plans"
         ],
         [
           "Grok Bot FAQ",
-          "https://docs.x.ai/grok-bot/faq"
+          "https://docs.grok.com/grok-bot/faq"
         ]
       ]
     },
@@ -2972,15 +2972,15 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X prepaid usage and top-ups",
-          "https://docs.x.ai/x-subscription/extra-usage"
+          "https://docs.grok.com/x-subscription/extra-usage"
         ],
         [
           "X spending caps",
-          "https://docs.x.ai/x-subscription/spending-caps"
+          "https://docs.grok.com/x-subscription/spending-caps"
         ]
       ]
     },
@@ -2994,27 +2994,27 @@
         ],
         [
           "How Cursor Tab works",
-          "https://prod.cursor.com/help/ai-features/tab"
+          "https://docs.grok.com/build/agents-window/help/ai-features/tab"
         ],
         [
           "Grok Bot on The X Subscription",
-          "https://docs.x.ai/x-subscription/grok-bot"
+          "https://docs.grok.com/x-subscription/grok-bot"
         ],
         [
           "Grok Bot FAQ",
-          "https://docs.x.ai/grok-bot/faq"
+          "https://docs.grok.com/grok-bot/faq"
         ],
         [
           "Grok Bot usage meter",
-          "https://docs.x.ai/grok-bot/settings-and-notifications"
+          "https://docs.grok.com/grok-bot/settings-and-notifications"
         ],
         [
           "Grok Bot routine limits",
-          "https://docs.x.ai/grok-bot/skills-routines-and-automations"
+          "https://docs.grok.com/grok-bot/skills-routines-and-automations"
         ],
         [
           "Grok Bot approvals",
-          "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+          "https://docs.grok.com/grok-bot/approvals-security-and-privacy"
         ]
       ]
     }
@@ -3026,15 +3026,15 @@
       "sources": [
         [
           "Cursor Cloud Agents billing",
-          "https://cursor.com/docs/cloud-agent"
+          "https://docs.grok.com/build/agents-window/cloud-agent"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X Subscription team seats",
-          "https://docs.x.ai/x-subscription/team-plans"
+          "https://docs.grok.com/x-subscription/team-plans"
         ]
       ]
     },
@@ -3044,19 +3044,19 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "Grok Build CLI and ACP",
-          "https://docs.x.ai/build/overview"
+          "https://docs.grok.com/build/overview"
         ],
         [
           "Cursor TypeScript SDK",
-          "https://cursor.com/docs/sdk/typescript"
+          "https://docs.grok.com/build/agents-window/sdk/typescript"
         ],
         [
           "Cursor Agent SDK cloud extension",
-          "https://cursor.com/docs/agent-sdk/guides/cloud-agents"
+          "https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents"
         ],
         [
           "X pricing and Grok API FAQ",
@@ -3074,7 +3074,7 @@
         ],
         [
           "Grok developer API billing",
-          "https://docs.x.ai/developers/faq/billing"
+          "https://docs.grok.com/developers/faq/billing"
         ]
       ]
     },
@@ -3084,19 +3084,19 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X subscription usage and limits",
-          "https://docs.x.ai/x-subscription/usage-limits"
+          "https://docs.grok.com/x-subscription/usage-limits"
         ],
         [
           "X Subscription team seats",
-          "https://docs.x.ai/x-subscription/team-plans"
+          "https://docs.grok.com/x-subscription/team-plans"
         ],
         [
           "Grok Bot FAQ",
-          "https://docs.x.ai/grok-bot/faq"
+          "https://docs.grok.com/grok-bot/faq"
         ]
       ]
     },
@@ -3106,15 +3106,15 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X prepaid usage and top-ups",
-          "https://docs.x.ai/x-subscription/extra-usage"
+          "https://docs.grok.com/x-subscription/extra-usage"
         ],
         [
           "X spending caps",
-          "https://docs.x.ai/x-subscription/spending-caps"
+          "https://docs.grok.com/x-subscription/spending-caps"
         ]
       ]
     },
@@ -3128,27 +3128,27 @@
         ],
         [
           "How Cursor Tab works",
-          "https://prod.cursor.com/help/ai-features/tab"
+          "https://docs.grok.com/build/agents-window/help/ai-features/tab"
         ],
         [
           "Grok Bot on The X Subscription",
-          "https://docs.x.ai/x-subscription/grok-bot"
+          "https://docs.grok.com/x-subscription/grok-bot"
         ],
         [
           "Grok Bot FAQ",
-          "https://docs.x.ai/grok-bot/faq"
+          "https://docs.grok.com/grok-bot/faq"
         ],
         [
           "Grok Bot usage meter",
-          "https://docs.x.ai/grok-bot/settings-and-notifications"
+          "https://docs.grok.com/grok-bot/settings-and-notifications"
         ],
         [
           "Grok Bot routine limits",
-          "https://docs.x.ai/grok-bot/skills-routines-and-automations"
+          "https://docs.grok.com/grok-bot/skills-routines-and-automations"
         ],
         [
           "Grok Bot approvals",
-          "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+          "https://docs.grok.com/grok-bot/approvals-security-and-privacy"
         ]
       ]
     }
@@ -3160,15 +3160,15 @@
       "sources": [
         [
           "Cursor Cloud Agents billing",
-          "https://cursor.com/docs/cloud-agent"
+          "https://docs.grok.com/build/agents-window/cloud-agent"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X Subscription team seats",
-          "https://docs.x.ai/x-subscription/team-plans"
+          "https://docs.grok.com/x-subscription/team-plans"
         ]
       ]
     },
@@ -3178,19 +3178,19 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "Grok Build CLI and ACP",
-          "https://docs.x.ai/build/overview"
+          "https://docs.grok.com/build/overview"
         ],
         [
           "Cursor TypeScript SDK",
-          "https://cursor.com/docs/sdk/typescript"
+          "https://docs.grok.com/build/agents-window/sdk/typescript"
         ],
         [
           "Cursor Agent SDK cloud extension",
-          "https://cursor.com/docs/agent-sdk/guides/cloud-agents"
+          "https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents"
         ],
         [
           "X pricing and Grok API FAQ",
@@ -3208,7 +3208,7 @@
         ],
         [
           "Grok developer API billing",
-          "https://docs.x.ai/developers/faq/billing"
+          "https://docs.grok.com/developers/faq/billing"
         ]
       ]
     },
@@ -3218,19 +3218,19 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X subscription usage and limits",
-          "https://docs.x.ai/x-subscription/usage-limits"
+          "https://docs.grok.com/x-subscription/usage-limits"
         ],
         [
           "X Subscription team seats",
-          "https://docs.x.ai/x-subscription/team-plans"
+          "https://docs.grok.com/x-subscription/team-plans"
         ],
         [
           "Grok Bot FAQ",
-          "https://docs.x.ai/grok-bot/faq"
+          "https://docs.grok.com/grok-bot/faq"
         ]
       ]
     },
@@ -3240,15 +3240,15 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X prepaid usage and top-ups",
-          "https://docs.x.ai/x-subscription/extra-usage"
+          "https://docs.grok.com/x-subscription/extra-usage"
         ],
         [
           "X spending caps",
-          "https://docs.x.ai/x-subscription/spending-caps"
+          "https://docs.grok.com/x-subscription/spending-caps"
         ]
       ]
     },
@@ -3262,27 +3262,27 @@
         ],
         [
           "How Cursor Tab works",
-          "https://prod.cursor.com/help/ai-features/tab"
+          "https://docs.grok.com/build/agents-window/help/ai-features/tab"
         ],
         [
           "Grok Bot on The X Subscription",
-          "https://docs.x.ai/x-subscription/grok-bot"
+          "https://docs.grok.com/x-subscription/grok-bot"
         ],
         [
           "Grok Bot FAQ",
-          "https://docs.x.ai/grok-bot/faq"
+          "https://docs.grok.com/grok-bot/faq"
         ],
         [
           "Grok Bot usage meter",
-          "https://docs.x.ai/grok-bot/settings-and-notifications"
+          "https://docs.grok.com/grok-bot/settings-and-notifications"
         ],
         [
           "Grok Bot routine limits",
-          "https://docs.x.ai/grok-bot/skills-routines-and-automations"
+          "https://docs.grok.com/grok-bot/skills-routines-and-automations"
         ],
         [
           "Grok Bot approvals",
-          "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+          "https://docs.grok.com/grok-bot/approvals-security-and-privacy"
         ]
       ]
     }
@@ -3294,11 +3294,11 @@
       "sources": [
         [
           "Cursor Cloud Agents billing",
-          "https://cursor.com/docs/cloud-agent"
+          "https://docs.grok.com/build/agents-window/cloud-agent"
         ],
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X pricing and Grok API FAQ",
@@ -3312,19 +3312,19 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "Grok Build CLI and ACP",
-          "https://docs.x.ai/build/overview"
+          "https://docs.grok.com/build/overview"
         ],
         [
           "Cursor TypeScript SDK",
-          "https://cursor.com/docs/sdk/typescript"
+          "https://docs.grok.com/build/agents-window/sdk/typescript"
         ],
         [
           "Cursor Agent SDK cloud extension",
-          "https://cursor.com/docs/agent-sdk/guides/cloud-agents"
+          "https://docs.grok.com/build/agents-window/agent-sdk/guides/cloud-agents"
         ],
         [
           "X pricing and Grok API FAQ",
@@ -3342,7 +3342,7 @@
         ],
         [
           "Grok developer API billing",
-          "https://docs.x.ai/developers/faq/billing"
+          "https://docs.grok.com/developers/faq/billing"
         ]
       ]
     },
@@ -3352,7 +3352,7 @@
       "sources": [
         [
           "X subscription usage and limits",
-          "https://docs.x.ai/x-subscription/usage-limits"
+          "https://docs.grok.com/x-subscription/usage-limits"
         ],
         [
           "X pricing and Grok API FAQ",
@@ -3366,11 +3366,11 @@
       "sources": [
         [
           "Cursor models and pricing",
-          "https://cursor.com/docs/models-and-pricing"
+          "https://docs.grok.com/build/agents-window/models-and-pricing"
         ],
         [
           "X subscription usage and limits",
-          "https://docs.x.ai/x-subscription/usage-limits"
+          "https://docs.grok.com/x-subscription/usage-limits"
         ]
       ]
     },
@@ -3380,15 +3380,15 @@
       "sources": [
         [
           "Grok Bot FAQ",
-          "https://docs.x.ai/grok-bot/faq"
+          "https://docs.grok.com/grok-bot/faq"
         ],
         [
           "Grok Bot usage meter",
-          "https://docs.x.ai/grok-bot/settings-and-notifications"
+          "https://docs.grok.com/grok-bot/settings-and-notifications"
         ],
         [
           "Grok Bot approvals",
-          "https://docs.x.ai/grok-bot/approvals-security-and-privacy"
+          "https://docs.grok.com/grok-bot/approvals-security-and-privacy"
         ],
         [
           "X pricing and Grok API FAQ",
@@ -3444,7 +3444,7 @@
         ],
         [
           "Hermes Agent’s provider routes",
-          "https://hermes-agent.nousresearch.com/docs/integrations/providers"
+          "https://hermesagent.com/docs/integrations/providers"
         ]
       ],
       "summary": "Official sign-in · API-key billing separate"
@@ -3579,7 +3579,7 @@
         ],
         [
           "Hermes Agent’s provider routes",
-          "https://hermes-agent.nousresearch.com/docs/integrations/providers"
+          "https://hermesagent.com/docs/integrations/providers"
         ]
       ],
       "summary": "Official sign-in · API-key billing separate"
@@ -3696,7 +3696,7 @@
         ],
         [
           "Hermes Agent’s provider routes",
-          "https://hermes-agent.nousresearch.com/docs/integrations/providers"
+          "https://hermesagent.com/docs/integrations/providers"
         ]
       ],
       "summary": "Official sign-in · API-key billing separate"
@@ -3791,11 +3791,11 @@
         ],
         [
           "Gemini API billing",
-          "https://ai.google.dev/gemini-api/docs/billing"
+          "https://aistudio.google.com/docs/billing"
         ],
         [
           "Antigravity project billing",
-          "https://antigravity.google/docs/pay-as-you-go"
+          "https://antigravity.google/docs/gemini-api/"
         ]
       ]
     },
@@ -3809,7 +3809,7 @@
         ],
         [
           "Gemini API billing",
-          "https://ai.google.dev/gemini-api/docs/billing"
+          "https://aistudio.google.com/docs/billing"
         ]
       ]
     },
@@ -3877,11 +3877,11 @@
         ],
         [
           "Gemini API billing",
-          "https://ai.google.dev/gemini-api/docs/billing"
+          "https://aistudio.google.com/docs/billing"
         ],
         [
           "Antigravity project billing",
-          "https://antigravity.google/docs/pay-as-you-go"
+          "https://antigravity.google/docs/gemini-api/"
         ]
       ]
     },
@@ -3895,7 +3895,7 @@
         ],
         [
           "Gemini API billing",
-          "https://ai.google.dev/gemini-api/docs/billing"
+          "https://aistudio.google.com/docs/billing"
         ]
       ]
     },
@@ -3971,11 +3971,11 @@
         ],
         [
           "Gemini API billing",
-          "https://ai.google.dev/gemini-api/docs/billing"
+          "https://aistudio.google.com/docs/billing"
         ],
         [
           "Antigravity project billing",
-          "https://antigravity.google/docs/pay-as-you-go"
+          "https://antigravity.google/docs/gemini-api/"
         ]
       ]
     },
@@ -3989,7 +3989,7 @@
         ],
         [
           "Gemini API billing",
-          "https://ai.google.dev/gemini-api/docs/billing"
+          "https://aistudio.google.com/docs/billing"
         ]
       ]
     },

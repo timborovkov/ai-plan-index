@@ -137,25 +137,25 @@
       "model": "Grok 4.5",
       "openWeights": false,
       "license": "Proprietary",
-      "source": "https://docs.x.ai/developers/pricing"
+      "source": "https://docs.grok.com/developers/pricing"
     },
     {
       "model": "Grok 4.6",
       "openWeights": false,
       "license": "Proprietary",
-      "source": "https://docs.x.ai/developers/pricing"
+      "source": "https://docs.grok.com/developers/pricing"
     },
     {
       "model": "Grok 4.7",
       "openWeights": false,
       "license": "Proprietary",
-      "source": "https://docs.x.ai/developers/pricing"
+      "source": "https://docs.grok.com/developers/pricing"
     },
     {
       "model": "Composer 2.5",
       "openWeights": false,
       "license": "Proprietary",
-      "source": "https://cursor.com/docs/models-and-pricing"
+      "source": "https://docs.grok.com/build/agents-window/models-and-pricing"
     },
     {
       "model": "Muse Wonder",
