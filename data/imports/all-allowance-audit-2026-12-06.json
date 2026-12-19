@@ -7862,6 +7862,146 @@
         "historicalSnapshot": false
       },
       "changedFields": []
+    },
+    {
+      "id": "p175",
+      "plan": "Mistral Vibe Pro",
+      "model": "Mistral 5 Flash",
+      "status": "source-limited",
+      "finding": "Added 18 Dec 2026. MindStudio's 18 December Vibe CLI test of the Mistral 5 previews, run with pay-as-you-go off, drew on a $300 monthly allowance tracked in API-equivalent dollars. The $300 is unsourced there and matches the earlier account report for p11; Mistral publishes no pool size and no per-model debit rate. Preview list rates assumed; separate API grant excluded.",
+      "sources": [
+        "https://www.mindstudio.ai/blog/mistral-5-flash-nano-tested",
+        "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage",
+        "https://mistral.ai/news/mistral-5/"
+      ],
+      "before": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p176",
+      "plan": "Mistral Vibe Pro",
+      "model": "Mistral 5 Nano",
+      "status": "source-limited",
+      "finding": "Added 18 Dec 2026. MindStudio's 18 December Vibe CLI test of the Mistral 5 previews, run with pay-as-you-go off, drew on a $300 monthly allowance tracked in API-equivalent dollars. The $300 is unsourced there and matches the earlier account report for p11; Mistral publishes no pool size and no per-model debit rate. Preview list rates assumed; separate API grant excluded.",
+      "sources": [
+        "https://www.mindstudio.ai/blog/mistral-5-flash-nano-tested",
+        "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage",
+        "https://mistral.ai/news/mistral-5/"
+      ],
+      "before": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 300,
+        "high": 300,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p177",
+      "plan": "Ollama Team",
+      "model": "Kimi K3.1 Pro",
+      "status": "published-cap",
+      "finding": "Added 18 Dec 2026. Ollama Team is $500 a month with $1,000 of usage credits per month shared across unlimited members (pricing page; launch post 31 Aug 2026). Rates match Ollama Max rows for the same model. Count the shared pool once; exclude purchased credits.",
+      "sources": [
+        "https://ollama.com/pricing",
+        "https://docs.ollama.com/teams/usage",
+        "https://platform.kimi.ai/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 1000,
+        "unit": "matched-rate cloud inference USD"
+      },
+      "before": {
+        "low": 1000,
+        "high": 1000,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1000,
+        "high": 1000,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p178",
+      "plan": "Ollama Team",
+      "model": "GLM-5.3 Flash",
+      "status": "published-cap",
+      "finding": "Added 18 Dec 2026. Ollama Team is $500 a month with $1,000 of usage credits per month shared across unlimited members (pricing page; launch post 31 Aug 2026). Rates match Ollama Max rows for the same model. Count the shared pool once; exclude purchased credits.",
+      "sources": [
+        "https://ollama.com/pricing",
+        "https://docs.ollama.com/teams/usage",
+        "https://docs.z.ai/guides/overview/pricing"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 1000,
+        "unit": "matched-rate cloud inference USD"
+      },
+      "before": {
+        "low": 1000,
+        "high": 1000,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1000,
+        "high": 1000,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
+    },
+    {
+      "id": "p179",
+      "plan": "Ollama Team",
+      "model": "MiniMax M3.1 Flash",
+      "status": "published-cap",
+      "finding": "Added 18 Dec 2026. Ollama Team is $500 a month with $1,000 of usage credits per month shared across unlimited members (pricing page; launch post 31 Aug 2026). Rates match Ollama Max rows for the same model. Count the shared pool once; exclude purchased credits.",
+      "sources": [
+        "https://ollama.com/pricing",
+        "https://docs.ollama.com/teams/usage",
+        "https://platform.minimax.io/docs/pricing/overview"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 1000,
+        "unit": "matched-rate cloud inference USD"
+      },
+      "before": {
+        "low": 1000,
+        "high": 1000,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1000,
+        "high": 1000,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": []
     }
   ],
   "projections": [

@@ -32,7 +32,7 @@ const grokComposerRules = rules.filter((rule) =>
 );
 assert.equal(googleRules.length, 3);
 assert.equal(grokComposerRules.length, 7);
-assert.equal(data.sharedPoolProjections.length, 13);
+assert.equal(data.sharedPoolProjections.length, 16);
 assert.equal(
   data.capacity.filter((r) => "projectionBasis" in r).length,
   0,
@@ -40,7 +40,11 @@ assert.equal(
 );
 for (const rule of googleRules) {
   const anchor = data.capacity.find((r) => r.id === rule.anchorId)!;
-  assert.deepEqual(rule.models, ["Gemini 4 Hydrogen", "Gemini 4 Carbon"]);
+  assert.deepEqual(rule.models, [
+    "Gemini Helium",
+    "Gemini 4 Hydrogen",
+    "Gemini 4 Carbon",
+  ]);
   const plan = data.catalog.find((p) => p.name === rule.plan)!;
   assert.deepEqual(plan.modelAccess!.unavailable, [
     "Gemini 4 Argon",
@@ -340,7 +344,7 @@ try {
     const select = page.locator('[data-monthly-plan="Google AI Pro"]');
     assert.equal(
       await select.locator("option").count(),
-      3,
+      4,
       "one alternative scenario per current Gemini model",
     );
     await select.selectOption("shared:p60:Gemini 4 Carbon");
@@ -351,7 +355,7 @@ try {
     assert.equal(
       await page.locator(".monthly-value-segment").count(),
       1,
-      "the pool is not tripled by three models",
+      "the pool is not multiplied by four models",
     );
     await page.locator(".monthly-value-evidence summary").first().click();
     assert.match(
@@ -403,7 +407,7 @@ try {
     await page.close();
   }
   console.log(
-    "Google audit: 21 access decisions, six shared-quota projections, exclusions, sources, strict mode and mobile checks passed.",
+    "Google audit: 21 access decisions, nine shared-quota projections, exclusions, sources, strict mode and mobile checks passed.",
   );
 } finally {
   await browser.close();
