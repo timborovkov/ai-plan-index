@@ -408,7 +408,9 @@ function boardOptions() {
             esc(b.id) +
             '"> ' +
             esc(b.name) +
-            "</label>",
+            " <small>" +
+            boardBest(b).size +
+            "</small></label>",
         )
         .join("");
       return boxes
@@ -458,6 +460,7 @@ function renderBoard() {
 }
 
 function renderBoardBenchmark(benchmark: BoardBenchmark) {
+  $("boardTable").hidden = false;
   const levels = $("boardLevels").checked;
   const rows = (levels ? benchmark.rows : [...boardBest(benchmark).values()])
     .slice()
@@ -530,10 +533,12 @@ function renderBoardBlend(
     $("boardSummary").innerHTML =
       "<h2>" +
       esc(name) +
-      "</h2><p>Choose at least two benchmarks below. The blend ranks every model that has at least half of them.</p>";
+      "</h2><p>Tick at least two benchmarks above to build a blend.</p>";
     $("boardBody").innerHTML = "";
+    $("boardTable").hidden = true;
     return;
   }
+  $("boardTable").hidden = false;
   const { components, ranked, left } = boardBlend(ids, minimum, scale);
   const method =
     scale === "range"
@@ -589,8 +594,10 @@ function renderBoardBlend(
             " <small>" +
             esc(p.row.effort) +
             " · " +
-            p.position.toFixed(0) +
-            "/100</small></li>",
+            (scale === "range"
+              ? p.position.toFixed(0) + "% of range"
+              : "percentile " + p.position.toFixed(0)) +
+            "</small></li>",
         )
         .join("");
       const strongest = entry.parts.reduce((a, b) =>
@@ -600,7 +607,10 @@ function renderBoardBlend(
         '<tr><td class="num">' +
         (i + 1) +
         "</td>" +
-        boardModelCell(entry.model, "Best at " + strongest.benchmark.name) +
+        boardModelCell(
+          entry.model,
+          "Strongest on " + strongest.benchmark.name,
+        ) +
         '<td class="num board-score"><b>' +
         entry.score.toFixed(1) +
         "</b>" +

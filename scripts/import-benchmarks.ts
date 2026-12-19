@@ -41,7 +41,7 @@ interface Snapshot {
 }
 interface FeedConfig {
   models: { id: string; sourceName: string; model: string }[];
-  benchmarks: { id: string; family: FeedBenchmark["family"] }[];
+  benchmarks: { id: string; family: FeedBenchmark["family"]; name?: string }[];
 }
 
 const efforts: Record<string, string> = {
@@ -57,6 +57,36 @@ const efforts: Record<string, string> = {
   "non-reasoning": "Non-reasoning",
 };
 export const minimumModels = 10;
+// The snapshot's notes are written for its maintainers; reword the
+// shorthand a reader of the leaderboard would not follow.
+const noteRewrites: [RegExp, string | ((...m: string[]) => string)][] = [
+  [/^deprecated on AA$/, "Retired from the Artificial Analysis leaderboard"],
+  [
+    /^type CoT; ARC-AGI-2 semi-private$/,
+    "Reasoning run on the semi-private test set",
+  ],
+  [
+    /^effort unspecified; attributed to max$/,
+    "Reasoning level not published; listed as Max",
+  ],
+  [
+    /^one score per model, shown at (\w+)$/,
+    (_, level) =>
+      "The publisher reports one score per model; listed at " +
+      (efforts[level] ?? level),
+  ],
+  [
+    /; own cost a task; carried from /,
+    "; its own cost per task; carried over from ",
+  ],
+  [/^Epoch AI \(CC BY\); /, "Epoch AI (CC BY) · "],
+];
+export function readableNote(note: string) {
+  let text = note;
+  for (const [pattern, replacement] of noteRewrites)
+    text = text.replace(pattern, replacement as string);
+  return text;
+}
 const units = new Set(["percent", "elo", "score"]);
 const https = (value: unknown): value is string =>
   typeof value === "string" &&
@@ -79,14 +109,14 @@ export function buildFeed(snapshot: Snapshot, config: FeedConfig) {
   }
   const catalog = new Map(snapshot.benchmarks.map((b) => [b.id, b]));
   const benchmarks: FeedBenchmark[] = config.benchmarks.map(
-    ({ id, family }) => {
+    ({ id, family, name }) => {
       const b = catalog.get(id);
       if (!b) throw new Error("Benchmark missing from snapshot: " + id);
       if (!units.has(b.unit) || b.higherIsBetter === false || !https(b.url))
         throw new Error("Unsupported benchmark definition: " + id);
       return {
         id,
-        name: b.name,
+        name: name ?? b.name,
         family,
         unit: b.unit as FeedBenchmark["unit"],
         source: b.url,
@@ -135,7 +165,7 @@ export function buildFeed(snapshot: Snapshot, config: FeedConfig) {
       cost: o.costUsd ?? null,
       source: o.sourceUrl,
       observedAt: o.observedAt ?? snapshot.date,
-      ...(o.note ? { note: o.note } : {}),
+      ...(o.note ? { note: readableNote(o.note) } : {}),
     };
     const key = [row.benchmark, row.model, row.effort].join("|");
     grouped.set(key, [...(grouped.get(key) ?? []), row]);

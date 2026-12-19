@@ -258,7 +258,8 @@
     },
     {
       "id": "bh-surge-gdp-pdf-100-tasks",
-      "family": "work"
+      "family": "work",
+      "name": "GDP.pdf (Surge, 100 tasks)"
     },
     {
       "id": "bg-gdp-xlsx",
