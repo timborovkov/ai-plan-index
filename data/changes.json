@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-18",
+    "subject": "Intelligence Index v5.1",
+    "change": "added as a separate benchmark beside v5.0.2"
+  },
+  {
+    "date": "2026-12-18",
     "subject": "Ollama Team",
     "change": "added at $500 a month with $1,000 of shared credits",
     "plan": "Ollama Team"
