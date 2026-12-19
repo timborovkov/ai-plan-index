@@ -1882,6 +1882,24 @@ function isSubscriptionCost(metric: string) {
 function subscriptionCostUnit(metric: string) {
   return metric === "turnCost" ? "T3 turn" : "benchmark task";
 }
+// Monthly fee ÷ estimated attempts (API-equivalent allowance ÷ API cost per
+// task). A task is an attempt, not a success-weighted completion. Reverse the
+// allowance endpoints because a larger allowance means a smaller unit cost.
+function subscriptionTaskCost(
+  allowance: ValueRange,
+  cost: number | null | undefined,
+  price: number | null,
+): ValueRange | null {
+  if (
+    !positive(price) ||
+    !finite(price) ||
+    !positive(cost) ||
+    !finite(cost) ||
+    !allowance.every((n) => finite(n) && n > 0)
+  )
+    return null;
+  return [(price * cost) / allowance[1], (price * cost) / allowance[0]];
+}
 function plotAmounts(
   item: PlotInput,
   evaluation: string,
@@ -1914,18 +1932,8 @@ function plotAmounts(
     return null;
   const { cost, score } = plotScore(item, evaluation);
   if (!positive(cost)) return null;
-  if (metric === "subscriptionCost") {
-    // A task is an attempt, not a success-weighted completion. Reverse the
-    // allowance endpoints because a larger allowance means a smaller unit cost.
-    if (
-      !positive(price) ||
-      !finite(price) ||
-      !finite(cost) ||
-      !item.value.every((n) => finite(n) && n > 0)
-    )
-      return null;
-    return [(price * cost) / item.value[1], (price * cost) / item.value[0]];
-  }
+  if (metric === "subscriptionCost")
+    return subscriptionTaskCost(item.value, cost, price);
   const weight = pointScale(evaluation)
     ? 1
     : finite(score)

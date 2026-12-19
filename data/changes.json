@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-19",
+    "subject": "Leaderboard costs",
+    "change": "cheapest plan's cost per task beside API prices"
+  },
+  {
+    "date": "2026-12-19",
     "subject": "Benchmarks & indexes",
     "change": "GDP and index leaderboards plus blends, on Models"
   },

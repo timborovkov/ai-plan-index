@@ -275,6 +275,71 @@ function boardUnitLabel(unit: string) {
       ? "Rating"
       : "Index points";
 }
+// The cheapest plan for a run, by Compare's own subscription cost per task:
+// monthly fee ÷ (estimated API-equivalent allowance ÷ API cost per task), with
+// the same allowance, effort-matching and quota-estimate rules.
+type BoardPlanCost = { plan: PublishedPlan; range: ValueRange };
+let boardAllowances: Map<
+  string,
+  { plan: PublishedPlan; row: ComparableAllowance }[]
+> | null = null;
+function boardPlanAllowances() {
+  if (boardAllowances) return boardAllowances;
+  boardAllowances = new Map();
+  for (const plan of data.catalog) {
+    if (plan.metered || !positive(plan.price)) continue;
+    for (const row of scoreAllowanceCandidates(plan)) {
+      const key = frontierKey(row.workloadModel, "");
+      const list = boardAllowances.get(key) ?? [];
+      list.push({ plan, row });
+      boardAllowances.set(key, list);
+    }
+  }
+  return boardAllowances;
+}
+function boardSubscriptionCost(run: BoardRow): BoardPlanCost | null {
+  if (!positive(run.cost)) return null;
+  let best: BoardPlanCost | null = null;
+  const done = new Set<PublishedPlan>();
+  // Within a plan, Compare uses the allowance with the strongest evidence,
+  // not whichever estimate is cheapest.
+  const candidates = [
+    ...(boardPlanAllowances().get(frontierKey(run.model, "")) ?? []),
+  ].sort(
+    (a, b) =>
+      comparisonEvidencePriority(a.row) - comparisonEvidencePriority(b.row),
+  );
+  for (const { plan, row } of candidates) {
+    if (done.has(plan)) continue;
+    const item = budgetScenario(row, run.effort);
+    if (
+      !allowanceMatches(item.row, run.effort) ||
+      !item.value ||
+      item.row.taskCostComparable === false
+    )
+      continue;
+    const range = subscriptionTaskCost(item.value, run.cost, plan.price);
+    if (!range) continue;
+    done.add(plan);
+    // Across plans, judge each at its least favorable endpoint.
+    if (!best || range[1] < best.range[1]) best = { plan, range };
+  }
+  return best;
+}
+function boardCostCell(run: BoardRow) {
+  if (run.cost == null) return "";
+  const subscription = boardSubscriptionCost(run);
+  return subscription
+    ? "<b>" +
+        budgetRange(subscription.range, costRatio) +
+        "</b> per task on " +
+        esc(subscription.plan.name) +
+        "<small>" +
+        measure(run.cost) +
+        " at API prices</small>"
+    : measure(run.cost) +
+        " per task at API prices<small>No plan quota estimate for this model and level</small>";
+}
 function boardModelPlans(model: string) {
   return data.catalog.filter((plan) => planListsModel(plan, model)).length;
 }
@@ -359,6 +424,8 @@ function boardOptions() {
 
 function renderBoard() {
   if (!$("boardPick").options.length) boardOptions();
+  // Allowance estimates follow Compare's usage and quota-estimate settings.
+  boardAllowances = null;
   const pick = $("boardPick").value;
   const scale = $("boardScale").value;
   const custom = pick === "custom";
@@ -410,6 +477,9 @@ function renderBoardBenchmark(benchmark: BoardBenchmark) {
       levels
         ? rows.length + " model and level results"
         : "each model at its best reported level",
+      hasCost
+        ? "cost per task on the cheapest plan that includes the model, from its estimated allowance, as in Compare"
+        : "no task costs published",
       link(benchmark.source, "Source"),
     ]
       .filter(Boolean)
@@ -438,7 +508,7 @@ function renderBoardBenchmark(benchmark: BoardBenchmark) {
         boardUnitLabel(benchmark.unit) +
         '</small></td><td class="more">' +
         (r.cost != null
-          ? measure(r.cost) + " API cost per task"
+          ? boardCostCell(r)
           : hasCost
             ? "Task cost unpublished"
             : "") +

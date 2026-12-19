@@ -131,6 +131,31 @@ try {
       assert(gdp.length >= 40, "GDP.pdf plots most default runs on " + axis);
       assert(gdp.every((cost) => typeof cost === "number" && cost > 0));
     }
+    // The leaderboard's cheapest-plan cost uses Compare's calculation: never
+    // dearer than any plotted plan, and identical when it names that plan.
+    const agreement = await page.evaluate(() => {
+      boardAllowances = null;
+      return plottedScorePoints.map((p) => {
+        const best = boardSubscriptionCost({
+          model: p.model,
+          effort: p.effort,
+          score: p.score,
+          cost: plotScore(p, "gdpPdf").cost ?? null,
+          source: "",
+        });
+        return {
+          found: !!best,
+          cheaper: !!best && best.range[1] <= p.high * (1 + 1e-9),
+          same:
+            best?.plan.name !== p.plan.name ||
+            (Math.abs(best.range[0] - p.low) < 1e-12 &&
+              Math.abs(best.range[1] - p.high) < 1e-12),
+        };
+      });
+    });
+    assert(agreement.length >= 40);
+    const bad = agreement.filter((a) => !(a.found && a.cheaper && a.same));
+    assert.deepEqual(bad, []);
 
     if (width === 390)
       assert(
