@@ -1,0 +1,71 @@
+{
+  "checked": "2026-12-19",
+  "purpose": "Full recheck of every price and cost in the dataset against its primary source.",
+  "plans": {
+    "rows": 123,
+    "method": "Each plan's monthly price (and listed credit) read from the provider page it cites.",
+    "result": "121 match; none differ. Unconfirmed: Poe entry subscription (the plans page shows yearly prices only) and Perplexity Pro (no readable official page states the price).",
+    "staleCitations": [
+      "windsurf.com/pricing redirects to devin.ai/pricing",
+      "opendesign.ai/pricing redirects to open-design.ai/pricing",
+      "docs.factory.com/pricing/individuals defers to factory.com/pricing",
+      "ChatGPT Pro credit amounts are stated on help.openai.com/en/articles/20001626, not the cited tiers page"
+    ]
+  },
+  "apiRates": {
+    "rows": 142,
+    "method": "OpenRouter endpoints API (per-provider endpoint prices) for 105 rows; the provider's own pricing page for the rest.",
+    "result": "All match except one OpenRouter endpoint that changed price.",
+    "corrections": [
+      {
+        "id": "router-rate-9",
+        "route": "Kimi K3.1 Pro via Wafer wafer/us",
+        "before": [
+          0.21,
+          0.18,
+          8.1
+        ],
+        "after": [
+          0.207,
+          0.155,
+          8.1
+        ]
+      }
+    ],
+    "explainedDifferences": [
+      "Mistral 5 Flash/Nano: OpenRouter shows a 50% launch discount; Mistral's own rate card matches our list price",
+      "DeepSeek peak rows: OpenRouter lists the off-peak rate",
+      "Qwen4-Max: OpenRouter is 5% below Model Studio, as already noted",
+      "Muse Ember long-context tier: OpenRouter lists only the base tier"
+    ],
+    "noteUpdated": [
+      "musespark13contributor-meta: Contributor variants removed from Model API on 16 Dec 2026; rate is the last published one"
+    ],
+    "notChanged": [
+      "Gemini 4 Argon: deprecated; its AI Studio price row is gone and OpenRouter now lists only Vertex, at the same $4/$0.20/$20",
+      "cursor.com/docs/models-and-pricing now redirects to docs.grok.com/build/...; the rates are unchanged"
+    ]
+  },
+  "turnCosts": {
+    "rows": 101,
+    "method": "Recomputed from each sample's per-turn tokens (fresh, cached, written, output) at the stated input/output rates and the model's cache rate.",
+    "result": "All 101 reproduce."
+  },
+  "benchmarks": {
+    "frontierCodeAndTerminal": "see aa-benchmark-recheck-2026-12-19.json",
+    "ramp": "All 20 rows match the native-agent CSV (cost exactly; passes exclude runs flagged for reward hacking).",
+    "deepswe": "All 70 leaderboard rows match n_passed, n_attempted and mean_cost_usd.",
+    "terminalLeaderboard": "All 71 rows match successes, n_trials and total_cost_usd on tbench.ai.",
+    "codingAgentIndex": {
+      "result": "64 rows match AA's coding-agents data after rounding, except one cost.",
+      "corrections": [
+        {
+          "row": "Muse Code / GPT-6 Luna / Max",
+          "before": 0.62,
+          "after": 0.61,
+          "aa": 0.6122951620342975
+        }
+      ]
+    }
+  }
+}

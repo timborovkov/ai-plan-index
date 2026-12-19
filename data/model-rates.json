@@ -1566,12 +1566,12 @@
     "provider": "OpenRouter",
     "routeLabel": "OpenRouter via Wafer · wafer/us",
     "routeKind": "openrouter",
-    "input": 0.21,
-    "cache": 0.18,
+    "input": 0.207,
+    "cache": 0.155,
     "output": 8.1,
     "rateSource": "https://openrouter.ai/moonshotai/kimi-k3.1-pro/providers",
     "routerSlug": "moonshotai/kimi-k3.1-pro",
-    "ratesNote": "Wafer U.S. endpoint. The direct Moonshot and K3.1 Pro Highspeed routes have separate prices. Rechecked 14 Dec 2026 via the OpenRouter endpoints API: $0.21/$0.18/$8.10 (was $0.253/$0.18/$8.80 on 6 Dec)."
+    "ratesNote": "Wafer U.S. endpoint. The direct Moonshot and K3.1 Pro Highspeed routes have separate prices. Rechecked 19 Dec 2026 via the OpenRouter endpoints API: $0.207/$0.155/$8.10 (was $0.21/$0.18/$8.10 on 14 Dec)."
   },
   {
     "id": "router-rate-10",
@@ -2089,7 +2089,7 @@
     "output": 0.2,
     "rateSource": "https://dev.meta.ai/docs/pricing-rate-limits",
     "routerSlug": "meta/muse-spark-1.3-contributor",
-    "ratesNote": "USD per million text tokens."
+    "ratesNote": "USD per million text tokens. Last published pay-as-you-go rate: Meta removed the Contributor variants from Model API and Muse Code pay-as-you-go on 16 Dec 2026. Contributor mode remains the default in Muse Code subscriptions."
   },
   {
     "id": "musespark13-meta",

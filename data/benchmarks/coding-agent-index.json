@@ -771,9 +771,9 @@
       "terminal": 13,
       "atlas": 40
     },
-    "costPerTask": 0.62,
+    "costPerTask": 0.61,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-muse-code",
-    "checked": "2026-12-05",
+    "checked": "2026-12-19",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
