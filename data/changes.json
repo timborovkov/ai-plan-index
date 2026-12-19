@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-19",
+    "subject": "Leaderboard costs",
+    "change": "cheapest plan's cost per task beside API prices"
+  },
+  {
+    "date": "2026-12-19",
+    "subject": "Benchmarks & indexes",
+    "change": "GDP and index leaderboards plus blends, on Models"
+  },
+  {
+    "date": "2026-12-19",
+    "subject": "GDP.pdf in Compare",
+    "change": "priced per task on every cost axis"
+  },
+  {
+    "date": "2026-12-19",
     "subject": "Grok Build",
     "change": "rate and allowance labels renamed from Cursor, which became Grok Build on 30 November",
     "plan": "Grok Super"

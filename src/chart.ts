@@ -1145,6 +1145,14 @@ const repositoryRuns: Record<string, Map<string, RepositoryRun>> = {
     data.deepswe.map((run) => [frontierKey(run.model, run.effort), run]),
   ),
 };
+// GDP.pdf v1.1 comes from the imported feed: AA states a per-task cost for
+// 69 of its 70 runs, so it can be priced like the coding benchmarks.
+function gdpPdfResults() {
+  return data.benchmarkFeed.results.filter((r) => r.benchmark === "aa-gdp-pdf");
+}
+const gdpPdfRuns = new Map(
+  gdpPdfResults().map((run) => [frontierKey(run.model, run.effort), run]),
+);
 const intelligence51Runs = new Map(
   data.intelligence51.map((run) => [frontierKey(run.model, run.effort), run]),
 );
@@ -1247,6 +1255,13 @@ const plotEvaluations: Record<
     unit: "weighted task attempts",
     source: data.sources.aa,
   },
+  gdpPdf: {
+    name: "GDP.pdf v1.1",
+    measures: "professional questions on work documents",
+    axis: "GDP.pdf score",
+    unit: "answered tasks",
+    source: "https://artificialanalysis.ai/evaluations/gdp-pdf",
+  },
 };
 const plotNumber = new Intl.NumberFormat("en-US", {
   maximumSignificantDigits: 3,
@@ -1295,6 +1310,10 @@ function plotScore(
       context: item.terminal?.harness,
       cost: item.terminal?.costPerTrial,
     };
+  if (evaluation === "gdpPdf") {
+    const run = gdpPdfRuns.get(frontierKey(item.model, item.effort));
+    return run ? { score: run.score, source: run.source, cost: run.cost } : {};
+  }
   if (evaluation === "intelligence51") {
     const run = intelligence51Runs.get(frontierKey(item.model, item.effort));
     return run
@@ -1863,6 +1882,24 @@ function isSubscriptionCost(metric: string) {
 function subscriptionCostUnit(metric: string) {
   return metric === "turnCost" ? "T3 turn" : "benchmark task";
 }
+// Monthly fee ÷ estimated attempts (API-equivalent allowance ÷ API cost per
+// task). A task is an attempt, not a success-weighted completion. Reverse the
+// allowance endpoints because a larger allowance means a smaller unit cost.
+function subscriptionTaskCost(
+  allowance: ValueRange,
+  cost: number | null | undefined,
+  price: number | null,
+): ValueRange | null {
+  if (
+    !positive(price) ||
+    !finite(price) ||
+    !positive(cost) ||
+    !finite(cost) ||
+    !allowance.every((n) => finite(n) && n > 0)
+  )
+    return null;
+  return [(price * cost) / allowance[1], (price * cost) / allowance[0]];
+}
 function plotAmounts(
   item: PlotInput,
   evaluation: string,
@@ -1895,18 +1932,8 @@ function plotAmounts(
     return null;
   const { cost, score } = plotScore(item, evaluation);
   if (!positive(cost)) return null;
-  if (metric === "subscriptionCost") {
-    // A task is an attempt, not a success-weighted completion. Reverse the
-    // allowance endpoints because a larger allowance means a smaller unit cost.
-    if (
-      !positive(price) ||
-      !finite(price) ||
-      !finite(cost) ||
-      !item.value.every((n) => finite(n) && n > 0)
-    )
-      return null;
-    return [(price * cost) / item.value[1], (price * cost) / item.value[0]];
-  }
+  if (metric === "subscriptionCost")
+    return subscriptionTaskCost(item.value, cost, price);
   const weight = pointScale(evaluation)
     ? 1
     : finite(score)
@@ -4450,6 +4477,8 @@ function renderScoreFigure(
             "Estimated resolutions use the measured pass rate and average inference cost per attempt.",
           intelligence:
             "Estimated attempts use the weighted average cost per Intelligence Index task.",
+          gdpPdf:
+            "Estimated answers weight attempts by the share of GDP.pdf tasks that met every expert criterion, at Artificial Analysis’ measured cost per task.",
           intelligence51:
             "Estimated attempts use the weighted average cost per Intelligence Index v5.1 task, where Artificial Analysis publishes one for that exact setting.",
           codingIndex:
@@ -4812,6 +4841,7 @@ function renderChart(names = comparedPlans) {
             terminal: "Terminal-Bench",
             intelligence: "AA Index v5.0.2",
             intelligence51: "AA Index v5.1",
+            gdpPdf: "GDP.pdf",
           } as Record<string, string>
         )[evaluation];
         const score =

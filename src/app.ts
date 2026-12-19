@@ -434,6 +434,7 @@ function renderModelOverview() {
     ...data.ramp,
     ...data.deepswe,
     ...data.intelligence51,
+    ...gdpPdfResults(),
     ...data.aaTerminalRuns,
     ...data.codingAgentIndex,
   ])
@@ -985,6 +986,7 @@ $("kimiMix").addEventListener("click", () => configureMix("budget"));
 // __ATLAS_NAVIGATION__
 // __ATLAS_COMPARATOR__
 // __ATLAS_DECIDE__
+// __ATLAS_BENCHMARKS__
 // __ATLAS_SELECT__
 $("openDockPicker").addEventListener("click", () => openComparePicker());
 setupMobileTables();

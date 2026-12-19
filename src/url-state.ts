@@ -65,6 +65,9 @@ function setupSharedState() {
     "modelRoute",
     "benchmarkSearch",
     "repositoryBenchmark",
+    "boardPick",
+    "boardScale",
+    "boardLevels",
     "cloudSearch",
     "planSearch",
     "planCategory",
@@ -90,6 +93,9 @@ function setupSharedState() {
     decideSort: "order",
     decideKind: "kind",
     plotBenchmark: "benchmark",
+    boardPick: "board",
+    boardScale: "blendScale",
+    boardLevels: "levels",
     plotValue: "x",
     useShare: "use",
     useTaskResets: "resets",
@@ -115,6 +121,13 @@ function setupSharedState() {
     },
   );
   field("tiers", () => tierMeasure, setTierMeasure);
+  field(
+    "blend",
+    () => boardCustom.join(","),
+    (value) => {
+      boardCustom = value.split(",").filter((id) => boardBenchmarks().has(id));
+    },
+  );
   field(
     "exactModel",
     () => exactModel,

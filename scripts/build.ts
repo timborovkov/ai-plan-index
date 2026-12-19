@@ -25,6 +25,7 @@ const modules = {
   __ATLAS_CHART__: "chart.ts",
   __ATLAS_BUDGET__: "budget.ts",
   __ATLAS_DECIDE__: "decide.ts",
+  __ATLAS_BENCHMARKS__: "benchmarks.ts",
   __ATLAS_SELECT__: "select.ts",
   __ATLAS_URL_STATE__: "url-state.ts",
 };
@@ -168,6 +169,7 @@ for (const asset of ["favicon.svg", "favicon.ico", "apple-touch-icon.png"]) {
 }
 const modelViews: Record<string, string> = {
   overviewPanel: "overview",
+  boardPanel: "benchmarks",
   tokenPanel: "rates",
   benchmarkPanel: "costs",
   terminalPanel: "terminal",

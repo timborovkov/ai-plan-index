@@ -29,8 +29,8 @@ const mobileTableSortSelector =
   "button[data-sort], button[data-model-sort], button[data-bench-sort], button[data-table-sort]";
 const plainGuideTables: Record<string, PlainTableConfig> = {
   overviewBody: {
-    columns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
-    numeric: [2, 3, 4, 5, 6, 7, 8, 9],
+    columns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    numeric: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
     initial: [0, 1],
     search: "Search models, plans or effort",
   },
