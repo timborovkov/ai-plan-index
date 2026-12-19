@@ -110,6 +110,12 @@
       "source": "https://aistudio.google.com/docs/pricing"
     },
     {
+      "model": "Gemini Helium",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://artificialanalysis.ai/models/gemini-helium"
+    },
+    {
       "model": "Gemini 4 Hydrogen",
       "openWeights": false,
       "license": "Proprietary",
@@ -131,25 +137,25 @@
       "model": "Grok 4.5",
       "openWeights": false,
       "license": "Proprietary",
-      "source": "https://docs.x.ai/developers/pricing"
+      "source": "https://docs.grok.com/developers/pricing"
     },
     {
       "model": "Grok 4.6",
       "openWeights": false,
       "license": "Proprietary",
-      "source": "https://docs.x.ai/developers/pricing"
+      "source": "https://docs.grok.com/developers/pricing"
     },
     {
       "model": "Grok 4.7",
       "openWeights": false,
       "license": "Proprietary",
-      "source": "https://docs.x.ai/developers/pricing"
+      "source": "https://docs.grok.com/developers/pricing"
     },
     {
       "model": "Composer 2.5",
       "openWeights": false,
       "license": "Proprietary",
-      "source": "https://cursor.com/docs/models-and-pricing"
+      "source": "https://docs.grok.com/build/agents-window/models-and-pricing"
     },
     {
       "model": "Muse Wonder",
@@ -360,6 +366,18 @@
       "openWeights": true,
       "license": "Mistral Ecosystem Open-Weight License",
       "source": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B"
+    },
+    {
+      "model": "Mistral 5 Flash",
+      "openWeights": true,
+      "license": "Mistral 5 Ecosystem Open-Weight License",
+      "source": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+    },
+    {
+      "model": "Mistral 5 Nano",
+      "openWeights": true,
+      "license": "Mistral 5 Ecosystem Open-Weight License",
+      "source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
     },
     {
       "model": "Mistral Medium 3.5",

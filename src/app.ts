@@ -433,6 +433,7 @@ function renderModelOverview() {
     ...data.benchmarkCosts,
     ...data.ramp,
     ...data.deepswe,
+    ...data.intelligence51,
     ...data.aaTerminalRuns,
     ...data.codingAgentIndex,
   ])
@@ -516,10 +517,7 @@ function renderModelOverview() {
               source,
               score.toFixed(
                 ["codingIndex", "atlas"].includes(evaluation) ? 0 : 1,
-              ) +
-                (["intelligence", "codingIndex"].includes(evaluation)
-                  ? ""
-                  : "%"),
+              ) + (pointScale(evaluation) ? "" : "%"),
             )
           : "";
         return (

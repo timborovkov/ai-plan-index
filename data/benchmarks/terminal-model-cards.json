@@ -60,8 +60,8 @@
     "effort": "Max",
     "fraction": 0.590909090909091,
     "harness": "mini-swe-agent",
-    "source": "https://artificialanalysis.ai/models/claude-opus-5-5",
-    "costPerTrial": 13.109276120148785
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 14.223495876595814
   },
   {
     "model": "Claude Opus 5.5",
@@ -281,6 +281,14 @@
     "costPerTrial": 8.820361115926918
   },
   {
+    "model": "Gemini Helium",
+    "effort": "Xhigh",
+    "fraction": 0.616161616161616,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 3.84748488150682
+  },
+  {
     "model": "Gemini 4 Hydrogen",
     "effort": "High",
     "fraction": 0.560606060606061,
@@ -349,8 +357,8 @@
     "effort": "Xhigh",
     "fraction": 0.242424242424242,
     "harness": "mini-swe-agent",
-    "source": "https://artificialanalysis.ai/models/grok-4-7",
-    "costPerTrial": 12.426062537369733
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 20.442272140026233
   },
   {
     "model": "Gemini 4 Argon",
@@ -454,10 +462,10 @@
   {
     "model": "DeepSeek V4.1 Flash 1214",
     "effort": "Max",
-    "fraction": 0.53,
+    "fraction": 0.53030303030303,
     "harness": "mini-SWE-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": null
+    "costPerTrial": 1.257477209543897
   },
   {
     "model": "Gemini 4 Hydrogen",
@@ -507,6 +515,22 @@
     "harness": "mini-SWE-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
     "costPerTrial": 2.8864046506717114
+  },
+  {
+    "model": "Mistral 5 Flash",
+    "effort": "Max",
+    "fraction": 0.444444444444444,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 0.9029995317507875
+  },
+  {
+    "model": "Mistral 5 Nano",
+    "effort": "Max",
+    "fraction": 0.328282828282828,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 0.7534507618231665
   },
   {
     "model": "GPT-6 Luna",

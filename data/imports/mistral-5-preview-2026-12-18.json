@@ -1,0 +1,73 @@
+{
+  "checked": "2026-12-18",
+  "release": "2026-12-17",
+  "announcement": "https://mistral.ai/news/mistral-5/",
+  "snapshot": {
+    "source": "https://raw.githubusercontent.com/adamholter/priors/main/data/snapshots/latest.json.gz",
+    "date": "2026-12-17",
+    "priorsModelId": "mistral-5",
+    "variants": {
+      "Mistral 5 Flash": "mistral-5@max~aa-mistral-5-0-flash-44cb7922",
+      "Mistral 5 Nano": "mistral-5@max~aa-mistral-5-0-nano-50945556"
+    },
+    "why": "MyPriors files both releases under one model ID as configured Artificial Analysis variants, which the importer skips by design. Mapping the ID to one name would merge two releases, so the Max-effort rows were entered by hand with their exact values, costs and source URLs. Artificial Analysis published no other effort level."
+  },
+  "observations": {
+    "Mistral 5 Flash": {
+      "aa-intelligence-index-v5.0.2": {
+        "score": 40.3759719427351,
+        "costUsd": 0.8301968211003626
+      },
+      "aa-frontiercode-2-0": {
+        "score": 24.884696969697,
+        "costUsd": 0.7654058343437802,
+        "harness": "Stirrup"
+      },
+      "aa-terminalbench-v4-1": {
+        "score": 44.4444444444444,
+        "costUsd": 0.9029995317507875,
+        "harness": "mini-SWE-agent"
+      }
+    },
+    "Mistral 5 Nano": {
+      "aa-intelligence-index-v5.0.2": {
+        "score": 35.6428770910356,
+        "costUsd": 0.4785832489006951
+      },
+      "aa-frontiercode-2-0": {
+        "score": 28.163636363636403,
+        "costUsd": 0.3873284042784204,
+        "harness": "Stirrup"
+      },
+      "aa-terminalbench-v4-1": {
+        "score": 32.8282828282828,
+        "costUsd": 0.7534507618231665,
+        "harness": "mini-SWE-agent"
+      }
+    }
+  },
+  "rates": {
+    "source": "https://docs.mistral.ai/inference/pricing",
+    "note": "Preview prices, USD per million tokens, matching the announcement. OpenRouter lists several Mistral endpoint prices without marking the first-party one and shows no cached-read price, so no OpenRouter rate was added.",
+    "Mistral 5 Flash": {
+      "input": 0.21,
+      "cache": 0.025,
+      "output": 0.6
+    },
+    "Mistral 5 Nano": {
+      "input": 0.105,
+      "cache": 0.0125,
+      "output": 0.3
+    }
+  },
+  "openWeights": {
+    "license": "Mistral 5 Ecosystem Open-Weight License (modified MIT; model-as-a-service businesses and organizations above $1B annual revenue need a separate agreement)",
+    "Mistral 5 Flash": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "Mistral 5 Nano": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+  },
+  "planAccess": {
+    "Mistral Vibe Pro": "The announcement says the previews are available to all paid users in Mistral Vibe. Mistral publishes no Vibe pool size, and the 17 December MyPriors snapshot has no Vibe Pro estimate for Mistral 5. Allowance rows p175 and p176 instead cite MindStudio's 18 December Vibe CLI test (https://www.mindstudio.ai/blog/mistral-5-flash-nano-tested; https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage): with pay-as-you-go off, usage drew on a $300 monthly allowance tracked in API-equivalent dollars. The $300 is unsourced there and matches the earlier SSHCodes report. Per-model debit rates are not stated."
+  },
+  "notUsed": "Mistral's own coding figures (an internal 200-PR evaluation and Surge AI win rates) and the Coding Agent Index v2.1 numbers on the model cards are vendor-reported and not in the official AA comparison tables, so they were not imported.",
+  "docsConflict": "docs.mistral.ai/mistral-vibe/terminal/configuration says Mistral Medium 3.5 is not included in Free or Pro plans in the Vibe CLI, while Vibe Code Web limits say sessions use Medium 3.5. Row p11 (Medium 3.5 on Vibe Pro) was not changed here and needs a separate review."
+}

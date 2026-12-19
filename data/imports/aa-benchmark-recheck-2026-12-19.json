@@ -1,0 +1,151 @@
+{
+  "checked": "2026-12-19",
+  "purpose": "Re-check of every FrontierCode-AA 2.0, Terminal-Bench 4.1 and Intelligence Index v5.1 row against Artificial Analysis's current evaluation pages.",
+  "method": {
+    "frontierCode": "cost per task = evaluation run total / 132 tasks (https://artificialanalysis.ai/evaluations/frontiercode-2-0)",
+    "terminalBench": "cost per trial = evaluation run total / 66 tasks, AA's published per-task convention (https://artificialanalysis.ai/evaluations/terminalbench-4-1)",
+    "intelligence51": "42 of 80 rows also appear on the FrontierCode or Terminal-Bench evaluation pages and match exactly; the other 38 effort variants appear only on each model's page."
+  },
+  "result": "All other matched rows agree with AA to within rounding.",
+  "corrections": [
+    {
+      "benchmark": "FrontierCode-AA 2.0",
+      "model": "Gemini Helium",
+      "effort": "Xhigh",
+      "before": {
+        "pass": 40.2,
+        "fcTask": null
+      },
+      "after": {
+        "pass": 40.161742,
+        "fcTask": 3.3153771803568186
+      },
+      "aaRunTotal": 437.62978780710006,
+      "tasks": 132
+    },
+    {
+      "benchmark": "FrontierCode-AA 2.0",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "effort": "Max",
+      "before": {
+        "pass": 28.4,
+        "fcTask": null
+      },
+      "after": {
+        "pass": 28.404444,
+        "fcTask": 0.4571306885636968
+      },
+      "aaRunTotal": 60.34125089040798,
+      "tasks": 132
+    },
+    {
+      "benchmark": "FrontierCode-AA 2.0",
+      "model": "Claude Haiku 5.5",
+      "effort": "Max",
+      "before": {
+        "pass": 34.932551,
+        "fcTask": 0.460503
+      },
+      "after": {
+        "pass": 34.932551,
+        "fcTask": 2.118042296585397
+      },
+      "aaRunTotal": 279.58158314927243,
+      "tasks": 132
+    },
+    {
+      "benchmark": "FrontierCode-AA 2.0",
+      "model": "GPT-6 Luna",
+      "effort": "Max",
+      "before": {
+        "pass": 25.174773,
+        "fcTask": 0.175923
+      },
+      "after": {
+        "pass": 25.174773,
+        "fcTask": 0.2241298772006492
+      },
+      "aaRunTotal": 29.585143790485695,
+      "tasks": 132
+    },
+    {
+      "benchmark": "FrontierCode-AA 2.0",
+      "model": "Grok 4.7",
+      "effort": "Xhigh",
+      "before": {
+        "pass": 28.876414,
+        "fcTask": 13.834941
+      },
+      "after": {
+        "pass": 28.876414,
+        "fcTask": 20.332621558567244
+      },
+      "aaRunTotal": 2683.906045730876,
+      "tasks": 132
+    },
+    {
+      "benchmark": "Terminal-Bench 4.1",
+      "model": "Gemini Helium",
+      "effort": "Xhigh",
+      "before": {
+        "fraction": 0.616,
+        "costPerTrial": null
+      },
+      "after": {
+        "fraction": 0.616161616161616,
+        "costPerTrial": 3.84748488150682
+      },
+      "aaRunTotal": 253.93400217945012,
+      "tasks": 66
+    },
+    {
+      "benchmark": "Terminal-Bench 4.1",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "effort": "Max",
+      "before": {
+        "fraction": 0.53,
+        "costPerTrial": null
+      },
+      "after": {
+        "fraction": 0.53030303030303,
+        "costPerTrial": 1.257477209543897
+      },
+      "aaRunTotal": 82.99349582989721,
+      "tasks": 66
+    },
+    {
+      "benchmark": "Terminal-Bench 4.1",
+      "model": "Claude Opus 5.5",
+      "effort": "Max",
+      "before": {
+        "fraction": 0.590909090909091,
+        "costPerTrial": 13.109276120148785
+      },
+      "after": {
+        "fraction": 0.590909090909091,
+        "costPerTrial": 14.223495876595814
+      },
+      "aaRunTotal": 938.7507278553237,
+      "tasks": 66
+    },
+    {
+      "benchmark": "Terminal-Bench 4.1",
+      "model": "Grok 4.7",
+      "effort": "Xhigh",
+      "before": {
+        "fraction": 0.242424242424242,
+        "costPerTrial": 12.426062537369733
+      },
+      "after": {
+        "fraction": 0.242424242424242,
+        "costPerTrial": 20.442272140026233
+      },
+      "aaRunTotal": 1349.1899612417315,
+      "tasks": 66
+    }
+  ],
+  "notVerifiable": [
+    "Intelligence Index v5.0.2 scores and aaTask costs: AA now publishes v5.1 only, so these stay as checked on 2026-12-06 to 2026-12-16.",
+    "Mistral 5 Nano is not on the evaluation pages; its model page's embedded data matches our FrontierCode and Terminal-Bench values."
+  ]
+}

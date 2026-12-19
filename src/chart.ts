@@ -164,6 +164,7 @@ const listedBenchModels = [
       ...data.benchmarkCosts,
       ...data.ramp,
       ...data.deepswe,
+      ...data.intelligence51,
       ...data.aaTerminalRuns,
       ...data.codingAgentIndex,
       ...data.terminalTrials.map((r) => ({ model: r[0] })),
@@ -896,9 +897,7 @@ function selectedPointComparison() {
     ? ([Math.min(...paired), Math.max(...paired)] as ValueRange)
     : independent;
   const delta = b.score - a.score;
-  const unit = ["intelligence", "codingIndex"].includes(evaluation)
-    ? "points"
-    : "percentage points";
+  const unit = pointScale(evaluation) ? "points" : "percentage points";
   const name = (p: ScorePoint, other: ScorePoint) =>
     p.model.replace(/^Claude\s+/i, "") +
     " " +
@@ -1146,6 +1145,13 @@ const repositoryRuns: Record<string, Map<string, RepositoryRun>> = {
     data.deepswe.map((run) => [frontierKey(run.model, run.effort), run]),
   ),
 };
+const intelligence51Runs = new Map(
+  data.intelligence51.map((run) => [frontierKey(run.model, run.effort), run]),
+);
+// Index points, not success percentages: scores keep their published units.
+function pointScale(evaluation: string) {
+  return ["intelligence", "intelligence51", "codingIndex"].includes(evaluation);
+}
 const codingIndexSource =
   "https://artificialanalysis.ai/methodology/coding-agents-benchmarking/";
 const codingIndexRuns = new Map<string, CodingAgentRun[]>();
@@ -1228,9 +1234,16 @@ const plotEvaluations: Record<
     source: data.sources.terminalSource,
   },
   intelligence: {
-    name: "AA Intelligence Index",
+    name: "AA Intelligence Index v5.0.2",
     measures: "general reasoning",
     axis: "Intelligence Index points",
+    unit: "weighted task attempts",
+    source: data.sources.aa,
+  },
+  intelligence51: {
+    name: "AA Intelligence Index v5.1",
+    measures: "general reasoning, current version",
+    axis: "Intelligence Index v5.1 points",
     unit: "weighted task attempts",
     source: data.sources.aa,
   },
@@ -1282,6 +1295,17 @@ function plotScore(
       context: item.terminal?.harness,
       cost: item.terminal?.costPerTrial,
     };
+  if (evaluation === "intelligence51") {
+    const run = intelligence51Runs.get(frontierKey(item.model, item.effort));
+    return run
+      ? {
+          score: run.score,
+          source: run.source,
+          context: run.configuration,
+          cost: run.costPerTask,
+        }
+      : {};
+  }
   if (evaluation === "intelligence")
     return {
       score: item.intelligence,
@@ -1883,7 +1907,7 @@ function plotAmounts(
       return null;
     return [(price * cost) / item.value[1], (price * cost) / item.value[0]];
   }
-  const weight = ["intelligence", "codingIndex"].includes(evaluation)
+  const weight = pointScale(evaluation)
     ? 1
     : finite(score)
       ? score / 100
@@ -3344,10 +3368,7 @@ function comparisonVariants(
             scoreText:
               candidate.result.score.toFixed(
                 ["codingIndex", "atlas"].includes(evaluation) ? 0 : 1,
-              ) +
-              (["codingIndex", "intelligence"].includes(evaluation)
-                ? " pts"
-                : "%"),
+              ) + (pointScale(evaluation) ? " pts" : "%"),
             valueSource:
               metric === "attemptCost"
                 ? result.source
@@ -3745,7 +3766,7 @@ function renderScoreFigure(
           fee: "Score vs monthly fee",
           tasks:
             "Score vs monthly " +
-            (["intelligence", "codingIndex"].includes(evaluation)
+            (pointScale(evaluation)
               ? "attempts"
               : evaluation === "frontier"
                 ? "task equivalents"
@@ -3777,14 +3798,16 @@ function renderScoreFigure(
         ? " · no " +
           (isSubscriptionCost(metric) ? "cost data" : "data") +
           " for these plans"
-        : count < plans.length
-          ? " · " +
-            count +
-            "/" +
-            plans.length +
-            " " +
-            (isSubscriptionCost(metric) ? "cost estimates" : "plans")
-          : "");
+        : !count
+          ? " · other models and levels only"
+          : count < plans.length
+            ? " · " +
+              count +
+              "/" +
+              plans.length +
+              " " +
+              (isSubscriptionCost(metric) ? "cost estimates" : "plans")
+            : "");
   }
   scoreFigure.classList.toggle("subscription-cost", subscriptionCost);
   function paired(run: Run) {
@@ -3807,9 +3830,7 @@ function renderScoreFigure(
   const nearest = closestEfforts(common);
   const axis = plotAxis(metric, definition.unit);
   const showsAllowance = metric === "value";
-  const suffix = ["intelligence", "codingIndex"].includes(evaluation)
-    ? " pts"
-    : "%";
+  const suffix = pointScale(evaluation) ? " pts" : "%";
   scorePoints = [];
   resolvedScoreChoices = new Map();
   const incomplete: UnavailableScore[] = [];
@@ -4039,7 +4060,7 @@ function renderScoreFigure(
   );
   const xMax = highest > 0 ? usageAxisMaximum(highest) : 1;
   const scoreScale =
-    evaluation === "intelligence"
+    pointScale(evaluation) && evaluation !== "codingIndex"
       ? Math.max(100, ...incomplete.map((p) => p.score || 0))
       : 100;
   const details = incomplete
@@ -4219,7 +4240,7 @@ function renderScoreFigure(
         i +
         '%">' +
         Number((yMin + ((yMax - yMin) * i) / 100).toFixed(1)) +
-        (["intelligence", "codingIndex"].includes(evaluation) ? "" : "%") +
+        (pointScale(evaluation) ? "" : "%") +
         "</span>",
     )
     .join("");
@@ -4429,6 +4450,8 @@ function renderScoreFigure(
             "Estimated resolutions use the measured pass rate and average inference cost per attempt.",
           intelligence:
             "Estimated attempts use the weighted average cost per Intelligence Index task.",
+          intelligence51:
+            "Estimated attempts use the weighted average cost per Intelligence Index v5.1 task, where Artificial Analysis publishes one for that exact setting.",
           codingIndex:
             "Estimated attempts use the published average API cost across the three Coding Agent Index benchmarks.",
           atlas:
@@ -4787,7 +4810,8 @@ function renderChart(names = comparedPlans) {
             deepswe: "DeepSWE",
             frontier: "FrontierCode",
             terminal: "Terminal-Bench",
-            intelligence: "AA Index",
+            intelligence: "AA Index v5.0.2",
+            intelligence51: "AA Index v5.1",
           } as Record<string, string>
         )[evaluation];
         const score =
@@ -4797,9 +4821,7 @@ function renderChart(names = comparedPlans) {
             ? link(
                 benchmarkScore.source,
                 benchmarkScore.score.toFixed(1) +
-                  (["intelligence", "codingIndex"].includes(evaluation)
-                    ? " pts"
-                    : "%") +
+                  (pointScale(evaluation) ? " pts" : "%") +
                   " " +
                   scoreLabel,
                 "chart-coding-score",

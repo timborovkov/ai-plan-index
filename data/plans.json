@@ -227,13 +227,14 @@
     "credit": null,
     "cloud": "Hosted",
     "dictation": "—",
-    "models": "Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
+    "models": "Gemini 4 Neon, Gemini Helium, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
     "usage": "Expanded limits; $10 Google Cloud credits.",
     "extras": "5 TB, Flow, NotebookLM. Remote Agents are rolling out to personal accounts.",
     "feature": "https://antigravity.google/docs/remote-agents",
     "modelAccess": {
       "included": [
         "Gemini 4 Neon",
+        "Gemini Helium",
         "Gemini 4 Hydrogen",
         "Gemini 4 Carbon"
       ],
@@ -243,8 +244,8 @@
         "Gemini 3.8 Flash"
       ],
       "source": "https://antigravity.google/docs/models/",
-      "checked": "2026-12-06",
-      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
+      "checked": "2026-12-18",
+      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Helium, Hydrogen and Carbon share the Gemini quota (Helium added 18 December 2026). Helium, Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
     },
     "cloudNote": "Gradual rollout · personal accounts"
   },
@@ -257,13 +258,14 @@
     "credit": null,
     "cloud": "Hosted",
     "dictation": "—",
-    "models": "Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
+    "models": "Gemini 4 Neon, Gemini Helium, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
     "usage": "Higher Antigravity and Gemini usage; $40 Google Cloud credits.",
     "extras": "20 TB, higher Flow limits. Remote Agents are rolling out.",
     "feature": "https://antigravity.google/docs/remote-agents",
     "modelAccess": {
       "included": [
         "Gemini 4 Neon",
+        "Gemini Helium",
         "Gemini 4 Hydrogen",
         "Gemini 4 Carbon"
       ],
@@ -273,8 +275,8 @@
         "Gemini 3.8 Flash"
       ],
       "source": "https://antigravity.google/docs/models/",
-      "checked": "2026-12-06",
-      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
+      "checked": "2026-12-18",
+      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Helium, Hydrogen and Carbon share the Gemini quota (Helium added 18 December 2026). Helium, Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
     },
     "cloudNote": "Gradual rollout · personal accounts"
   },
@@ -287,13 +289,14 @@
     "credit": null,
     "cloud": "Hosted",
     "dictation": "—",
-    "models": "Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
+    "models": "Gemini 4 Neon, Gemini Helium, Gemini 4 Hydrogen, Gemini 4 Carbon; Opus 5.5 and Sonnet 5.5 in Antigravity with a separate Claude quota",
     "usage": "Highest Antigravity agent limits among the listed Google AI plans.",
     "extras": "30 TB and $100 Google Cloud credits. Remote Agents are rolling out.",
     "feature": "https://antigravity.google/docs/remote-agents",
     "modelAccess": {
       "included": [
         "Gemini 4 Neon",
+        "Gemini Helium",
         "Gemini 4 Hydrogen",
         "Gemini 4 Carbon"
       ],
@@ -303,8 +306,8 @@
         "Gemini 3.8 Flash"
       ],
       "source": "https://antigravity.google/docs/models/",
-      "checked": "2026-12-06",
-      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Hydrogen and Carbon share the Gemini quota. Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
+      "checked": "2026-12-18",
+      "note": "Paid Antigravity access; standard Pro trials have fewer models. Neon, Helium, Hydrogen and Carbon share the Gemini quota (Helium added 18 December 2026). Helium, Hydrogen and Carbon usage estimates assume the same API-dollar quota debit as Neon; they are alternatives, not additional allowances. Opus 5.5 and Sonnet 5.5 are available in Antigravity on a separate, unquantified Claude quota; they are catalogued in the plan listing but excluded from comparison charts and model pickers because they are not Google-made models. The current model table lists Argon and 3.8 Flash as Enterprise-only, superseding older consumer access announcements."
     },
     "cloudNote": "Gradual rollout · personal accounts"
   },
@@ -376,7 +379,7 @@
     "models": "Limited model selection.",
     "usage": "Light coding quota, unlimited inline edits and Tab.",
     "extras": "",
-    "feature": "https://docs.devin.ai/"
+    "feature": "https://docs.devin.ai/get-started/devin-intro"
   },
   {
     "name": "Devin Pro",
@@ -390,7 +393,7 @@
     "models": "OpenAI, Claude, Gemini and Grok; SWE-2 on paid tiers",
     "usage": "Higher quotas; extra usage at API pricing.",
     "extras": "Devin Cloud, SWE-2, and ChatGPT plan sign-in.",
-    "feature": "https://docs.devin.ai/"
+    "feature": "https://docs.devin.ai/get-started/devin-intro"
   },
   {
     "name": "Devin Max",
@@ -404,13 +407,13 @@
     "models": "OpenAI, Claude, Gemini and Grok; SWE-2 on paid tiers",
     "usage": "Higher quotas than Pro.",
     "extras": "Devin Cloud and Bots; ChatGPT plan sign-in.",
-    "feature": "https://docs.devin.ai/"
+    "feature": "https://docs.devin.ai/get-started/devin-intro"
   },
   {
     "name": "Factory Free",
     "cat": "Coding tools",
     "price": 0,
-    "src": "https://docs.factory.com/pricing/individuals",
+    "src": "https://factory.com/pricing",
     "currency": "USD",
     "credit": null,
     "cloud": "—",
@@ -424,7 +427,7 @@
     "name": "Factory Pro",
     "cat": "Coding tools",
     "price": 20,
-    "src": "https://docs.factory.com/pricing/individuals",
+    "src": "https://factory.com/pricing",
     "currency": "USD",
     "credit": null,
     "cloud": "Hosted",
@@ -438,7 +441,7 @@
     "name": "Factory Plus",
     "cat": "Coding tools",
     "price": 100,
-    "src": "https://docs.factory.com/pricing/individuals",
+    "src": "https://factory.com/pricing",
     "currency": "USD",
     "credit": null,
     "cloud": "Hosted",
@@ -452,7 +455,7 @@
     "name": "Factory Max",
     "cat": "Coding tools",
     "price": 200,
-    "src": "https://docs.factory.com/pricing/individuals",
+    "src": "https://factory.com/pricing",
     "currency": "USD",
     "credit": null,
     "cloud": "Hosted",
@@ -921,7 +924,7 @@
     "usage": "4.1B credits per month, subject to model rates.",
     "extras": "Use within eligible coding clients. Discounted quota consumption during published hours.",
     "src": "https://mimo.mi.com/docs/en-US/price/token-plan",
-    "feature": "https://mimo.mi.com/docs/price"
+    "feature": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go"
   },
   {
     "name": "MiMo Token Plan Standard",
@@ -933,7 +936,7 @@
     "usage": "11B credits per month, subject to model rates.",
     "extras": "Use within eligible coding clients. Discounted quota consumption during published hours.",
     "src": "https://mimo.mi.com/docs/en-US/price/token-plan",
-    "feature": "https://mimo.mi.com/docs/price"
+    "feature": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go"
   },
   {
     "name": "MiMo Token Plan Pro",
@@ -945,7 +948,7 @@
     "usage": "38B credits per month, subject to model rates.",
     "extras": "Use within eligible coding clients. Discounted quota consumption during published hours.",
     "src": "https://mimo.mi.com/docs/en-US/price/token-plan",
-    "feature": "https://mimo.mi.com/docs/price"
+    "feature": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go"
   },
   {
     "name": "MiMo Token Plan Max",
@@ -957,7 +960,7 @@
     "usage": "82B credits per month, subject to model rates.",
     "extras": "Use within eligible coding clients. Discounted quota consumption during published hours.",
     "src": "https://mimo.mi.com/docs/en-US/price/token-plan",
-    "feature": "https://mimo.mi.com/docs/price"
+    "feature": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go"
   },
   {
     "name": "ChatGPT Go",
@@ -989,7 +992,7 @@
     "price": 0,
     "cloud": "Verify",
     "dictation": "—",
-    "models": "Eligible Antigravity agent models",
+    "models": "Gemini Helium (default) and Gemini 4 Hydrogen",
     "usage": "Baseline agent quota refreshes weekly.",
     "extras": "Use the Antigravity app, CLI, IDE extensions or Python SDK.",
     "src": "https://antigravity.google/pricing",
@@ -1094,7 +1097,7 @@
     "usage": "$20 of monthly agent usage.",
     "extras": "Included usage covers eligible Warp app, Agent CLI and Oz cloud work at metered rates. Usage top-ups are available.",
     "src": "https://www.warp.dev/pricing?product=warp",
-    "feature": "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+    "feature": "https://docs.warp.dev/support-and-community/plans-and-billing/usage-and-billing/"
   },
   {
     "name": "Warp Max",
@@ -1106,7 +1109,7 @@
     "usage": "$200 of monthly agent usage.",
     "extras": "Included usage covers eligible Warp app, Agent CLI and Oz cloud work at metered rates. Usage top-ups are available.",
     "src": "https://www.warp.dev/pricing?product=warp",
-    "feature": "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+    "feature": "https://docs.warp.dev/support-and-community/plans-and-billing/usage-and-billing/"
   },
   {
     "name": "Warp Business",
@@ -1118,7 +1121,7 @@
     "usage": "$20 of monthly agent usage per paid seat.",
     "extras": "Included usage covers eligible Warp app, Agent CLI and Oz cloud work at metered rates. Usage top-ups are available.",
     "src": "https://www.warp.dev/pricing?product=warp",
-    "feature": "https://docs.warp.dev/support-and-community/plans-and-billing/credits",
+    "feature": "https://docs.warp.dev/support-and-community/plans-and-billing/usage-and-billing/",
     "billingUnit": "seat",
     "audience": "Team seat"
   },
@@ -1132,7 +1135,7 @@
     "usage": "$150 of shared monthly eligible usage. The platform fee is $3 per agent hour. Inference and compute have separate rates.",
     "extras": "Flat team fee plus usage. Supports provider keys and team-managed inference.",
     "src": "https://www.warp.dev/pricing?product=factories",
-    "feature": "https://docs.warp.dev/factories/managing-plans-and-billing/",
+    "feature": "https://docs.warp.dev/support-and-community/plans-and-billing/factory-billing/",
     "audience": "Team workspace"
   },
   {
@@ -1248,6 +1251,19 @@
     "extras": "Use supported coding clients such as Claude Code or OpenCode. Your client supplies execution.",
     "src": "https://ollama.com/pricing",
     "feature": "https://ollama.com/blog/launch"
+  },
+  {
+    "name": "Ollama Team",
+    "price": 500,
+    "cat": "Model subscriptions",
+    "audience": "Team workspace",
+    "cloud": "API only",
+    "models": "Ollama-hosted open models including DeepSeek, Kimi, GLM and MiniMax",
+    "dictation": "—",
+    "usage": "$1,000 of monthly cloud inference credits at Ollama’s published model rates, shared by unlimited team members. Ten concurrent requests.",
+    "extras": "Flat team price with centralized billing and administration. Purchased credits are used after the included credits; unused included credits do not roll over.",
+    "src": "https://ollama.com/pricing",
+    "feature": "https://docs.ollama.com/teams/usage"
   },
   {
     "name": "Qwen Token Plan Standard",
@@ -1384,7 +1400,7 @@
   {
     "name": "Grok direct API",
     "models": "Grok models on the xAI API",
-    "src": "https://docs.x.ai/developers/pricing",
+    "src": "https://docs.grok.com/developers/pricing",
     "cat": "Pay-per-token APIs",
     "price": 0,
     "cloud": "API only",
@@ -1398,7 +1414,7 @@
     "cat": "AI company subscriptions",
     "price": 0,
     "src": "https://grok.com/pricing",
-    "feature": "https://cursor.com/docs/models-and-pricing",
+    "feature": "https://docs.grok.com/build/agents-window/models-and-pricing",
     "checkout": "https://grok.com/?referrer=pricing",
     "cloud": "—",
     "dictation": "—",
@@ -1411,7 +1427,7 @@
     "cat": "AI company subscriptions",
     "price": 8,
     "src": "https://grok.com/pricing",
-    "feature": "https://cursor.com/docs/models-and-pricing",
+    "feature": "https://docs.grok.com/build/agents-window/models-and-pricing",
     "checkout": "https://grok.com/dashboard/billing?openUpgrade=true&tier=plus&yearly=false",
     "cloud": "—",
     "dictation": "Grok Voice",
@@ -1426,7 +1442,7 @@
         "Composer 2.5"
       ],
       "extraUsage": [],
-      "source": "https://cursor.com/docs/models-and-pricing",
+      "source": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "checked": "2026-12-12",
       "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
     }
@@ -1437,7 +1453,7 @@
     "personalAgent": "Grok Bot",
     "price": 30,
     "src": "https://grok.com/pricing",
-    "feature": "https://cursor.com/docs/cloud-agent",
+    "feature": "https://docs.grok.com/build/agents-window/cloud-agent",
     "checkout": "https://grok.com/dashboard/billing?openUpgrade=true&tier=premium&yearly=false",
     "cloud": "Hosted",
     "dictation": "Grok Voice",
@@ -1452,7 +1468,7 @@
         "Composer 2.5"
       ],
       "extraUsage": [],
-      "source": "https://cursor.com/docs/models-and-pricing",
+      "source": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "checked": "2026-12-12",
       "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
     }
@@ -1463,7 +1479,7 @@
     "personalAgent": "Grok Bot",
     "price": 100,
     "src": "https://grok.com/pricing",
-    "feature": "https://cursor.com/docs/cloud-agent",
+    "feature": "https://docs.grok.com/build/agents-window/cloud-agent",
     "checkout": "https://grok.com/dashboard/billing?openUpgrade=true&tier=super&yearly=false",
     "cloud": "Hosted",
     "dictation": "Grok Voice",
@@ -1478,7 +1494,7 @@
         "Composer 2.5"
       ],
       "extraUsage": [],
-      "source": "https://cursor.com/docs/models-and-pricing",
+      "source": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "checked": "2026-12-12",
       "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
     }
@@ -1489,7 +1505,7 @@
     "personalAgent": "Grok Bot",
     "price": 200,
     "src": "https://grok.com/pricing",
-    "feature": "https://cursor.com/docs/cloud-agent",
+    "feature": "https://docs.grok.com/build/agents-window/cloud-agent",
     "checkout": "https://grok.com/dashboard/billing?openUpgrade=true&tier=ultra&yearly=false",
     "cloud": "Hosted",
     "dictation": "Grok Voice",
@@ -1505,7 +1521,7 @@
         "Composer 2.5"
       ],
       "extraUsage": [],
-      "source": "https://cursor.com/docs/models-and-pricing",
+      "source": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "checked": "2026-12-12",
       "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
     }
@@ -1516,7 +1532,7 @@
     "personalAgent": "Grok Bot",
     "price": 30,
     "src": "https://docs.grok.com/x-subscription/pricing",
-    "feature": "https://docs.x.ai/x-subscription/team-plans",
+    "feature": "https://docs.grok.com/x-subscription/team-plans",
     "checkout": "https://grok.com/dashboard/members?modal=create-team&tier=premium",
     "audience": "Team seat",
     "cloud": "Hosted",
@@ -1533,7 +1549,7 @@
         "Composer 2.5"
       ],
       "extraUsage": [],
-      "source": "https://cursor.com/docs/models-and-pricing",
+      "source": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "checked": "2026-12-12",
       "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
     }
@@ -1544,7 +1560,7 @@
     "personalAgent": "Grok Bot",
     "price": 100,
     "src": "https://docs.grok.com/x-subscription/pricing",
-    "feature": "https://docs.x.ai/x-subscription/team-plans",
+    "feature": "https://docs.grok.com/x-subscription/team-plans",
     "checkout": "https://grok.com/dashboard/members?modal=create-team&tier=super",
     "audience": "Team seat",
     "cloud": "Hosted",
@@ -1561,7 +1577,7 @@
         "Composer 2.5"
       ],
       "extraUsage": [],
-      "source": "https://cursor.com/docs/models-and-pricing",
+      "source": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "checked": "2026-12-12",
       "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
     }
@@ -1572,7 +1588,7 @@
     "personalAgent": "Grok Bot",
     "price": 200,
     "src": "https://docs.grok.com/x-subscription/pricing",
-    "feature": "https://docs.x.ai/x-subscription/team-plans",
+    "feature": "https://docs.grok.com/x-subscription/team-plans",
     "checkout": "https://grok.com/dashboard/members?modal=create-team&tier=ultra",
     "audience": "Team seat",
     "cloud": "Hosted",
@@ -1589,7 +1605,7 @@
         "Composer 2.5"
       ],
       "extraUsage": [],
-      "source": "https://cursor.com/docs/models-and-pricing",
+      "source": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "checked": "2026-12-12",
       "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
     }
@@ -1615,7 +1631,7 @@
         "Composer 2.5"
       ],
       "extraUsage": [],
-      "source": "https://cursor.com/docs/models-and-pricing",
+      "source": "https://docs.grok.com/build/agents-window/models-and-pricing",
       "checked": "2026-12-12",
       "note": "Grok Build includes first-party Grok models and Composer 2.5 on a shared weekly pool. Third-party models are separately billed where offered. Reasoning settings shown are benchmark settings, not a guarantee of a matching app control."
     }
@@ -1865,7 +1881,7 @@
     "name": "Windsurf Pro",
     "cat": "Coding tools",
     "price": 20,
-    "src": "https://windsurf.com/pricing",
+    "src": "https://devin.ai/pricing",
     "currency": "USD",
     "credit": null,
     "cloud": "Hosted",
@@ -1879,7 +1895,7 @@
     "name": "Windsurf Max",
     "cat": "Coding tools",
     "price": 200,
-    "src": "https://windsurf.com/pricing",
+    "src": "https://devin.ai/pricing",
     "currency": "USD",
     "credit": null,
     "cloud": "Hosted",
@@ -1991,7 +2007,7 @@
     "name": "OpenDesign Go",
     "cat": "Model subscriptions",
     "price": 10,
-    "src": "https://opendesign.ai/pricing",
+    "src": "https://open-design.ai/pricing/",
     "currency": "USD",
     "credit": null,
     "cloud": "—",
@@ -2005,7 +2021,7 @@
     "name": "OpenDesign Go Plus",
     "cat": "Model subscriptions",
     "price": 20,
-    "src": "https://opendesign.ai/pricing",
+    "src": "https://open-design.ai/pricing/",
     "currency": "USD",
     "credit": null,
     "cloud": "—",
@@ -2019,7 +2035,7 @@
     "name": "OpenDesign Go Pro",
     "cat": "Model subscriptions",
     "price": 100,
-    "src": "https://opendesign.ai/pricing",
+    "src": "https://open-design.ai/pricing/",
     "currency": "USD",
     "credit": null,
     "cloud": "—",

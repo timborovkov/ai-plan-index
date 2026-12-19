@@ -65,9 +65,11 @@ try {
                 const value = item.value;
                 const canTask =
                   matched && comparable && value && positive(cost);
-                const weight = ["intelligence", "codingIndex"].includes(
-                  evaluation,
-                )
+                const weight = [
+                  "intelligence",
+                  "intelligence51",
+                  "codingIndex",
+                ].includes(evaluation)
                   ? 1
                   : finite(score)
                     ? score / 100

@@ -440,7 +440,7 @@
     "effort": "Max",
     "turnCost": 0.07024316,
     "turnSource": "https://t3.codes",
-    "fcTask": 0.175923,
+    "fcTask": 0.2241298772006492,
     "pass": 25.174773,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 0.151956,
@@ -504,7 +504,7 @@
     "effort": "Xhigh",
     "turnCost": 1.836266,
     "turnSource": "https://mypriors.com/benchmarks/t3-cost-per-turn",
-    "fcTask": 13.834941,
+    "fcTask": 20.332621558567244,
     "pass": 28.876414,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 7.771539,
@@ -629,6 +629,19 @@
       "window": "2026-12-07 to 2026-12-13",
       "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 8,882 turns with token counts from 239 T3 Code users, 2026-12-07 to 2026-12-13"
     }
+  },
+  {
+    "model": "Gemini Helium",
+    "effort": "Xhigh",
+    "turnCost": null,
+    "turnSource": null,
+    "fcTask": 3.3153771803568186,
+    "pass": 40.161742,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "aaTask": null,
+    "aaScore": null,
+    "aaSource": null,
+    "sampleNote": "Released 18 December 2026. FrontierCode-AA 2.0 score and cost per task (run total over 132 tasks) from Artificial Analysis's evaluation page, checked 19 December. Its Intelligence Index is v5.1 only (see the v5.1 benchmark), so no v5.0.2 score is recorded. Not yet in the MyPriors snapshot or T3 telemetry."
   },
   {
     "model": "Gemini 4 Hydrogen",
@@ -923,12 +936,12 @@
     "effort": "Max",
     "turnCost": null,
     "turnSource": null,
-    "fcTask": null,
-    "pass": 28.4,
+    "fcTask": 0.4571306885636968,
+    "pass": 28.404444,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 0.86,
     "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
-    "sampleNote": "Exact 1214 release. Checked 2026-12-16. FrontierCode-AA 2.0 is 28.4; Intelligence Index v5.0.2 (Max) is 41 (40.64) at $0.86 per index task. T3 turn cost is not yet published for this release.",
+    "sampleNote": "Exact 1214 release. Checked 2026-12-16; FrontierCode-AA 2.0 score and cost per task (run total over 132 tasks) refreshed from Artificial Analysis's evaluation page on 2026-12-19. Intelligence Index v5.0.2 (Max) is 41 (40.64) at $0.86 per index task. T3 turn cost is not yet published for this release.",
     "aaScore": 41
   },
   {
@@ -1222,7 +1235,7 @@
     "effort": "Max",
     "turnCost": 0.10703211,
     "turnSource": "https://t3.codes",
-    "fcTask": 0.460503,
+    "fcTask": 2.118042296585397,
     "pass": 34.932551,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 0.411007,
@@ -1733,6 +1746,32 @@
     "aaScore": 4.297162,
     "aaSource": "https://artificialanalysis.ai/models/mistral-small-4",
     "sampleNote": "FrontierCode published a mean rubric score of zero for this configuration."
+  },
+  {
+    "model": "Mistral 5 Flash",
+    "effort": "Max",
+    "turnCost": null,
+    "turnSource": null,
+    "fcTask": 0.7654058343437802,
+    "pass": 24.884696969697,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "aaTask": 0.8301968211003626,
+    "aaScore": 40.3759719427351,
+    "aaSource": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+    "sampleNote": "Public preview released 17 December 2026. Artificial Analysis measured Max effort only; Mistral's default is High. Entered by hand from the 17 December MyPriors snapshot, which files Flash and Nano under one model ID. T3 turn cost is not yet published."
+  },
+  {
+    "model": "Mistral 5 Nano",
+    "effort": "Max",
+    "turnCost": null,
+    "turnSource": null,
+    "fcTask": 0.3873284042784204,
+    "pass": 28.163636363636403,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "aaTask": 0.4785832489006951,
+    "aaScore": 35.6428770910356,
+    "aaSource": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+    "sampleNote": "Public preview released 17 December 2026. Artificial Analysis measured Max effort only; Mistral's default is High. Entered by hand from the 17 December MyPriors snapshot, which files Flash and Nano under one model ID. T3 turn cost is not yet published."
   },
   {
     "model": "MiMo V2.6 Pro",

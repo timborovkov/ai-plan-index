@@ -133,7 +133,7 @@
     "kind": "Shared agent and cloud charges",
     "source": "https://www.warp.dev/pricing?product=warp",
     "method": "Monthly per-seat balance. Warp-provided inference is priced at public API rates. Eligible cloud runs also incur hosted compute and billable agent time. An inference-only scenario requires local usage and omits separately metered tools.",
-    "methodSource": "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+    "methodSource": "https://docs.warp.dev/support-and-community/plans-and-billing/usage-and-billing/"
   },
   {
     "plan": "Warp Max",
@@ -141,7 +141,7 @@
     "kind": "Shared agent and cloud charges",
     "source": "https://www.warp.dev/pricing?product=warp",
     "method": "Monthly per-seat balance. Warp-provided inference is priced at public API rates. Eligible cloud runs also incur hosted compute and billable agent time. An inference-only scenario requires local usage and omits separately metered tools.",
-    "methodSource": "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+    "methodSource": "https://docs.warp.dev/support-and-community/plans-and-billing/usage-and-billing/"
   },
   {
     "plan": "Warp Business",
@@ -149,7 +149,7 @@
     "kind": "Shared agent and cloud charges",
     "source": "https://www.warp.dev/pricing?product=warp",
     "method": "Monthly per-seat balance. Warp-provided inference is priced at public API rates. Eligible cloud runs also incur hosted compute and billable agent time. An inference-only scenario requires local usage and omits separately metered tools.",
-    "methodSource": "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+    "methodSource": "https://docs.warp.dev/support-and-community/plans-and-billing/usage-and-billing/"
   },
   {
     "plan": "Warp Factories Scale",
@@ -157,7 +157,7 @@
     "kind": "Shared agent and cloud charges",
     "source": "https://www.warp.dev/pricing?product=factories",
     "method": "Monthly team balance for eligible Factory usage. Warp-provided inference is priced at public API rates. Hosted compute and billable agent time draw from the same allowance.",
-    "methodSource": "https://docs.warp.dev/support-and-community/plans-and-billing/credits"
+    "methodSource": "https://docs.warp.dev/support-and-community/plans-and-billing/usage-and-billing/"
   },
   {
     "plan": "Amp Megawatt",

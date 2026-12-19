@@ -548,7 +548,7 @@
       "atlas": 57
     },
     "costPerTask": 2.94,
-    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/kimi-code-cli-vs-qwen-code",
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
     "checked": "2026-12-05",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
@@ -564,7 +564,7 @@
       "atlas": 56
     },
     "costPerTask": 0.56,
-    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/kimi-code-cli-vs-qwen-code",
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
     "checked": "2026-12-05",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
@@ -580,7 +580,7 @@
       "atlas": 24
     },
     "costPerTask": 0.34,
-    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/kimi-code-cli-vs-qwen-code",
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
     "checked": "2026-12-05",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
@@ -596,7 +596,7 @@
       "atlas": 55
     },
     "costPerTask": 0.54,
-    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/kimi-code-cli-vs-qwen-code",
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
     "checked": "2026-12-05",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
@@ -612,7 +612,7 @@
       "atlas": 22
     },
     "costPerTask": 0.17,
-    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/kimi-code-cli-vs-qwen-code",
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
     "checked": "2026-12-05",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
@@ -771,9 +771,9 @@
       "terminal": 13,
       "atlas": 40
     },
-    "costPerTask": 0.62,
+    "costPerTask": 0.61,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-muse-code",
-    "checked": "2026-12-05",
+    "checked": "2026-12-19",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {

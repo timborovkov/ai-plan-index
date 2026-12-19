@@ -1,0 +1,44 @@
+{
+  "checked": "2026-12-18",
+  "release": "2026-12-18",
+  "model": "Gemini Helium",
+  "apiId": "gemini-helium",
+  "announcement": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+  "status": "GA (Vertex model page: https://docs.cloud.google.com/gemini/platform/models/gemini/helium)",
+  "rates": {
+    "source": "https://aistudio.google.com/docs/pricing",
+    "standard": {
+      "input": 1.5,
+      "cache": 0.075,
+      "output": 7.5
+    },
+    "note": "Identical to Gemini 4 Hydrogen in every tier. No prompt-length tiers; implicit caching only. OpenRouter google/gemini-helium lists the same prices."
+  },
+  "thinkingLevels": "Antigravity: Low, Medium, High (default), Extra (xhigh). The API also offers minimal. OpenRouter reports medium as its default effort; Vertex and Antigravity say High.",
+  "benchmarks": {
+    "source": "https://artificialanalysis.ai/models/gemini-helium",
+    "frontierCode20": {
+      "effort": "Xhigh",
+      "score": 40.161742,
+      "costPerTask": 3.3153771803568186,
+      "source": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+      "checked": "2026-12-19"
+    },
+    "terminalBench41": {
+      "effort": "Xhigh",
+      "fraction": 0.616161616161616,
+      "costPerTrial": 3.84748488150682,
+      "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "checked": "2026-12-19"
+    },
+    "intelligenceIndex": "Published only as v5.1 (Xhigh 55, High 50, Medium 40, Low 25, Minimal 21); recorded in benchmarks/intelligence-v51.json, not in the v5.0.2 index.",
+    "mypriors": "The 17 December snapshot (generated 2026-12-18T01:23Z) predates the launch and has no Helium rows."
+  },
+  "planAccess": {
+    "source": "https://antigravity.google/docs/models/",
+    "poolSource": "https://antigravity.google/docs/plans/",
+    "summary": "Available on all Antigravity plans and the default for Free, Google AI Plus and standard Pro trials. Paid Google AI Pro includes Neon, Carbon, Helium and Hydrogen within the shared Gemini quota. Helium joins the existing Neon-anchored shared-pool projections for Google AI Pro, Ultra 5x and Ultra 20x; no Helium-specific quota was measured.",
+    "antigravityContext": "Up to 512K tokens in Antigravity (the API window is 1,048,576)."
+  },
+  "openWeights": false
+}

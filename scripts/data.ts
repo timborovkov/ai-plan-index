@@ -29,6 +29,7 @@ const files = {
   additionalRuns: "benchmarks/terminal-additional",
   ramp: "benchmarks/ramp",
   deepswe: "benchmarks/deepswe",
+  intelligence51: "benchmarks/intelligence-v51",
   openWeights: "open-weights",
 } satisfies Record<keyof SourceIndex, string>;
 
@@ -100,6 +101,7 @@ export async function loadIndex() {
     additionalRuns,
     ramp,
     deepswe,
+    intelligence51,
     openWeights,
   } = Object.fromEntries(entries) as SourceIndex;
   requireData(
@@ -191,6 +193,16 @@ export async function loadIndex() {
     if (run.costPerTask != null) number(run.costPerTask, run.model);
   }
   unique(aaTerminalRuns, modelEffort, "benchmarks/terminal-model-cards");
+  unique(intelligence51, modelEffort, "benchmarks/intelligence-v51");
+  for (const row of intelligence51) {
+    source(row.source, row.model);
+    number(row.score, row.model);
+    requireData(
+      row.score <= 100 && row.configuration,
+      "Invalid Intelligence Index v5.1 result for " + row.model,
+    );
+    if (row.costPerTask != null) number(row.costPerTask, row.model);
+  }
   for (const [name, rows] of Object.entries({ ramp, deepswe })) {
     unique(rows, modelEffort, name);
     for (const row of rows) {
@@ -496,6 +508,7 @@ export async function loadIndex() {
     ["terminal-model-cards", aaTerminalRuns],
     ["ramp", ramp],
     ["deepswe", deepswe],
+    ["intelligence-v51", intelligence51],
     ["terminal-leaderboard", leaderboard],
     ["subscription-estimates", subscriptionEstimates],
   ] as const) {
@@ -767,6 +780,7 @@ export async function loadIndex() {
     aaTerminalRuns,
     ramp,
     deepswe,
+    intelligence51,
     openWeights,
     presets,
   };

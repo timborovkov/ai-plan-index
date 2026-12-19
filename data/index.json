@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "planAliases": {
     "Google AI Ultra": "Google AI Ultra 20×",
     "X / Cursor Free": "Grok Free",
@@ -49,6 +49,9 @@
     "mistrallarge4": "mistralai/mistral-large-4-0",
     "mistralmedium35": "mistralai/mistral-medium-3-5",
     "mistralsmall4": "mistralai/mistral-small-2603",
+    "geminihelium": "google/gemini-helium",
+    "mistral5flash": "mistralai/mistral-5-flash",
+    "mistral5nano": "mistralai/mistral-5-nano",
     "mimov26pro": "xiaomi/mimo-v2.6-pro",
     "mimov26flash": "xiaomi/mimo-v2.6-flash",
     "qwen3827b": "qwen/qwen3.8-27b",

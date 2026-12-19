@@ -138,6 +138,14 @@ export interface RepositoryRun extends ModelRun {
   samples?: number;
 }
 
+export interface IntelligenceRun extends ModelRun {
+  score: number;
+  costPerTask: number | null;
+  costPrecision?: "cents";
+  source: string;
+  configuration: string;
+}
+
 export interface PlanFeature {
   label: string;
   detail: string;
@@ -325,4 +333,5 @@ export interface SourceIndex {
   }[];
   ramp: RepositoryRun[];
   deepswe: RepositoryRun[];
+  intelligence51: IntelligenceRun[];
 }
