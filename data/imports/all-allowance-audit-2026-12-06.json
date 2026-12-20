@@ -303,10 +303,12 @@
       "plan": "Mistral Vibe Pro",
       "model": "Mistral Medium 3.5",
       "status": "source-limited",
-      "finding": "The $300 Vibe pool is an account report reproduced in Priors source code. Official Mistral pricing does not publish an absolute Vibe pool. Keep it distinct from the separate API grant; no automatic transfer to Large 4 or other models.",
+      "finding": "The $300 Vibe pool is an account report reproduced in Priors source code. Official Mistral pricing does not publish an absolute Vibe pool. Keep it distinct from the separate API grant; no automatic transfer to Large 4 or other models. Updated 20 Dec 2026: three independent reports (SSHCodes 29 Oct, @yuhasbeentaken 19 Nov, MindStudio 18 Dec) describe one $300 Vibe pool counted in API-equivalent dollars and drawn by several models. Now plotted as a provisional dollar budget at each model's API list rate; hidden when quota estimates are off.",
       "sources": [
         "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
-        "https://mistral.ai/pricing/"
+        "https://mistral.ai/pricing/",
+        "https://x.com/yuhasbeentaken/status/2123398659093995885",
+        "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage"
       ],
       "before": {
         "low": 300,
@@ -5556,11 +5558,13 @@
       "id": "mistral-large4-access",
       "plan": "Mistral Vibe Pro",
       "model": "Mistral Large 4",
-      "status": "unquantified",
-      "finding": "Official CLI configuration confirms Large 4 access/default. It does not establish this model’s absolute Vibe subscription allowance; do not copy the Medium 3.5 account-reported $300 across.",
+      "status": "source-limited",
+      "finding": "Official CLI configuration confirms Large 4 access/default. It does not establish this model’s absolute Vibe subscription allowance; do not copy the Medium 3.5 account-reported $300 across. Updated 20 Dec 2026: three independent reports (SSHCodes 29 Oct, @yuhasbeentaken 19 Nov, MindStudio 18 Dec) describe one $300 Vibe pool counted in API-equivalent dollars and drawn by several models. Now plotted as a provisional dollar budget at each model's API list rate; hidden when quota estimates are off. Vibe CLI defaults to Large 4, so it draws on that pool; no source states its debit rate.",
       "sources": [
         "https://docs.mistral.ai/vibe/code/cli/configuration",
-        "https://mistral.ai/pricing/"
+        "https://mistral.ai/pricing/",
+        "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage",
+        "https://x.com/yuhasbeentaken/status/2123398659093995885"
       ],
       "before": {
         "low": null,
@@ -5569,12 +5573,15 @@
         "historicalSnapshot": false
       },
       "after": {
-        "low": null,
-        "high": null,
+        "low": 300,
+        "high": 300,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
-      "changedFields": []
+      "changedFields": [
+        "low",
+        "high"
+      ]
     },
     {
       "id": "command-max-10x-flash",
@@ -7870,11 +7877,12 @@
       "plan": "Mistral Vibe Pro",
       "model": "Mistral 5 Flash",
       "status": "source-limited",
-      "finding": "Added 18 Dec 2026. MindStudio's 18 December Vibe CLI test of the Mistral 5 previews, run with pay-as-you-go off, drew on a $300 monthly allowance tracked in API-equivalent dollars. The $300 is unsourced there and matches the earlier account report for p11; Mistral publishes no pool size and no per-model debit rate. Preview list rates assumed; separate API grant excluded.",
+      "finding": "Added 18 Dec 2026. MindStudio's 18 December Vibe CLI test of the Mistral 5 previews, run with pay-as-you-go off, drew on a $300 monthly allowance tracked in API-equivalent dollars. The $300 is unsourced there and matches the earlier account report for p11; Mistral publishes no pool size and no per-model debit rate. Preview list rates assumed; separate API grant excluded. Updated 20 Dec 2026: three independent reports (SSHCodes 29 Oct, @yuhasbeentaken 19 Nov, MindStudio 18 Dec) describe one $300 Vibe pool counted in API-equivalent dollars and drawn by several models. Now plotted as a provisional dollar budget at each model's API list rate; hidden when quota estimates are off.",
       "sources": [
         "https://www.mindstudio.ai/blog/mistral-5-flash-nano-tested",
         "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage",
-        "https://mistral.ai/news/mistral-5/"
+        "https://mistral.ai/news/mistral-5/",
+        "https://x.com/yuhasbeentaken/status/2123398659093995885"
       ],
       "before": {
         "low": 300,
@@ -7895,11 +7903,12 @@
       "plan": "Mistral Vibe Pro",
       "model": "Mistral 5 Nano",
       "status": "source-limited",
-      "finding": "Added 18 Dec 2026. MindStudio's 18 December Vibe CLI test of the Mistral 5 previews, run with pay-as-you-go off, drew on a $300 monthly allowance tracked in API-equivalent dollars. The $300 is unsourced there and matches the earlier account report for p11; Mistral publishes no pool size and no per-model debit rate. Preview list rates assumed; separate API grant excluded.",
+      "finding": "Added 18 Dec 2026. MindStudio's 18 December Vibe CLI test of the Mistral 5 previews, run with pay-as-you-go off, drew on a $300 monthly allowance tracked in API-equivalent dollars. The $300 is unsourced there and matches the earlier account report for p11; Mistral publishes no pool size and no per-model debit rate. Preview list rates assumed; separate API grant excluded. Updated 20 Dec 2026: three independent reports (SSHCodes 29 Oct, @yuhasbeentaken 19 Nov, MindStudio 18 Dec) describe one $300 Vibe pool counted in API-equivalent dollars and drawn by several models. Now plotted as a provisional dollar budget at each model's API list rate; hidden when quota estimates are off.",
       "sources": [
         "https://www.mindstudio.ai/blog/mistral-5-flash-nano-tested",
         "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage",
-        "https://mistral.ai/news/mistral-5/"
+        "https://mistral.ai/news/mistral-5/",
+        "https://x.com/yuhasbeentaken/status/2123398659093995885"
       ],
       "before": {
         "low": 300,

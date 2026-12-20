@@ -1323,11 +1323,24 @@ try {
           .count()) > 0,
         "Kimi K3.1 Pro plots on Kimi Pro",
       );
+      // Mistral Vibe Pro plots from the reported $300 Vibe budget (provisional).
+      await page.goto(
+        new URL("compare/?benchmark=codingIndex&plans=Mistral+Vibe+Pro", url)
+          .href,
+      );
+      await page.locator(".score-area").waitFor();
+      assert(
+        (await page
+          .locator(".score-area button[data-point-key]")
+          .filter({ hasText: "Mistral Large 4" })
+          .count()) > 0,
+        "Mistral Large 4 plots on Mistral Vibe Pro",
+      );
       // Restored subscriptions remain usable even when no dollar allowance is known.
       const emerging = new URL("compare/?benchmark=codingIndex", url);
       for (const name of [
         "Muse Code Power",
-        "Mistral Vibe Pro",
+        "Synthetic Go",
         "MiniMax M Plan Go",
       ])
         emerging.searchParams.append("plans", name);
@@ -1348,7 +1361,7 @@ try {
       );
       assert.match(
         await page.locator(".measured-results").innerText(),
-        /Mistral Large 4[\s\S]*41 pts/,
+        /Kimi K3.1 Pro[\s\S]*49 pts/,
       );
       assert.match(
         await page.locator(".measured-results").innerText(),

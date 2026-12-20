@@ -668,33 +668,68 @@
   },
   {
     "id": "p175",
-    "reviewedOn": "2026-12-18",
+    "reviewedOn": "2026-12-20",
     "sampledOn": "2026-12-18",
     "samplePlan": "Mistral Vibe Pro",
     "status": "limited",
-    "source": "https://www.mindstudio.ai/blog/mistral-5-flash-nano-tested",
+    "source": "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage",
     "monthlyBasis": "One monthly Vibe allowance tracked in API-equivalent dollars",
-    "tokenMix": "Six coding tasks in Vibe CLI on both preview models; the split by model is not published.",
+    "tokenMix": "Dollar budget: any token mix is debited at API rates.",
     "issues": [
-      "The $300 pool size is reported by a third party and is not published by Mistral.",
-      "The source does not state the per-model debit rate; Mistral 5 preview list prices are assumed.",
+      "The $300 pool size comes from three independent account reports, not from Mistral; MindStudio says it may not match every account.",
+      "No source states the per-model debit rate; each model's API list price is assumed.",
+      "Mistral's Pro API allowance is separate and excluded.",
       "Preview pricing and preview access may change at general availability."
     ],
     "uncertaintyFraction": null
   },
   {
     "id": "p176",
-    "reviewedOn": "2026-12-18",
+    "reviewedOn": "2026-12-20",
     "sampledOn": "2026-12-18",
     "samplePlan": "Mistral Vibe Pro",
     "status": "limited",
-    "source": "https://www.mindstudio.ai/blog/mistral-5-flash-nano-tested",
+    "source": "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage",
     "monthlyBasis": "One monthly Vibe allowance tracked in API-equivalent dollars",
-    "tokenMix": "Six coding tasks in Vibe CLI on both preview models; the split by model is not published.",
+    "tokenMix": "Dollar budget: any token mix is debited at API rates.",
     "issues": [
-      "The $300 pool size is reported by a third party and is not published by Mistral.",
-      "The source does not state the per-model debit rate; Mistral 5 preview list prices are assumed.",
+      "The $300 pool size comes from three independent account reports, not from Mistral; MindStudio says it may not match every account.",
+      "No source states the per-model debit rate; each model's API list price is assumed.",
+      "Mistral's Pro API allowance is separate and excluded.",
       "Preview pricing and preview access may change at general availability."
+    ],
+    "uncertaintyFraction": null
+  },
+  {
+    "id": "p11",
+    "reviewedOn": "2026-12-20",
+    "sampledOn": "2026-12-18",
+    "samplePlan": "Mistral Vibe Pro",
+    "status": "limited",
+    "source": "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage",
+    "monthlyBasis": "One monthly Vibe allowance tracked in API-equivalent dollars",
+    "tokenMix": "Dollar budget: any token mix is debited at API rates.",
+    "issues": [
+      "The $300 pool size comes from three independent account reports, not from Mistral; MindStudio says it may not match every account.",
+      "No source states the per-model debit rate; each model's API list price is assumed.",
+      "Mistral's Pro API allowance is separate and excluded.",
+      "Preview pricing and preview access may change at general availability."
+    ],
+    "uncertaintyFraction": null
+  },
+  {
+    "id": "mistral-large4-access",
+    "reviewedOn": "2026-12-20",
+    "sampledOn": "2026-12-18",
+    "samplePlan": "Mistral Vibe Pro",
+    "status": "limited",
+    "source": "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage",
+    "monthlyBasis": "One monthly Vibe allowance tracked in API-equivalent dollars",
+    "tokenMix": "Dollar budget: any token mix is debited at API rates.",
+    "issues": [
+      "The $300 pool size comes from three independent account reports, not from Mistral; MindStudio says it may not match every account.",
+      "No source states the per-model debit rate; each model's API list price is assumed.",
+      "Mistral's Pro API allowance is separate and excluded."
     ],
     "uncertaintyFraction": null
   }

@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-20",
+    "subject": "Mistral Vibe Pro",
+    "change": "Reported $300 Vibe budget now plotted as an estimate"
+  },
+  {
+    "date": "2026-12-20",
     "subject": "Claude usage estimates",
     "change": "Opus 5.5 and Sonnet 5.5 on Max now 57× and 42× the fee",
     "plan": "Claude Max"
