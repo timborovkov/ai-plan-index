@@ -336,7 +336,8 @@ try {
       "the same model and level on both Claude tiers",
     );
     await max.locator(".decide-row-main").click();
-    assert.match(
+    // Fable on Claude Max is now measured, not halved from Ultra.
+    assert.doesNotMatch(
       await max.locator(".decide-detail").innerText(),
       /Provisional estimate, not measured yet/,
     );

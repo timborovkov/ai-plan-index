@@ -169,8 +169,16 @@ try {
           model
         ],
       );
+      // Hydrogen and Carbon have their own measured MyPriors ratios; Helium
+      // has none, so it keeps the same-plan Neon shared-pool projection.
+      const ownRatio = { "Gemini 4 Hydrogen": 52, "Gemini 4 Carbon": 17 }[
+        model
+      ];
       for (const p of targets) {
-        assert.equal(p.projection, "shared-pool");
+        assert.equal(
+          p.projection,
+          ownRatio ? "subscription-value-ratio" : "shared-pool",
+        );
         assert.equal(
           p.api,
           data.benchmarkCosts.find(
@@ -178,18 +186,26 @@ try {
           )!.fcTask,
           "benchmark cost belongs to the plotted model/level",
         );
-        assert.equal(p.allowance, (683.172576 / 0.39) * 4);
+        assert.equal(
+          p.allowance,
+          ownRatio ? 199.99 * ownRatio : (683.172576 / 0.39) * 4,
+        );
         assert(
           Math.abs(p.low - (199.99 * p.api!) / p.allowance) < 1e-9,
-          "use this model/level API cost against one shared allowance",
+          "use this model/level API cost against its allowance",
         );
-        assert(p.blockers.includes("Allowance transferred across models"));
+        if (!ownRatio)
+          assert(p.blockers.includes("Allowance transferred across models"));
       }
     }
     const carbon = page.locator(
       '.point-toggle[data-level-model="Gemini 4 Carbon"][data-level="High"]',
     );
-    await carbon.focus();
+    // Helium is the one Gemini model still costed from Neon's shared pool.
+    const helium = page.locator(
+      '.point-toggle[data-level-model="Gemini Helium"][data-level="Xhigh"]',
+    );
+    await helium.focus();
     await page.keyboard.press("Enter");
     assert.match(
       await page.locator("#scoreHighlights").innerText(),
@@ -216,14 +232,12 @@ try {
       fullPage: true,
     });
     await page.reload();
-    assert.equal(await carbon.getAttribute("aria-pressed"), "true");
+    assert.equal(await helium.getAttribute("aria-pressed"), "true");
     await page.locator("#scoreOptions > summary").click();
     await page.locator("#allowEffortEstimates").uncheck();
     assert.equal(
       await page
-        .locator(
-          '.point-toggle[data-level-model="Gemini 4 Hydrogen"], .point-toggle[data-level-model="Gemini 4 Carbon"]',
-        )
+        .locator('.point-toggle[data-level-model="Gemini Helium"]')
         .count(),
       0,
       "mixed samples and shared-model projections require estimates",
@@ -356,7 +370,7 @@ try {
       4,
       "one alternative scenario per current Gemini model",
     );
-    await select.selectOption("shared:p60:Gemini 4 Carbon");
+    await select.selectOption("shared:p60:Gemini Helium");
     assert.match(
       await page.locator(".monthly-value-measure strong").innerText(),
       /342/,

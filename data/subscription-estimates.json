@@ -1,15 +1,13 @@
 [
   {
     "model": "GPT-6.3 Astra",
-    "source": "https://www.mypriors.com/api/snapshot",
+    "source": "https://www.mypriors.com/models/gpt-6.3-astra",
     "terms": "https://learn.chatgpt.com/docs/pricing",
-    "checked": "2026-12-13",
-    "period": "13 Dec 2026 MyPriors Preliminary",
-    "sample": "OpenAI’s stated 3× applied to GPT-6.2 Astra’s measured usage, from the MyPriors snapshot of 13 Dec 2026.",
-    "tokenMix": "98.1% cache read, 1.63% fresh input, 0.00% cache write, 0.25% output. Measured from T3 Code usage in Codex, 5–11 Dec 2026, medium confidence (MyPriors GPT-6.3 Astra model page).",
-    "limitations": "An estimate, not a measurement. It assumes the whole weekly quota goes to coding. ChatGPT Business, Free and Go have no figure.",
-    "provisional": true,
-    "basis": "Provisional · OpenAI’s stated 3× of GPT-6.2 Astra. Outside tests on Pro since 14 Dec land between 40× and 57×. Assumes the whole weekly quota goes to coding; chat use shares it.",
+    "checked": "2026-12-20",
+    "period": "Plan measurement dated 14 Dec 2026; token mix 13–19 Dec 2026",
+    "sample": "SemiAnalysis measured ChatGPT Pro 20x at 52.4 times the fee, high confidence, as published by MyPriors (the MyPriors snapshot generated 2026-12-20T19:53:16Z): $10,474 of API value a month against $3,538 for GPT-6.2 Astra.",
+    "tokenMix": "98.2% cache read, 1.54% fresh input, 0.01% cache write, 0.22% output. Measured from T3 Code usage in Codex, 13–19 Dec 2026, high confidence (MyPriors GPT-6.3 Astra model page)",
+    "limitations": "Measured on ChatGPT Pro 200 only; the other tiers are scaled. It assumes the whole weekly quota goes to coding; chat use shares it. Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Fast mode and separate API credits are excluded. ChatGPT Business, Free and Go have no figure.",
     "plans": [
       {
         "plan": "ChatGPT Plus",
@@ -22,12 +20,16 @@
           "confirmed": "2026-12-07",
           "basis": "measured",
           "note": "Shared models: ~$91 per 7 days, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
-        }
+        },
+        "provisional": true,
+        "basis": "Provisional · OpenAI’s stated 3× of GPT-6.2 Astra’s measured Plus usage. Not measured on Plus.",
+        "sample": "MyPriors marks ChatGPT Plus preliminary: OpenAI gives GPT-6.3 Astra 3 times GPT-6.2 Astra’s usage on Plus, Pro and Business at the same API prices; SemiAnalysis measured about 3 times on Pro 20x.",
+        "limitations": "An estimate, not a measurement. Assumes the whole weekly quota goes to coding. Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval."
       },
       {
         "plan": "ChatGPT Pro 100",
         "monthlyFee": 100,
-        "apiValueRatio": 46,
+        "apiValueRatio": 52,
         "crossCheck": {
           "monthlyValue": 3944,
           "source": "https://devforth.io/agents-for-code/",
@@ -35,12 +37,16 @@
           "confirmed": "2026-12-07",
           "basis": "derived",
           "note": "Shared models: ~$907 per 7 days, derived as Plus ×10 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
-        }
+        },
+        "provisional": true,
+        "basis": "Provisional · 52×, scaled from the measured Pro 200 reading. Not measured on this tier.",
+        "sample": "SemiAnalysis measured GPT-6.3 Astra on ChatGPT Pro 20x only. MyPriors marks this tier estimated: its GPT-6.2 Astra figure on this plan, raised by the same factor as on Pro 20x.",
+        "limitations": "Tier scaling, not a measurement. Assumes the whole weekly quota goes to coding. Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval."
       },
       {
         "plan": "ChatGPT Pro 200",
         "monthlyFee": 200,
-        "apiValueRatio": 46,
+        "apiValueRatio": 52,
         "crossCheck": {
           "monthlyValue": 7887,
           "source": "https://devforth.io/agents-for-code/",
@@ -53,7 +59,7 @@
       {
         "plan": "ChatGPT Pro 500",
         "monthlyFee": 500,
-        "apiValueRatio": 46,
+        "apiValueRatio": 49,
         "crossCheck": {
           "monthlyValue": 19719,
           "source": "https://devforth.io/agents-for-code/",
@@ -61,7 +67,11 @@
           "confirmed": "2026-12-07",
           "basis": "derived",
           "note": "Shared models: ~$4,535 per 7 days, derived as Plus ×50 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
-        }
+        },
+        "provisional": true,
+        "basis": "Provisional · 49×, scaled from the measured Pro 200 reading. Not measured on this tier.",
+        "sample": "SemiAnalysis measured GPT-6.3 Astra on ChatGPT Pro 20x only. MyPriors marks this tier estimated: its GPT-6.2 Astra figure on this plan, raised by the same factor as on Pro 20x.",
+        "limitations": "Tier scaling, not a measurement. Assumes the whole weekly quota goes to coding. Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval."
       }
     ]
   },
@@ -100,27 +110,23 @@
   },
   {
     "model": "Fable 5.2",
-    "source": "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz",
+    "source": "https://www.mypriors.com/models/claude-fable-5.2",
     "terms": "https://claude.com/pricing",
-    "checked": "2026-12-06",
-    "period": "Source allowance dated 11 Nov 2026",
-    "sample": "One Ultra account; Fable-only reading of the shared weekly limit",
-    "tokenMix": "Source ratio, not a new token-mix measurement; shared-limit ratio 0.0367281045, Fable-only ratio 0.07344231914893616 of API cost",
-    "limitations": "Fable has a separate weekly limit capped at half the shared pool. This Fable-only estimate charges the full subscription fee to Fable and leaves the other half unused. Mixed-model fallback runs are not evidence for this allocation. The rounded 13.6× ratio has no published uncertainty interval.",
+    "checked": "2026-12-20",
+    "period": "Plan measurements dated 3 Dec 2026; token mix 13–19 Dec 2026",
+    "sample": "SemiAnalysis measurement as published by MyPriors (the MyPriors snapshot generated 2026-12-20T19:53:16Z): about 12.3 times the fee on Fable’s half of the weekly limit, high confidence on Claude Max 5x and Ultra. MyPriors shows 12× for both with its T3 token mix.",
+    "tokenMix": "96.7% cache read, 0.04% fresh input, 2.73% cache write, 0.57% output. Measured from T3 Code usage in Claude Code, medium confidence",
+    "limitations": "Fable has a separate weekly limit capped at half the shared pool. This Fable-only estimate charges the full subscription fee to Fable and leaves the other half unused. Max and Ultra carry the same per-token subscription price in the source, so Ultra is exactly twice Max. Refreshed 20 Dec 2026: 12× replaces the 13.6× Ultra reading from an 11 Nov 2026 single-account sample, and Claude Max is now measured rather than halved from Ultra. Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval.",
     "plans": [
       {
         "plan": "Claude Ultra",
         "monthlyFee": 200,
-        "apiValueRatio": 13.6
+        "apiValueRatio": 12
       },
       {
         "plan": "Claude Max",
         "monthlyFee": 100,
-        "apiValueRatio": 13.6,
-        "provisional": true,
-        "basis": "Provisional · half of Claude Ultra’s measured Fable allowance. Not measured on Claude Max. Anthropic publishes Max at 5× and Ultra at 10× the Pro allowance, with Fable limited to half the weekly pool on both, so the Ultra reading is halved: the same 13.6× at half the fee.",
-        "sample": "No Claude Max account measured. Scaled from one Claude Ultra account’s Fable-only reading of the shared weekly limit (source allowance dated 11 Nov 2026) by Anthropic’s published 5× to 10× tier ratio.",
-        "limitations": "Tier scaling, not a measurement. Measured Opus 5.5 usage on Max is more than half of Ultra’s (77× against 66× of the fee), so halving may understate Max. The Ultra reading it rests on is one account with no published uncertainty interval. Fable has a separate weekly limit capped at half the shared pool; this Fable-only estimate charges the full subscription fee to Fable and leaves the other half unused.",
+        "apiValueRatio": 12,
         "mixedUsage": {
           "label": "Fable + Opus · shared weekly pool",
           "weeksPerMonth": 4,
@@ -128,15 +134,15 @@
             {
               "model": "Fable 5.2",
               "quotaShare": 0.5,
-              "weeklyApiValue": 352.5
+              "weeklyApiValue": 300
             },
             {
               "model": "Opus 5.5",
               "quotaShare": 0.5,
-              "weeklyApiValue": 962.5
+              "weeklyApiValue": 712.5
             }
           ],
-          "note": "Not measured on Claude Max. The Fable half is half of the Ultra account’s $705/week. The Opus half is half of Max’s own Opus 5.5 estimate (77× the $100 fee, $7,700 a month, $1,925 a week). Four weeks per month, no resets or separate API credits. No mixed-workflow benchmark score or error bound is available."
+          "note": "Claude Max, derived from the 20 Dec 2026 MyPriors ratios: the Fable half supplies 12× the $100 fee, $1,200 a month or $300 a week; a full Opus week at 57× supplies $1,425, so the remaining half supplies $712.50. Four weeks per month, no resets or separate API credits. No mixed-workflow benchmark score or error bound is available."
         }
       }
     ],
@@ -148,31 +154,31 @@
         {
           "model": "Fable 5.2",
           "quotaShare": 0.5,
-          "weeklyApiValue": 705
+          "weeklyApiValue": 600
         },
         {
           "model": "Opus 5.5",
           "quotaShare": 0.5,
-          "weeklyApiValue": 1710.5
+          "weeklyApiValue": 1475
         }
       ],
-      "note": "One Ultra account, through 9 Nov 2026: the Fable half supplies $705/week of API-equivalent usage; a full Opus week supplies $3,421, so the remaining half supplies $1,710.50. Four weeks per month, no resets or separate API credits. This uses the raw weekly observations, not the rounded Fable-only ratio. No mixed-workflow benchmark score or error bound is available."
+      "note": "Claude Ultra, derived from the 20 Dec 2026 MyPriors ratios: the Fable half supplies 12× the $200 fee, $2,400 a month or $600 a week; a full Opus week at 59× supplies $2,950, so the remaining half supplies $1,475. Four weeks per month, no resets or separate API credits. No mixed-workflow benchmark score or error bound is available."
     }
   },
   {
     "model": "GPT-6.2 Sol",
     "source": "https://www.mypriors.com/models/gpt-6.2-sol",
     "terms": "https://learn.chatgpt.com/docs/pricing",
-    "checked": "2026-12-06",
-    "period": "28 Nov–4 Dec 2026",
-    "sample": "T3 Code usage in Codex, high confidence",
-    "tokenMix": "98.0% cache read, 1.79% fresh input, 0.01% cache write, 0.23% output",
-    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. Fast mode and separate API credits are excluded. One app's users, not everyone's. The rounded ratios have no published uncertainty interval.",
+    "checked": "2026-12-20",
+    "period": "Plan measurements dated 3 Dec 2026; token mix 13–19 Dec 2026",
+    "sample": "SemiAnalysis plan measurements as published by MyPriors (the MyPriors snapshot generated 2026-12-20T19:53:16Z), high confidence on every ChatGPT tier. Token mix from T3 Code usage in Codex, medium confidence.",
+    "tokenMix": "97.8% cache read, 1.96% fresh input, 0.02% cache write, 0.25% output",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Fast mode and separate API credits are excluded. Refreshed 20 Dec 2026: Priors now publishes 9.3× for Plus (9.7× on 6 Dec) and 22× for every Pro tier (19×).",
     "plans": [
       {
         "plan": "ChatGPT Plus",
         "monthlyFee": 20,
-        "apiValueRatio": 9.7,
+        "apiValueRatio": 9.3,
         "crossCheck": {
           "monthlyValue": 394,
           "source": "https://devforth.io/agents-for-code/",
@@ -185,7 +191,7 @@
       {
         "plan": "ChatGPT Pro 100",
         "monthlyFee": 100,
-        "apiValueRatio": 19,
+        "apiValueRatio": 22,
         "crossCheck": {
           "monthlyValue": 3944,
           "source": "https://devforth.io/agents-for-code/",
@@ -198,7 +204,7 @@
       {
         "plan": "ChatGPT Pro 200",
         "monthlyFee": 200,
-        "apiValueRatio": 19,
+        "apiValueRatio": 22,
         "crossCheck": {
           "monthlyValue": 7887,
           "source": "https://devforth.io/agents-for-code/",
@@ -211,7 +217,7 @@
       {
         "plan": "ChatGPT Pro 500",
         "monthlyFee": 500,
-        "apiValueRatio": 19,
+        "apiValueRatio": 22,
         "crossCheck": {
           "monthlyValue": 19719,
           "source": "https://devforth.io/agents-for-code/",
@@ -227,16 +233,16 @@
     "model": "Opus 5.5",
     "source": "https://www.mypriors.com/models/claude-opus-5.5",
     "terms": "https://claude.com/pricing",
-    "checked": "2026-12-06",
-    "period": "28 Nov–4 Dec 2026",
-    "sample": "T3 Code usage in Claude Code, high confidence",
-    "tokenMix": "98.0% cache read, 0.02% fresh input, 1.62% cache write, 0.31% output",
-    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. Separate API credits are excluded. One app's users, not everyone's. The rounded ratios have no published uncertainty interval.",
+    "checked": "2026-12-20",
+    "period": "Plan measurements dated 3 Dec 2026; token mix 13–19 Dec 2026",
+    "sample": "SemiAnalysis plan measurements as published by MyPriors (the MyPriors snapshot generated 2026-12-20T19:53:16Z): Claude Pro, Max 5x and Ultra high confidence, Team Premium low confidence. Token mix from T3 Code usage in Claude Code, high confidence.",
+    "tokenMix": "97.6% cache read, 0.03% fresh input, 2.01% cache write, 0.39% output",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Separate API credits are excluded. Refreshed 20 Dec 2026: Priors now publishes 59× for Pro (64× on 6 Dec), 57× for Max (77×) and 59× for Ultra (66×); Team Premium is unchanged at 42×.",
     "plans": [
       {
         "plan": "Claude Pro",
         "monthlyFee": 20,
-        "apiValueRatio": 64,
+        "apiValueRatio": 59,
         "crossCheck": {
           "monthlyValue": 1146,
           "source": "https://devforth.io/agents-for-code/",
@@ -249,7 +255,7 @@
       {
         "plan": "Claude Max",
         "monthlyFee": 100,
-        "apiValueRatio": 77,
+        "apiValueRatio": 57,
         "crossCheck": {
           "monthlyValue": 5731,
           "source": "https://devforth.io/agents-for-code/",
@@ -262,7 +268,7 @@
       {
         "plan": "Claude Ultra",
         "monthlyFee": 200,
-        "apiValueRatio": 66,
+        "apiValueRatio": 59,
         "crossCheck": {
           "monthlyValue": 11462,
           "source": "https://devforth.io/agents-for-code/",
@@ -291,16 +297,16 @@
     "model": "Gemini 4 Neon",
     "source": "https://www.mypriors.com/models/gemini-4-neon",
     "terms": "https://gemini.google/us/subscriptions/?hl=en",
-    "checked": "2026-12-06",
-    "period": "28 Nov–4 Dec 2026",
-    "sample": "T3 Code usage in antigravity, high confidence. Google AI Pro preliminary (2 users). Google AI Ultra 20× preliminary (1 user).",
-    "tokenMix": "94.7% cache read, 4.72% fresh input, 0.00% cache write, 0.60% output",
-    "limitations": "Priors marks the Google AI Pro and Ultra 20× ratios preliminary (2 users and 1 user). The schema has no preliminary field, so that status is recorded here and in the sample. The Ultra 5× row is an extrapolation from the 20× plan and is omitted. Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval.",
+    "checked": "2026-12-20",
+    "period": "Plan measurements dated 3 Dec 2026; token mix 13–19 Dec 2026",
+    "sample": "SemiAnalysis plan measurements as published by MyPriors (the MyPriors snapshot generated 2026-12-20T19:53:16Z): 52.2 times the fee on Google AI Ultra 20x, high confidence on Pro, Ultra 5x and Ultra 20x. Token mix from T3 Code usage in antigravity, high confidence.",
+    "tokenMix": "94.7% cache read, 4.66% fresh input, 0.00% cache write, 0.66% output",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Refreshed 20 Dec 2026: Priors now publishes 26× for Google AI Pro (21× on 6 Dec), 26× for Ultra 5× (previously omitted as an extrapolation) and 52× for Ultra 20× (48×), replacing preliminary one- and two-user readings.",
     "plans": [
       {
         "plan": "Google AI Pro",
         "monthlyFee": 19.99,
-        "apiValueRatio": 21,
+        "apiValueRatio": 26,
         "crossCheck": {
           "monthlyValue": 174,
           "source": "https://devforth.io/agents-for-code/",
@@ -311,9 +317,14 @@
         }
       },
       {
+        "plan": "Google AI Ultra 5×",
+        "monthlyFee": 99.99,
+        "apiValueRatio": 26
+      },
+      {
         "plan": "Google AI Ultra 20×",
         "monthlyFee": 199.99,
-        "apiValueRatio": 48,
+        "apiValueRatio": 52,
         "crossCheck": {
           "monthlyValue": 3479,
           "source": "https://devforth.io/agents-for-code/",
@@ -329,16 +340,16 @@
     "model": "GPT-6.1 Terra",
     "source": "https://www.mypriors.com/models/gpt-6.1-terra",
     "terms": "https://learn.chatgpt.com/docs/pricing",
-    "checked": "2026-12-06",
-    "period": "28 Nov–4 Dec 2026",
-    "sample": "T3 Code usage in Codex, medium confidence. ChatGPT subscription ratios marked assumed on the source page.",
-    "tokenMix": "98.0% cache read, 1.78% fresh input, 0.02% cache write, 0.15% output",
-    "limitations": "Priors marks these ChatGPT subscription ratios assumed. The schema has no assumed-status field, so that label is recorded here and in the sample. Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. Fast mode and separate API credits are excluded. One app's users, not everyone's. The rounded ratios have no published uncertainty interval.",
+    "checked": "2026-12-20",
+    "period": "Token mix 13–19 Dec 2026; ChatGPT ratios assumed",
+    "sample": "T3 Code usage in Codex, medium confidence. ChatGPT subscription ratios marked assumed on the source page; MyPriors' only GPT-6.1 Terra plan measurement is Devin Max (23 Nov 2026).",
+    "tokenMix": "98.1% cache read, 1.70% fresh input, 0.02% cache write, 0.18% output",
+    "limitations": "Priors marks these ChatGPT subscription ratios assumed. The schema has no assumed-status field, so that label is recorded here and in the sample. Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Fast mode and separate API credits are excluded. Refreshed 20 Dec 2026: the assumed figures are now 9.3× for Plus and 22× for every Pro tier (11×, 21×, 23× and 21× on 6 Dec).",
     "plans": [
       {
         "plan": "ChatGPT Plus",
         "monthlyFee": 20,
-        "apiValueRatio": 11,
+        "apiValueRatio": 9.3,
         "crossCheck": {
           "monthlyValue": 394,
           "source": "https://devforth.io/agents-for-code/",
@@ -351,7 +362,7 @@
       {
         "plan": "ChatGPT Pro 100",
         "monthlyFee": 100,
-        "apiValueRatio": 21,
+        "apiValueRatio": 22,
         "crossCheck": {
           "monthlyValue": 3944,
           "source": "https://devforth.io/agents-for-code/",
@@ -364,7 +375,7 @@
       {
         "plan": "ChatGPT Pro 200",
         "monthlyFee": 200,
-        "apiValueRatio": 23,
+        "apiValueRatio": 22,
         "crossCheck": {
           "monthlyValue": 7887,
           "source": "https://devforth.io/agents-for-code/",
@@ -377,7 +388,7 @@
       {
         "plan": "ChatGPT Pro 500",
         "monthlyFee": 500,
-        "apiValueRatio": 21,
+        "apiValueRatio": 22,
         "crossCheck": {
           "monthlyValue": 19719,
           "source": "https://devforth.io/agents-for-code/",
@@ -393,16 +404,16 @@
     "model": "Sonnet 5.5",
     "source": "https://www.mypriors.com/models/claude-sonnet-5.5",
     "terms": "https://claude.com/pricing",
-    "checked": "2026-12-14",
-    "period": "7–13 Dec 2026",
-    "sample": "T3 Code usage in Claude Code, medium confidence. The MyPriors snapshot (generated 2026-12-14T13:09:36Z) dates the plan measurements 6–8 Dec 2026 and marks Claude Pro medium confidence and Max 5x/Ultra low confidence.",
-    "tokenMix": "96.9% cache read, 0.13% fresh input, 2.52% cache write, 0.46% output",
-    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. Separate API credits are excluded. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Refreshed 14 Dec 2026: Priors now publishes 40× for Claude Pro (64× on 6 Dec); Max 77× and Ultra 66× are unchanged and are Sonnet's own published figures, not borrowed from Opus.",
+    "checked": "2026-12-20",
+    "period": "Plan measurements dated 3 Dec 2026; token mix 13–19 Dec 2026",
+    "sample": "SemiAnalysis plan measurements as published by MyPriors (the MyPriors snapshot generated 2026-12-20T19:53:16Z), high confidence on Claude Pro, Max 5x and Ultra. Token mix from T3 Code usage in Claude Code, medium confidence.",
+    "tokenMix": "96.7% cache read, 0.10% fresh input, 2.66% cache write, 0.49% output",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Separate API credits are excluded. Refreshed 20 Dec 2026: Priors now publishes 42× for Pro (40× on 14 Dec), 42× for Max (77×) and 43× for Ultra (66×); the earlier Max and Ultra figures were low-confidence readings that Sonnet's own high-confidence measurement replaces.",
     "plans": [
       {
         "plan": "Claude Pro",
         "monthlyFee": 20,
-        "apiValueRatio": 40,
+        "apiValueRatio": 42,
         "crossCheck": {
           "monthlyValue": 1146,
           "source": "https://devforth.io/agents-for-code/",
@@ -415,7 +426,7 @@
       {
         "plan": "Claude Max",
         "monthlyFee": 100,
-        "apiValueRatio": 77,
+        "apiValueRatio": 42,
         "crossCheck": {
           "monthlyValue": 5731,
           "source": "https://devforth.io/agents-for-code/",
@@ -428,7 +439,7 @@
       {
         "plan": "Claude Ultra",
         "monthlyFee": 200,
-        "apiValueRatio": 66,
+        "apiValueRatio": 43,
         "crossCheck": {
           "monthlyValue": 11462,
           "source": "https://devforth.io/agents-for-code/",
@@ -444,16 +455,16 @@
     "model": "Haiku 5.5",
     "source": "https://www.mypriors.com/models/claude-haiku-5.5",
     "terms": "https://claude.com/pricing",
-    "checked": "2026-12-14",
-    "period": "7–13 Dec 2026 token mix; plan measurements dated 29 Sep–3 Oct 2026",
-    "sample": "T3 Code usage in Claude Code, medium confidence for the token mix. The MyPriors snapshot (generated 2026-12-14T13:09:36Z) marks the Claude Pro, Max 5x and Ultra plan measurements low confidence.",
-    "tokenMix": "94.6% cache read, 0.11% fresh input, 4.36% cache write, 0.90% output",
-    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Separate API credits are excluded. Priors marks all three Claude plan rows low confidence; the schema has no confidence field, so that status is recorded here and in the sample. Ratios are Haiku's own published figures, not borrowed from Opus or Sonnet.",
+    "checked": "2026-12-20",
+    "period": "Plan measurements dated 3 Dec 2026; token mix 13–19 Dec 2026",
+    "sample": "SemiAnalysis plan measurements as published by MyPriors (the MyPriors snapshot generated 2026-12-20T19:53:16Z): Claude Pro and Max 5x high confidence. Token mix from T3 Code usage in Claude Code, medium confidence.",
+    "tokenMix": "94.3% cache read, 0.16% fresh input, 4.68% cache write, 0.85% output",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Separate API credits are excluded. Refreshed 20 Dec 2026: Priors now publishes 47× for Pro (46× on 14 Dec) and 38× for Max (55×), replacing low-confidence September readings.",
     "plans": [
       {
         "plan": "Claude Pro",
         "monthlyFee": 20,
-        "apiValueRatio": 46,
+        "apiValueRatio": 47,
         "crossCheck": {
           "monthlyValue": 1146,
           "source": "https://devforth.io/agents-for-code/",
@@ -466,7 +477,7 @@
       {
         "plan": "Claude Max",
         "monthlyFee": 100,
-        "apiValueRatio": 55,
+        "apiValueRatio": 38,
         "crossCheck": {
           "monthlyValue": 5731,
           "source": "https://devforth.io/agents-for-code/",
@@ -479,7 +490,7 @@
       {
         "plan": "Claude Ultra",
         "monthlyFee": 200,
-        "apiValueRatio": 47,
+        "apiValueRatio": 38,
         "crossCheck": {
           "monthlyValue": 11462,
           "source": "https://devforth.io/agents-for-code/",
@@ -487,7 +498,11 @@
           "confirmed": "2026-12-07",
           "basis": "measured",
           "note": "All models: ~$2,636 per 7 days, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
-        }
+        },
+        "provisional": true,
+        "basis": "Provisional · Claude Max’s measured Haiku figure. Not measured on Claude Ultra.",
+        "sample": "SemiAnalysis leaves Haiku 5.5 on Claude Ultra blank; MyPriors marks this row estimated and uses the Claude Max figure, since Opus 5.5 and Sonnet 5.5 give about the same value per dollar on both plans.",
+        "limitations": "Tier transfer, not a measurement. Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval."
       }
     ]
   },
@@ -495,10 +510,10 @@
     "model": "GPT-6 Luna",
     "source": "https://www.mypriors.com/models/gpt-6-luna",
     "terms": "https://learn.chatgpt.com/docs/pricing",
-    "checked": "2026-12-14",
-    "period": "7–13 Dec 2026 token mix; plan measurements dated 27–28 Sep 2026",
-    "sample": "T3 Code usage in Codex, medium confidence for the token mix. The MyPriors snapshot (generated 2026-12-14T13:09:36Z) marks ChatGPT Plus high confidence and the Pro tiers medium confidence.",
-    "tokenMix": "96.5% cache read, 2.97% fresh input, 0.10% cache write, 0.47% output",
+    "checked": "2026-12-20",
+    "period": "13–19 Dec 2026 token mix; plan measurements dated 27–28 Sep 2026",
+    "sample": "T3 Code usage in Codex, medium confidence for the token mix. The MyPriors snapshot (generated 2026-12-20T19:53:16Z) marks ChatGPT Plus high confidence and the Pro tiers medium confidence.",
+    "tokenMix": "96.7% cache read, 2.72% fresh input, 0.12% cache write, 0.48% output",
     "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Fast mode and separate API credits are excluded. The underlying plan measurements date from late September 2026, before OpenAI's November billing changes for the GPT-6.2 line; Priors still publishes them as current for GPT-6 Luna.",
     "plans": [
       {
@@ -559,31 +574,31 @@
     "model": "Kimi K3",
     "source": "https://www.mypriors.com/models/kimi-k3",
     "terms": "https://www.kimi.ai/resources/coding-plan",
-    "checked": "2026-12-14",
-    "period": "Plan measurements dated 27 Oct 2026",
-    "sample": "MyPriors subscription/API value ratios for Kimi K3 (snapshot generated 2026-12-14T13:09:36Z, source Real API Pricing, medium confidence on every Kimi tier). No measured T3 Code token mix for this model.",
-    "tokenMix": "Assumed 97.0% cache read, 2.50% fresh input, 0.00% cache write, 0.50% output; Priors has no measured T3 Code usage for Kimi K3",
-    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. The token mix is Priors' standard assumption, not a measurement. The ratios are for Kimi K3 only and must not be applied to Kimi K3.1 Pro, whose allowance on these plans remains unknown. Measured 27 October 2026; Kimi's shared credits and rolling five-hour limits may have changed since. Legacy Allegretto, Allegro and Moderato rows on the source are not imported.",
+    "checked": "2026-12-20",
+    "period": "Plan measurements dated 29 Sep 2026",
+    "sample": "MyPriors subscription/API value ratios for Kimi K3 (the MyPriors snapshot generated 2026-12-20T19:53:16Z), high confidence on every Kimi tier. No measured T3 Code token mix for this model.",
+    "tokenMix": "Assumed 97.0% cache read, 0.00% fresh input, 2.50% cache write, 0.50% output; Priors has no measured T3 Code usage for Kimi K3",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. The token mix is Priors' standard assumption, not a measurement. The ratios are for Kimi K3 only. Measured 29 September 2026; Kimi's shared credits and rolling five-hour limits may have changed since. Legacy Allegretto, Allegro and Moderato rows on the source are not imported. Refreshed 20 Dec 2026: Priors' assumed mix now counts the non-cached share as cache writes, and it publishes 2.5× for Plus, 5.4× for Pro, 6.5× for Max and 6.7× for Ultra (4.5×, 11×, 8.5× and 8.4× on 14 Dec).",
     "plans": [
       {
         "plan": "Kimi Plus",
         "monthlyFee": 19,
-        "apiValueRatio": 4.5
+        "apiValueRatio": 2.5
       },
       {
         "plan": "Kimi Pro",
         "monthlyFee": 39,
-        "apiValueRatio": 11
+        "apiValueRatio": 5.4
       },
       {
         "plan": "Kimi Max",
         "monthlyFee": 99,
-        "apiValueRatio": 8.5
+        "apiValueRatio": 6.5
       },
       {
         "plan": "Kimi Ultra",
         "monthlyFee": 199,
-        "apiValueRatio": 8.4
+        "apiValueRatio": 6.7
       }
     ]
   },
@@ -591,7 +606,7 @@
     "model": "Grok 4.7",
     "source": "https://www.mypriors.com/api/snapshot",
     "terms": "https://grok.com/pricing",
-    "checked": "2026-12-17",
+    "checked": "2026-12-20",
     "period": "Plan measurement dated 7 Dec 2026",
     "sample": "MyPriors subscription/API value ratios for Grok 4.7 (snapshot generated 2026-12-17T01:36:38Z). About $782 a month of Grok at xAI’s API rates on the $30 plan: one subscriber’s full weekly pool over four weeks, from usage exports. Priors marks that plan medium confidence and the Plus, Super and Ultra rows low confidence.",
     "tokenMix": "Assumed 97.0% cache read, 2.50% fresh input, 0.00% cache write, 0.50% output; Priors has no measured T3 Code usage mix for Grok 4.7",
@@ -648,6 +663,92 @@
           "basis": "derived",
           "note": "Shared models: ~$2,780 per 7 days, derived as Plus ×50 per xAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
         }
+      }
+    ]
+  },
+  {
+    "model": "Gemini 4 Hydrogen",
+    "source": "https://www.mypriors.com/models/gemini-4-hydrogen",
+    "terms": "https://gemini.google/us/subscriptions/?hl=en",
+    "checked": "2026-12-20",
+    "period": "Plan measurements dated 3 Dec 2026; token mix 13–19 Dec 2026",
+    "sample": "SemiAnalysis plan measurements as published by MyPriors (the MyPriors snapshot generated 2026-12-20T19:53:16Z): 52.2 times the fee on Google AI Ultra 20x, high confidence on Pro, Ultra 5x and Ultra 20x. Token mix from T3 Code usage in antigravity, medium confidence.",
+    "tokenMix": "93.7% cache read, 5.60% fresh input, 0.00% cache write, 0.70% output",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Gemini models share one Google AI quota; this charges the whole quota to Hydrogen.",
+    "plans": [
+      {
+        "plan": "Google AI Pro",
+        "monthlyFee": 19.99,
+        "apiValueRatio": 26
+      },
+      {
+        "plan": "Google AI Ultra 5×",
+        "monthlyFee": 99.99,
+        "apiValueRatio": 26
+      },
+      {
+        "plan": "Google AI Ultra 20×",
+        "monthlyFee": 199.99,
+        "apiValueRatio": 52
+      }
+    ]
+  },
+  {
+    "model": "Gemini 4 Carbon",
+    "source": "https://www.mypriors.com/models/gemini-4-carbon",
+    "terms": "https://gemini.google/us/subscriptions/?hl=en",
+    "checked": "2026-12-20",
+    "period": "Plan measurements dated 3 Dec 2026; token mix 13–19 Dec 2026",
+    "sample": "SemiAnalysis plan measurements as published by MyPriors (the MyPriors snapshot generated 2026-12-20T19:53:16Z): 17.4 times the fee on Google AI Ultra 20x, high confidence on Pro, Ultra 5x and Ultra 20x. Token mix from T3 Code usage in antigravity, medium confidence.",
+    "tokenMix": "93.6% cache read, 5.62% fresh input, 0.00% cache write, 0.78% output",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Gemini models share one Google AI quota; this charges the whole quota to Carbon.",
+    "plans": [
+      {
+        "plan": "Google AI Pro",
+        "monthlyFee": 19.99,
+        "apiValueRatio": 8.7
+      },
+      {
+        "plan": "Google AI Ultra 5×",
+        "monthlyFee": 99.99,
+        "apiValueRatio": 8.7
+      },
+      {
+        "plan": "Google AI Ultra 20×",
+        "monthlyFee": 199.99,
+        "apiValueRatio": 17
+      }
+    ]
+  },
+  {
+    "model": "Kimi K3.1 Pro",
+    "source": "https://www.mypriors.com/models/kimi-k3.1",
+    "terms": "https://www.kimi.ai/resources/coding-plan",
+    "checked": "2026-12-20",
+    "period": "Plan measurements dated 3 Dec 2026",
+    "sample": "SemiAnalysis plan measurements as published by MyPriors (the MyPriors snapshot generated 2026-12-20T19:53:16Z): 6.6 times the fee on Kimi Max, high confidence on every Kimi tier. MyPriors lists the model as kimi-k3.1 and names it Kimi K3.1 Pro in the same record. No measured T3 Code token mix for this model.",
+    "tokenMix": "Assumed 97.0% cache read, 2.50% fresh input, 0.00% cache write, 0.50% output; Priors has no measured T3 Code usage for Kimi K3.1 Pro",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. The token mix is Priors' standard assumption, not a measurement. OpenCode Go's promotional Kimi K3.1 Pro caps on the same source are reseller terms and are not imported here.",
+    "plans": [
+      {
+        "plan": "Kimi Plus",
+        "monthlyFee": 19,
+        "apiValueRatio": 2.4
+      },
+      {
+        "plan": "Kimi Pro",
+        "monthlyFee": 39,
+        "apiValueRatio": 5.3
+      },
+      {
+        "plan": "Kimi Max",
+        "monthlyFee": 99,
+        "apiValueRatio": 6.6
+      },
+      {
+        "plan": "Kimi Ultra",
+        "monthlyFee": 199,
+        "apiValueRatio": 6.5
       }
     ]
   }

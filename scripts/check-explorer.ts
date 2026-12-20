@@ -175,7 +175,7 @@ try {
       .selectOption("Xhigh");
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /\$1.1[\s\S]*Fable 5.2 · Xhigh/,
+      /\$1.3[\s\S]*Fable 5.2 · Xhigh/,
     );
     assert.equal(
       await page.evaluate(
@@ -369,12 +369,12 @@ try {
     );
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /47 pts[\s\S]*5,200/,
+      /47 pts[\s\S]*6,700–12,000/,
     );
     await page.locator("#scoreReadout .selected-calculation > summary").click();
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /Modeled, not a measured subscription benchmark[\s\S]*19× API value/,
+      /Modeled, not a measured subscription benchmark[\s\S]*22× API value/,
     );
     await page.locator("#scoreOptions > summary").click();
     await page.locator("#allowEffortEstimates").uncheck();

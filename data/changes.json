@@ -1,5 +1,42 @@
 [
   {
+    "date": "2026-12-20",
+    "subject": "Claude usage estimates",
+    "change": "Opus 5.5 and Sonnet 5.5 on Max now 57× and 42× the fee",
+    "plan": "Claude Max"
+  },
+  {
+    "date": "2026-12-20",
+    "subject": "Fable 5.2",
+    "change": "12× the fee, now measured on Claude Max",
+    "plan": "Claude Max"
+  },
+  {
+    "date": "2026-12-20",
+    "subject": "GPT-6.3 Astra",
+    "change": "measured at 52× the fee on Pro 200"
+  },
+  {
+    "date": "2026-12-20",
+    "subject": "Gemini and Kimi estimates",
+    "change": "Hydrogen, Carbon and Kimi K3.1 Pro added"
+  },
+  {
+    "date": "2026-12-20",
+    "subject": "T3 turn costs",
+    "change": "refreshed to the 13–19 December sample window"
+  },
+  {
+    "date": "2026-12-20",
+    "subject": "Plan terms",
+    "change": "prices rechecked; NanoGPT and OpenCode Go Teams terms fixed"
+  },
+  {
+    "date": "2026-12-20",
+    "subject": "Benchmarks & indexes",
+    "change": "MyPriors feed refreshed to 19 December"
+  },
+  {
     "date": "2026-12-19",
     "subject": "Leaderboard costs",
     "change": "cheapest plan's cost per task beside API prices"

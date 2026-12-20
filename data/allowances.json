@@ -1832,10 +1832,10 @@
   {
     "plan": "Google AI Pro",
     "model": "Gemini 4 Neon",
-    "low": 158,
-    "high": 158,
+    "low": 352,
+    "high": 352,
     "basis": "Alternative · unresolved older conversion",
-    "method": "Older BenchLeader value; BenchLeader derives from Real API Pricing, so this is not independent corroboration. Its $158 conversion is unresolved. The default uses p60’s documented original quota-meter calculation; this alternative is excluded from comparisons.",
+    "method": "BenchLeader value, about $352 a month as of 20 Dec 2026 (it showed $158 on 6 Dec). BenchLeader derives from Real API Pricing, so this is not independent corroboration, and its conversion is unresolved. The default uses p60’s documented original quota-meter calculation; this alternative is excluded from comparisons.",
     "source": "https://www.benchleader.com/coding-plans",
     "methodSource": null,
     "category": "observed",

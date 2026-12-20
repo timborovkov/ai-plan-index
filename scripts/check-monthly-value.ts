@@ -31,13 +31,13 @@ try {
     const select = page.locator('[data-monthly-plan="Claude Ultra"]');
     assert.equal(await select.inputValue(), "mixed:Fable 5.2");
     const claude = page.locator(".monthly-value-row").filter({ has: select });
-    assert.match(await claude.innerText(), /\$9,662/);
-    assert.match(await claude.innerText(), /Fable 5.2\s+\$2,820/);
-    assert.match(await claude.innerText(), /Opus 5.5\s+\$6,842/);
+    assert.match(await claude.innerText(), /\$8,300/);
+    assert.match(await claude.innerText(), /Fable 5.2\s+\$2,400/);
+    assert.match(await claude.innerText(), /Opus 5.5\s+\$5,900/);
     assert.match(await claude.innerText(), /50% of weekly quota/);
     assert.equal(await claude.locator(".monthly-value-segment").count(), 2);
     await select.selectOption("projection:Fable 5.2");
-    assert.match(await claude.innerText(), /\$2,720/);
+    assert.match(await claude.innerText(), /\$2,400/);
     assert.match(await claude.innerText(), /other half of the plan is unused/);
     await page.reload();
     assert.equal(
@@ -51,7 +51,7 @@ try {
     await page.locator("#useShare").fill("50");
     await page.locator("#useShare").dispatchEvent("input");
     await page.locator("#scenarioDialog button").click();
-    assert.match(await claude.innerText(), /\$4,831/);
+    assert.match(await claude.innerText(), /\$4,150/);
     const restrictionRow = page
       .locator(".comparison-table tr")
       .filter({ hasText: "Model restrictions" });
@@ -84,13 +84,18 @@ try {
     assert(await estimates.isVisible());
     assert((await page.locator(".point-toggle").count()) > 20);
     await estimates.uncheck();
-    assert.equal(
-      await page.evaluate(
-        () =>
-          plottedScorePoints.filter((p) => p.model === "GPT-6.3 Astra").length,
-      ),
-      0,
-      "estimates off still hides GPT-6.3 Astra on a cost axis",
+    // Only ChatGPT Pro 200 has a measured GPT-6.3 Astra ratio; the scaled
+    // tiers are provisional and stay hidden with estimates off.
+    assert.deepEqual(
+      await page.evaluate(() => [
+        ...new Set(
+          plottedScorePoints
+            .filter((p) => p.model === "GPT-6.3 Astra")
+            .map((p) => p.row.plan),
+        ),
+      ]),
+      ["ChatGPT Pro 200"],
+      "estimates off hides provisional GPT-6.3 Astra tiers on a cost axis",
     );
     await page.locator("#plotValue").selectOption("value");
     assert.equal(
@@ -114,12 +119,12 @@ try {
       await page.locator("#allowEffortEstimates").isChecked(),
       false,
     );
-    assert.equal(
-      await page.evaluate(
-        () =>
-          plottedScorePoints.filter((p) => p.model === "GPT-6.3 Astra").length,
+    assert(
+      await page.evaluate(() =>
+        plottedScorePoints
+          .filter((p) => p.model === "GPT-6.3 Astra")
+          .every((p) => p.row.plan === "ChatGPT Pro 200"),
       ),
-      0,
       "stored estimates-off preference applies again on a cost axis",
     );
     await page.locator("#plotValue").selectOption("value");

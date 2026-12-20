@@ -291,7 +291,7 @@
   },
   {
     "id": "p83",
-    "reviewedOn": "2026-12-06",
+    "reviewedOn": "2026-12-20",
     "sampledOn": "2026-11-20",
     "samplePlan": null,
     "status": "limited",
@@ -301,7 +301,8 @@
     "issues": [
       "Uncertainty is not quantified; the point estimate is not a confidence interval.",
       "Sample date comes from existing provenance notes; exact source calculation needs revalidation.",
-      "The older $158 is not independent evidence: BenchLeader derives from the same underlying token dataset, and the conversion trail is unresolved. Retain as an alternative, never mix it into the active Neon effort curve."
+      "The older $158 is not independent evidence: BenchLeader derives from the same underlying token dataset, and the conversion trail is unresolved. Retain as an alternative, never mix it into the active Neon effort curve.",
+      "BenchLeader showed about $352 a month on 20 Dec 2026 (was $158); the value and its conversion trail are still unresolved, so it stays an excluded alternative."
     ]
   },
   {
@@ -449,19 +450,18 @@
   },
   {
     "id": "projection:GPT-6.3 Astra",
-    "reviewedOn": "2026-12-18",
-    "sampledOn": "2026-11-27",
-    "samplePlan": "ChatGPT Pro 100",
+    "reviewedOn": "2026-12-20",
+    "sampledOn": "2026-12-14",
+    "samplePlan": "ChatGPT Pro 200",
     "status": "limited",
-    "source": "https://www.mypriors.com/api/snapshot",
-    "monthlyBasis": "MyPriors Preliminary api-value ratios applied to full monthly fee",
-    "tokenMix": "T3 Codex 5–11 Dec 2026 mix from the MyPriors GPT-6.3 Astra page.",
+    "source": "https://www.mypriors.com/models/gpt-6.3-astra",
+    "monthlyBasis": "SemiAnalysis api-value ratio, as published by MyPriors, applied to full monthly fee",
+    "tokenMix": "T3 Codex 13–19 Dec 2026 mix from the MyPriors GPT-6.3 Astra page.",
     "issues": [
-      "MyPriors Preliminary · OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage; not yet measured on 6.3.",
+      "Measured on ChatGPT Pro 200 only; Pro 100 and Pro 500 are scaled from it and Plus is OpenAI’s stated 3× of GPT-6.2 Astra.",
       "Ratio is transferred to another workload and reasoning level.",
-      "No uncertainty bound for the Preliminary 3× ratio.",
-      "ChatGPT Business, Free and Go left without a 6.3 estimate: no MyPriors listing and no OpenAI-stated numeric tier multiple.",
-      "18 Dec 2026: kept at OpenAI’s stated 3×. MyPriors now shows SemiAnalysis’s 14 Dec Pro 200 measurement (52×); Codex logs in https://github.com/openai/codex/issues/67942 give about 24× before 15 Dec and about 48× after (Pro 200), 42–46× (Pro 500). Revisit when MyPriors measures 6.3 after 15 Dec."
+      "No uncertainty bound for the published ratio.",
+      "ChatGPT Business, Free and Go left without a 6.3 estimate."
     ]
   },
   {
@@ -481,19 +481,20 @@
   },
   {
     "id": "projection:Fable 5.2",
-    "reviewedOn": "2026-12-06",
-    "sampledOn": "2026-11-09",
-    "samplePlan": "Claude Ultra",
+    "reviewedOn": "2026-12-20",
+    "sampledOn": "2026-12-03",
+    "samplePlan": "Claude Max",
     "status": "limited",
-    "source": "https://github.com/adamholter/priors/blob/main/data/snapshots/2026-12-04.json.gz",
+    "source": "https://www.mypriors.com/models/claude-fable-5.2",
     "monthlyBasis": "Source API-value ratio applied to full monthly fee",
     "tokenMix": "See projection token mix and original source observation.",
     "issues": [
       "Ratio is transferred to another workload and reasoning level.",
-      "No uncertainty bound for the transferred ratio.",
-      "Fable-only reading leaves the other half of the shared weekly pool unused."
+      "No uncertainty bound for the published ratio.",
+      "Fable-only reading leaves the other half of the shared weekly pool unused.",
+      "Max and Ultra share one per-token subscription price in the source, so one plan's figure may be derived from the other."
     ],
-    "sourceDataOn": "2026-11-11"
+    "sourceDataOn": "2026-12-03"
   },
   {
     "id": "grok-plus-grok-4-7",

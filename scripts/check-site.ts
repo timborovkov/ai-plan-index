@@ -465,7 +465,7 @@ try {
       }
       assert.match(
         await page.locator("#scoreReadout").innerText(),
-        /Claude Ultra[\s\S]*58 pts[\s\S]*\$0.55[\s\S]*Modeled estimate/,
+        /Claude Ultra[\s\S]*58 pts[\s\S]*\$0.63[\s\S]*Modeled estimate/,
       );
       assert.equal(
         await page.locator(".score-axis-guide:not(.is-preview)").count(),
@@ -483,7 +483,7 @@ try {
       await calculation.locator("summary").click();
       assert.match(
         await calculation.innerText(),
-        /13.6×[\s\S]*2026-12-06[\s\S]*token mix[\s\S]*separate weekly limit/,
+        /12×[\s\S]*2026-12-20[\s\S]*token mix[\s\S]*separate weekly limit/,
       );
       assert.equal(
         await calculation.locator("a").last().getAttribute("href"),
@@ -522,7 +522,7 @@ try {
         .selectOption("Xhigh");
       assert.match(
         await page.locator("#scoreReadout").innerText(),
-        /\$1.1[\s\S]*Xhigh effort/,
+        /\$1.3[\s\S]*Xhigh effort/,
       );
       await page.reload();
       await page.locator(".score-label").first().waitFor();
@@ -1311,12 +1311,23 @@ try {
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       );
+      // Kimi K3.1 Pro has a measured Kimi Pro ratio since 20 Dec 2026.
+      await page.goto(
+        new URL("compare/?benchmark=codingIndex&plans=Kimi+Pro", url).href,
+      );
+      await page.locator(".score-area").waitFor();
+      assert(
+        (await page
+          .locator(".score-area button[data-point-key]")
+          .filter({ hasText: "Kimi K3.1 Pro" })
+          .count()) > 0,
+        "Kimi K3.1 Pro plots on Kimi Pro",
+      );
       // Restored subscriptions remain usable even when no dollar allowance is known.
       const emerging = new URL("compare/?benchmark=codingIndex", url);
       for (const name of [
         "Muse Code Power",
         "Mistral Vibe Pro",
-        "Kimi Pro",
         "MiniMax M Plan Go",
       ])
         emerging.searchParams.append("plans", name);
@@ -1338,10 +1349,6 @@ try {
       assert.match(
         await page.locator(".measured-results").innerText(),
         /Mistral Large 4[\s\S]*41 pts/,
-      );
-      assert.match(
-        await page.locator(".measured-results").innerText(),
-        /Kimi K3.1 Pro[\s\S]*49 pts/,
       );
       assert.match(
         await page.locator(".measured-results").innerText(),
@@ -1822,10 +1829,13 @@ try {
           "GPT-6.2 Astra",
           "GPT-6.2 Sol",
           "GPT-6.3 Astra",
+          "Gemini 4 Carbon",
+          "Gemini 4 Hydrogen",
           "Gemini 4 Neon",
           "Grok 4.7",
           "Haiku 5.5",
           "Kimi K3",
+          "Kimi K3.1 Pro",
           "Opus 5.5",
           "Sonnet 5.5",
         ],
