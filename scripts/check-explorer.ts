@@ -187,11 +187,14 @@ try {
     );
     await page.locator("#showLevels").check();
     assert((await page.locator(".level-point").count()) > 5);
+    // Gemini Helium Medium on Google AI Ultra 20× sits on this point (34 pts
+    // each), so select it from the keyboard as a keyboard user would.
     await page
       .locator(
         '.level-point[data-level-plan="ChatGPT Pro 200"][data-level-model="GPT-6.3 Astra"][data-level="Low"]',
       )
-      .click();
+      .focus();
+    await page.keyboard.press("Enter");
     assert.match(
       await page.locator("#scoreReadout").innerText(),
       /34 pts[\s\S]*GPT-6.3 Astra · Low/,

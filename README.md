@@ -62,7 +62,7 @@ The earlier research and spreadsheet scripts remain under `work/`. Weekly edits 
 
 ### Coding composite snapshot
 
-`data/benchmarks/coding-agent-index.json` contains 58 published model/effort/agent configurations (27 model names), checked 5 December 2026. Each record cites its official AA comparison table. Those tables round scores to whole points and API costs to cents; preserve that precision and do not recompute the published index from rounded components. This is partial coverage, not the entire AA leaderboard. Direct HTML extraction was unavailable; the public rendered comparison tables supplied this snapshot.
+`data/benchmarks/coding-agent-index.json` contains 68 published model/effort/agent configurations (30 model names), checked 5 December 2026; the four Gemini Helium Antigravity CLI rows were added on 20 December. Each record cites its official AA comparison table. Those tables round scores to whole points and API costs to cents; preserve that precision and do not recompute the published index from rounded components. This is partial coverage, not the entire AA leaderboard. Direct HTML extraction was unavailable; the public rendered comparison tables supplied this snapshot.
 
 The frontend chooses an explicit reference agent for each model family, retaining fallback settings. Other recorded agents are kept in the downloadable data, rather than silently choosing whichever achieved the best score. A run in a third-party agent does not establish subscription access to that model. Muse Wonder/Ember 1.0 map to AA’s initial-release names; dated DeepSeek variants and other releases are kept separate. SWE-Atlas scores are available independently, but its individual task costs are not imported.
 
