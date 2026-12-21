@@ -5231,5 +5231,41 @@
     "sampleEffort": null,
     "fixedAllowance": false,
     "scenarioEffort": null
+  },
+  {
+    "id": "opendesign-go-max-access",
+    "plan": "OpenDesign Go Max",
+    "model": "Coding Plan models",
+    "workloadModel": "Coding Plan models",
+    "low": null,
+    "high": null,
+    "basis": "Credits · rate basis unverified",
+    "source": "https://open-design.ai/pricing/",
+    "methodSource": "https://open-design.ai/model-credits/",
+    "method": "Go Max lists up to $1,410 of monthly credits: Coding Plan up to $1,110 and Top Models $300. “Up to” is not a fixed grant. Coding Plan multipliers vary by model (0.21× to 4×) and parity with public API prices is not stated, so no dollar allowance is assigned.",
+    "category": "unknown",
+    "provider": "OpenDesign",
+    "metered": false,
+    "sampleEffort": null,
+    "fixedAllowance": false,
+    "scenarioEffort": null
+  },
+  {
+    "id": "opendesign-go-ultra-access",
+    "plan": "OpenDesign Go Ultra",
+    "model": "Coding Plan models",
+    "workloadModel": "Coding Plan models",
+    "low": null,
+    "high": null,
+    "basis": "Credits · rate basis unverified",
+    "source": "https://open-design.ai/model-credits/",
+    "methodSource": "https://open-design.ai/model-credits/",
+    "method": "The $1,000 Go Ultra level lists an $8,000 monthly maximum: Coding Plan bonus $6,000 and Top Models $2,000, with Coding Plan use capped at $1,500 per 7 days. Coding Plan multipliers vary by model (0.21× to 4×) and parity with public API prices is not stated, so no dollar allowance is assigned.",
+    "category": "unknown",
+    "provider": "OpenDesign",
+    "metered": false,
+    "sampleEffort": null,
+    "fixedAllowance": false,
+    "scenarioEffort": null
   }
 ]

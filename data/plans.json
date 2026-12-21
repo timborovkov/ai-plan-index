@@ -2180,14 +2180,14 @@
     "name": "OpenDesign Go Ultra",
     "cat": "Model subscriptions",
     "price": 1000,
-    "src": "https://open-design.ai/pricing/",
+    "src": "https://open-design.ai/model-credits/",
     "currency": "USD",
     "credit": null,
     "cloud": "—",
     "dictation": "—",
     "models": "Coding Plan models, Top Models and multimodal models",
-    "usage": "Up to $8,000 of monthly credits shared across the Coding Plan, Top Models and multimodal models.",
-    "extras": "Listed at $1,000 a month. A 40% discount shows $600 a month, or $400 a month billed annually. Unlimited members share the credits.",
+    "usage": "Up to $8,000 of monthly credits: Coding Plan bonus $6,000 and Top Models $2,000. Coding Plan use is capped at $1,500 per 7 days.",
+    "extras": "Highest of three Go Ultra levels, at $500, $750 and $1,000 a month regular. Year-end sale: $600 a month, or $400 a month billed annually. Listed in the credits guide, not on the pricing page. Unlimited members share the credits.",
     "feature": null
   }
 ]
