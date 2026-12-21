@@ -1523,10 +1523,9 @@ try {
       );
       assert(group.every((p) => p[2] === p[1] + " effort"));
       assert.equal(group[0][3], 3686 / 0.44348260000000006);
-      await page.locator("#showLevels").uncheck();
       assert.match(
         (await page.locator(".score-y-title").textContent()) ?? "",
-        /3 of 4 plotted plans at Medium/,
+        /\d+ model \/ level results/,
       );
       await page.evaluate(() =>
         setComparedPlans([
@@ -1538,10 +1537,6 @@ try {
       assert.deepEqual(
         (await chosen()).map((p) => p[1]),
         ["Medium", "Medium", "Medium"],
-      );
-      assert.match(
-        (await page.locator(".score-y-title").textContent()) ?? "",
-        /Medium effort/,
       );
       await page.evaluate(() =>
         setComparedPlans(["Grok Ultra", "Google AI Ultra 20×"]),

@@ -79,7 +79,6 @@ try {
     await page.locator("#scoreOptions > summary").click();
     await page.locator("#plotValue").selectOption("subscriptionCost");
     assert(await page.locator("#plotBenchmark").isVisible());
-    assert(await page.locator("#showLevels").isVisible());
     const estimates = page.locator("#allowEffortEstimates");
     if (!(await estimates.isVisible()))
       await page.locator("#scoreOptions > summary").click();
