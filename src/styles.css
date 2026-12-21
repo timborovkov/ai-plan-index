@@ -2564,3 +2564,34 @@ tbody tr.is-compared:hover td { background: var(--accent-soft); }
   .data-table td.is-blank { display: none; }
   .dash-note { display: none; }
 }
+
+/* Hover: one response per kind of control, defined once.
+   Text links and disclosures turn link colour and underline. Outlined buttons
+   and option chips darken their border and take a soft fill. Filled buttons
+   lighten. The selected option in a group does not react.
+   `#_` matches nothing: inside :is() it lifts these rules above the older
+   per-section hover rules earlier in this file. */
+a.brand:hover { color: inherit; text-decoration: none; }
+:is(main, header, footer, aside, dialog, #_) a:not(.button-primary, .text-button, .stage, .brand, .section-tabs a, .section-menu a):hover {
+  color: var(--accent-strong); text-decoration: underline; text-decoration-color: currentColor;
+  text-decoration-thickness: from-font;
+}
+:is(main, #_) .model-catalog-links a:hover, :is(main, #_) .change-log li > a:hover { text-decoration: none; }
+:is(main, #_) .model-catalog-links a:hover strong { color: var(--accent-strong); text-decoration: underline; }
+:is(main, #_) .recent-changes > a:not([class]):hover { color: var(--ink); text-decoration: none; border-color: var(--ink); }
+:is(main, aside, dialog, #_) details:not(.section-menu, .chart-options) > summary:hover { color: var(--accent-strong); }
+:is(main, aside, #_) details > summary:hover :is(h2, h3) { color: inherit; }
+
+:is(main, header, aside, dialog, #_) :is(.text-button, .catalog-compare, .rank-add, .budget-reset, button.control, .chart-options > summary):not(:disabled, [aria-pressed=true]):hover,
+:is(main, header, #_) :is(.budget-chips, .priority-chips, .plan-budgets, .comparison-presets, .tier-measure, .theme-control) button:not([aria-pressed=true]):hover {
+  border-color: var(--ink); background: var(--soft); color: var(--ink); text-decoration: none;
+}
+:is(main, header, aside, dialog, #_) :is(.choose-plans, .button-primary, .comparison-dock button, .score-recovery-actions button:first-child):hover {
+  background: color-mix(in srgb, var(--ink) 80%, var(--page)); border-color: transparent;
+  color: var(--surface); text-decoration: none; opacity: 1;
+}
+/* On the yellow pick the same three responses use the label's own ink. */
+:is(main, #_) .shelf-label details > summary:hover { color: inherit; text-decoration: underline; }
+:is(main, #_) article.shelf-label .shelf-actions .button-primary:hover { background: color-mix(in srgb, var(--tag-ink) 82%, var(--tag)); color: var(--tag); }
+:is(main, #_) article.shelf-label .shelf-actions .text-button:hover { border-color: var(--tag-ink); background: color-mix(in srgb, var(--tag-ink) 10%, transparent); color: var(--tag-ink); }
+.check:hover input[type=checkbox] { border-color: var(--muted); }
