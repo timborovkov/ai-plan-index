@@ -5772,25 +5772,25 @@
       "plan": "OpenCode Go",
       "model": "Step 5",
       "status": "published-cap",
-      "finding": "Limited-time higher usage limits on the official Go table checked 8 December 2026; no end date is published. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. A published cap does not verify benchmark cost equivalence or invent missing API rates.",
+      "finding": "The limited-time higher cap has ended: the official Go table checked 21 December 2026 lists Step 5 at $15. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. A published cap does not verify benchmark cost equivalence or invent missing API rates.",
       "sources": [
         "https://opencode.ai/console/go",
         "https://opencode.ai/docs/console/go/"
       ],
       "calculation": {
         "kind": "published",
-        "value": 60,
+        "value": 15,
         "unit": "USD at OpenCode rates"
       },
       "before": {
-        "low": 15,
-        "high": 15,
+        "low": 60,
+        "high": 60,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
       "after": {
-        "low": 60,
-        "high": 60,
+        "low": 15,
+        "high": 15,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
@@ -5804,25 +5804,25 @@
       "plan": "OpenCode Go Plus",
       "model": "Step 5",
       "status": "published-cap",
-      "finding": "Limited-time higher usage limits on the official Go table checked 8 December 2026; no end date is published. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. A published cap does not verify benchmark cost equivalence or invent missing API rates.",
+      "finding": "The limited-time higher cap has ended: the official Go table checked 21 December 2026 lists Step 5 at $60 on Go Plus. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. A published cap does not verify benchmark cost equivalence or invent missing API rates.",
       "sources": [
         "https://opencode.ai/console/go",
         "https://opencode.ai/docs/console/go/"
       ],
       "calculation": {
         "kind": "published",
-        "value": 180,
+        "value": 60,
         "unit": "USD at OpenCode rates"
       },
       "before": {
-        "low": 60,
-        "high": 60,
+        "low": 180,
+        "high": 180,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
       "after": {
-        "low": 180,
-        "high": 180,
+        "low": 60,
+        "high": 60,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
@@ -6271,6 +6271,70 @@
       "after": {
         "low": 200,
         "high": 200,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "high",
+        "low"
+      ]
+    },
+    {
+      "id": "opencode-go-muse-ember-1-1",
+      "plan": "OpenCode Go",
+      "model": "Muse Ember 1.1",
+      "status": "published-cap",
+      "finding": "Added from the official Go model table checked 21 December 2026; available only in regions Meta's Geographic Use Policy permits. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. A published cap does not verify benchmark cost equivalence or invent missing API rates.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 60,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 60,
+        "high": 60,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "high",
+        "low"
+      ]
+    },
+    {
+      "id": "opencode-go-plus-muse-ember-1-1",
+      "plan": "OpenCode Go Plus",
+      "model": "Muse Ember 1.1",
+      "status": "published-cap",
+      "finding": "Added from the official Go model table checked 21 December 2026; available only in regions Meta's Geographic Use Policy permits. This is its single-model share of one pool, not an additional balance. Five-hour 20% and weekly 50% limits also bind. A published cap does not verify benchmark cost equivalence or invent missing API rates.",
+      "sources": [
+        "https://opencode.ai/console/go",
+        "https://opencode.ai/docs/console/go/"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 240,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 240,
+        "high": 240,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
@@ -7198,30 +7262,30 @@
       "plan": "OpenCode Go Teams",
       "model": "Step 5",
       "status": "published-cap",
-      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; consistent with the existing p132/p133 rows. Single-model share of one pool. Added 2026-12-10.",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member; Step 5's Go cap is back to $15 after its limited-time cap ended (checked 21 December 2026). Single-model share of one pool.",
       "sources": [
         "https://opencode.ai/docs/console/go/#usage-limits"
       ],
       "calculation": {
         "kind": "published",
-        "value": 65,
+        "value": 20,
         "unit": "USD at OpenCode rates"
       },
       "before": {
-        "low": null,
-        "high": null,
-        "sampleEffort": null,
-        "historicalSnapshot": false
-      },
-      "after": {
         "low": 65,
         "high": 65,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
+      "after": {
+        "low": 20,
+        "high": 20,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
       "changedFields": [
-        "low",
-        "high"
+        "high",
+        "low"
       ]
     },
     {
@@ -7377,6 +7441,37 @@
       "changedFields": [
         "low",
         "high"
+      ]
+    },
+    {
+      "id": "opencode-go-teams-muse-ember-1-1",
+      "plan": "OpenCode Go Teams",
+      "model": "Muse Ember 1.1",
+      "status": "published-cap",
+      "finding": "OpenCode documents Go Teams as the Go model cap + $5 per member (Go: $60). Single-model share of one pool. Added 2026-12-21.",
+      "sources": [
+        "https://opencode.ai/docs/console/go/#usage-limits"
+      ],
+      "calculation": {
+        "kind": "published",
+        "value": 65,
+        "unit": "USD at OpenCode rates"
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 65,
+        "high": 65,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "high",
+        "low"
       ]
     },
     {
