@@ -410,6 +410,21 @@
     "feature": "https://docs.devin.ai/get-started/devin-intro"
   },
   {
+    "name": "Devin Teams",
+    "cat": "Coding tools",
+    "price": 80,
+    "src": "https://devin.ai/pricing",
+    "currency": "USD",
+    "credit": null,
+    "cloud": "Hosted",
+    "dictation": "—",
+    "models": "OpenAI, Claude, Gemini and Grok; SWE-2 on paid tiers",
+    "usage": "Shared on-demand credits for up to 100 members. The included amount is not published.",
+    "extras": "Devin Bots, multiplayer sessions, SAML/OIDC SSO, cost controls and ChatGPT plan sign-in. Two concurrent Free-mode sessions per member.",
+    "feature": "https://docs.devin.ai/get-started/devin-intro",
+    "audience": "Team workspace"
+  },
+  {
     "name": "Factory Free",
     "cat": "Coding tools",
     "price": 0,
@@ -450,6 +465,22 @@
     "usage": "About 5× the Pro usage allowance.",
     "extras": "Cloud and local background agents; app, CLI and SDK.",
     "feature": "https://docs.factory.com/environments/run-droids"
+  },
+  {
+    "name": "Factory Teams",
+    "cat": "Coding tools",
+    "price": 40,
+    "billingUnit": "seat",
+    "src": "https://factory.com/pricing",
+    "currency": "USD",
+    "credit": null,
+    "cloud": "Hosted",
+    "dictation": "—",
+    "models": "Multi-provider model selection; bring your own inference supported",
+    "usage": "Pro usage for each member. $40 per member plus $60 per team each month.",
+    "extras": "Up to 10 seats with centralized billing. Cloud and local background agents; app, CLI and SDK.",
+    "feature": "https://docs.factory.com/environments/run-droids",
+    "audience": "Team seat"
   },
   {
     "name": "Factory Max",
@@ -671,6 +702,22 @@
     "feature": null
   },
   {
+    "name": "Zed Business",
+    "cat": "Coding tools",
+    "price": 30,
+    "billingUnit": "seat",
+    "src": "https://zed.dev/pricing",
+    "currency": "USD",
+    "credit": null,
+    "cloud": "—",
+    "dictation": "—",
+    "models": "Hosted frontier models and BYOK",
+    "usage": "No bundled model credit. Zed-hosted AI bills at standard rates, or bring your own keys.",
+    "extras": "Unlimited edit predictions, org-wide model policies, data governance, unified spend and role-based access. No seat minimum.",
+    "feature": null,
+    "audience": "Team seat"
+  },
+  {
     "name": "Amp Hobby",
     "cat": "Coding tools",
     "price": 0,
@@ -725,6 +772,22 @@
     "usage": "Expanded Vibe usage.",
     "extras": "Vibe Code Web uses Mistral Medium 3.5 for hosted repo sessions. The CLI model list is separate.",
     "feature": "https://docs.mistral.ai/vibe/code/web/limits-and-lifecycle"
+  },
+  {
+    "name": "Mistral Vibe Team",
+    "cat": "AI company subscriptions",
+    "price": 24.99,
+    "billingUnit": "seat",
+    "src": "https://mistral.ai/pricing/",
+    "currency": "USD",
+    "credit": null,
+    "cloud": "Hosted",
+    "dictation": "—",
+    "models": "Mistral models in Vibe chat or Vibe Code",
+    "usage": "Higher limits than Pro. Up to 30 GB of storage per user.",
+    "extras": "Vibe web, CLI and IDE. Price excludes taxes.",
+    "feature": "https://docs.mistral.ai/vibe/code/web/limits-and-lifecycle",
+    "audience": "Team seat"
   },
   {
     "name": "Poe entry subscription",
@@ -817,6 +880,20 @@
     "extras": "Cloud Sessions, CLI and IDE. Model credit costs vary.",
     "src": "https://kiro.dev/pricing/",
     "feature": "https://kiro.dev/docs/cloud-sessions/"
+  },
+  {
+    "name": "Kiro Teams",
+    "cat": "Coding tools",
+    "price": 20,
+    "billingUnit": "seat",
+    "cloud": "Hosted",
+    "models": "Managed picker. Grok 4.7 in experimental U.S. availability.",
+    "dictation": "—",
+    "usage": "500 credits per seat each month, pooled across two or more seats.",
+    "extras": "Admins buy add-on credits for the pool at $0.04 each. Unused included credits expire monthly.",
+    "src": "https://kiro.dev/pricing/",
+    "feature": "https://kiro.dev/docs/cloud-sessions/",
+    "audience": "Team seat"
   },
   {
     "name": "Kiro Pro+",
@@ -987,6 +1064,19 @@
     "src": "https://learn.chatgpt.com/docs/pricing"
   },
   {
+    "name": "ChatGPT Business Premium",
+    "cat": "AI company subscriptions",
+    "personalAgent": "Dots",
+    "price": 125,
+    "billingUnit": "seat",
+    "cloud": "Hosted",
+    "dictation": "In-app",
+    "models": "GPT-6.3 Astra in eligible surfaces; ChatGPT and Codex for workspaces",
+    "usage": "$125 per seat billed monthly or $100 per seat billed annually. More usage than a Standard seat, with no 5-hour limit. $100 of API credit per Premium seat each month, pooled up to $500 per workspace.",
+    "extras": "Premium-only Skydive. Shared workspace, SAML SSO and admin controls. Includes Dots, a proactive personal assistant.",
+    "src": "https://learn.chatgpt.com/docs/pricing"
+  },
+  {
     "name": "Google Antigravity Free",
     "cat": "Coding tools",
     "price": 0,
@@ -1071,6 +1161,18 @@
     "models": "Amp model modes and supported linked subscriptions",
     "dictation": "—",
     "usage": "2.5× Megawatt’s included agent and Orb usage. Select the tier in signed-in billing.",
+    "extras": "Orb compute is metered by size and runtime. Purchased inference credits can cover additional usage.",
+    "src": "https://ampcode.com/docs/pricing",
+    "feature": "https://ampcode.com/docs/orbs/sizes-and-costs"
+  },
+  {
+    "name": "Amp Megawatt 100",
+    "price": 100,
+    "cat": "Coding tools",
+    "cloud": "Hosted",
+    "models": "Amp model modes and supported linked subscriptions",
+    "dictation": "—",
+    "usage": "5× Megawatt’s included agent and Orb usage. Select the tier in signed-in billing.",
     "extras": "Orb compute is metered by size and runtime. Purchased inference credits can cover additional usage.",
     "src": "https://ampcode.com/docs/pricing",
     "feature": "https://ampcode.com/docs/orbs/sizes-and-costs"
@@ -1948,6 +2050,22 @@
     "feature": null
   },
   {
+    "name": "Kilo Teams",
+    "cat": "Coding tools",
+    "price": 15,
+    "billingUnit": "seat",
+    "src": "https://kilo.ai/pricing",
+    "currency": "USD",
+    "credit": null,
+    "cloud": "—",
+    "dictation": "—",
+    "models": "Any model through Kilo Gateway, Kilo Pass or shared BYOK",
+    "usage": "Platform fee only. Inference and cloud compute are billed separately.",
+    "extras": "Usage analytics, shared custom agents, shared BYOK, centralized billing and data privacy controls.",
+    "feature": null,
+    "audience": "Team seat"
+  },
+  {
     "name": "Kilo Pass Expert",
     "cat": "Coding tools",
     "price": 199,
@@ -2043,6 +2161,34 @@
     "models": "Coding Plan models plus Top Models",
     "usage": "Up to $780 of monthly credits: Coding Plan up to $660 and Top Models $120.",
     "extras": "$80 for the first month. Unlimited members share the credits.",
+    "feature": null
+  },
+  {
+    "name": "OpenDesign Go Max",
+    "cat": "Model subscriptions",
+    "price": 200,
+    "src": "https://open-design.ai/pricing/",
+    "currency": "USD",
+    "credit": null,
+    "cloud": "—",
+    "dictation": "—",
+    "models": "Coding Plan models plus Top Models",
+    "usage": "Up to $1,410 of monthly credits: Coding Plan up to $1,110 and Top Models $300.",
+    "extras": "$160 for the first month, or $140 a month billed annually. More concurrency than Go Pro. Unlimited members share the credits.",
+    "feature": null
+  },
+  {
+    "name": "OpenDesign Go Ultra",
+    "cat": "Model subscriptions",
+    "price": 1000,
+    "src": "https://open-design.ai/pricing/",
+    "currency": "USD",
+    "credit": null,
+    "cloud": "—",
+    "dictation": "—",
+    "models": "Coding Plan models, Top Models and multimodal models",
+    "usage": "Up to $8,000 of monthly credits shared across the Coding Plan, Top Models and multimodal models.",
+    "extras": "Listed at $1,000 a month. A 40% discount shows $600 a month, or $400 a month billed annually. Unlimited members share the credits.",
     "feature": null
   }
 ]

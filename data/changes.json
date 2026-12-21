@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-21",
+    "subject": "New plan tiers",
+    "change": "Ten added, including Amp Megawatt 100 and six team plans"
+  },
+  {
+    "date": "2026-12-21",
+    "subject": "Gemini 4 Neon and Hydrogen",
+    "change": "High-effort Coding Agent Index results added"
+  },
+  {
     "date": "2026-12-20",
     "subject": "Gemini Helium",
     "change": "Coding Agent Index results added; Terminal-Bench 4.1 Antigravity run on the leaderboard"

@@ -73,7 +73,8 @@
     "title": "Devin Cloud",
     "plans": [
       "Devin Pro",
-      "Devin Max"
+      "Devin Max",
+      "Devin Teams"
     ],
     "host": "Vendor-hosted agent for supported git providers",
     "workflow": "Repository tasks and PRs; Devin Bots are listed on Max.",
@@ -86,6 +87,7 @@
     "plans": [
       "Factory Pro",
       "Factory Plus",
+      "Factory Teams",
       "Factory Max"
     ],
     "host": "Hosted sandbox and background Droids",
@@ -125,6 +127,7 @@
     "title": "Kiro Cloud Sessions",
     "plans": [
       "Kiro Pro",
+      "Kiro Teams",
       "Kiro Pro+",
       "Kiro Pro Max",
       "Kiro Power"
@@ -141,6 +144,7 @@
       "Amp Hobby",
       "Amp Megawatt",
       "Amp Megawatt 50",
+      "Amp Megawatt 100",
       "Amp Gigawatt"
     ],
     "host": "Amp-hosted environments",
@@ -152,7 +156,8 @@
   {
     "title": "Mistral Vibe Code Web",
     "plans": [
-      "Mistral Vibe Pro"
+      "Mistral Vibe Pro",
+      "Mistral Vibe Team"
     ],
     "host": "Mistral-managed repo sandbox",
     "workflow": "Work from connected GitHub repositories and open PRs.",

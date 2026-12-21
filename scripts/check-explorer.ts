@@ -147,7 +147,7 @@ try {
     );
     assert.match(
       await page.locator(".rank-plan").first().innerText(),
-      /Google AI Ultra/,
+      /Claude Ultra/,
     );
     await page.locator("#scoreRank").selectOption("cost");
     assert.match(

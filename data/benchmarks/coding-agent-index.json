@@ -793,6 +793,22 @@
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
+    "model": "Gemini 4 Neon",
+    "effort": "High",
+    "harness": "Antigravity CLI",
+    "settings": "",
+    "score": 55,
+    "components": {
+      "frontier": 41,
+      "terminal": 65,
+      "atlas": 59
+    },
+    "costPerTask": 4.1,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
     "model": "Gemini 4 Carbon",
     "effort": "High",
     "harness": "Antigravity CLI",
@@ -822,6 +838,22 @@
     "costPerTask": 4.45,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
     "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Gemini 4 Hydrogen",
+    "effort": "High",
+    "harness": "Antigravity CLI",
+    "settings": "",
+    "score": 50,
+    "components": {
+      "frontier": 38,
+      "terminal": 59,
+      "atlas": 55
+    },
+    "costPerTask": 2.24,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {

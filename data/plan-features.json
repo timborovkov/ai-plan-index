@@ -5297,5 +5297,309 @@
         ]
       ]
     }
+  },
+  "Amp Megawatt 100": {
+    "hosted": {
+      "label": "Separate Orb allowance",
+      "detail": "Paid Amp tiers include hosted Orb compute separately from inference. The Orb allowance is metered by runtime and size.",
+      "sources": [
+        [
+          "Amp pricing",
+          "https://ampcode.com/docs/pricing"
+        ],
+        [
+          "Amp Orb sizing and charges",
+          "https://ampcode.com/docs/orbs/sizes-and-costs"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Amp clients · linked subscriptions",
+      "detail": "Amp documents connecting eligible ChatGPT and Claude plans or model-provider keys for incoming inference. Amp credits cover usage within Amp.",
+      "sources": [
+        [
+          "Amp pricing",
+          "https://ampcode.com/docs/pricing"
+        ],
+        [
+          "Amp subscription and gateway connections",
+          "https://ampcode.com/news/free-agent"
+        ]
+      ]
+    }
+  },
+  "Devin Teams": {
+    "hosted": {
+      "label": "Devin Cloud · shared quota",
+      "detail": "Run hosted Devin sessions, including handoffs from the terminal. Paid self-serve plans include model usage quota. Additional usage is billed in dollars based on underlying model cost.",
+      "sources": [
+        [
+          "Devin cloud and terminal",
+          "https://docs.devin.ai/get-started/devin-intro"
+        ],
+        [
+          "Cognition self-serve plans",
+          "https://cognition.com/blog/new-self-serve-plans-for-devin"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Devin app and terminal",
+      "detail": "Devin’s allowance applies within Devin. Eligible ChatGPT Plus or Pro subscribers can connect their plan to Devin for eligible OpenAI usage, which then counts against that ChatGPT allowance.",
+      "sources": [
+        [
+          "Cognition self-serve plans",
+          "https://cognition.com/blog/new-self-serve-plans-for-devin"
+        ],
+        [
+          "OpenAI plan usage in Devin",
+          "https://openai.com/index/devday-2026-recap/"
+        ],
+        [
+          "Devin cloud and terminal",
+          "https://docs.devin.ai/get-started/devin-intro"
+        ]
+      ]
+    }
+  },
+  "Factory Teams": {
+    "hosted": {
+      "label": "Factory cloud · shared inference",
+      "detail": "Run on a Factory cloud environment where available. Paid managed inference has rolling limits. Missions also require enabling Extra Usage and pause if they hit a rate limit.",
+      "sources": [
+        [
+          "Factory cloud execution",
+          "https://docs.factory.com/environments/run-droids"
+        ],
+        [
+          "Factory individual plans",
+          "https://docs.factory.com/pricing/individuals"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Droid surfaces and SDK",
+      "detail": "Use Droid through Factory’s app, CLI and SDK. Factory documents sign-in for incoming supported subscriptions and gateways. Its paid managed inference is a Droid entitlement.",
+      "sources": [
+        [
+          "Factory individual plans",
+          "https://docs.factory.com/pricing/individuals"
+        ],
+        [
+          "Droid SDK",
+          "https://docs.factory.com/sdk/typescript"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Droid SDK",
+      "detail": "Factory exposes Droid agent execution through its SDK. The documented OpenAI-compatible proxy is a wrapper around Droid that you run.",
+      "sources": [
+        [
+          "Droid SDK",
+          "https://docs.factory.com/sdk/typescript"
+        ],
+        [
+          "Droid proxy guide",
+          "https://docs.factory.com/sdk/openai-compatible-proxy"
+        ]
+      ]
+    }
+  },
+  "Mistral Vibe Team": {
+    "hosted": {
+      "label": "Vibe Code Web · managed sandbox",
+      "detail": "Run Vibe Code Web sessions against connected GitHub repositories. Session limits depend on plan and availability.",
+      "sources": [
+        [
+          "Vibe Code Web session limits",
+          "https://docs.mistral.ai/vibe/code/web/limits-and-lifecycle"
+        ],
+        [
+          "Mistral API and Vibe allowances",
+          "https://docs.mistral.ai/admin/billing-usage/subscriptions"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Third-party API allowance",
+      "detail": "Mistral API keys work in compatible third-party harnesses. Their usage draws from the plan’s API allowance. Vibe and Studio share a different allowance.",
+      "sources": [
+        [
+          "Mistral API and Vibe allowances",
+          "https://docs.mistral.ai/admin/billing-usage/subscriptions"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Included API allowance",
+      "detail": "Mistral documents monthly API usage alongside Vibe and Studio usage. Optional pay-as-you-go draws from prepaid credits after the included allowance.",
+      "sources": [
+        [
+          "Mistral API and Vibe allowances",
+          "https://docs.mistral.ai/admin/billing-usage/subscriptions"
+        ]
+      ]
+    }
+  },
+  "Kiro Teams": {
+    "hosted": {
+      "label": "Cloud compute included",
+      "detail": "Run up to 10 concurrent managed Cloud Sessions. Agent activity draws from the same Kiro credit pool as IDE and CLI. Kiro has no separate cloud compute charge.",
+      "sources": [
+        [
+          "Cloud Sessions",
+          "https://kiro.dev/docs/cloud-sessions/"
+        ],
+        [
+          "Kiro pricing",
+          "https://kiro.dev/pricing/"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Kiro clients and supported ACP",
+      "detail": "Use the Kiro allowance through the native clients, ACP-compatible IDEs, and supported development automation such as CI code reviews.",
+      "sources": [
+        [
+          "Kiro usage terms",
+          "https://kiro.dev/pricing/"
+        ],
+        [
+          "Cloud Sessions",
+          "https://kiro.dev/docs/cloud-sessions/"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Kiro agent credits",
+      "detail": "Kiro publishes relative multipliers for its model picker. The public billing documentation does not expose a conversion to general-purpose model API token or dollar capacity.",
+      "sources": [
+        [
+          "Model multipliers",
+          "https://kiro.dev/docs/models/available-models/"
+        ],
+        [
+          "Kiro pricing",
+          "https://kiro.dev/pricing/"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "500 pooled credits per seat",
+      "detail": "Each seat adds 500 credits a month to a shared team pool. Admins can set limits per user or group and buy pool add-ons at $0.04 per credit.",
+      "sources": [
+        [
+          "Kiro pricing",
+          "https://kiro.dev/pricing/"
+        ]
+      ]
+    }
+  },
+  "Zed Business": {
+    "hosted": {
+      "label": "Hosted inference at standard rates",
+      "detail": "Business seats include no fixed model credit. Zed-hosted AI bills at standard rates, or members bring their own keys. Remote projects run over SSH on a host you supply.",
+      "sources": [
+        [
+          "Zed pricing",
+          "https://zed.dev/pricing"
+        ],
+        [
+          "Zed remote development",
+          "https://zed.dev/docs/remote-development"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "External subscriptions into Zed",
+      "detail": "Zed supports ChatGPT sign-in, approved external Claude and Codex agent paths, and an OpenCode key. Zed-hosted credits cover model use inside Zed.",
+      "sources": [
+        [
+          "External subscriptions in Zed",
+          "https://zed.dev/docs/ai/use-an-existing-subscription"
+        ],
+        [
+          "Zed plan terms",
+          "https://zed.dev/docs/account/plans-and-pricing"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Unlimited edit predictions",
+      "detail": "Edit predictions are included for every Business seat.",
+      "sources": [
+        [
+          "Zed pricing",
+          "https://zed.dev/pricing"
+        ]
+      ]
+    }
+  },
+  "ChatGPT Business Premium": {
+    "hosted": {
+      "label": "Included · workspace allowance",
+      "detail": "ChatGPT sign-in runs hosted Codex agents on the Business workspace. Admin controls and workspace credit settings can affect access and billing.",
+      "sources": [
+        [
+          "Business pricing and use",
+          "https://learn.chatgpt.com/docs/pricing"
+        ]
+      ]
+    },
+    "limits": {
+      "label": "No 5-hour limit",
+      "detail": "Premium seats get more usage than Standard seats and no 5-hour limit. Cloud tasks share the allowance and vary in consumption by task and model.",
+      "sources": [
+        [
+          "Business pricing and use",
+          "https://learn.chatgpt.com/docs/pricing"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Supported apps · admin controls",
+      "detail": "Eligible apps can use ChatGPT Business plan access if the workspace allows the connection. App caps and workspace controls still apply. A platform API key uses a different billing account.",
+      "sources": [
+        [
+          "Plan sign-in support",
+          "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
+        ],
+        [
+          "Business pricing and use",
+          "https://learn.chatgpt.com/docs/pricing"
+        ]
+      ]
+    },
+    "notes": {
+      "label": "Per-seat price",
+      "detail": "The listed fee is per Premium seat with monthly billing. A workspace can mix Standard and Premium seats.",
+      "sources": [
+        [
+          "Business pricing and use",
+          "https://learn.chatgpt.com/docs/pricing"
+        ]
+      ]
+    },
+    "benefits": {
+      "label": "Dots personal assistant",
+      "detail": "Dots are included with ChatGPT Business. Availability and connected tools are subject to workspace settings.",
+      "sources": [
+        [
+          "Dots availability",
+          "https://chatgpt.com/dots/"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Separate pooled API credits",
+      "detail": "Each paid Premium seat adds $100 of monthly API credit, pooled up to $500 per workspace. This is a workspace benefit.",
+      "sources": [
+        [
+          "Business pricing and use",
+          "https://learn.chatgpt.com/docs/pricing"
+        ]
+      ]
+    }
   }
 }
