@@ -98,10 +98,6 @@ try {
       await page.locator(".frontier-legend,.frontier-line").count(),
       0,
     );
-    assert.equal(
-      await page.locator(".value-evidence-note").getAttribute("open"),
-      null,
-    );
     assert.match(
       await page.locator(".rank-value").first().innerText(),
       /≈/,
@@ -146,6 +142,17 @@ try {
       "",
       "unpinning last point also clears inspection",
     );
+    // Only Opus 5.6 is near the top of Terminal-Bench, so no cheaper rival has to
+    // be ruled out there. Intelligence Index v5.0.2 has several close plans.
+    assert.equal(await page.locator(".value-evidence-note").count(), 0);
+    const terminalPage = page.url();
+    await page.goto(
+      "http://evidence.invalid/compare/?showLevels=1&benchmark=intelligence&focus=",
+    );
+    assert.equal(
+      await page.locator(".value-evidence-note").getAttribute("open"),
+      null,
+    );
     await page.locator(".value-evidence-note summary").click();
     assert.equal(
       await page.locator(".value-evidence-note li").count(),
@@ -157,7 +164,7 @@ try {
       copy,
       /editorial|unquantified|contender|review due|Sample date unknown|configuration/,
     );
-    await page.locator(".value-evidence-note summary").click();
+    await page.goto(terminalPage);
     const harnesses = () =>
       page.evaluate(() =>
         plottedScorePoints
@@ -292,10 +299,10 @@ try {
           };
         };
         return {
-          ultra: pick("Claude Ultra", "Opus 5.5", "Medium"),
-          pro: pick("Claude Pro", "Opus 5.5", "Medium"),
-          max: pick("Claude Max", "Opus 5.5", "Medium"),
-          team: pick("Claude Team Premium", "Opus 5.5", "Medium"),
+          ultra: pick("Claude Ultra", "Opus 5.6", "Medium"),
+          pro: pick("Claude Pro", "Opus 5.6", "Medium"),
+          max: pick("Claude Max", "Opus 5.6", "Medium"),
+          team: pick("Claude Team Premium", "Opus 5.6", "Medium"),
         };
       }),
       {

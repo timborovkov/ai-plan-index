@@ -40,12 +40,53 @@
     "costPerTrial": 20.8121385936618
   },
   {
+    "model": "Claude Opus 5.6",
+    "effort": "Max",
+    "fraction": 0.732323232323232,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 9.973746097025224
+  },
+  {
+    "model": "Claude Opus 5.6",
+    "effort": "Xhigh",
+    "fraction": 0.686868686868687,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 3.1830645381708926
+  },
+  {
+    "model": "Claude Opus 5.6",
+    "effort": "High",
+    "fraction": 0.676767676767677,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 1.9745766620999285
+  },
+  {
+    "model": "Claude Opus 5.6",
+    "effort": "Medium",
+    "fraction": 0.661616161616162,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 1.475710835289738
+  },
+  {
+    "model": "Claude Opus 5.6",
+    "effort": "Low",
+    "fraction": 0.646464646464647,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 1.3906254073507265
+  },
+  {
     "model": "Claude Opus 5.5",
     "effort": "High",
     "fraction": 0.560606060606061,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/models/claude-opus-5-5-high",
-    "costPerTrial": 5.118905183990514
+    "costPerTrial": 5.118905183990514,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Opus 5.5",
@@ -53,7 +94,8 @@
     "fraction": 0.313131313131313,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/models/claude-opus-5-5-low",
-    "costPerTrial": 2.077650464264361
+    "costPerTrial": 2.077650464264361,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Opus 5.5",
@@ -61,7 +103,8 @@
     "fraction": 0.590909090909091,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": 14.223495876595814
+    "costPerTrial": 14.223495876595814,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Opus 5.5",
@@ -69,7 +112,8 @@
     "fraction": 0.53030303030303,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/models/claude-opus-5-5-medium",
-    "costPerTrial": 4.042978672513101
+    "costPerTrial": 4.042978672513101,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Opus 5.5",
@@ -77,7 +121,8 @@
     "fraction": 0.595959595959596,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/models/claude-opus-5-5-xhigh",
-    "costPerTrial": 8.77835633170967
+    "costPerTrial": 8.77835633170967,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.1 Sol",
@@ -663,12 +708,53 @@
     "historicalSnapshot": true
   },
   {
+    "model": "Claude Sonnet 5.6",
+    "effort": "Max",
+    "fraction": 0.626262626262626,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 6.824177813551994
+  },
+  {
+    "model": "Claude Sonnet 5.6",
+    "effort": "Xhigh",
+    "fraction": 0.616161616161616,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 2.5902957829348447
+  },
+  {
+    "model": "Claude Sonnet 5.6",
+    "effort": "High",
+    "fraction": 0.570707070707071,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 1.505049966766815
+  },
+  {
+    "model": "Claude Sonnet 5.6",
+    "effort": "Medium",
+    "fraction": 0.52020202020202,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 0.9275993526788415
+  },
+  {
+    "model": "Claude Sonnet 5.6",
+    "effort": "Low",
+    "fraction": 0.45959595959596,
+    "harness": "mini-swe-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 0.7092421938051047
+  },
+  {
     "model": "Claude Sonnet 5.5",
     "effort": "Max",
     "fraction": 0.6515151515151509,
     "costPerTrial": 12.646441608317138,
     "harness": "mini-SWE-agent",
-    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "historicalSnapshot": true
   },
   {
     "model": "Muse Wonder Full",
@@ -684,7 +770,8 @@
     "fraction": 0.565656565656566,
     "costPerTrial": 6.078427561993545,
     "harness": "mini-SWE-agent",
-    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "historicalSnapshot": true
   },
   {
     "model": "MiniMax M4",
@@ -716,7 +803,8 @@
     "fraction": 0.439393939393939,
     "costPerTrial": 2.186222717490982,
     "harness": "mini-SWE-agent",
-    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "historicalSnapshot": true
   },
   {
     "model": "Muse Wonder",
@@ -748,7 +836,8 @@
     "fraction": 0.303030303030303,
     "costPerTrial": 1.5781629739286833,
     "harness": "mini-SWE-agent",
-    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.1 Terra",
@@ -780,7 +869,8 @@
     "fraction": 0.20202020202020202,
     "costPerTrial": 1.284788105923259,
     "harness": "mini-SWE-agent",
-    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "historicalSnapshot": true
   },
   {
     "model": "MiniMax M3",

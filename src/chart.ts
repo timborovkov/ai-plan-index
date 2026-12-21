@@ -294,8 +294,11 @@ function comparisonRow(
   const ranked = candidates.map((row) => ({
     row,
     coverage: coverage(row),
-    strength: modelCodingStrength(row.workloadModel || row.model),
+    model: row.workloadModel || row.model,
   }));
+  const byStrength = codingStrengthOrder(
+    ranked.map((entry) => entry.model).filter(present),
+  );
   ranked.sort(
     (a, b) =>
       b.coverage - a.coverage ||
@@ -306,27 +309,63 @@ function comparisonRow(
         : 0) ||
       Number(positive(b.row.low)) - Number(positive(a.row.low)) ||
       comparisonEvidencePriority(a.row) - comparisonEvidencePriority(b.row) ||
-      b.strength[0] - a.strength[0] ||
-      b.strength[1] - a.strength[1],
+      byStrength(a.model, b.model),
   );
   return ranked[0]?.row;
 }
-// A model's peak coding-agent score, then its High-effort score (-1 if unscored).
-const codingStrengthCache = new Map<string, [number, number]>();
-function modelCodingStrength(model: string | null | undefined) {
-  if (!model) return [-1, -1] as [number, number];
+// A model's peak score, then its High-effort score (-1 if unscored).
+type CodingStrength = [peak: number, high: number];
+const codingStrengthCache = new Map<
+  string,
+  { index: CodingStrength; frontier: CodingStrength }
+>();
+function modelCodingStrength(model: string) {
   let strength = codingStrengthCache.get(model);
   if (!strength) {
-    const runs = chartEfforts
-      .map((effort) => codingAgentRun({ model, effort }))
-      .filter(present);
-    strength = [
-      Math.max(-1, ...runs.map((r) => r.score)),
-      runs.find((r) => r.effort === "High")?.score ?? -1,
+    const measure = (
+      score: (effort: string) => number | null | undefined,
+    ): CodingStrength => [
+      Math.max(-1, ...chartEfforts.map(score).filter(finite)),
+      score("High") ?? -1,
     ];
+    strength = {
+      index: measure((effort) => codingAgentRun({ model, effort })?.score),
+      frontier: measure(
+        (effort) => budgetBenchmarks.get(frontierKey(model, effort))?.pass,
+      ),
+    };
     codingStrengthCache.set(model, strength);
   }
   return strength;
+}
+// New releases that replaced an indexed model before the Coding Agent Index ran
+// them. An entry stops having any effect once its index run is imported.
+const awaitingCodingIndex = new Set(["Opus 5.6", "Sonnet 5.6"]);
+// Ranks models on the Coding Agent Index. A release still waiting for its run
+// would always lose, so a set holding one is ranked on FrontierCode instead,
+// one of the index's three benchmarks.
+function codingStrengthOrder(models: string[]) {
+  const pending = models.some(
+    (model) =>
+      awaitingCodingIndex.has(model.replace(/^Claude\s+/i, "")) &&
+      modelCodingStrength(model).index[0] < 0,
+  );
+  const measures = pending
+    ? (["frontier", "index"] as const)
+    : (["index"] as const);
+  const unscored: CodingStrength = [-1, -1];
+  return (
+    a: string | null | undefined,
+    b: string | null | undefined,
+  ): number => {
+    for (const measure of measures) {
+      const x = a ? modelCodingStrength(a)[measure] : unscored;
+      const y = b ? modelCodingStrength(b)[measure] : unscored;
+      const order = y[0] - x[0] || y[1] - x[1];
+      if (order) return order;
+    }
+    return 0;
+  };
 }
 
 function monthlyTurnEstimate(
@@ -1464,28 +1503,14 @@ function effectiveScoreChoice(plan: Plan, override?: ScoreChoice) {
   const key = plan.name + "\0" + (manual.model || "");
   if (!automaticScoreChoices.has(key)) {
     const models = manual.model ? [manual.model] : comparisonModels(plan);
-    const ranked = models
-      .map((model) => {
-        const runs = chartEfforts
-          .map((effort) => codingAgentRun({ model, effort }))
-          .filter(present);
-        return {
-          model,
-          runs,
-          peak: Math.max(-1, ...runs.map((r) => r.score)),
-          high: runs.find((r) => r.effort === "High")?.score ?? -1,
-        };
-      })
-      .sort((a, b) => b.peak - a.peak || b.high - a.high);
-    const best = ranked[0];
-    const levels = best?.runs.length
-      ? best.runs.map((r) => r.effort)
-      : best
-        ? modelEfforts(plan, best.model)
-        : [];
+    const best = [...models].sort(codingStrengthOrder(models))[0];
+    const indexed = best
+      ? chartEfforts.filter((effort) => codingAgentRun({ model: best, effort }))
+      : [];
+    const levels = indexed.length || !best ? indexed : modelEfforts(plan, best);
     const levelSet = new Set(levels);
     automaticScoreChoices.set(key, {
-      model: best?.model,
+      model: best,
       effort: preferredEfforts.find((e) => levelSet.has(e)) || "High",
     });
   }

@@ -244,7 +244,10 @@ try {
     assert.equal(await astra("Medium").getAttribute("aria-pressed"), "true");
     // Crowded dots stay clickable even when another point's hit area overlaps.
     await page.goto(
-      "http://highlights.invalid/compare/?showLevels=1&benchmark=codingIndex",
+      "http://highlights.invalid/compare/?showLevels=1&benchmark=codingIndex&runs=" +
+        encodeURIComponent(
+          JSON.stringify([["Claude Ultra", "Fable 5.2", "High"]]),
+        ),
     );
     const fable = page.locator('.score-label[data-score-plan="Claude Ultra"]');
     const center = await fable.locator("..").evaluate((el) => {
@@ -286,7 +289,7 @@ try {
     );
     const opusLow = page
       .locator(".point-toggle")
-      .filter({ hasText: "Opus 5.5 Low" });
+      .filter({ hasText: "Opus 5.6 Low" });
     const neonLow = page
       .locator(".point-toggle")
       .filter({ hasText: "Gemini 4 Neon Low" });
@@ -320,17 +323,15 @@ try {
     );
     const pinned = page
       .locator(".point-chip")
-      .filter({ hasText: "Opus 5.5 Low" });
+      .filter({ hasText: "Opus 5.6 Low" });
     assert.match(
       await pinned.innerText(),
-      /Claude Ultra[\s\S]*31.3%[\s\S]*\$0.035/,
+      /Claude Ultra[\s\S]*64.6%[\s\S]*\$0.024/,
       "pinned rows expose score, cost and plan together",
     );
     assert.match(
       await page.locator("#scorePairComparison").innerText(),
-      // Google AI Ultra's two usage readings are far apart, so the score gap
-      // is stated and the cost gap is honestly left open.
-      /Google AI Ultra 20× scores higher: \+1\.5 percentage points, cost difference unclear/,
+      /Opus 5\.6 Low on Claude Ultra wins: \+31\.8 percentage points, \d+%–\d+% cheaper per benchmark task/,
       "points from different plans compare on the same benchmark",
     );
     assert(
@@ -343,7 +344,7 @@ try {
     );
     // Hover must end when leaving a dot, even while staying within scoreFigure.
     await page.mouse.move(opusCenter.x, opusCenter.y);
-    assert.match(await page.locator("#scorePeek").innerText(), /Opus 5.5 Low/);
+    assert.match(await page.locator("#scorePeek").innerText(), /Opus 5.6 Low/);
     const area = await page.locator(".score-area").boundingBox();
     assert(area);
     await page.mouse.move(area.x + area.width - 2, area.y + area.height - 2);
@@ -627,7 +628,7 @@ try {
         }
       };
       const feePlans = new URLSearchParams([
-        ["benchmark", "codingIndex"],
+        ["benchmark", "frontier"],
         ["x", "fee"],
         ["scale", "linear"],
         ["plans", "Claude Pro"],
@@ -642,12 +643,12 @@ try {
       await page.locator("#plotScale").selectOption("linear");
       await page
         .locator('.score-area button[data-score-plan="Claude Pro"]')
-        .filter({ hasText: "Opus 5.5 Max" })
+        .filter({ hasText: "Opus 5.6 Max" })
         .first()
         .click({ force: true });
       await page
         .locator('.score-area button[data-score-plan="Claude Team Standard"]')
-        .filter({ hasText: "Opus 5.5 Max" })
+        .filter({ hasText: "Opus 5.6 Max" })
         .first()
         .click({ force: true });
       await assertPackedXTags("right-edge fee");

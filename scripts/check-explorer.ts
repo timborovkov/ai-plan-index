@@ -136,7 +136,8 @@ try {
     );
     assert.match(
       await page.locator(".rank-plan").first().innerText(),
-      /Claude Ultra/,
+      /Google AI Ultra 20×/,
+      "the index has not run Opus 5.6, so Claude cannot lead it",
     );
     await page.locator("#scoreRank").selectOption("cost");
     assert.match(
@@ -159,6 +160,9 @@ try {
       0,
       "opening a plan editor does not select chart points",
     );
+    await page
+      .locator('[data-model-plan="Claude Ultra"]')
+      .selectOption("Fable 5.2");
     await page
       .locator('[data-effort-plan="Claude Ultra"]')
       .selectOption("Xhigh");
@@ -339,7 +343,7 @@ try {
     await page.locator("#plotBenchmark").selectOption("frontier");
     await page.locator(".variant-coverage > summary").click();
     const alternate = page.locator(
-      '.variant-coverage button[data-level-plan="Claude Ultra"][data-level-model="Opus 5.5"][data-level="Medium"]',
+      '.variant-coverage button[data-level-plan="Claude Ultra"][data-level-model="Opus 5.6"][data-level="Medium"]',
     );
     assert(
       await alternate.isVisible(),

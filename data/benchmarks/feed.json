@@ -2112,6 +2112,96 @@
       "observedAt": "2026-12-19"
     },
     {
+      "benchmark": "aa-automationbench-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "Max",
+      "score": 91.76161779137652,
+      "cost": 2.0387615870128046,
+      "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-automationbench-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "Xhigh",
+      "score": 85.73466276524397,
+      "cost": 1.1676239154845767,
+      "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-automationbench-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "High",
+      "score": 83.66325912177224,
+      "cost": 1.0100896837930524,
+      "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-automationbench-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "Medium",
+      "score": 82.09763975901043,
+      "cost": 0.9377226196351934,
+      "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-automationbench-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "Low",
+      "score": 79.40570761832679,
+      "cost": 0.9371958939137294,
+      "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-automationbench-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Max",
+      "score": 83.42981896907445,
+      "cost": 0.8527273375543074,
+      "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-automationbench-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Xhigh",
+      "score": 80.03471358078862,
+      "cost": 0.6063914220028921,
+      "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-automationbench-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "High",
+      "score": 79.00102614804345,
+      "cost": 0.482219366785482,
+      "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-automationbench-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Medium",
+      "score": 74.10124804961413,
+      "cost": 0.38947757511659464,
+      "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-automationbench-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Low",
+      "score": 73.58751655558424,
+      "cost": 0.36391131060603105,
+      "source": "https://artificialanalysis.ai/evaluations/automationbench-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
       "benchmark": "aa-briefcase",
       "model": "Claude Fable 5.2",
       "effort": "High",
@@ -3179,6 +3269,96 @@
       "observedAt": "2026-12-19"
     },
     {
+      "benchmark": "aa-briefcase",
+      "model": "Claude Opus 5.6",
+      "effort": "Max",
+      "score": 1758.19,
+      "cost": 22.292423591786658,
+      "source": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-briefcase",
+      "model": "Claude Opus 5.6",
+      "effort": "Xhigh",
+      "score": 1701.67,
+      "cost": 6.4902932906036,
+      "source": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-briefcase",
+      "model": "Claude Opus 5.6",
+      "effort": "High",
+      "score": 1678.34,
+      "cost": 4.482593046111767,
+      "source": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-briefcase",
+      "model": "Claude Opus 5.6",
+      "effort": "Medium",
+      "score": 1646.68,
+      "cost": 3.4085047571641054,
+      "source": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-briefcase",
+      "model": "Claude Opus 5.6",
+      "effort": "Low",
+      "score": 1615.6,
+      "cost": 3.0603859972993637,
+      "source": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-briefcase",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Max",
+      "score": 1732.26,
+      "cost": 16.556247817631583,
+      "source": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-briefcase",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Xhigh",
+      "score": 1665.78,
+      "cost": 5.200334579125009,
+      "source": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-briefcase",
+      "model": "Claude Sonnet 5.6",
+      "effort": "High",
+      "score": 1605.08,
+      "cost": 2.430253244414596,
+      "source": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-briefcase",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Medium",
+      "score": 1496.41,
+      "cost": 1.1603548942258308,
+      "source": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-briefcase",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Low",
+      "score": 1427.58,
+      "cost": 0.9466192746098633,
+      "source": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+      "observedAt": "2026-12-21"
+    },
+    {
       "benchmark": "aa-enterprise-ops-gym-aa",
       "model": "GLM-5.3",
       "effort": "Max",
@@ -4070,6 +4250,96 @@
       "observedAt": "2026-12-19"
     },
     {
+      "benchmark": "aa-frontierphysics",
+      "model": "Claude Opus 5.6",
+      "effort": "Max",
+      "score": 34.376740248408396,
+      "cost": 19.50763848419707,
+      "source": "https://artificialanalysis.ai/evaluations/frontierphysics",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-frontierphysics",
+      "model": "Claude Opus 5.6",
+      "effort": "Xhigh",
+      "score": 25.2902922131739,
+      "cost": 6.77187651275261,
+      "source": "https://artificialanalysis.ai/evaluations/frontierphysics",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-frontierphysics",
+      "model": "Claude Opus 5.6",
+      "effort": "High",
+      "score": 24.361604491744547,
+      "cost": 4.145404377507646,
+      "source": "https://artificialanalysis.ai/evaluations/frontierphysics",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-frontierphysics",
+      "model": "Claude Opus 5.6",
+      "effort": "Medium",
+      "score": 24.999407180037622,
+      "cost": 3.1654057907425375,
+      "source": "https://artificialanalysis.ai/evaluations/frontierphysics",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-frontierphysics",
+      "model": "Claude Opus 5.6",
+      "effort": "Low",
+      "score": 23.32299115344724,
+      "cost": 2.7599468728333996,
+      "source": "https://artificialanalysis.ai/evaluations/frontierphysics",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-frontierphysics",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Max",
+      "score": 26.018587299452022,
+      "cost": 17.14906608642801,
+      "source": "https://artificialanalysis.ai/evaluations/frontierphysics",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-frontierphysics",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Xhigh",
+      "score": 24.645089828866222,
+      "cost": 6.814480853796865,
+      "source": "https://artificialanalysis.ai/evaluations/frontierphysics",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-frontierphysics",
+      "model": "Claude Sonnet 5.6",
+      "effort": "High",
+      "score": 20.729472527688447,
+      "cost": 3.5090189872141435,
+      "source": "https://artificialanalysis.ai/evaluations/frontierphysics",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-frontierphysics",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Medium",
+      "score": 17.22766840379317,
+      "cost": 1.731603896916608,
+      "source": "https://artificialanalysis.ai/evaluations/frontierphysics",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-frontierphysics",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Low",
+      "score": 13.861937527253781,
+      "cost": 1.232711485622537,
+      "source": "https://artificialanalysis.ai/evaluations/frontierphysics",
+      "observedAt": "2026-12-21"
+    },
+    {
       "benchmark": "aa-gdp-pdf",
       "model": "Claude Fable 5.2",
       "effort": "High",
@@ -4698,6 +4968,96 @@
       "cost": 0.3701784483791812,
       "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
       "observedAt": "2026-12-19"
+    },
+    {
+      "benchmark": "aa-gdp-pdf",
+      "model": "Claude Opus 5.6",
+      "effort": "Max",
+      "score": 42.0,
+      "cost": 1.4033924052448787,
+      "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdp-pdf",
+      "model": "Claude Opus 5.6",
+      "effort": "Xhigh",
+      "score": 41.8,
+      "cost": 0.42132027841113706,
+      "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdp-pdf",
+      "model": "Claude Opus 5.6",
+      "effort": "High",
+      "score": 42.199999999999996,
+      "cost": 0.3169435581186825,
+      "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdp-pdf",
+      "model": "Claude Opus 5.6",
+      "effort": "Medium",
+      "score": 41.0,
+      "cost": 0.2561676338503101,
+      "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdp-pdf",
+      "model": "Claude Opus 5.6",
+      "effort": "Low",
+      "score": 42.0,
+      "cost": 0.23478313932947853,
+      "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdp-pdf",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Max",
+      "score": 39.2,
+      "cost": 0.6062690072871038,
+      "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdp-pdf",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Xhigh",
+      "score": 40.2,
+      "cost": 0.28761149095827093,
+      "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdp-pdf",
+      "model": "Claude Sonnet 5.6",
+      "effort": "High",
+      "score": 38.800000000000004,
+      "cost": 0.18633161504102735,
+      "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdp-pdf",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Medium",
+      "score": 40.2,
+      "cost": 0.1347274327918821,
+      "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdp-pdf",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Low",
+      "score": 39.6,
+      "cost": 0.11904411632786878,
+      "source": "https://artificialanalysis.ai/evaluations/gdp-pdf",
+      "observedAt": "2026-12-21"
     },
     {
       "benchmark": "aa-gdpval-aa",
@@ -5412,6 +5772,96 @@
       "observedAt": "2026-12-19"
     },
     {
+      "benchmark": "aa-gdpval-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "Max",
+      "score": 1765.79,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdpval-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "Xhigh",
+      "score": 1716.79,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdpval-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "High",
+      "score": 1682.26,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdpval-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "Medium",
+      "score": 1655.39,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdpval-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "Low",
+      "score": 1655.21,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdpval-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Max",
+      "score": 1801.27,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdpval-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Xhigh",
+      "score": 1750.8,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdpval-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "High",
+      "score": 1708.87,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdpval-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Medium",
+      "score": 1609.28,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-gdpval-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Low",
+      "score": 1565.37,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/gdpval-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
       "benchmark": "aa-gpqa-diamond",
       "model": "GLM-5.3",
       "effort": "Max",
@@ -6008,6 +6458,96 @@
       "cost": null,
       "source": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
       "observedAt": "2026-12-19"
+    },
+    {
+      "benchmark": "aa-harvey-lab-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "Max",
+      "score": 6.666666666666667,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-harvey-lab-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "Xhigh",
+      "score": 7.222222222222221,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-harvey-lab-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "High",
+      "score": 6.944444444444444,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-harvey-lab-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "Medium",
+      "score": 5.277777777777778,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-harvey-lab-aa",
+      "model": "Claude Opus 5.6",
+      "effort": "Low",
+      "score": 7.5,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-harvey-lab-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Max",
+      "score": 6.388888888888888,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-harvey-lab-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Xhigh",
+      "score": 6.111111111111111,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-harvey-lab-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "High",
+      "score": 8.055555555555555,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-harvey-lab-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Medium",
+      "score": 5.833333333333333,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+      "observedAt": "2026-12-21"
+    },
+    {
+      "benchmark": "aa-harvey-lab-aa",
+      "model": "Claude Sonnet 5.6",
+      "effort": "Low",
+      "score": 6.944444444444444,
+      "cost": null,
+      "source": "https://artificialanalysis.ai/evaluations/harvey-lab-aa",
+      "observedAt": "2026-12-21"
     },
     {
       "benchmark": "aa-humanitys-last-exam",

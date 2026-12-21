@@ -104,7 +104,7 @@ try {
       ["tasks", "frontier"],
       ["tasks", "codingIndex"],
       ["tasks", "terminal"],
-      ["tasks", "intelligence"],
+      ["tasks", "intelligence51"],
       ["turns", "overall"],
       ["turns", "frontier"],
     ]) {
@@ -324,12 +324,11 @@ try {
       "the runs chosen for each level are marked",
     );
     await claude.locator(".decide-row-main").click();
-    // Claude Max has the same models; its Fable usage is scaled from Ultra's
-    // and says that it is not a measurement.
+    // Claude Max has the same models, so it leads with Opus 5.6 as well.
     const max = page.locator('.decide-row[data-plan="Claude Max"]');
     assert.match(
       await max.locator('[data-level="capable"]').innerText(),
-      /≈ [\d,–]+ tasks\s+Fable 5\.2 · High[\s\S]*50% of allowance/,
+      /≈ [\d,–]+ tasks\s+Opus 5\.6 · High/,
     );
     assert.equal(
       await max
@@ -341,8 +340,8 @@ try {
       "the same model and level on both Claude tiers",
     );
     await max.locator(".decide-row-main").click();
-    // Fable on Claude Max is now measured, not halved from Ultra.
-    assert.doesNotMatch(
+    // Opus 5.6 usage is carried over from Opus 5.5, and the row says so.
+    assert.match(
       await max.locator(".decide-detail").innerText(),
       /Provisional estimate, not measured yet/,
     );

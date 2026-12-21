@@ -45,7 +45,8 @@
     "costPerTask": 12.61,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
     "checked": "2026-12-05",
-    "precision": "Published table: whole-point scores; cost rounded to cents"
+    "precision": "Published table: whole-point scores; cost rounded to cents",
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Opus 5.5",
@@ -61,7 +62,8 @@
     "costPerTask": 1.88,
     "source": "https://artificialanalysis.ai/agents/coding-agents",
     "checked": "2026-12-21",
-    "precision": "Published table: whole-point scores; cost rounded to cents"
+    "precision": "Published table: whole-point scores; cost rounded to cents",
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Sonnet 5.5",
@@ -77,7 +79,8 @@
     "costPerTask": 11.4,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
     "checked": "2026-12-05",
-    "precision": "Published table: whole-point scores; cost rounded to cents"
+    "precision": "Published table: whole-point scores; cost rounded to cents",
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Sonnet 5.5",
@@ -93,7 +96,8 @@
     "costPerTask": 0.63,
     "source": "https://artificialanalysis.ai/agents/coding-agents",
     "checked": "2026-12-21",
-    "precision": "Published table: whole-point scores; cost rounded to cents"
+    "precision": "Published table: whole-point scores; cost rounded to cents",
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Fable 5.2",

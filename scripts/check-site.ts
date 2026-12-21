@@ -122,7 +122,7 @@ try {
         ["ChatGPT Pro 200", "GPT-6.2 Sol", "Medium"],
         ["Grok Ultra", "Grok 4.7", "Xhigh"],
         ["Google AI Ultra 20×", "Gemini 4 Neon", "Medium"],
-        ["Claude Ultra", "Opus 5.5", "Medium"],
+        ["Claude Ultra", "Opus 5.6", "Medium"],
       ]),
     );
     for (const [asset, type] of [
@@ -422,7 +422,8 @@ try {
       );
       assert.equal(
         await page.locator(".score-dot:not(.variant-dot)").count(),
-        4,
+        3,
+        "Opus 5.6 has no index run yet, so Claude Ultra has no headline dot",
       );
       assert.match(
         await page
@@ -440,7 +441,7 @@ try {
         await page
           .locator('[data-model-plan="Claude Ultra"] option:checked')
           .innerText(),
-        /Fable 5.2/,
+        /Opus 5.6/,
       );
       assert.match(
         await page
@@ -448,6 +449,14 @@ try {
           .innerText(),
         /High/,
       );
+      // Fable 5.2 has an index run, so choosing it brings Claude's dot back.
+      const withFable = new URL(page.url());
+      withFable.searchParams.set(
+        "runs",
+        JSON.stringify([["Claude Ultra", "Fable 5.2", "High"]]),
+      );
+      await page.goto(withFable.href);
+      await page.locator(".score-label").first().waitFor();
       const claudeScore = page.locator(
         '.score-label[data-score-plan="Claude Ultra"]',
       );
@@ -1192,23 +1201,23 @@ try {
       single.searchParams.set("point", "Claude Ultra");
       single.searchParams.set(
         "runs",
-        JSON.stringify([["Claude Ultra", "Opus 5.5", "High"]]),
+        JSON.stringify([["Claude Ultra", "Fable 5.2", "High"]]),
       );
       await page.goto(single.href);
       await model("Claude Ultra").waitFor({ state: "attached" });
       assert.equal(await page.locator(".score-label").count(), 1);
       assert.match(
         await page.locator("#scoreReadout").innerText(),
-        /Opus 5.5 · High effort/,
+        /Fable 5.2 · High effort/,
       );
       await page.locator('.rank-plan[data-score-plan="Claude Ultra"]').click();
-      await model("Claude Ultra").selectOption("Opus 5.5");
+      await model("Claude Ultra").selectOption("Fable 5.2");
       assert.equal(await effort("Claude Ultra").inputValue(), "");
       await effort("Claude Ultra").selectOption("Medium");
       assert.equal(await page.locator(".score-label").count(), 1);
       assert.match(
         await page.locator("#scoreReadout").innerText(),
-        /Opus 5.5 · Medium effort/,
+        /Fable 5.2 · Medium effort/,
       );
       await page.locator('.rank-plan[data-score-plan="Claude Ultra"]').click();
       await model("Claude Ultra").selectOption("");
@@ -1217,7 +1226,7 @@ try {
         "runs",
         JSON.stringify([
           ["Claude Ultra", "unlisted model", "High"],
-          ["unknown plan", "Opus 5.5", "Medium"],
+          ["unknown plan", "Opus 5.6", "Medium"],
         ]),
       );
       await page.goto(single.href);
@@ -1225,9 +1234,10 @@ try {
       assert.equal(await model("Claude Ultra").inputValue(), "");
       assert.match(
         await model("Claude Ultra").locator("option:checked").innerText(),
-        /Fable 5.2/,
+        /Opus 5.6/,
       );
-      assert.equal(await page.locator(".score-label").count(), 1);
+      // Strict mode hides the provisional Opus 5.6 allowance, so nothing plots.
+      assert.equal(await page.locator(".score-label").count(), 0);
       assert(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -1518,7 +1528,7 @@ try {
           ["GPT-6.2 Sol", "Medium"],
           ["Grok 4.7", "Xhigh"],
           ["Gemini 4 Neon", "Medium"],
-          ["Opus 5.5", "Medium"],
+          ["Opus 5.6", "Medium"],
         ],
       );
       assert(group.every((p) => p[2] === p[1] + " effort"));
@@ -1562,7 +1572,7 @@ try {
         /GPT-6.2 Sol.*Medium effort[\s\S]*≈ 8,300/,
         /Grok 4.7.*Xhigh effort[\s\S]*≈ 2,200/,
         /Gemini 4 Neon.*Medium effort[\s\S]*≈ 16,000/,
-        /Opus 5.5.*Medium effort[\s\S]*≈ 14,000/,
+        /Opus 5.6.*Medium effort[\s\S]*≈ 14,000/,
       ].entries())
         assert.match(turnRows[i], pattern);
       await page.evaluate(() =>
@@ -1836,7 +1846,7 @@ try {
               r.projectionBasis === "subscription-value-ratio",
           ),
           wrongModel: scoreCandidates(planByName.get("Claude Ultra")!, {
-            model: "Opus 5.5",
+            model: "Opus 5.6",
             effort: "High",
           }).rows.some(
             (r) =>
@@ -1862,7 +1872,9 @@ try {
           "Kimi K3",
           "Kimi K3.1 Pro",
           "Opus 5.5",
+          "Opus 5.6",
           "Sonnet 5.5",
+          "Sonnet 5.6",
         ],
       );
       for (const row of projections.costs) {
