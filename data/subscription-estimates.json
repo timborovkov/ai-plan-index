@@ -137,12 +137,12 @@
               "weeklyApiValue": 300
             },
             {
-              "model": "Opus 5.5",
+              "model": "Opus 5.6",
               "quotaShare": 0.5,
               "weeklyApiValue": 712.5
             }
           ],
-          "note": "Claude Max, derived from the 20 Dec 2026 MyPriors ratios: the Fable half supplies 12× the $100 fee, $1,200 a month or $300 a week; a full Opus week at 57× supplies $1,425, so the remaining half supplies $712.50. Four weeks per month, no resets or separate API credits. No mixed-workflow benchmark score or error bound is available."
+          "note": "Claude Max, derived from the 20 Dec 2026 MyPriors ratios: the Fable half supplies 12× the $100 fee, $1,200 a month or $300 a week; a full Opus week at 57× supplies $1,425, so the remaining half supplies $712.50. Four weeks per month, no resets or separate API credits. No mixed-workflow benchmark score or error bound is available. The Opus half is provisional: it carries the Opus 5.5 rate to Opus 5.6."
         }
       }
     ],
@@ -157,12 +157,12 @@
           "weeklyApiValue": 600
         },
         {
-          "model": "Opus 5.5",
+          "model": "Opus 5.6",
           "quotaShare": 0.5,
           "weeklyApiValue": 1475
         }
       ],
-      "note": "Claude Ultra, derived from the 20 Dec 2026 MyPriors ratios: the Fable half supplies 12× the $200 fee, $2,400 a month or $600 a week; a full Opus week at 59× supplies $2,950, so the remaining half supplies $1,475. Four weeks per month, no resets or separate API credits. No mixed-workflow benchmark score or error bound is available."
+      "note": "Claude Ultra, derived from the 20 Dec 2026 MyPriors ratios: the Fable half supplies 12× the $200 fee, $2,400 a month or $600 a week; a full Opus week at 59× supplies $2,950, so the remaining half supplies $1,475. Four weeks per month, no resets or separate API credits. No mixed-workflow benchmark score or error bound is available. The Opus half is provisional: it carries the Opus 5.5 rate to Opus 5.6."
     }
   },
   {
@@ -230,6 +230,72 @@
     ]
   },
   {
+    "model": "Opus 5.6",
+    "source": "https://www.anthropic.com/news/claude-opus-5-6",
+    "terms": "https://claude.com/pricing",
+    "checked": "2026-12-21",
+    "period": "21 Dec 2026 provisional",
+    "sample": "Provisional: the Opus 5.5 ratios from SemiAnalysis measurements published by MyPriors (snapshot generated 2026-12-20T19:53:16Z), applied unchanged to Opus 5.6.",
+    "tokenMix": "Same assumed mix as Opus 5.5: 97.6% cache read, 0.03% fresh input, 2.01% cache write, 0.39% output. Not a 5.6 measurement.",
+    "limitations": "Provisional · Opus 5.5 measured ratio carried to Opus 5.6. Token prices are identical and Anthropic announced no permanent limit change. It assumes both models draw down the shared weekly pool at the same rate per API dollar. Excludes the up-to-2× holiday usage offer ending 3 January and separate API credits. Replace when a 5.6 measurement publishes.",
+    "plans": [
+      {
+        "plan": "Claude Pro",
+        "monthlyFee": 20,
+        "apiValueRatio": 59,
+        "crossCheck": {
+          "monthlyValue": 1146,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "All models: ~$264 per 7 days, derived as Ultra ÷10 per Anthropic’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
+      },
+      {
+        "plan": "Claude Max",
+        "monthlyFee": 100,
+        "apiValueRatio": 57,
+        "crossCheck": {
+          "monthlyValue": 5731,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "All models: ~$1,318 per 7 days, derived as Pro ×5 per Anthropic’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
+      },
+      {
+        "plan": "Claude Ultra",
+        "monthlyFee": 200,
+        "apiValueRatio": 59,
+        "crossCheck": {
+          "monthlyValue": 11462,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "measured",
+          "note": "All models: ~$2,636 per 7 days, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
+      },
+      {
+        "plan": "Claude Team Premium",
+        "monthlyFee": 125,
+        "apiValueRatio": 42,
+        "crossCheck": {
+          "monthlyValue": 6279,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "measured",
+          "note": "All models: ~$1,444 per 7 days per seat, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
+      }
+    ],
+    "provisional": true,
+    "basis": "Provisional · Opus 5.5 measured ratio carried to Opus 5.6. Token prices are identical and Anthropic announced no permanent limit change."
+  },
+  {
     "model": "Opus 5.5",
     "source": "https://www.mypriors.com/models/claude-opus-5.5",
     "terms": "https://claude.com/pricing",
@@ -291,7 +357,8 @@
           "note": "All models: ~$1,444 per 7 days per seat, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
         }
       }
-    ]
+    ],
+    "historicalSnapshot": true
   },
   {
     "model": "Gemini 4 Neon",
@@ -401,6 +468,59 @@
     ]
   },
   {
+    "model": "Sonnet 5.6",
+    "source": "https://www.anthropic.com/news/claude-opus-5-6",
+    "terms": "https://claude.com/pricing",
+    "checked": "2026-12-21",
+    "period": "21 Dec 2026 provisional",
+    "sample": "Provisional: the Sonnet 5.5 ratios from SemiAnalysis measurements published by MyPriors (snapshot generated 2026-12-20T19:53:16Z), applied unchanged to Sonnet 5.6.",
+    "tokenMix": "Same assumed mix as Sonnet 5.5: 96.7% cache read, 0.10% fresh input, 2.66% cache write, 0.49% output. Not a 5.6 measurement.",
+    "limitations": "Provisional · Sonnet 5.5 measured ratio carried to Sonnet 5.6. Token prices are identical and Anthropic announced no permanent limit change. It assumes both models draw down the shared weekly pool at the same rate per API dollar. Excludes the up-to-2× holiday usage offer ending 3 January and separate API credits. Replace when a 5.6 measurement publishes.",
+    "plans": [
+      {
+        "plan": "Claude Pro",
+        "monthlyFee": 20,
+        "apiValueRatio": 42,
+        "crossCheck": {
+          "monthlyValue": 1146,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "All models: ~$264 per 7 days, derived as Ultra ÷10 per Anthropic’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
+      },
+      {
+        "plan": "Claude Max",
+        "monthlyFee": 100,
+        "apiValueRatio": 42,
+        "crossCheck": {
+          "monthlyValue": 5731,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "derived",
+          "note": "All models: ~$1,318 per 7 days, derived as Pro ×5 per Anthropic’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
+      },
+      {
+        "plan": "Claude Ultra",
+        "monthlyFee": 200,
+        "apiValueRatio": 43,
+        "crossCheck": {
+          "monthlyValue": 11462,
+          "source": "https://devforth.io/agents-for-code/",
+          "publisher": "DevForth",
+          "confirmed": "2026-12-07",
+          "basis": "measured",
+          "note": "All models: ~$2,636 per 7 days, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
+        }
+      }
+    ],
+    "provisional": true,
+    "basis": "Provisional · Sonnet 5.5 measured ratio carried to Sonnet 5.6. Token prices are identical and Anthropic announced no permanent limit change."
+  },
+  {
     "model": "Sonnet 5.5",
     "source": "https://www.mypriors.com/models/claude-sonnet-5.5",
     "terms": "https://claude.com/pricing",
@@ -449,7 +569,8 @@
           "note": "All models: ~$2,636 per 7 days, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
         }
       }
-    ]
+    ],
+    "historicalSnapshot": true
   },
   {
     "model": "Haiku 5.5",

@@ -25,7 +25,8 @@
     "trials": 330,
     "cost": 4718.65,
     "displayModel": "Claude Opus 5.5 · Max",
-    "displayHarness": "Claude Code harness"
+    "displayHarness": "Claude Code harness",
+    "historicalSnapshot": true
   },
   {
     "model": "Fable 5.2",
@@ -53,7 +54,8 @@
     "harness": "Claude Code",
     "solved": 211,
     "trials": 330,
-    "cost": 7333.64
+    "cost": 7333.64,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.2 Astra",

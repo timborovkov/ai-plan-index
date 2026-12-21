@@ -33,7 +33,7 @@ try {
     });
     url.searchParams.set(
       "runs",
-      JSON.stringify([["Claude Pro", "Opus 5.5", "Max"]]),
+      JSON.stringify([["Claude Pro", "Opus 5.6", "Max"]]),
     );
     await page.goto(url.href);
     assert.equal(
@@ -41,6 +41,16 @@ try {
       0,
       "limited quota estimates cannot earn a value-pick badge",
     );
+    // No SWE-Atlas run exists for Opus 5.6 yet, so this fixture adds one two
+    // points below Gemini 4 Neon's. Production data is unchanged.
+    await page.evaluate(() => {
+      const [run] = codingIndexRuns.get(frontierKey("Opus 5.5", "Max")) || [];
+      if (!run) throw new Error("missing Opus 5.5 Max index run");
+      codingIndexRuns.set(frontierKey("Opus 5.6", "Max"), [
+        { ...run, model: "Claude Opus 5.6" },
+      ]);
+      renderChart();
+    });
     assert.match(
       await page.locator(".value-evidence-note").innerText(),
       /About these usage estimates/,
@@ -61,7 +71,9 @@ try {
     );
     assert.equal(
       await page.evaluate(
-        () => data.capacity.find((r) => r.id === "p58")?.sampleEffort,
+        () =>
+          data.capacity.find((r) => r.id === "claude-pro-opus-5-6")
+            ?.sampleEffort,
       ),
       null,
       "pooled Opus observations must not masquerade as a Max measurement",
@@ -83,12 +95,15 @@ try {
       });
       // Give this interaction fixture a synthetic, explicitly Max-only quota.
       // The real pooled Opus record has no single measured effort.
-      Object.assign(data.capacity.find((r) => r.id === "p58")!, {
-        low: 1200,
-        high: 1200,
-        sampleEffort: "Max",
-        scenarioEffort: "Max",
-      });
+      Object.assign(
+        data.capacity.find((r) => r.id === "claude-pro-opus-5-6")!,
+        {
+          low: 1200,
+          high: 1200,
+          sampleEffort: "Max",
+          scenarioEffort: "Max",
+        },
+      );
       renderChart();
     });
     assert.equal(await page.locator(".value-pick-badge").count(), 1);
@@ -116,7 +131,7 @@ try {
       .selectOption("Medium");
     assert.match(
       await page.locator(".value-pick-badge").innerText(),
-      /Opus 5.5 Max/,
+      /Opus 5.6 Max/,
       "badge names the actual winning configuration",
     );
     assert.equal(await page.locator(".variant-dot.is-value-pick").count(), 1);
@@ -128,7 +143,7 @@ try {
     );
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /Opus 5.5 · Max/,
+      /Opus 5.6 · Max/,
     );
     await page.reload();
     assert.equal(

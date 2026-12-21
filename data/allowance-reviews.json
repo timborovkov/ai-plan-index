@@ -122,6 +122,21 @@
     "sourceDataOn": "2026-11-07"
   },
   {
+    "id": "claude-pro-opus-5-6",
+    "reviewedOn": "2026-12-21",
+    "sampledOn": "2026-11-07",
+    "samplePlan": "Claude Pro",
+    "status": "limited",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round1-2026-11-09.json",
+    "monthlyBasis": "Four weekly pools; percentage-point-weighted samples",
+    "tokenMix": "Published component summaries; durations of cache writes retained",
+    "issues": [
+      "Carried unchanged from Opus 5.5; no 5.6 quota sample exists yet.",
+      "Three quota samples weighted by consumed weekly percentage points; four weeks/month. Uses $587.52/183 points, $40.481924/13.333 points, and $41.1984/12.5 points. The last sample records 1h cache writes, priced at $8/M rather than the source’s $5/M normalization. The combined sample is not a Max-effort measurement. Component token/percentage rounding and mixed accounts remain uncertain."
+    ],
+    "sourceDataOn": "2026-11-07"
+  },
+  {
     "id": "p59",
     "reviewedOn": "2026-12-06",
     "sampledOn": "2026-11-09",
@@ -269,6 +284,20 @@
     "monthlyBasis": "Four weeks",
     "tokenMix": "Reported fresh/cache/output/1h-write components",
     "issues": [
+      "Reported 1.3B cache reads, 5.6M 1h cache writes, 23K fresh input and 3M output price to $364.892; divide by 19% weekly usage and multiply by four weeks. The former $7,224 repriced normalized Anthropic tokens with fresh-input rates. The source cannot confirm that all 19% belongs to this session; 1.3B is heavily rounded. This is not a guaranteed allowance or a statistical interval."
+    ]
+  },
+  {
+    "id": "claude-max-opus-5-6",
+    "reviewedOn": "2026-12-21",
+    "sampledOn": "2026-10-03",
+    "samplePlan": "Claude Max",
+    "status": "limited",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/claude-max5x-opus55-round1-2026-10-03.json",
+    "monthlyBasis": "Four weeks",
+    "tokenMix": "Reported fresh/cache/output/1h-write components",
+    "issues": [
+      "Carried unchanged from Opus 5.5; no 5.6 quota sample exists yet.",
       "Reported 1.3B cache reads, 5.6M 1h cache writes, 23K fresh input and 3M output price to $364.892; divide by 19% weekly usage and multiply by four weeks. The former $7,224 repriced normalized Anthropic tokens with fresh-input rates. The source cannot confirm that all 19% belongs to this session; 1.3B is heavily rounded. This is not a guaranteed allowance or a statistical interval."
     ]
   },
@@ -602,6 +631,21 @@
     ]
   },
   {
+    "id": "claude-ultra-opus-5-6",
+    "reviewedOn": "2026-12-21",
+    "sampledOn": "2026-10-03",
+    "samplePlan": "Claude Max",
+    "status": "needs-review",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/claude-max5x-opus55-round1-2026-10-03.json",
+    "monthlyBasis": "Four weekly allowances per month",
+    "tokenMix": "1.3B cache reads, 5.6M 1h cache writes, 23K fresh input, 3M output (source sample)",
+    "issues": [
+      "Carried unchanged from Opus 5.5; no 5.6 quota sample exists yet.",
+      "Scaled from Claude Max using the published 5×/10× Pro weekly multipliers.",
+      "The historical Ultra account test implies about 1.72× Max, below the official 2×."
+    ]
+  },
+  {
     "id": "claude-pro-sonnet-5-5",
     "reviewedOn": "2026-12-10",
     "sampledOn": "2026-12-08",
@@ -611,6 +655,20 @@
     "monthlyBasis": "Four weekly allowances per month",
     "tokenMix": null,
     "issues": [
+      "Single-account sample; effort and token mix not published in the adopted row."
+    ]
+  },
+  {
+    "id": "claude-pro-sonnet-5-6",
+    "reviewedOn": "2026-12-21",
+    "sampledOn": "2026-12-08",
+    "samplePlan": "Claude Pro",
+    "status": "limited",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv",
+    "monthlyBasis": "Four weekly allowances per month",
+    "tokenMix": null,
+    "issues": [
+      "Carried unchanged from Sonnet 5.5; no 5.6 quota sample exists yet.",
       "Single-account sample; effort and token mix not published in the adopted row."
     ]
   },
@@ -628,6 +686,20 @@
     ]
   },
   {
+    "id": "claude-max-sonnet-5-6",
+    "reviewedOn": "2026-12-21",
+    "sampledOn": "2026-12-08",
+    "samplePlan": "Claude Pro",
+    "status": "needs-review",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv",
+    "monthlyBasis": "Four weekly allowances per month",
+    "tokenMix": null,
+    "issues": [
+      "Carried unchanged from Sonnet 5.5; no 5.6 quota sample exists yet.",
+      "Scaled from Claude Pro using the published 5× weekly multiplier."
+    ]
+  },
+  {
     "id": "claude-ultra-sonnet-5-5",
     "reviewedOn": "2026-12-10",
     "sampledOn": "2026-12-08",
@@ -637,6 +709,20 @@
     "monthlyBasis": "Four weekly allowances per month",
     "tokenMix": null,
     "issues": [
+      "Scaled from Claude Pro using the published 10× weekly multiplier."
+    ]
+  },
+  {
+    "id": "claude-ultra-sonnet-5-6",
+    "reviewedOn": "2026-12-21",
+    "sampledOn": "2026-12-08",
+    "samplePlan": "Claude Pro",
+    "status": "needs-review",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv",
+    "monthlyBasis": "Four weekly allowances per month",
+    "tokenMix": null,
+    "issues": [
+      "Carried unchanged from Sonnet 5.5; no 5.6 quota sample exists yet.",
       "Scaled from Claude Pro using the published 10× weekly multiplier."
     ]
   },
@@ -654,6 +740,20 @@
     ]
   },
   {
+    "id": "claude-team-premium-opus-5-6",
+    "reviewedOn": "2026-12-21",
+    "sampledOn": "2026-10-06",
+    "samplePlan": "Claude Team Premium",
+    "status": "needs-review",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv",
+    "monthlyBasis": "Monthly token extrapolation from the report",
+    "tokenMix": null,
+    "issues": [
+      "Carried unchanged from Opus 5.5; no 5.6 quota sample exists yet.",
+      "Low end is one relayed report; high end scales Pro by the per-session multiplier, which may not apply weekly."
+    ]
+  },
+  {
     "id": "claude-team-standard-opus-5-5",
     "reviewedOn": "2026-12-10",
     "sampledOn": "2026-10-06",
@@ -663,6 +763,20 @@
     "monthlyBasis": "Scaled from other plans",
     "tokenMix": null,
     "issues": [
+      "Scaled from other plans using per-session multipliers; Standard seats were unmeasured."
+    ]
+  },
+  {
+    "id": "claude-team-standard-opus-5-6",
+    "reviewedOn": "2026-12-21",
+    "sampledOn": "2026-10-06",
+    "samplePlan": "Claude Team Premium and Claude Pro",
+    "status": "needs-review",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv",
+    "monthlyBasis": "Scaled from other plans",
+    "tokenMix": null,
+    "issues": [
+      "Carried unchanged from Opus 5.5; no 5.6 quota sample exists yet.",
       "Scaled from other plans using per-session multipliers; Standard seats were unmeasured."
     ]
   },

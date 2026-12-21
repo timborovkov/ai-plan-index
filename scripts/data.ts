@@ -594,6 +594,9 @@ export async function loadIndex() {
   for (const row of capacity) {
     if (!supersededModels.includes(row.model)) continue;
     if (row.id === "zed-pro" || row.plan === "Zed Pro") continue;
+    // Factory and Devin still list the 5.5 models and not 5.6.
+    if (row.model === "Opus 5.5" && /^(Factory|Devin) /.test(row.plan))
+      continue;
     requireData(
       row.historicalSnapshot,
       row.id +

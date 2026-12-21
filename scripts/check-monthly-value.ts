@@ -35,7 +35,7 @@ try {
     const claude = page.locator(".monthly-value-row").filter({ has: select });
     assert.match(await claude.innerText(), /\$8,300/);
     assert.match(await claude.innerText(), /Fable 5.2\s+\$2,400/);
-    assert.match(await claude.innerText(), /Opus 5.5\s+\$5,900/);
+    assert.match(await claude.innerText(), /Opus 5.6\s+\$5,900/);
     assert.match(await claude.innerText(), /50% of weekly quota/);
     assert.equal(await claude.locator(".monthly-value-segment").count(), 2);
     await select.selectOption("projection:Fable 5.2");

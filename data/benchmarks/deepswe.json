@@ -642,7 +642,8 @@
     "source": "https://www.mercor.com/apex/oss-benchmarks/oss-deep-swe-leaderboard/",
     "reportedPercent": 72.3,
     "samples": 336,
-    "costPerAttempt": null
+    "costPerAttempt": null,
+    "historicalSnapshot": true
   },
   {
     "model": "GPT-6.1 Sol",

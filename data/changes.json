@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-21",
+    "subject": "Claude Opus 5.6 and Sonnet 5.6",
+    "change": "Now the current Claude models, with Artificial Analysis results at every effort; 5.5 kept as history. Usage estimates and T3 turn costs carried over from 5.5 until measured"
+  },
+  {
+    "date": "2026-12-21",
+    "subject": "Claude plans",
+    "change": "Up to 2× usage on eligible paid plans until 3 January, 4 p.m. PT; not counted in the usage estimates"
+  },
+  {
+    "date": "2026-12-21",
+    "subject": "Overall score",
+    "change": "Uses Intelligence Index v5.1 instead of v5.0.2, which has no Opus 5.6 or Sonnet 5.6 results"
+  },
+  {
+    "date": "2026-12-21",
     "subject": "Coding Agent Index",
     "change": "Reconciled with AA's full leaderboard: 13 missing runs added, including Muse Ember 1.1 and SubQ Savant 1.5"
   },

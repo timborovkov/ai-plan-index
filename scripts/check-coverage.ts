@@ -42,7 +42,7 @@ try {
         ].map((name) => [name, comparisonModels(planByName.get(name)!)]),
       ),
     );
-    assert(access["Claude Pro"].includes("Sonnet 5.5"));
+    assert(access["Claude Pro"].includes("Sonnet 5.6"));
     assert(access["Claude Pro"].includes("Haiku 5.5"));
     assert(
       !access["Claude Pro"].includes("Fable 5.2"),
@@ -68,7 +68,7 @@ try {
     // Tap the visible mark so the chart's nearest-point handler resolves it;
     // requiring one covered DOM button to receive the pointer is artificial.
     const sonnetMark = page.locator(
-      '.point-toggle[data-level-plan="Claude Pro"][data-level-model="Sonnet 5.5"][data-level="High"]',
+      '.point-toggle[data-level-plan="Claude Pro"][data-level-model="Sonnet 5.6"][data-level="High"]',
     );
     await sonnetMark.scrollIntoViewIfNeeded();
     const mark = await sonnetMark.boundingBox();
@@ -85,14 +85,14 @@ try {
     );
     await page.locator("#plotValue").selectOption("subscriptionCost");
     assert.equal(
-      await point("Sonnet 5.5 High").count(),
+      await point("Sonnet 5.6 High").count(),
       1,
       "Sonnet plots from its own Priors ratio, not an Opus allowance",
     );
     await page.locator(".variant-coverage > summary").click();
     const sonnet = page
       .locator(".variant-coverage-row")
-      .filter({ has: page.locator("strong", { hasText: "Sonnet 5.5" }) })
+      .filter({ has: page.locator("strong", { hasText: "Sonnet 5.6" }) })
       .first();
     assert.doesNotMatch(
       await sonnet.innerText(),

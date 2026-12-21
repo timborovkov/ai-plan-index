@@ -315,13 +315,13 @@ try {
       "calculating the horizontal value does not invent a score",
     );
     await page.goto(
-      "http://turn-cost.invalid/compare/?showLevels=1&benchmark=intelligence&x=turnCost&plans=Claude+Pro",
+      "http://turn-cost.invalid/compare/?showLevels=1&benchmark=intelligence51&x=turnCost&plans=Claude+Pro",
     );
     for (const level of ["Low", "Medium", "High", "Xhigh", "Max"]) {
       assert.equal(
         await page
           .locator(
-            `.point-toggle[data-level-model="Sonnet 5.5"][data-level="${level}"]`,
+            `.point-toggle[data-level-model="Sonnet 5.6"][data-level="${level}"]`,
           )
           .count(),
         1,

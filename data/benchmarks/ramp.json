@@ -21,7 +21,8 @@
     "harness": "claude-code",
     "passed": 333,
     "attempts": 500,
-    "costPerAttempt": 1.52901034
+    "costPerAttempt": 1.52901034,
+    "historicalSnapshot": true
   },
   {
     "model": "Claude Sonnet 5.5",
@@ -29,7 +30,8 @@
     "harness": "claude-code",
     "passed": 310,
     "attempts": 500,
-    "costPerAttempt": 0.47391009
+    "costPerAttempt": 0.47391009,
+    "historicalSnapshot": true
   },
   {
     "model": "Ergo 1.0",

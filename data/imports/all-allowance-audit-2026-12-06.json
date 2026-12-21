@@ -1861,7 +1861,7 @@
         "low": 1281.7903760421007,
         "high": 1281.7903760421007,
         "sampleEffort": null,
-        "historicalSnapshot": false
+        "historicalSnapshot": true
       },
       "changedFields": [
         "basis",
@@ -1872,7 +1872,34 @@
         "sampleEffort",
         "scenarioEffort",
         "source",
-        "methodSource"
+        "methodSource",
+        "historicalSnapshot"
+      ]
+    },
+    {
+      "id": "claude-pro-opus-5-6",
+      "plan": "Claude Pro",
+      "model": "Opus 5.6",
+      "status": "source-limited",
+      "finding": "Provisional 21 Dec 2026: the Opus 5.5 Claude Pro estimate carried unchanged to Opus 5.6. Not measured.",
+      "sources": [
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round1-2026-11-09.json"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": "Max",
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1281.7903760421007,
+        "high": 1281.7903760421007,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
       ]
     },
     {
@@ -2242,9 +2269,11 @@
         "low": 990,
         "high": 990,
         "sampleEffort": "Medium",
-        "historicalSnapshot": false
+        "historicalSnapshot": true
       },
-      "changedFields": []
+      "changedFields": [
+        "historicalSnapshot"
+      ]
     },
     {
       "id": "p73",
@@ -2266,9 +2295,11 @@
         "low": 4900,
         "high": 4900,
         "sampleEffort": "Medium",
-        "historicalSnapshot": false
+        "historicalSnapshot": true
       },
-      "changedFields": []
+      "changedFields": [
+        "historicalSnapshot"
+      ]
     },
     {
       "id": "p74",
@@ -2306,14 +2337,41 @@
         "low": 7681.936842105263,
         "high": 7681.936842105263,
         "sampleEffort": null,
-        "historicalSnapshot": false
+        "historicalSnapshot": true
       },
       "changedFields": [
         "basis",
         "high",
         "low",
         "method",
-        "source"
+        "source",
+        "historicalSnapshot"
+      ]
+    },
+    {
+      "id": "claude-max-opus-5-6",
+      "plan": "Claude Max",
+      "model": "Opus 5.6",
+      "status": "source-limited",
+      "finding": "Provisional 21 Dec 2026: the Opus 5.5 Claude Max estimate carried unchanged to Opus 5.6. Not measured.",
+      "sources": [
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/claude-max5x-opus55-round1-2026-10-03.json"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 7681.936842105263,
+        "high": 7681.936842105263,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
       ]
     },
     {
@@ -2336,9 +2394,11 @@
         "low": 9900,
         "high": 9900,
         "sampleEffort": "Medium",
-        "historicalSnapshot": false
+        "historicalSnapshot": true
       },
-      "changedFields": []
+      "changedFields": [
+        "historicalSnapshot"
+      ]
     },
     {
       "id": "p76",
@@ -7500,6 +7560,34 @@
         "low": 15363.87,
         "high": 15363.87,
         "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": [
+        "low",
+        "high",
+        "historicalSnapshot"
+      ]
+    },
+    {
+      "id": "claude-ultra-opus-5-6",
+      "plan": "Claude Ultra",
+      "model": "Opus 5.6",
+      "status": "source-limited",
+      "finding": "Provisional 21 Dec 2026: the Opus 5.5 Claude Ultra estimate carried unchanged to Opus 5.6. Not measured.",
+      "sources": [
+        "https://claude.com/pricing",
+        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/claude-max5x-opus55-round1-2026-10-03.json"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 15363.87,
+        "high": 15363.87,
+        "sampleEffort": null,
         "historicalSnapshot": false
       },
       "changedFields": [
@@ -7521,6 +7609,33 @@
         "value": 801.61,
         "unit": "USD at API rates"
       },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 801.61,
+        "high": 801.61,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": [
+        "low",
+        "high",
+        "historicalSnapshot"
+      ]
+    },
+    {
+      "id": "claude-pro-sonnet-5-6",
+      "plan": "Claude Pro",
+      "model": "Sonnet 5.6",
+      "status": "source-limited",
+      "finding": "Provisional 21 Dec 2026: the Sonnet 5.5 Claude Pro estimate carried unchanged to Sonnet 5.6. Not measured.",
+      "sources": [
+        "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv"
+      ],
       "before": {
         "low": null,
         "high": null,
@@ -7564,6 +7679,34 @@
         "low": 4008.05,
         "high": 4008.05,
         "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": [
+        "low",
+        "high",
+        "historicalSnapshot"
+      ]
+    },
+    {
+      "id": "claude-max-sonnet-5-6",
+      "plan": "Claude Max",
+      "model": "Sonnet 5.6",
+      "status": "source-limited",
+      "finding": "Provisional 21 Dec 2026: the Sonnet 5.5 Claude Max estimate carried unchanged to Sonnet 5.6. Not measured.",
+      "sources": [
+        "https://claude.com/pricing",
+        "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 4008.05,
+        "high": 4008.05,
+        "sampleEffort": null,
         "historicalSnapshot": false
       },
       "changedFields": [
@@ -7587,6 +7730,34 @@
         "factor": 10,
         "tolerance": 0.01
       },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 8016.1,
+        "high": 8016.1,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": [
+        "low",
+        "high",
+        "historicalSnapshot"
+      ]
+    },
+    {
+      "id": "claude-ultra-sonnet-5-6",
+      "plan": "Claude Ultra",
+      "model": "Sonnet 5.6",
+      "status": "source-limited",
+      "finding": "Provisional 21 Dec 2026: the Sonnet 5.5 Claude Ultra estimate carried unchanged to Sonnet 5.6. Not measured.",
+      "sources": [
+        "https://claude.com/pricing",
+        "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv"
+      ],
       "before": {
         "low": null,
         "high": null,
@@ -7624,6 +7795,34 @@
         "low": 5281.52,
         "high": 8011.19,
         "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": [
+        "low",
+        "high",
+        "historicalSnapshot"
+      ]
+    },
+    {
+      "id": "claude-team-premium-opus-5-6",
+      "plan": "Claude Team Premium",
+      "model": "Opus 5.6",
+      "status": "source-limited",
+      "finding": "Provisional 21 Dec 2026: the Opus 5.5 Claude Team Premium estimate carried unchanged to Opus 5.6. Not measured.",
+      "sources": [
+        "https://support.claude.com/en/articles/9266767-what-is-the-claude-team-plan",
+        "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 5281.52,
+        "high": 8011.19,
+        "sampleEffort": null,
         "historicalSnapshot": false
       },
       "changedFields": [
@@ -7637,6 +7836,34 @@
       "model": "Opus 5.5",
       "status": "extrapolated",
       "finding": "Premium report ÷ 5 to Pro pooled estimate × 1.25 (per-session multipliers; weekly unpublished). Added 2026-12-10.",
+      "sources": [
+        "https://support.claude.com/en/articles/9266767-what-is-the-claude-team-plan",
+        "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv"
+      ],
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1056.3,
+        "high": 1602.24,
+        "sampleEffort": null,
+        "historicalSnapshot": true
+      },
+      "changedFields": [
+        "low",
+        "high",
+        "historicalSnapshot"
+      ]
+    },
+    {
+      "id": "claude-team-standard-opus-5-6",
+      "plan": "Claude Team Standard",
+      "model": "Opus 5.6",
+      "status": "extrapolated",
+      "finding": "Provisional 21 Dec 2026: the Opus 5.5 Team Standard range carried unchanged to Opus 5.6. Not measured.",
       "sources": [
         "https://support.claude.com/en/articles/9266767-what-is-the-claude-team-plan",
         "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/adopted.csv"
@@ -8394,6 +8621,14 @@
       ]
     },
     {
+      "model": "Opus 5.6",
+      "status": "source-limited",
+      "finding": "Provisional 21 Dec 2026: the Opus 5.5 ratios carried unchanged to Opus 5.6 at identical token prices. Not measured on 5.6.",
+      "sources": [
+        "https://www.mypriors.com/models/claude-opus-5.5"
+      ]
+    },
+    {
       "model": "Opus 5.5",
       "status": "source-limited",
       "finding": "Refreshed 20 Dec 2026 from the Priors model page: Claude Pro 59× (64× on 6 Dec), Max 5x 57× (77×), Ultra 59× (66×), Team Premium 42× (unchanged, low confidence). SemiAnalysis measurements dated 3 Dec, high confidence. T3 Code in Claude Code, 13–19 Dec, high confidence. Token mix 97.6% cache read, 0.03% fresh input, 2.01% cache write, 0.39% output. Devin/Droid/Cursor omitted as third-party.",
@@ -8415,6 +8650,15 @@
       "finding": "Refreshed 20 Dec 2026 from the Priors model page: ChatGPT Plus 9.3×, Pro 10x/20x/500 22×, all still marked assumed (11×, 21×, 23×, 21× on 6 Dec); MyPriors’ only Terra plan measurement is Devin Max. Token mix from T3 Code in Codex, 13–19 Dec, medium confidence: 98.1% cache read, 1.70% fresh input, 0.02% cache write, 0.18% output. Assumed status is recorded in sample and limitations.",
       "sources": [
         "https://www.mypriors.com/models/gpt-6.1-terra"
+      ]
+    },
+    {
+      "model": "Sonnet 5.6",
+      "status": "source-limited",
+      "finding": "Provisional 21 Dec 2026: the Sonnet 5.5 ratios carried unchanged to Sonnet 5.6 at identical token prices. Not measured on 5.6.",
+      "sources": [
+        "https://www.mypriors.com/models/claude-sonnet-5.5",
+        "https://www.mypriors.com/api/snapshot"
       ]
     },
     {

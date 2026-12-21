@@ -41,17 +41,17 @@ function decideBudgetValue() {
 // Each score is taken as a share of the best indexed score on that benchmark
 // and the shares are averaged. A configuration needs all of them: averaging
 // over fewer would flatter one that skipped the benchmark it is weakest on.
-const decideOverallParts = ["frontier", "terminal", "intelligence"];
+const decideOverallParts = ["frontier", "terminal", "intelligence51"];
 const decideOverallMinimum = decideOverallParts.length;
 const decideEvaluationNames: Record<string, string> = {
   overall: "overall",
   frontier: "FrontierCode",
   codingIndex: "AA Coding Agent Index",
   terminal: "Terminal-Bench",
-  intelligence: "AA Intelligence Index",
+  intelligence51: "AA Intelligence Index v5.1",
 };
 function decideScoreSuffix(evaluation: string) {
-  return ["overall", "codingIndex", "intelligence"].includes(evaluation)
+  return ["overall", "codingIndex", "intelligence51"].includes(evaluation)
     ? ""
     : "%";
 }
@@ -771,7 +771,7 @@ function decideDelta(
   evaluation: string,
 ) {
   const points = other.score - pick.score;
-  const unit = ["codingIndex", "intelligence"].includes(evaluation)
+  const unit = ["codingIndex", "intelligence51"].includes(evaluation)
     ? " points"
     : " points";
   const scoreText =
