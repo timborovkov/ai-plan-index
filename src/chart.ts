@@ -1763,7 +1763,7 @@ function scoreModelControls(
     ">Monthly fee</option></select></label>" +
     '<div class="score-key">' +
     cards +
-    '</div><button type="button" class="rank-add text-button">Add or remove plans <span aria-hidden="true">+</span></button><small class="score-control-note">Choose a model and reasoning level for each plan.</small></section>'
+    '</div><button type="button" class="rank-add text-button">Add or remove plans <span aria-hidden="true">+</span></button></section>'
   );
 }
 function layoutScoreDetails() {

@@ -349,7 +349,7 @@ details.panel > .inner { padding: 4px 12px 12px; }
 .cloud-card .plans { color: var(--ink); font-weight: var(--weight-medium); }
 .cloud-card a { font-size: var(--text-caption); }
 
-.mix { display: grid; grid-template-columns: minmax(0, 1.78fr) minmax(0, 1fr); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.mix { display: grid; grid-template-columns: minmax(0, 1.78fr) minmax(0, 1fr); border-block-start: 2px solid var(--ink); border-block-end: 1px solid var(--rule); }
 .mix > .left, .mix > .right { min-inline-size: 0; padding: 12px; }
 .mix > .right { background: var(--soft); border-inline-start: 1px solid var(--rule); }
 .mix .tablebox { border: 0; }
@@ -936,7 +936,7 @@ html[data-section=compare] .workspace-columns { margin-block-start:0; }
 
 #featuredChart .chart-meta { padding-block:4px 12px; }
 .usage-columns, .usage-summary { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(100px,.55fr) minmax(0,1fr); align-items:center; gap:32px; }
-.usage-columns { padding:12px 20px; background:var(--soft); font-size:var(--text-caption); color:var(--muted); }
+.usage-columns { padding:12px 20px; border-block-start:2px solid var(--ink); border-block-end:1px solid var(--control-border); font:var(--weight-medium) var(--text-small)/1.35 var(--ui); color:var(--muted); }
 .usage-columns > :last-child { text-align:right; }
 .usage-row { padding:20px 20px 0; border-bottom:1px solid var(--rule); background:var(--surface); }
 .chart-identity { min-width:0; }
@@ -950,8 +950,8 @@ html[data-section=compare] .workspace-columns { margin-block-start:0; }
 .usage-evidence { font-size:var(--text-caption); color:var(--muted); }
 .usage-evidence > summary { display:flex; align-items:center; gap:8px; min-height:44px; cursor:pointer; list-style:none; }
 .usage-evidence > summary::-webkit-details-marker { display:none; }
-.usage-evidence > summary::after { content:'+'; color:var(--ink); font-size:var(--text-body); }
-.usage-evidence[open] > summary::after { content:'−'; }
+.usage-evidence > summary::after { content:''; inline-size:.42em; block-size:.42em; border-inline-end:1.5px solid currentColor; border-block-end:1.5px solid currentColor; opacity:.6; transform:translateY(-.14em) rotate(45deg); transition:transform .15s; }
+.usage-evidence[open] > summary::after { transform:translateY(.1em) rotate(-135deg); }
 .usage-evidence-action { margin-left:auto; color:var(--ink); }
 .usage-evidence-body { padding:4px 0 18px; display:grid; gap:5px; max-width:75ch; }
 .usage-evidence-body :is(small,a) { font-size:var(--text-ui); line-height:1.5; }
@@ -967,8 +967,7 @@ html[data-section=compare] .workspace-columns { margin-block-start:0; }
 .comparison-table { width:100%; min-width:calc(145px + var(--plans) * 190px); table-layout:fixed; border-collapse:separate; border-spacing:0; font-size:var(--text-ui); }
 .comparison-table :is(th,td) { padding:16px; vertical-align:top; text-align:left; white-space:normal; border:0; border-bottom:1px solid var(--rule); background:var(--surface); overflow-wrap:anywhere; }
 .comparison-table tr > :first-child { position:sticky; left:0; z-index:1; width:145px; background:var(--page); box-shadow:1px 0 var(--rule); font-size:var(--text-caption); font-weight: var(--weight-medium); }
-.comparison-table thead th { background:var(--soft); }
-.comparison-table thead th:first-child { background:var(--soft); }
+.comparison-table thead th, .comparison-table thead th:first-child { background:var(--page); }
 .comparison-table tbody tr:last-child > * { border-bottom:0; }
 .compare-plan-head h3 { display:flex; align-items:start; gap:7px; font-size:var(--text-ui); }
 .comparison-plan-price { display:block; margin-top:6px; color:var(--muted); font-size:var(--text-caption); font-weight: var(--weight-regular); }
@@ -1075,8 +1074,8 @@ html[data-section=compare] .workspace-columns { margin-block-start:0; }
 .chart-options > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:46px; cursor:pointer; list-style:none; font-size:var(--text-caption); color:var(--muted); }
 .chart-options > summary::-webkit-details-marker { display:none; }
 .chart-options-action { display:flex; align-items:center; gap:6px; color:var(--ink); font-weight: var(--weight-medium); }
-.chart-options-action::after { content:'+'; font-size:var(--text-body); }
-.chart-options[open] .chart-options-action::after { content:'−'; }
+.chart-options-action::after { content:''; inline-size:.42em; block-size:.42em; border-inline-end:1.5px solid currentColor; border-block-end:1.5px solid currentColor; opacity:.6; transform:translateY(-.14em) rotate(45deg); transition:transform .15s; }
+.chart-options[open] .chart-options-action::after { transform:translateY(.1em) rotate(-135deg); }
 .chart-options .score-assumption { margin-bottom:16px; }
 .estimate-sign { color:var(--muted); font-weight: var(--weight-regular); }
 .estimate-evidence { display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 10px; margin-top:10px; color:var(--muted); }
@@ -1397,8 +1396,8 @@ html[data-section=compare] .comparison-intro { padding-block:28px 8px; }
 
 .variant-coverage { margin-top:16px; border-top:1px solid var(--rule); font-size:var(--text-small); }
 .variant-coverage > summary { min-height:44px; display:flex; align-items:center; cursor:pointer; color:var(--muted); }
-.variant-coverage > summary::after { content:'+'; margin-left:auto; }
-.variant-coverage[open] > summary::after { content:'−'; }
+.variant-coverage > summary::after { content:''; inline-size:.42em; block-size:.42em; border-inline-end:1.5px solid currentColor; border-block-end:1.5px solid currentColor; opacity:.6; transform:translateY(-.14em) rotate(45deg); transition:transform .15s; margin-left:auto; }
+.variant-coverage[open] > summary::after { transform:translateY(.1em) rotate(-135deg); }
 .variant-coverage > p { color:var(--muted); margin:0 0 12px; }
 .coverage-access > summary { min-height:44px; padding:12px 0; cursor:pointer; }
 .coverage-access p { color:var(--muted); }
@@ -2062,9 +2061,6 @@ dialog::backdrop { background: #0b0b0c99; }
 .section-menu[data-current=true] > summary { color: var(--ink); }
 .section-menu nav { padding: 6px; border: 1px solid var(--rule); box-shadow: var(--shadow-md); }
 .section-menu nav :is(a, button) { border-radius: var(--radius-sm); }
-.theme-control { border-radius: var(--radius-sm); padding: 3px; gap: 0; }
-.theme-control button { inline-size: 30px; block-size: 30px; border-radius: var(--radius-sm); }
-.theme-control button[aria-pressed=true] { background: var(--ink); color: var(--page); }
 .snapshot-link { font-variant-numeric: tabular-nums; }
 
 .text-button, .choose-plans, .button-primary {
@@ -2079,12 +2075,6 @@ dialog::backdrop { background: #0b0b0c99; }
 :is(.choose-plans, .button-primary):hover { background: color-mix(in srgb, var(--accent) 80%, var(--page)); border-color: transparent; color: var(--on-accent); }
 :is(.text-button, .choose-plans, .button-primary):active { transform: translateY(1px); }
 
-.view-switch { gap: 2px; padding: 4px; border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--surface); inline-size: fit-content; max-inline-size: 100%; }
-.view-switch .stage { display: inline-flex; align-items: center; min-block-size: 36px; padding: 6px 14px; border-radius: var(--radius-sm); text-decoration: none; }
-.view-switch .stage[aria-current] { background: var(--ink); color: var(--page); }
-.comparison-presets { border-radius: var(--radius-sm); background: var(--surface); }
-.comparison-presets button { border-radius: var(--radius-sm); min-height: 36px; }
-.comparison-presets button[aria-pressed=true] { background: var(--ink); color: var(--page); }
 .comparison-views button[aria-pressed=true] { border-color: var(--ink); }
 
 thead th { background: var(--page); border-block-end-color: var(--control-border); }
@@ -2133,17 +2123,6 @@ select.control[data-menu-open] { background-image: var(--select-arrow-open); }
 .decide-lede { max-inline-size: 46ch; margin-block-start: 20px; color: var(--muted); font-size: 1.0625rem; line-height: 1.5; }
 .budget-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-block-start: 30px; }
 .budget-picker-label { flex-basis: 100%; font: var(--weight-emphasis) 1.25rem/1.2 var(--headline); font-stretch: 90%; letter-spacing: -.02em; }
-.budget-chips { display: flex; gap: 6px; }
-.budget-chips button {
-  min-inline-size: 68px; min-block-size: 52px; padding: 8px 14px; border: 1.5px solid var(--control-border); border-radius: var(--radius-sm);
-  background: var(--surface); font: var(--weight-emphasis) 1.25rem/1 var(--headline); font-stretch: 88%; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
-  transition: background-color .12s, border-color .12s, transform .12s;
-}
-.budget-chips button:hover { border-color: var(--ink); }
-.budget-chips button:active { transform: translateY(1px); }
-.budget-chips button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: var(--page); }
-.budget-custom.field-shell { inline-size: 11.5rem; block-size: 52px; min-block-size: 52px; border-width: 1.5px; border-radius: var(--radius-sm); font-size: var(--text-ui); white-space: nowrap; }
-.budget-custom input { font: var(--weight-emphasis) 1.25rem/1 var(--headline) !important; font-stretch: 88%; letter-spacing: -.02em; }
 
 .shelf-label {
   position: relative; padding: clamp(20px, 2.4vw, 30px); border-radius: var(--radius-sm);
@@ -2210,7 +2189,7 @@ select.control[data-menu-open] { background-image: var(--select-arrow-open); }
   display: grid; grid-template-columns: 1.75rem minmax(11rem, 1.25fr) repeat(3, minmax(9.5rem, 1fr)) 1rem;
   align-items: stretch; gap: 0 6px; inline-size: 100%; padding: 0 18px; text-align: start;
 }
-.decide-row-head { padding-block: 10px; background: var(--page); color: var(--muted); font-size: var(--text-caption); }
+.decide-row-head { padding-block: 10px; border-block-end: 1px solid var(--control-border); color: var(--muted); font: var(--weight-medium) var(--text-small)/1.35 var(--ui); }
 .decide-row-main { border: 0; background: transparent; font-size: var(--text-ui); }
 .decide-row-main:hover { background: var(--hover); }
 .decide-row-main:focus-visible { outline-offset: -3px; }
@@ -2254,7 +2233,6 @@ select.control[data-menu-open] { background-image: var(--select-arrow-open); }
 .decide-run-name b { font-weight: var(--weight-medium); }
 .decide-run small { color: var(--muted); font-size: var(--text-caption); }
 .decide-run .decide-run-sub { display: block; }
-.priority-hint { flex-basis: 100%; color: var(--muted); font-size: var(--text-ui); max-inline-size: 52ch; }
 .decide-detail { padding: 4px 18px 18px calc(18px + 1.75rem + 18px); font-size: var(--text-ui); }
 .decide-detail dl { display: grid; gap: 0; margin: 0; max-inline-size: 78ch; }
 .decide-detail dl > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 12px; padding-block: 8px; border-block-start: 1px solid var(--rule); }
@@ -2332,10 +2310,6 @@ select.control[data-menu-open] { background-image: var(--select-arrow-open); }
   .budget-picker, .shelf-actions, .decide-list-tools { display: none !important; }
 }
 .priority-picker { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-block-start: 22px; }
-.priority-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.priority-chips button { min-block-size: 44px; padding: 8px 16px; border: 1.5px solid var(--control-border); border-radius: var(--radius-sm); background: var(--surface); font-size: var(--text-reading); font-weight: var(--weight-medium); transition: background-color .12s, border-color .12s; }
-.priority-chips button:hover { border-color: var(--ink); }
-.priority-chips button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: var(--page); }
 .decide-more { margin-block-start: 14px; }
 
 /* Edge tick labels hang inward so a long value cannot widen the page. */
@@ -2354,21 +2328,6 @@ select.control[data-menu-open] { background-image: var(--select-arrow-open); }
 
 /* ── Plans: one row reads fee → usage → times the fee → action ─────────────── */
 .plan-filters .plan-budget { flex: 1 1 100%; order: -1; display: grid; gap: .3rem; color: var(--muted); font-size: var(--text-caption); }
-.plan-budgets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.plan-budgets button {
-  /* A grid keeps the label and count on one baseline and still centres that
-     line in the chip; flex baseline alignment pins it to the top edge. */
-  display: inline-grid; grid-auto-flow: column; align-items: baseline; align-content: center; justify-content: center;
-  column-gap: 7px; min-block-size: 38px; padding: 6px 14px;
-  border: 1px solid var(--control-border); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink);
-  font: var(--weight-medium) var(--text-ui)/1.2 var(--ui); font-variant-numeric: tabular-nums; white-space: nowrap;
-  transition: background-color .12s, border-color .12s;
-}
-.plan-budgets button span { color: var(--muted); font-size: var(--text-caption); font-weight: var(--weight-regular); }
-.plan-budgets button:hover { border-color: var(--ink); }
-.plan-budgets button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: var(--page); }
-.plan-budgets button[aria-pressed=true] span { color: inherit; opacity: .72; }
-.plan-budgets .budget-limit { inline-size: 6.75rem; min-block-size: 38px; border-radius: var(--radius-sm); }
 
 .catalog-table .catalog-plan-name { font: var(--weight-emphasis) 1.0625rem/1.25 var(--headline); font-stretch: 92%; letter-spacing: -.015em; }
 .catalog-table .catalog-plan-name .provider-mark { inline-size: 20px; block-size: 20px; }
@@ -2478,10 +2437,6 @@ select.control[data-menu-open] { background-image: var(--select-arrow-open); }
 .tier-head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 10px 24px; }
 .tier-head h2 { font: var(--weight-emphasis) var(--text-heading)/1.2 var(--headline); font-stretch: 90%; letter-spacing: -.02em; }
 .tier-head p { margin-block-start: 3px; max-inline-size: 62ch; color: var(--muted); font-size: var(--text-ui); }
-.tier-measure { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--page); }
-.tier-measure button { min-block-size: 32px; padding: 5px 13px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted); font: var(--weight-medium) var(--text-caption)/1.2 var(--ui); white-space: nowrap; }
-.tier-measure button:hover { color: var(--ink); }
-.tier-measure button[aria-pressed=true] { background: var(--ink); color: var(--page); }
 .tier-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block-start: 14px; }
 .tier-group { min-inline-size: 0; padding-inline: 14px; border-inline-start: 1px solid var(--rule); }
 .tier-group:first-child { border-inline-start: 0; padding-inline-start: 0; }
@@ -2544,3 +2499,66 @@ select.control[data-menu-open] { background-image: var(--select-arrow-open); }
 tbody tr.is-compared:hover td { background: var(--accent-soft); }
 /* Scrollable tables take keyboard focus; ring them inside their own border. */
 .tablebox:focus-visible { outline-offset: -2px; }
+
+/* ── Shared components: each kind of thing is defined once, here ───────────── */
+/* Pick one of several: budgets, priorities, presets, measures, theme. */
+.budget-chips, .priority-chips, .plan-budgets, .comparison-presets, .tier-measure, .theme-control {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0; border: 0; border-radius: 0; background: transparent;
+}
+:is(.budget-chips, .priority-chips, .plan-budgets, .comparison-presets, .tier-measure, .theme-control) button {
+  display: inline-flex; align-items: baseline; justify-content: center; gap: 7px;
+  min-block-size: var(--control-height); padding: 0 14px;
+  border: 1px solid var(--control-border); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink);
+  font: var(--weight-medium) var(--text-ui)/var(--control-height) var(--ui); font-variant-numeric: tabular-nums; white-space: nowrap;
+  transition: background-color .12s, border-color .12s;
+}
+:is(.budget-chips, .priority-chips, .plan-budgets, .comparison-presets, .tier-measure, .theme-control) button:hover { border-color: var(--ink); background: var(--surface); color: var(--ink); }
+:is(.budget-chips, .priority-chips, .plan-budgets, .comparison-presets, .tier-measure, .theme-control) button[aria-pressed=true] {
+  border-color: var(--ink); background: var(--ink); color: var(--page); box-shadow: none;
+}
+.plan-budgets button span { color: var(--muted); font-size: var(--text-caption); font-weight: var(--weight-regular); }
+.plan-budgets button[aria-pressed=true] span { color: inherit; opacity: .72; }
+.theme-control { gap: 0; }
+.theme-control button { display: grid; place-items: center; inline-size: 34px; min-block-size: 34px; block-size: 34px; padding: 0; border-radius: 0; }
+.theme-control button + button { margin-inline-start: -1px; }
+.theme-control button:first-child { border-start-start-radius: var(--radius-sm); border-end-start-radius: var(--radius-sm); }
+.theme-control button:last-child { border-start-end-radius: var(--radius-sm); border-end-end-radius: var(--radius-sm); }
+.budget-custom.field-shell { inline-size: 10.5rem; white-space: nowrap; }
+.plan-budgets .budget-limit { inline-size: 6.75rem; }
+.tier-measure { flex-wrap: nowrap; }
+
+/* Headings: sections speak in the display face, panels one size down. */
+.decide-block > h2, .decide-list-head h2, .decide-how-toggle h2, .tier-head h2, .change-log h2, .tradeoff-head h2,
+.score-figure h2, .explorer-plot-heading h3, .monthly-value-heading h3, .board-summary h2 {
+  font: var(--weight-headline) var(--text-section)/1.1 var(--headline); font-stretch: 82%; letter-spacing: -.012em;
+}
+.rail-heading h2, .score-models h3, dialog h2, .budget-view h3, #scoreReadout > strong, .open-headline {
+  font: var(--weight-headline) var(--text-heading)/1.15 var(--headline); font-stretch: 84%; letter-spacing: -.01em;
+}
+/* Plan names are data, set in the UI face wherever they appear. */
+.decide-plan b, .catalog-table .catalog-plan-name, .trade-plan, .monthly-value-identity h4, .usage-summary .chart-plan b {
+  font: var(--weight-emphasis) var(--text-body)/1.25 var(--ui); font-stretch: normal; letter-spacing: 0;
+}
+/* Headline figures: the number a row or panel exists to show. */
+.catalog-value > :is(a, span):first-child, .decide-row-main .decide-level > b, .catalog-multiple b, .chart-series-value, .usage-amount .chart-series-value,
+#scoreReadout .score-facts dd, .monthly-value-measure > strong, .mix-output, .value-advantage b {
+  font-family: var(--headline); font-weight: var(--weight-headline); font-stretch: 84%; letter-spacing: -.01em; font-variant-numeric: tabular-nums;
+}
+:is(.catalog-value > :is(a, span):first-child, .decide-row-main .decide-level > b, .catalog-multiple b, .chart-series-value, .usage-amount .chart-series-value, .monthly-value-measure > strong) { font-size: 1.25rem; line-height: 1.15; }
+.catalog-value.is-unknown > :is(a, span):first-child { font: var(--weight-regular) var(--text-ui)/1.5 var(--ui); letter-spacing: 0; }
+/* Bars: one track height, square ends. */
+.decide-meter, .catalog-bar, .chart-track, .board-bar, .board-bar > span, .measure-track, .unscored-axis, .budget-pass, .mix-breakdown i, .monthly-value-track, .chart-fill {
+  block-size: 6px; border-radius: 0;
+}
+.chart-fill, .board-bar > span { block-size: 100%; }
+.decide-meter, .catalog-bar, .chart-track, .board-bar, .measure-track, .unscored-axis, .budget-pass, .mix-breakdown i, .monthly-value-track { background: var(--soft); }
+
+/* Supporting copy stays one click away instead of filling the page. */
+.decide-how-toggle > summary { display: flex; align-items: center; cursor: pointer; inline-size: fit-content; }
+.decide-how-toggle > summary::before { font-size: 1.4rem; }
+.shelf-evidence { margin-block-start: 8px; font-size: var(--text-ui); }
+.shelf-evidence > summary, .decide-note summary, .decide-open-verdict summary { cursor: pointer; inline-size: fit-content; font-weight: var(--weight-medium); }
+.shelf-evidence p, .decide-note details p, .decide-open-verdict details p { margin-block-start: 8px; }
+.decide-open-verdict details { margin-block-start: 12px; }
+.decide-open-verdict details > p { color: var(--muted); font-size: var(--text-ui); }
+
