@@ -451,16 +451,43 @@ function renderGuideCapacity() {
   refreshMobileTable("capacityBody");
 }
 
+function catalogAllowanceRows(plan: Plan) {
+  return planAllowanceRows(plan.name).filter(
+    (row) => !row.historicalSnapshot || row.id === "sol",
+  );
+}
 function catalogAllowance(plan: Plan) {
   return comparisonRow(
     plan,
     (row) => Number(positive(row.high)),
     false,
     "High",
-    planAllowanceRows(plan.name).filter(
-      (row) => !row.historicalSnapshot || row.id === "sol",
-    ),
+    catalogAllowanceRows(plan),
   );
+}
+// Models share one pool, so the largest single-model allowance is an
+// alternative to the headline, never an addition to it.
+function catalogLargestAllowance(plan: Plan, headline?: ComparableAllowance) {
+  const shown = usageAmounts(headline);
+  if (!shown) return null;
+  let amounts: readonly [number, number] | null = null;
+  let models: string[] = [];
+  for (const row of catalogAllowanceRows(plan)) {
+    const pair = usageAmounts(row);
+    if (!pair || !row.model) continue;
+    if (!amounts || pair[1] > amounts[1]) {
+      amounts = pair;
+      models = [row.model];
+    } else if (pair[0] === amounts[0] && pair[1] === amounts[1])
+      models.push(row.model);
+  }
+  // Name every model that reaches the largest allowance, never just the first row.
+  const named = [...new Set(models)];
+  return amounts &&
+    amounts[1] > shown[1] &&
+    !(named.length === 1 && named[0] === headline?.model)
+    ? { amounts, models: named }
+    : null;
 }
 
 function usageAmounts(allowance?: ComparableAllowance) {
@@ -770,6 +797,21 @@ function renderGuideCatalog() {
         ]
           .filter(Boolean)
           .join(" · ");
+        const largest = catalogLargestAllowance(plan, allowance);
+        const upTo = largest
+          ? '<small class="catalog-up-to">Up to ≈ ' +
+            esc(budgetRange(largest.amounts, formats.money)) +
+            " on " +
+            esc(
+              largest.models.length > 2
+                ? largest.models.slice(0, 2).join(", ") +
+                    " and " +
+                    (largest.models.length - 2) +
+                    " more"
+                : largest.models.join(" and "),
+            ) +
+            "</small>"
+          : "";
         const bar =
           amounts && scale
             ? '<span class="catalog-bar" aria-hidden="true"><i style="inline-size:' +
@@ -809,7 +851,9 @@ function renderGuideCatalog() {
           bar +
           "<small>" +
           esc(scenario) +
-          '</small></td><td class="catalog-multiple" data-sort-value="' +
+          "</small>" +
+          upTo +
+          '</td><td class="catalog-multiple" data-sort-value="' +
           esc(multiple ? multiple[0] : "") +
           '">' +
           (multiple ? "<b>" + esc(feeMultipleText(multiple)) + "</b>" : na) +

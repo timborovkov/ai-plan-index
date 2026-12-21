@@ -288,8 +288,14 @@ function comparisonRow(
   effort = "High",
   candidates = comparisonCandidates(plan, includeResets),
 ) {
-  // Coverage is based on the selected metric, never on the size of a score or quota.
-  const ranked = candidates.map((row) => ({ row, coverage: coverage(row) }));
+  // Coverage is based on the selected metric, never on the size of a quota.
+  // Rows that still tie go to the strongest coding model, as Auto does, so a
+  // plan's headline never depends on the order of rows in the data files.
+  const ranked = candidates.map((row) => ({
+    row,
+    coverage: coverage(row),
+    strength: modelCodingStrength(row.workloadModel || row.model),
+  }));
   ranked.sort(
     (a, b) =>
       b.coverage - a.coverage ||
@@ -299,9 +305,28 @@ function comparisonRow(
         ? Number(positive(b.row.reset)) - Number(positive(a.row.reset))
         : 0) ||
       Number(positive(b.row.low)) - Number(positive(a.row.low)) ||
-      comparisonEvidencePriority(a.row) - comparisonEvidencePriority(b.row),
+      comparisonEvidencePriority(a.row) - comparisonEvidencePriority(b.row) ||
+      b.strength[0] - a.strength[0] ||
+      b.strength[1] - a.strength[1],
   );
   return ranked[0]?.row;
+}
+// A model's peak coding-agent score, then its High-effort score (-1 if unscored).
+const codingStrengthCache = new Map<string, [number, number]>();
+function modelCodingStrength(model: string | null | undefined) {
+  if (!model) return [-1, -1] as [number, number];
+  let strength = codingStrengthCache.get(model);
+  if (!strength) {
+    const runs = chartEfforts
+      .map((effort) => codingAgentRun({ model, effort }))
+      .filter(present);
+    strength = [
+      Math.max(-1, ...runs.map((r) => r.score)),
+      runs.find((r) => r.effort === "High")?.score ?? -1,
+    ];
+    codingStrengthCache.set(model, strength);
+  }
+  return strength;
 }
 
 function monthlyTurnEstimate(

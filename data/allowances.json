@@ -3800,11 +3800,11 @@
   {
     "plan": "OpenCode Go",
     "model": "Step 5",
-    "low": 60,
-    "high": 60,
-    "basis": "Published model cap · limited time",
+    "low": 15,
+    "high": 15,
+    "basis": "Published model cap",
     "source": "https://opencode.ai/console/go",
-    "method": "Monthly value at OpenCode list rates if all shared usage goes to this model. The five-hour and weekly limits also apply. Limited-time higher usage limits on the official Go table checked 8 December 2026; no end date is published.",
+    "method": "Monthly value at OpenCode list rates if all shared usage goes to this model. The five-hour and weekly limits also apply.",
     "methodSource": "https://opencode.ai/docs/console/go/",
     "category": "published",
     "metered": false,
@@ -3816,20 +3816,20 @@
     "scenarioEffort": null,
     "taskCostComparable": false,
     "publishedRequests": {
-      "fiveHour": 1700,
-      "monthly": 8500,
+      "fiveHour": 426,
+      "monthly": 2130,
       "source": "https://opencode.ai/console/go",
-      "checked": "2026-12-17"
+      "checked": "2026-12-21"
     }
   },
   {
     "plan": "OpenCode Go Plus",
     "model": "Step 5",
-    "low": 180,
-    "high": 180,
-    "basis": "Published model cap · limited time",
+    "low": 60,
+    "high": 60,
+    "basis": "Published model cap",
     "source": "https://opencode.ai/console/go",
-    "method": "Monthly value at OpenCode list rates if all shared usage goes to this model. The five-hour and weekly limits also apply. Limited-time higher usage limits on the official Go table checked 8 December 2026; no end date is published.",
+    "method": "Monthly value at OpenCode list rates if all shared usage goes to this model. The five-hour and weekly limits also apply.",
     "methodSource": "https://opencode.ai/docs/console/go/",
     "category": "published",
     "metered": false,
@@ -3841,10 +3841,10 @@
     "scenarioEffort": null,
     "taskCostComparable": false,
     "publishedRequests": {
-      "fiveHour": 5110,
-      "monthly": 25550,
+      "fiveHour": 1700,
+      "monthly": 8500,
       "source": "https://opencode.ai/console/go",
-      "checked": "2026-12-17"
+      "checked": "2026-12-21"
     }
   },
   {
@@ -4173,6 +4173,56 @@
       "monthly": 605000,
       "source": "https://opencode.ai/console/go",
       "checked": "2026-12-17"
+    }
+  },
+  {
+    "plan": "OpenCode Go",
+    "model": "Muse Ember 1.1",
+    "low": 60,
+    "high": 60,
+    "basis": "Published model cap · limited regions",
+    "source": "https://opencode.ai/console/go",
+    "method": "Monthly value at OpenCode list rates if all shared usage goes to this model. The five-hour and weekly limits also apply. Available only in regions permitted by Meta's Geographic Use Policy.",
+    "methodSource": "https://opencode.ai/docs/console/go/",
+    "category": "published",
+    "metered": false,
+    "id": "opencode-go-muse-ember-1-1",
+    "provider": "OpenCode",
+    "workloadModel": "Muse Ember 1.1",
+    "sampleEffort": null,
+    "fixedAllowance": true,
+    "scenarioEffort": null,
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 41200,
+      "monthly": 206000,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-21"
+    }
+  },
+  {
+    "plan": "OpenCode Go Plus",
+    "model": "Muse Ember 1.1",
+    "low": 240,
+    "high": 240,
+    "basis": "Published model cap · limited regions",
+    "source": "https://opencode.ai/console/go",
+    "method": "Monthly value at OpenCode list rates if all shared usage goes to this model. The five-hour and weekly limits also apply. Available only in regions permitted by Meta's Geographic Use Policy.",
+    "methodSource": "https://opencode.ai/docs/console/go/",
+    "category": "published",
+    "metered": false,
+    "id": "opencode-go-plus-muse-ember-1-1",
+    "provider": "OpenCode",
+    "workloadModel": "Muse Ember 1.1",
+    "sampleEffort": null,
+    "fixedAllowance": true,
+    "scenarioEffort": null,
+    "taskCostComparable": false,
+    "publishedRequests": {
+      "fiveHour": 165000,
+      "monthly": 825000,
+      "source": "https://opencode.ai/console/go",
+      "checked": "2026-12-21"
     }
   },
   {
@@ -4774,11 +4824,11 @@
   {
     "plan": "OpenCode Go Teams",
     "model": "Step 5",
-    "low": 65,
-    "high": 65,
+    "low": 20,
+    "high": 20,
     "basis": "Published model cap per seat · Go cap + $5",
     "source": "https://opencode.ai/docs/console/go/#usage-limits",
-    "method": "OpenCode adds $5 per member to each Go model allowance (Go: $60). Per-seat monthly value at OpenCode list rates if all shared usage goes to this model. The five-hour and weekly limits also apply. Limited-time higher usage limits on the official Go table checked 8 December 2026; no end date is published. Minimum two seats.",
+    "method": "OpenCode adds $5 per member to each Go model allowance (Go: $15). Per-seat monthly value at OpenCode list rates if all shared usage goes to this model. The five-hour and weekly limits also apply. Minimum two seats.",
     "methodSource": "https://opencode.ai/docs/console/go/",
     "category": "published",
     "metered": false,
@@ -4883,6 +4933,25 @@
     "scenarioEffort": null,
     "taskCostComparable": false,
     "id": "opencode-go-teams-hy4-flash"
+  },
+  {
+    "plan": "OpenCode Go Teams",
+    "model": "Muse Ember 1.1",
+    "low": 65,
+    "high": 65,
+    "basis": "Published model cap per seat · Go cap + $5 · limited regions",
+    "source": "https://opencode.ai/docs/console/go/#usage-limits",
+    "method": "OpenCode adds $5 per member to each Go model allowance (Go: $60). Per-seat monthly value at OpenCode list rates if all shared usage goes to this model. The five-hour and weekly limits also apply. Available only in regions permitted by Meta's Geographic Use Policy. Minimum two seats.",
+    "methodSource": "https://opencode.ai/docs/console/go/",
+    "category": "published",
+    "metered": false,
+    "id": "opencode-go-teams-muse-ember-1-1",
+    "provider": "OpenCode",
+    "workloadModel": "Muse Ember 1.1",
+    "sampleEffort": null,
+    "fixedAllowance": true,
+    "scenarioEffort": null,
+    "taskCostComparable": false
   },
   {
     "provider": "Anthropic",

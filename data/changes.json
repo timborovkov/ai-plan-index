@@ -1,6 +1,17 @@
 [
   {
     "date": "2026-12-21",
+    "subject": "Plan list",
+    "change": "Headline usage now uses the strongest coding model when allowances tie, with the largest single-model allowance shown beside it"
+  },
+  {
+    "date": "2026-12-21",
+    "subject": "OpenCode Go",
+    "change": "Step 5 back to $15 / $60 after its limited-time cap ended; Muse Ember 1.1 added",
+    "plan": "OpenCode Go"
+  },
+  {
+    "date": "2026-12-21",
     "subject": "OpenDesign Go Max and Ultra",
     "change": "Credit allowances listed; Go Ultra terms from the credits guide"
   },
