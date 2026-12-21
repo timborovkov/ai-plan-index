@@ -51,7 +51,6 @@ type WorkspaceElements = Record<"clearScoreHighlights", HTMLButtonElement> &
   > &
   Record<
     | "allowEffortEstimates"
-    | "showLevels"
     | "capSearch"
     | "capCloud"
     | "capCurrent"

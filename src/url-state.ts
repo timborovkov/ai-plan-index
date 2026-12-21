@@ -45,7 +45,6 @@ function setupSharedState() {
     },
   );
   const ids = [
-    "showLevels",
     "allowEffortEstimates",
     "plotScale",
     "plotBenchmark",

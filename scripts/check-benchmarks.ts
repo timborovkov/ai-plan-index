@@ -165,7 +165,6 @@ try {
 
     // GDP.pdf in Compare must stand on measured costs, like FrontierCode.
     await page.evaluate(() => showGuideRoute("compare"));
-    await page.check("#showLevels");
     await page.selectOption("#plotBenchmark", "gdpPdf");
     for (const axis of ["attemptCost", "subscriptionCost"]) {
       await page.selectOption("#plotValue", axis);

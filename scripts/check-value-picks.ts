@@ -120,15 +120,6 @@ try {
       "badge names the actual winning configuration",
     );
     assert.equal(await page.locator(".variant-dot.is-value-pick").count(), 1);
-    await page.locator("#showLevels").uncheck();
-    assert.equal(
-      await page
-        .locator(".value-insight,.value-pick-badge,.is-value-pick")
-        .count(),
-      0,
-      "hidden model options cannot keep a recommendation",
-    );
-    await page.locator("#showLevels").check();
     await page.locator(".value-pick-badge").focus();
     await page.keyboard.press("Enter");
     assert.equal(

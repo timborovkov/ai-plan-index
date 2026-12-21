@@ -26,18 +26,11 @@ try {
     );
     await page.goto("http://explorer.invalid/compare/");
     assert.equal(await page.locator("#plotBenchmark").inputValue(), "frontier");
-    assert.equal(
-      await page.locator(".point-toggle").count(),
-      4,
-      "by default each plan plots its selected run only",
-    );
-    assert.equal(await page.locator("#showLevels").isChecked(), false);
-    await page.goto("http://explorer.invalid/compare/?showLevels=1");
-    assert.equal(await page.locator("#plotBenchmark").inputValue(), "frontier");
+    assert.equal(await page.locator("#showLevels").count(), 0);
     assert.equal(
       await page.locator(".point-toggle").count(),
       37,
-      "all levels of the flagship model lines",
+      "by default all levels of the flagship model lines are plotted",
     );
     const openaiDots = await page.evaluate(() => {
       const plan = planByName.get("ChatGPT Pro 200")!;
@@ -129,10 +122,6 @@ try {
     );
     await page.locator("#plotBenchmark").selectOption("codingIndex");
     assert.equal(await page.locator(".rank-plan").count(), 4);
-    assert(
-      await page.locator("#showLevels").isChecked(),
-      "the shared link keeps all levels on",
-    );
     assert((await page.locator(".level-point").count()) > 5);
     await page.mouse.move(0, 0);
     assert.equal(
@@ -140,14 +129,6 @@ try {
       0,
       "a fresh chart has no preselected points",
     );
-    await page.locator("#showLevels").uncheck();
-    await page.reload();
-    assert.equal(
-      await page.locator(".level-point").count(),
-      0,
-      "shared links retain selected-level-only mode",
-    );
-    assert.equal(await page.locator("#showLevels").isChecked(), false);
     assert.equal(
       await page.locator(".score-model-fields:visible").count(),
       0,
@@ -193,7 +174,6 @@ try {
       "Claude Ultra",
       "focus survives re-ranking",
     );
-    await page.locator("#showLevels").check();
     assert((await page.locator(".level-point").count()) > 5);
     // At some widths Gemini Helium Medium on Google AI Ultra 20× covers this
     // point (34 pts each). Click it where the mouse can reach it; where it is
@@ -201,6 +181,7 @@ try {
     const astraLow = page.locator(
       '.level-point[data-level-plan="ChatGPT Pro 200"][data-level-model="GPT-6.3 Astra"][data-level="Low"]',
     );
+    await astraLow.scrollIntoViewIfNeeded();
     const cover = await astraLow.evaluate((point) => {
       const box = point.getBoundingClientRect();
       const top = document.elementFromPoint(
@@ -234,7 +215,6 @@ try {
     );
     await page.reload();
     assert.equal(await page.locator("#scoreRank").inputValue(), "cost");
-    assert(await page.locator("#showLevels").isChecked());
     assert.equal(
       await page.locator('[data-effort-plan="ChatGPT Pro 200"]').inputValue(),
       "",
@@ -304,7 +284,6 @@ try {
       "an explicit benchmark stays fixed even when another has more coverage",
     );
     await page.locator("#plotBenchmark").selectOption("frontier");
-    assert(await page.locator("#showLevels").isEnabled());
     assert((await page.locator(".level-point").count()) > 5);
     const before = (await page.locator(".score-area").boundingBox())!.y;
     assert(before < 640, "chart is visible below the three budget presets");
@@ -328,7 +307,6 @@ try {
       "fee",
     ]) {
       await page.locator("#plotValue").selectOption(metric);
-      assert(await page.locator("#showLevels").isEnabled());
       const variants = await page.locator(".level-point").evaluateAll((els) =>
         els.map((el) => ({
           model: el.dataset.levelModel,
@@ -385,8 +363,6 @@ try {
       await page.locator('[data-effort-plan="Claude Ultra"]').inputValue(),
       "",
     );
-    await page.locator("#showLevels").uncheck();
-    assert.equal(await page.locator(".level-point").count(), 0);
     assert.equal(await page.locator(".score-dot:not(.variant-dot)").count(), 4);
     await page.goto(
       "http://explorer.invalid/compare/?showLevels=1&benchmark=codingIndex&x=turns&plans=ChatGPT+Pro+200&point=ChatGPT+Pro+200&runs=" +

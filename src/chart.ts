@@ -2077,7 +2077,6 @@ $("scoreScenario").addEventListener("click", () =>
 for (const select of [
   $("plotBenchmark"),
   $("plotValue"),
-  $("showLevels"),
   $("allowEffortEstimates"),
   $("plotScale"),
 ])
@@ -3360,8 +3359,6 @@ function comparisonVariants(
   includeCoverage = true,
   everyLevel = false,
 ) {
-  if (!everyLevel && !$("showLevels").checked)
-    return { points: [], coverage: "" };
   const points: ScorePoint[] = [],
     coverage: string[] = [];
   for (const plan of plans) {
@@ -3787,12 +3784,7 @@ function renderScoreFigure(
 ) {
   const monthlyValue = $("plotValue").value === "value";
   scoreFigure.classList.toggle("monthly-value", monthlyValue);
-  for (const id of [
-    "plotBenchmark",
-    "plotScale",
-    "showLevels",
-    "allowEffortEstimates",
-  ])
+  for (const id of ["plotBenchmark", "plotScale", "allowEffortEstimates"])
     $(id).closest("label")?.toggleAttribute("hidden", monthlyValue);
   $("allowEffortEstimates")
     .closest("label")
@@ -4113,7 +4105,6 @@ function renderScoreFigure(
   const recommendation = reviewedValueRecommendation(scalePoints, metric);
   scoreValuePick = recommendation.pick;
   scoreValueCaution = recommendation.caution;
-  $("showLevels").disabled = false;
   const allPositive =
     scalePoints.length &&
     scalePoints.every((p) => positive(p.low) && positive(p.high));
@@ -4554,24 +4545,6 @@ function renderScoreFigure(
         }[evaluation] +
         "</p>"
       : "");
-  const plottedCounts = new Map(
-    preferredEfforts.map((e) => [
-      e,
-      scorePoints.filter((p) => p.effort === e).length,
-    ]),
-  );
-  const mostFrequent = [...preferredEfforts].sort(
-    (a, b) => (plottedCounts.get(b) ?? 0) - (plottedCounts.get(a) ?? 0),
-  )[0];
-  const effortSummary =
-    plottedCounts.get(mostFrequent) === scorePoints.length
-      ? mostFrequent + " effort"
-      : plottedCounts.get(mostFrequent) +
-        " of " +
-        scorePoints.length +
-        " plotted plans at " +
-        mostFrequent +
-        " effort";
   const key = scoreModelControls(plans, subscriptionCost, incomplete);
   const mobileLegend =
     '<div class="score-mobile-legend" aria-label="Chart plans">' +
@@ -4601,11 +4574,7 @@ function renderScoreFigure(
     '"><div class="score-plot"><div class="score-y-title">' +
     link(
       definition.source,
-      definition.axis +
-        " · " +
-        ($("showLevels").checked
-          ? scalePoints.length + " model / level results"
-          : effortSummary),
+      definition.axis + " · " + scalePoints.length + " model / level results",
     ) +
     '</div><div class="score-area' +
     (scorePoints.length > 4 ? " many-points" : "") +
