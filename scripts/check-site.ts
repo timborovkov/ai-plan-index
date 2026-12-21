@@ -1336,6 +1336,18 @@ try {
           .count()) > 0,
         "Mistral Large 4 plots on Mistral Vibe Pro",
       );
+      await page.goto(
+        new URL(
+          "compare/?benchmark=codingIndex&plans=Mistral+Vibe+Pro&allowEffortEstimates=0",
+          url,
+        ).href,
+      );
+      await page.locator(".measured-results").waitFor();
+      assert.equal(
+        await page.locator(".score-area button[data-point-key]").count(),
+        0,
+        "the provisional Vibe budget hides when quota estimates are off",
+      );
       // Restored subscriptions remain usable even when no dollar allowance is known.
       const emerging = new URL("compare/?benchmark=codingIndex", url);
       for (const name of [

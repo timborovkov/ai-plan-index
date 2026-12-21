@@ -187,14 +187,35 @@ try {
     );
     await page.locator("#showLevels").check();
     assert((await page.locator(".level-point").count()) > 5);
-    // Gemini Helium Medium on Google AI Ultra 20× sits on this point (34 pts
-    // each), so select it from the keyboard as a keyboard user would.
-    await page
-      .locator(
-        '.level-point[data-level-plan="ChatGPT Pro 200"][data-level-model="GPT-6.3 Astra"][data-level="Low"]',
-      )
-      .focus();
-    await page.keyboard.press("Enter");
+    // At some widths Gemini Helium Medium on Google AI Ultra 20× covers this
+    // point (34 pts each). Click it where the mouse can reach it; where it is
+    // covered, check that Helium is the cover and select it from the keyboard.
+    const astraLow = page.locator(
+      '.level-point[data-level-plan="ChatGPT Pro 200"][data-level-model="GPT-6.3 Astra"][data-level="Low"]',
+    );
+    const cover = await astraLow.evaluate((point) => {
+      const box = point.getBoundingClientRect();
+      const top = document.elementFromPoint(
+        box.left + box.width / 2,
+        box.top + box.height / 2,
+      );
+      const covering = top?.closest<HTMLElement>(".level-point");
+      return !top || point.contains(top)
+        ? null
+        : (covering?.dataset.levelModel ?? "") +
+            " " +
+            (covering?.dataset.level ?? "");
+    });
+    if (cover === null) await astraLow.click();
+    else {
+      assert.equal(
+        cover,
+        "Gemini Helium Medium",
+        "only the documented Helium point may cover GPT-6.3 Astra Low",
+      );
+      await astraLow.focus();
+      await page.keyboard.press("Enter");
+    }
     assert.match(
       await page.locator("#scoreReadout").innerText(),
       /34 pts[\s\S]*GPT-6.3 Astra · Low/,

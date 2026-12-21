@@ -2491,7 +2491,7 @@
     "high": 300,
     "basis": "Historical · community estimate",
     "source": "https://mypriors.com/subsidies",
-    "method": "Reported October–November Vibe budget at Mistral’s rates. The separate $15 API grant is excluded here. Vibe Code Web uses Mistral Medium 3.5. Priors assumes this model can consume the Vibe pool as priced at Mistral’s list rates.",
+    "method": "Reported October–November Vibe budget at Mistral’s rates. The separate $15 API grant is excluded here. Vibe Code Web uses Mistral Medium 3.5. Priors assumes this model can consume the Vibe pool as priced at Mistral’s list rates. Superseded by the provisional mistral-vibe-pro-large4 row.",
     "methodSource": "https://docs.mistral.ai/inference/pricing",
     "category": "modeled",
     "provider": "Mistral",
@@ -3731,7 +3731,7 @@
     "scenarioEffort": null
   },
   {
-    "id": "mistral-large4-access",
+    "id": "mistral-vibe-pro-large4",
     "plan": "Mistral Vibe Pro",
     "model": "Mistral Large 4",
     "workloadModel": "Mistral Large 4",

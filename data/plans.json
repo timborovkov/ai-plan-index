@@ -1196,7 +1196,7 @@
     "models": "OpenCode Go’s eligible coding models",
     "dictation": "—",
     "usage": "$20 per member per month, starting from one member. Each member receives Go-model usage under the team plan.",
-    "extras": "Use enabled models in OpenCode or supported harnesses. The minimum workspace fee is $40 per month.",
+    "extras": "Use enabled models in OpenCode or supported harnesses.",
     "src": "https://opencode.ai/docs/console/go/",
     "feature": "https://opencode.ai/console/changelog/go-teams",
     "billingUnit": "seat",
