@@ -80,6 +80,86 @@
     "configuration": "Claude Haiku 5.5 (Low)"
   },
   {
+    "model": "Claude Opus 5.6",
+    "effort": "Max",
+    "score": 65,
+    "costPerTask": 12.395,
+    "source": "https://www.anthropic.com/news/claude-opus-5-6",
+    "configuration": "Claude Opus 5.6 (Max). Whole-point score published by Anthropic; cost is Anthropic's estimate from Artificial Analysis token counts"
+  },
+  {
+    "model": "Claude Opus 5.6",
+    "effort": "Xhigh",
+    "score": 62,
+    "costPerTask": 3.952,
+    "source": "https://www.anthropic.com/news/claude-opus-5-6",
+    "configuration": "Claude Opus 5.6 (Xhigh). Whole-point score published by Anthropic; cost is Anthropic's estimate from Artificial Analysis token counts"
+  },
+  {
+    "model": "Claude Opus 5.6",
+    "effort": "High",
+    "score": 61,
+    "costPerTask": 2.545,
+    "source": "https://www.anthropic.com/news/claude-opus-5-6",
+    "configuration": "Claude Opus 5.6 (High). Whole-point score published by Anthropic; cost is Anthropic's estimate from Artificial Analysis token counts"
+  },
+  {
+    "model": "Claude Opus 5.6",
+    "effort": "Medium",
+    "score": 59,
+    "costPerTask": 1.913,
+    "source": "https://www.anthropic.com/news/claude-opus-5-6",
+    "configuration": "Claude Opus 5.6 (Medium). Whole-point score published by Anthropic; cost is Anthropic's estimate from Artificial Analysis token counts"
+  },
+  {
+    "model": "Claude Opus 5.6",
+    "effort": "Low",
+    "score": 59,
+    "costPerTask": 1.686,
+    "source": "https://www.anthropic.com/news/claude-opus-5-6",
+    "configuration": "Claude Opus 5.6 (Low). Whole-point score published by Anthropic; cost is Anthropic's estimate from Artificial Analysis token counts"
+  },
+  {
+    "model": "Claude Sonnet 5.6",
+    "effort": "Max",
+    "score": 59,
+    "costPerTask": 8.159,
+    "source": "https://www.anthropic.com/news/claude-opus-5-6",
+    "configuration": "Claude Sonnet 5.6 (Max). Whole-point score published by Anthropic; cost is Anthropic's estimate from Artificial Analysis token counts"
+  },
+  {
+    "model": "Claude Sonnet 5.6",
+    "effort": "Xhigh",
+    "score": 57,
+    "costPerTask": 3.113,
+    "source": "https://www.anthropic.com/news/claude-opus-5-6",
+    "configuration": "Claude Sonnet 5.6 (Xhigh). Whole-point score published by Anthropic; cost is Anthropic's estimate from Artificial Analysis token counts"
+  },
+  {
+    "model": "Claude Sonnet 5.6",
+    "effort": "High",
+    "score": 54,
+    "costPerTask": 1.606,
+    "source": "https://www.anthropic.com/news/claude-opus-5-6",
+    "configuration": "Claude Sonnet 5.6 (High). Whole-point score published by Anthropic; cost is Anthropic's estimate from Artificial Analysis token counts"
+  },
+  {
+    "model": "Claude Sonnet 5.6",
+    "effort": "Medium",
+    "score": 49,
+    "costPerTask": 0.846,
+    "source": "https://www.anthropic.com/news/claude-opus-5-6",
+    "configuration": "Claude Sonnet 5.6 (Medium). Whole-point score published by Anthropic; cost is Anthropic's estimate from Artificial Analysis token counts"
+  },
+  {
+    "model": "Claude Sonnet 5.6",
+    "effort": "Low",
+    "score": 46,
+    "costPerTask": 0.633,
+    "source": "https://www.anthropic.com/news/claude-opus-5-6",
+    "configuration": "Claude Sonnet 5.6 (Low). Whole-point score published by Anthropic; cost is Anthropic's estimate from Artificial Analysis token counts"
+  },
+  {
     "model": "Claude Opus 5.5",
     "effort": "Max",
     "score": 55.132603,

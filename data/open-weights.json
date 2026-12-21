@@ -62,6 +62,30 @@
       "source": "https://platform.claude.com/docs/en/about-claude/pricing"
     },
     {
+      "model": "Claude Opus 5.6",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "model": "Opus 5.6",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "model": "Sonnet 5.6",
+      "openWeights": false,
+      "license": "Proprietary",
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
       "model": "Claude Opus 5.5",
       "openWeights": false,
       "license": "Proprietary",

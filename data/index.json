@@ -26,6 +26,8 @@
     "kimik31pro": "moonshotai/kimi-k3.1-pro",
     "kimik3": "moonshotai/kimi-k3",
     "kimik27code": "moonshotai/kimi-k2.7-code",
+    "claudeopus56": "anthropic/claude-opus-5.6",
+    "claudesonnet56": "anthropic/claude-sonnet-5.6",
     "claudeopus55": "anthropic/claude-opus-5.5",
     "claudefable52": "anthropic/claude-fable-5.2",
     "claudesonnet55": "anthropic/claude-sonnet-5.5",

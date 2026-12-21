@@ -1,6 +1,16 @@
 [
   {
     "date": "2026-12-21",
+    "subject": "Claude Opus 5.6 and Sonnet 5.6",
+    "change": "Added to every paid Claude plan at the 5.5 API rates; Intelligence Index v5.1 scores from the launch post, usage allowances not measured yet"
+  },
+  {
+    "date": "2026-12-21",
+    "subject": "Claude plans",
+    "change": "Up to 2× usage on eligible paid plans until 3 January, 4 p.m. PT; not counted in the usage estimates"
+  },
+  {
+    "date": "2026-12-21",
     "subject": "Plan list",
     "change": "Headline usage now uses the strongest coding model when allowances tie, with the largest single-model allowance shown beside it"
   },
