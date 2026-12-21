@@ -581,7 +581,6 @@ function catalogDetail(
       esc(plan.audience || plan.cat) +
         (plan.personalAgent ? " · " + esc(plan.personalAgent) : ""),
     ) +
-    catalogFact("Cloud agents", catalogCloud(plan)) +
     catalogFact("Models", esc(plan.models)) +
     catalogFact(
       "Usage terms",
@@ -779,6 +778,7 @@ function renderGuideCatalog() {
               "</span>"
             : "";
         const multiple = feeMultiple(plan, allowance);
+        const cloud = catalogCloud(plan);
         return (
           "<tr" +
           (isComparedPlan(plan.name) ? ' class="is-compared"' : "") +
@@ -787,7 +787,9 @@ function renderGuideCatalog() {
           '"><b class="record-primary catalog-plan-name">' +
           providerMark(plan.name) +
           planNameLink(plan.name) +
-          "</b></td>" +
+          "</b>" +
+          (cloud ? '<small class="catalog-cloud">' + cloud + "</small>" : "") +
+          "</td>" +
           '<td class="num" data-sort-value="' +
           esc(plan.metered ? "" : (plan.price ?? "")) +
           '">' +
