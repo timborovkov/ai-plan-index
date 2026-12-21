@@ -520,10 +520,7 @@ function catalogCloud(plan: Plan) {
         ? "Cloud agents: verify access"
         : "";
   return label
-    ? '<small class="catalog-cloud">' +
-        esc(label) +
-        (plan.cloudNote ? " · " + esc(plan.cloudNote) : "") +
-        "</small>"
+    ? esc(label) + (plan.cloudNote ? " · " + esc(plan.cloudNote) : "")
     : "";
 }
 function catalogFact(title: string, body: string) {
@@ -579,6 +576,12 @@ function catalogDetail(
     "><summary" +
     restrictionHint +
     '>Sources and terms</summary><div class="catalog-strip"><dl>' +
+    catalogFact(
+      "Category",
+      esc(plan.audience || plan.cat) +
+        (plan.personalAgent ? " · " + esc(plan.personalAgent) : ""),
+    ) +
+    catalogFact("Cloud agents", catalogCloud(plan)) +
     catalogFact("Models", esc(plan.models)) +
     catalogFact(
       "Usage terms",
@@ -621,8 +624,8 @@ function renderTierChart() {
       String(button.dataset.tierMeasure === tierMeasure),
     );
   $("tierChartNote").textContent = byMultiple
-    ? "Included monthly usage at API prices, divided by the fee. Taller means more usage for each dollar."
-    : "What a month of included usage would cost at API prices. All three price points share one scale.";
+    ? "Included monthly usage at API prices, divided by the fee."
+    : "A month of included usage at API prices.";
   const groups = (
     [
       ["Around $20 a month", data.comparisons.starter],
@@ -784,12 +787,7 @@ function renderGuideCatalog() {
           '"><b class="record-primary catalog-plan-name">' +
           providerMark(plan.name) +
           planNameLink(plan.name) +
-          "</b><small>" +
-          esc(plan.audience || plan.cat) +
-          (plan.personalAgent ? " · " + esc(plan.personalAgent) : "") +
-          "</small>" +
-          catalogCloud(plan) +
-          "</td>" +
+          "</b></td>" +
           '<td class="num" data-sort-value="' +
           esc(plan.metered ? "" : (plan.price ?? "")) +
           '">' +
