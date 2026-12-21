@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-21",
+    "subject": "Coding Agent Index",
+    "change": "Reconciled with AA's full leaderboard: 13 missing runs added, including Muse Ember 1.1 and SubQ Savant 1.5"
+  },
+  {
+    "date": "2026-12-21",
     "subject": "Plan list",
     "change": "Headline usage now uses the strongest coding model when allowances tie, with the largest single-model allowance shown beside it"
   },

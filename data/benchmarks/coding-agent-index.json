@@ -1225,5 +1225,213 @@
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/opencode-vs-zcode",
     "checked": "2026-12-05",
     "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "MAI Code 2.1",
+    "effort": "Max",
+    "harness": "Copilot CLI",
+    "settings": "Unavailable for new runs per AA",
+    "score": 53,
+    "components": {
+      "frontier": 39,
+      "terminal": 54,
+      "atlas": 68
+    },
+    "costPerTask": 0.52,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "ERNIE 5.5 Flash Preview",
+    "effort": "High",
+    "harness": "Claude Code",
+    "settings": "",
+    "score": 34,
+    "components": {
+      "frontier": 10,
+      "terminal": 38,
+      "atlas": 55
+    },
+    "costPerTask": 15.47,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Beam 1.0",
+    "effort": "Default",
+    "harness": "Mirror",
+    "settings": "",
+    "score": 15,
+    "components": {
+      "frontier": 5,
+      "terminal": 4,
+      "atlas": 38
+    },
+    "costPerTask": 0.37,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "MAI Code 2",
+    "effort": "Max",
+    "harness": "GitHub Copilot",
+    "settings": "Unavailable for new runs per AA",
+    "score": 39,
+    "components": {
+      "frontier": 34,
+      "terminal": 27,
+      "atlas": 56
+    },
+    "costPerTask": 0.5,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Muse Ember 1.1",
+    "effort": "Max",
+    "harness": "Muse Code",
+    "settings": "",
+    "score": 46,
+    "components": {
+      "frontier": 28,
+      "terminal": 49,
+      "atlas": 61
+    },
+    "costPerTask": 0.08,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Muse Glimmer 1.5",
+    "effort": "Xhigh",
+    "harness": "Muse Code",
+    "settings": "",
+    "score": 36,
+    "components": {
+      "frontier": 25,
+      "terminal": 28,
+      "atlas": 54
+    },
+    "costPerTask": null,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "SubQ Savant 1.5",
+    "effort": "Max",
+    "harness": "Claude Code",
+    "settings": "",
+    "score": 51,
+    "components": {
+      "frontier": 31,
+      "terminal": 49,
+      "atlas": 74
+    },
+    "costPerTask": 0.5,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "Copilot CLI",
+    "settings": "",
+    "score": 21,
+    "components": {
+      "frontier": 21,
+      "terminal": 11,
+      "atlas": 31
+    },
+    "costPerTask": 0.16,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "Pi",
+    "settings": "",
+    "score": 21,
+    "components": {
+      "frontier": 19,
+      "terminal": 8,
+      "atlas": 36
+    },
+    "costPerTask": 0.11,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "mini-SWE-agent",
+    "settings": "",
+    "score": 25,
+    "components": {
+      "frontier": 24,
+      "terminal": 14,
+      "atlas": 37
+    },
+    "costPerTask": 0.16,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Max",
+    "harness": "Pi",
+    "settings": "",
+    "score": 30,
+    "components": {
+      "frontier": 15,
+      "terminal": 27,
+      "atlas": 47
+    },
+    "costPerTask": 0.41,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Max",
+    "harness": "mini-SWE-agent",
+    "settings": "",
+    "score": 38,
+    "components": {
+      "frontier": 16,
+      "terminal": 41,
+      "atlas": 57
+    },
+    "costPerTask": 0.65,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Max",
+    "harness": "Copilot CLI",
+    "settings": "",
+    "score": 35,
+    "components": {
+      "frontier": 15,
+      "terminal": 36,
+      "atlas": 55
+    },
+    "costPerTask": 0.47,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
   }
 ]
