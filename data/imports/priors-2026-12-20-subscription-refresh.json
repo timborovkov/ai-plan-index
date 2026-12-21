@@ -1,0 +1,308 @@
+{
+  "source": "https://www.mypriors.com/api/snapshot",
+  "checked": "2026-12-20",
+  "snapshotDate": "2026-12-20",
+  "generatedAt": "2026-12-20T19:53:16.904Z",
+  "sha256": "4e30ddeb07e2ab0208fcb44e126d149ca41a68863fe5be60e4f3f1c468577018",
+  "pages": "Ratios are the rounded values on each MyPriors model page's 'Where to run it' tab, rendered 2026-12-20 with the 13–19 Dec 2026 T3 token mix; plan-level status (measured, estimated, preliminary, assumed) and confidence come from the snapshot's subscription-token-price observations.",
+  "policy": "Refresh every current subscription estimate to the ratios MyPriors publishes now, and add current models that now have their own high-confidence plan measurement (Gemini 4 Hydrogen, Gemini 4 Carbon, Kimi K3.1 Pro). Tiers MyPriors marks estimated or preliminary are provisional with their own basis. Only plans whose MyPriors fee equals the catalog fee are imported; reseller, legacy and promotional tiers are not. Never borrow another model's or plan's ratio.",
+  "changes": [
+    {
+      "model": "GPT-6.3 Astra",
+      "plan": "ChatGPT Pro 100",
+      "before": 46,
+      "after": 52,
+      "provisional": true
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "plan": "ChatGPT Pro 200",
+      "before": 46,
+      "after": 52,
+      "provisional": false
+    },
+    {
+      "model": "GPT-6.3 Astra",
+      "plan": "ChatGPT Pro 500",
+      "before": 46,
+      "after": 49,
+      "provisional": true
+    },
+    {
+      "model": "Fable 5.2",
+      "plan": "Claude Ultra",
+      "before": 13.6,
+      "after": 12,
+      "provisional": false
+    },
+    {
+      "model": "Fable 5.2",
+      "plan": "Claude Max",
+      "before": 13.6,
+      "after": 12,
+      "provisional": false
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "plan": "ChatGPT Plus",
+      "before": 9.7,
+      "after": 9.3,
+      "provisional": false
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "plan": "ChatGPT Pro 100",
+      "before": 19,
+      "after": 22,
+      "provisional": false
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "plan": "ChatGPT Pro 200",
+      "before": 19,
+      "after": 22,
+      "provisional": false
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "plan": "ChatGPT Pro 500",
+      "before": 19,
+      "after": 22,
+      "provisional": false
+    },
+    {
+      "model": "Opus 5.5",
+      "plan": "Claude Pro",
+      "before": 64,
+      "after": 59,
+      "provisional": false
+    },
+    {
+      "model": "Opus 5.5",
+      "plan": "Claude Max",
+      "before": 77,
+      "after": 57,
+      "provisional": false
+    },
+    {
+      "model": "Opus 5.5",
+      "plan": "Claude Ultra",
+      "before": 66,
+      "after": 59,
+      "provisional": false
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "plan": "Google AI Pro",
+      "before": 21,
+      "after": 26,
+      "provisional": false
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "plan": "Google AI Ultra 5×",
+      "before": null,
+      "after": 26,
+      "provisional": false
+    },
+    {
+      "model": "Gemini 4 Neon",
+      "plan": "Google AI Ultra 20×",
+      "before": 48,
+      "after": 52,
+      "provisional": false
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "plan": "ChatGPT Plus",
+      "before": 11,
+      "after": 9.3,
+      "provisional": false
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "plan": "ChatGPT Pro 100",
+      "before": 21,
+      "after": 22,
+      "provisional": false
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "plan": "ChatGPT Pro 200",
+      "before": 23,
+      "after": 22,
+      "provisional": false
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "plan": "ChatGPT Pro 500",
+      "before": 21,
+      "after": 22,
+      "provisional": false
+    },
+    {
+      "model": "Sonnet 5.5",
+      "plan": "Claude Pro",
+      "before": 40,
+      "after": 42,
+      "provisional": false
+    },
+    {
+      "model": "Sonnet 5.5",
+      "plan": "Claude Max",
+      "before": 77,
+      "after": 42,
+      "provisional": false
+    },
+    {
+      "model": "Sonnet 5.5",
+      "plan": "Claude Ultra",
+      "before": 66,
+      "after": 43,
+      "provisional": false
+    },
+    {
+      "model": "Haiku 5.5",
+      "plan": "Claude Pro",
+      "before": 46,
+      "after": 47,
+      "provisional": false
+    },
+    {
+      "model": "Haiku 5.5",
+      "plan": "Claude Max",
+      "before": 55,
+      "after": 38,
+      "provisional": false
+    },
+    {
+      "model": "Haiku 5.5",
+      "plan": "Claude Ultra",
+      "before": 47,
+      "after": 38,
+      "provisional": true
+    },
+    {
+      "model": "Kimi K3",
+      "plan": "Kimi Plus",
+      "before": 4.5,
+      "after": 2.5,
+      "provisional": false
+    },
+    {
+      "model": "Kimi K3",
+      "plan": "Kimi Pro",
+      "before": 11,
+      "after": 5.4,
+      "provisional": false
+    },
+    {
+      "model": "Kimi K3",
+      "plan": "Kimi Max",
+      "before": 8.5,
+      "after": 6.5,
+      "provisional": false
+    },
+    {
+      "model": "Kimi K3",
+      "plan": "Kimi Ultra",
+      "before": 8.4,
+      "after": 6.7,
+      "provisional": false
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "plan": "Google AI Pro",
+      "before": null,
+      "after": 26,
+      "provisional": false
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "plan": "Google AI Ultra 5×",
+      "before": null,
+      "after": 26,
+      "provisional": false
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "plan": "Google AI Ultra 20×",
+      "before": null,
+      "after": 52,
+      "provisional": false
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "plan": "Google AI Pro",
+      "before": null,
+      "after": 8.7,
+      "provisional": false
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "plan": "Google AI Ultra 5×",
+      "before": null,
+      "after": 8.7,
+      "provisional": false
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "plan": "Google AI Ultra 20×",
+      "before": null,
+      "after": 17,
+      "provisional": false
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "plan": "Kimi Plus",
+      "before": null,
+      "after": 2.4,
+      "provisional": false
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "plan": "Kimi Pro",
+      "before": null,
+      "after": 5.3,
+      "provisional": false
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "plan": "Kimi Max",
+      "before": null,
+      "after": 6.6,
+      "provisional": false
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "plan": "Kimi Ultra",
+      "before": null,
+      "after": 6.5,
+      "provisional": false
+    }
+  ],
+  "unchanged": [
+    "GPT-6 Luna and Grok 4.7 ratios (token mix and check date refreshed)",
+    "Claude Team Premium for Opus 5.5 (42×)",
+    "GPT-6.3 Astra on ChatGPT Plus (23×, still preliminary)"
+  ],
+  "notImported": [
+    {
+      "model": "GPT-6.2 Astra",
+      "reason": "Historical snapshot estimate, superseded by GPT-6.3 Astra; left as recorded. MyPriors now shows 7.7× Plus, 18× Pro 100/200 and 17× Pro 500."
+    },
+    {
+      "model": "Gemini Helium",
+      "reason": "MyPriors lists its Google AI ratios as 'same as hydrogen' with an assumed token mix; no measurement of its own."
+    },
+    {
+      "model": "MiniMax M4, GLM-5.4, Mistral Large 4",
+      "reason": "Only reseller (OpenCode Go, Command Code) caps or the same unpublished Vibe Pro account report already recorded; unchanged from 14 Dec."
+    }
+  ],
+  "otherSources": {
+    "devforth": "https://devforth.io/agents-for-code.md fetched 2026-12-20: plan limits still dated 2026-12-07 and every imported 7-day window unchanged; cross-checks left as they are.",
+    "tokenusage": "https://tokenusage.dev/ rendered 2026-12-20: Opus 5.5 $990/$4,900/$9,900, Gemini 4 Neon $520/$2,600/$10,000 and GPT-6 Luna Pro 100 $1,600 unchanged.",
+    "benchleader": "https://www.benchleader.com/coding-plans rendered 2026-12-20: Google AI Pro now about $352 of Gemini 4 Neon a month (was $158). Ledger row p83, an excluded alternative, updated."
+  }
+}

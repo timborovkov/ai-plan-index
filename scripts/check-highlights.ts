@@ -44,21 +44,19 @@ try {
     );
     await astra("High").focus();
     await page.keyboard.press("Enter");
+    // ChatGPT Pro 200 is measured for GPT-6.3 Astra, so it is not provisional.
     const headline = page.locator(".estimate-evidence span").filter({
-      hasText: "Provisional",
+      hasText: "Plan measurement dated 14 Dec 2026",
     });
-    assert.equal(
-      await headline.innerText(),
-      "Provisional · OpenAI’s stated 3× of GPT-6.2 Astra",
-    );
-    assert.match(
-      (await headline.getAttribute("title")) || "",
-      /Outside tests on Pro/,
-    );
+    assert.match(await headline.innerText(), /^Priors · /);
     await page.locator(".selected-calculation summary").click();
     assert.match(
       await page.locator(".selected-calculation").innerText(),
-      /Outside tests on Pro since 14 Dec land between 40× and 57×/,
+      /52× API value[\s\S]*SemiAnalysis measured ChatGPT Pro 20x/,
+    );
+    assert.doesNotMatch(
+      await page.locator(".selected-calculation").innerText(),
+      /Provisional/,
     );
     assert(
       await page.locator(".score-models").isVisible(),
@@ -319,7 +317,7 @@ try {
       .filter({ hasText: "Opus 5.5 Low" });
     assert.match(
       await pinned.innerText(),
-      /Claude Ultra[\s\S]*31.3%[\s\S]*\$0.031/,
+      /Claude Ultra[\s\S]*31.3%[\s\S]*\$0.035/,
       "pinned rows expose score, cost and plan together",
     );
     assert.match(

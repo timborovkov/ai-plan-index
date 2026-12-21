@@ -2,7 +2,7 @@
   {
     "model": "GPT-6.2 Sol",
     "effort": "Low",
-    "turnCost": 0.2324654,
+    "turnCost": 0.20533620000000002,
     "turnSource": "https://t3.codes",
     "fcTask": 0.223561,
     "pass": 31.368232,
@@ -11,24 +11,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-sol-low",
     "sampleNote": "",
     "aaScore": 41,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 10933,
-      "turns": 237982,
+      "users": 9170,
+      "turns": 210647,
       "perTurn": {
-        "fresh": 34254,
-        "cached": 1393934,
-        "written": 272,
-        "output": 2402
+        "fresh": 28548,
+        "cached": 1249682,
+        "written": 261,
+        "output": 2275
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 237,982 turns with token counts from 10,933 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 210,647 turns with token counts from 9,170 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6.2 Sol",
     "effort": "Medium",
-    "turnCost": 0.44348260000000006,
+    "turnCost": 0.40932680000000005,
     "turnSource": "https://t3.codes",
     "fcTask": 0.45774,
     "pass": 41.398485,
@@ -37,24 +37,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-sol-medium",
     "sampleNote": "",
     "aaScore": 52,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 34005,
-      "turns": 1222481,
+      "users": 26447,
+      "turns": 916488,
       "perTurn": {
-        "fresh": 54605,
-        "cached": 2760446,
-        "written": 344,
-        "output": 5754
+        "fresh": 49137,
+        "cached": 2555968,
+        "written": 373,
+        "output": 5471
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 1,222,481 turns with token counts from 34,005 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 916,488 turns with token counts from 26,447 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6.2 Sol",
     "effort": "High",
-    "turnCost": 0.7293997,
+    "turnCost": 0.6606454,
     "turnSource": "https://t3.codes",
     "fcTask": 0.657918,
     "pass": 40.224899,
@@ -63,24 +63,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-sol-high",
     "sampleNote": "",
     "aaScore": 55,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 46338,
-      "turns": 2364109,
+      "users": 31348,
+      "turns": 1259477,
       "perTurn": {
-        "fresh": 86326,
-        "cached": 4423317,
-        "written": 663,
-        "output": 11309
+        "fresh": 79480,
+        "cached": 3940094,
+        "written": 1048,
+        "output": 10558
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 2,364,109 turns with token counts from 46,338 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 1,259,477 turns with token counts from 31,348 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6.2 Sol",
     "effort": "Xhigh",
-    "turnCost": 0.8710389000000001,
+    "turnCost": 0.7456363,
     "turnSource": "https://t3.codes",
     "fcTask": 0.801474,
     "pass": 42.752348,
@@ -89,24 +89,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-sol-xhigh",
     "sampleNote": "",
     "aaScore": 56,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 14064,
-      "turns": 564006,
+      "users": 7202,
+      "turns": 240881,
       "perTurn": {
-        "fresh": 98474,
-        "cached": 5340589,
-        "written": 926,
-        "output": 13818
+        "fresh": 89309,
+        "cached": 4417923,
+        "written": 998,
+        "output": 12323
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 564,006 turns with token counts from 14,064 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 240,881 turns with token counts from 7,202 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6.2 Sol",
     "effort": "Max",
-    "turnCost": 1.0855799,
+    "turnCost": 0.948052,
     "turnSource": "https://t3.codes",
     "fcTask": 1.297752,
     "pass": 44.379773,
@@ -115,18 +115,18 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-2-sol",
     "sampleNote": "",
     "aaScore": 57,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 3495,
-      "turns": 114753,
+      "users": 1482,
+      "turns": 40427,
       "perTurn": {
-        "fresh": 115562,
-        "cached": 6209479,
-        "written": 1454,
-        "output": 23060
+        "fresh": 108668,
+        "cached": 5191540,
+        "written": 1941,
+        "output": 20768
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 114,753 turns with token counts from 3,495 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 40,427 turns with token counts from 1,482 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -202,7 +202,7 @@
   {
     "model": "GPT-6.3 Astra",
     "effort": "Low",
-    "turnCost": 0.7735652,
+    "turnCost": 0.7176816000000001,
     "turnSource": "https://t3.codes",
     "fcTask": 0.41399,
     "pass": 23.250429,
@@ -211,24 +211,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
     "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78.",
     "aaScore": 43.244943,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 8523,
-      "turns": 149763,
+      "users": 25283,
+      "turns": 829947,
       "perTurn": {
-        "fresh": 24624,
-        "cached": 1167433,
-        "written": 30,
-        "output": 2734
+        "fresh": 22174,
+        "cached": 1094764,
+        "written": 148,
+        "output": 2530
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 149,763 turns with token counts from 8,523 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 829,947 turns with token counts from 25,283 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6.3 Astra",
     "effort": "Medium",
-    "turnCost": 1.2842908,
+    "turnCost": 1.1500456000000001,
     "turnSource": "https://t3.codes",
     "fcTask": 1.186037,
     "pass": 44.775556,
@@ -237,24 +237,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
     "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78.",
     "aaScore": 57.241506,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 27459,
-      "turns": 971601,
+      "users": 69705,
+      "turns": 4856030,
       "perTurn": {
-        "fresh": 33645,
-        "cached": 2078967,
-        "written": 78,
-        "output": 4573
+        "fresh": 30120,
+        "cached": 1873154,
+        "written": 308,
+        "output": 3934
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 971,601 turns with token counts from 27,459 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 4,856,030 turns with token counts from 69,705 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6.3 Astra",
     "effort": "High",
-    "turnCost": 2.5284424000000003,
+    "turnCost": 2.2936487999999997,
     "turnSource": "https://t3.codes",
     "fcTask": 2.556713,
     "pass": 44.953005,
@@ -263,24 +263,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
     "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78.",
     "aaScore": 61.051972,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 42183,
-      "turns": 2295626,
+      "users": 91491,
+      "turns": 8723533,
       "perTurn": {
-        "fresh": 65066,
-        "cached": 4092526,
-        "written": 188,
-        "output": 9235
+        "fresh": 61893,
+        "cached": 3674662,
+        "written": 485,
+        "output": 8119
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 2,295,626 turns with token counts from 42,183 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 8,723,533 turns with token counts from 91,491 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6.3 Astra",
     "effort": "Xhigh",
-    "turnCost": 3.9855792,
+    "turnCost": 3.6358632,
     "turnSource": "https://t3.codes",
     "fcTask": 3.751287,
     "pass": 44.646086,
@@ -289,24 +289,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
     "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78.",
     "aaScore": 62.165549,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 17953,
-      "turns": 738080,
+      "users": 38110,
+      "turns": 2494197,
       "perTurn": {
-        "fresh": 98190,
-        "cached": 6443828,
-        "written": 411,
-        "output": 15481
+        "fresh": 94090,
+        "cached": 5839078,
+        "written": 829,
+        "output": 13522
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 738,080 turns with token counts from 17,953 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 2,494,197 turns with token counts from 38,110 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6.3 Astra",
     "effort": "Max",
-    "turnCost": 5.078941599999999,
+    "turnCost": 4.592960800000001,
     "turnSource": "https://t3.codes",
     "fcTask": 7.781278,
     "pass": 48.361995,
@@ -315,18 +315,18 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-3-astra",
     "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. The max row matches AA's eval total over 132 tasks, which is $7.78.",
     "aaScore": 64.03014,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 6837,
-      "turns": 229338,
+      "users": 14906,
+      "turns": 753705,
       "perTurn": {
-        "fresh": 122810,
-        "cached": 8105614,
-        "written": 4007,
-        "output": 20554
+        "fresh": 122647,
+        "cached": 7174722,
+        "written": 2097,
+        "output": 18128
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 229,338 turns with token counts from 6,837 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 753,705 turns with token counts from 14,906 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -360,7 +360,7 @@
   {
     "model": "GPT-6.1 Terra",
     "effort": "Medium",
-    "turnCost": 0.13227555,
+    "turnCost": 0.10965230000000001,
     "turnSource": "https://t3.codes",
     "fcTask": 0.257481,
     "pass": 34.535934,
@@ -369,24 +369,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-1-terra-medium",
     "sampleNote": "",
     "aaScore": 38,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 4940,
-      "turns": 157836,
+      "users": 5487,
+      "turns": 173451,
       "perTurn": {
-        "fresh": 31022,
-        "cached": 1753711,
-        "written": 263,
-        "output": 2661
+        "fresh": 25334,
+        "cached": 1457466,
+        "written": 215,
+        "output": 2246
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1 in, $5 out per 1M) on the average turn's tokens by kind; 157,836 turns with token counts from 4,940 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1 in, $5 out per 1M) on the average turn's tokens by kind; 173,451 turns with token counts from 5,487 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6.1 Terra",
     "effort": "High",
-    "turnCost": 0.1968018,
+    "turnCost": 0.17079429999999998,
     "turnSource": "https://t3.codes",
     "fcTask": 0.391852,
     "pass": 37.457904,
@@ -395,24 +395,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-1-terra-high",
     "sampleNote": "",
     "aaScore": 42,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 6050,
-      "turns": 128501,
+      "users": 5689,
+      "turns": 127494,
       "perTurn": {
-        "fresh": 46566,
-        "cached": 2558236,
-        "written": 449,
-        "output": 4375
+        "fresh": 37863,
+        "cached": 2237306,
+        "written": 536,
+        "output": 4106
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1 in, $5 out per 1M) on the average turn's tokens by kind; 128,501 turns with token counts from 6,050 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1 in, $5 out per 1M) on the average turn's tokens by kind; 127,494 turns with token counts from 5,689 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6.1 Terra",
     "effort": "Max",
-    "turnCost": 0.5548616999999999,
+    "turnCost": 0.49066965,
     "turnSource": "https://t3.codes",
     "fcTask": 1.292515,
     "pass": 42.075101,
@@ -421,24 +421,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-1-terra",
     "sampleNote": "",
     "aaScore": 51,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 390,
-      "turns": 11164,
+      "users": 326,
+      "turns": 9415,
       "perTurn": {
-        "fresh": 109601,
-        "cached": 6967574,
-        "written": 222,
-        "output": 19332
+        "fresh": 104423,
+        "cached": 5790893,
+        "written": 1142,
+        "output": 19112
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1 in, $5 out per 1M) on the average turn's tokens by kind; 11,164 turns with token counts from 390 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1 in, $5 out per 1M) on the average turn's tokens by kind; 9,415 turns with token counts from 326 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6 Luna",
     "effort": "Max",
-    "turnCost": 0.07024316,
+    "turnCost": 0.06745423999999998,
     "turnSource": "https://t3.codes",
     "fcTask": 0.2241298772006492,
     "pass": 25.174773,
@@ -447,18 +447,18 @@
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-luna",
     "sampleNote": "",
     "aaScore": 28,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 1575,
-      "turns": 41385,
+      "users": 1727,
+      "turns": 47411,
       "perTurn": {
-        "fresh": 133675,
-        "cached": 4052696,
-        "written": 8042,
-        "output": 31089
+        "fresh": 112996,
+        "cached": 3991714,
+        "written": 7415,
+        "output": 30992
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 41,385 turns with token counts from 1,575 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 47,411 turns with token counts from 1,727 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -529,7 +529,7 @@
   {
     "model": "Gemini 4 Neon",
     "effort": "Low",
-    "turnCost": 0.4934058,
+    "turnCost": 0.27106034999999995,
     "turnSource": "https://t3.codes",
     "fcTask": 1.164611,
     "pass": 26.949015,
@@ -538,24 +538,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-neon-low",
     "sampleNote": "",
     "aaScore": 44,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 73,
-      "turns": 1115,
+      "users": 70,
+      "turns": 4317,
       "perTurn": {
-        "fresh": 71454,
-        "cached": 1055232,
-        "written": 213,
-        "output": 8008
+        "fresh": 49353,
+        "cached": 450529,
+        "written": 2089,
+        "output": 3277
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 1,115 turns with token counts from 73 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 4,317 turns with token counts from 70 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Gemini 4 Neon",
     "effort": "Medium",
-    "turnCost": 0.6025494,
+    "turnCost": 0.72189075,
     "turnSource": "https://t3.codes",
     "fcTask": 2.423896,
     "pass": 36.926843,
@@ -564,24 +564,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-neon-medium",
     "sampleNote": "",
     "aaScore": 55,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 229,
-      "turns": 9552,
+      "users": 254,
+      "turns": 9931,
       "perTurn": {
-        "fresh": 109649,
-        "cached": 1134056,
-        "written": 683,
-        "output": 6763
+        "fresh": 139479,
+        "cached": 1301065,
+        "written": 248,
+        "output": 7170
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 9,552 turns with token counts from 229 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 9,931 turns with token counts from 254 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Gemini 4 Neon",
     "effort": "High",
-    "turnCost": 1.15208025,
+    "turnCost": 1.2365739,
     "turnSource": "https://t3.codes",
     "fcTask": 4.912054,
     "pass": 43.277273,
@@ -590,24 +590,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-neon-high",
     "sampleNote": "",
     "aaScore": 60,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 602,
-      "turns": 31420,
+      "users": 627,
+      "turns": 31850,
       "perTurn": {
-        "fresh": 204048,
-        "cached": 2259175,
-        "written": 1190,
-        "output": 13166
+        "fresh": 228310,
+        "cached": 2336006,
+        "written": 1536,
+        "output": 13109
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 31,420 turns with token counts from 602 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 31,850 turns with token counts from 627 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Gemini 4 Neon",
     "effort": "Xhigh",
-    "turnCost": 1.9545992999999997,
+    "turnCost": 2.3462478,
     "turnSource": "https://t3.codes",
     "fcTask": 8.648134,
     "pass": 44.41053,
@@ -616,18 +616,18 @@
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-neon",
     "sampleNote": "",
     "aaScore": 62,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 239,
-      "turns": 8882,
+      "users": 264,
+      "turns": 12329,
       "perTurn": {
-        "fresh": 359259,
-        "cached": 3739242,
-        "written": 842,
-        "output": 20894
+        "fresh": 499748,
+        "cached": 3646992,
+        "written": 535,
+        "output": 19890
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 8,882 turns with token counts from 239 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 12,329 turns with token counts from 264 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -646,7 +646,7 @@
   {
     "model": "Gemini 4 Hydrogen",
     "effort": "Low",
-    "turnCost": 0.3948552,
+    "turnCost": 0.169868025,
     "turnSource": "https://t3.codes",
     "fcTask": 0.607503,
     "pass": 9.286212,
@@ -655,24 +655,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-hydrogen-low",
     "sampleNote": "",
     "aaScore": 27,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
       "users": 33,
-      "turns": 303,
+      "turns": 296,
       "perTurn": {
-        "fresh": 201600,
-        "cached": 934536,
+        "fresh": 74404,
+        "cached": 376027,
         "written": 0,
-        "output": 2982
+        "output": 4008
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1.5 in, $7.5 out per 1M) on the average turn's tokens by kind; 303 turns with token counts from 33 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1.5 in, $7.5 out per 1M) on the average turn's tokens by kind; 296 turns with token counts from 33 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Gemini 4 Hydrogen",
     "effort": "Medium",
-    "turnCost": 0.5180931,
+    "turnCost": 0.5857221,
     "turnSource": "https://t3.codes",
     "fcTask": 0.961843,
     "pass": 31.523939,
@@ -681,24 +681,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-hydrogen-medium",
     "sampleNote": "",
     "aaScore": 41,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 72,
-      "turns": 865,
+      "users": 60,
+      "turns": 1612,
       "perTurn": {
-        "fresh": 200051,
-        "cached": 1626928,
-        "written": 973,
-        "output": 12605
+        "fresh": 235254,
+        "cached": 1405448,
+        "written": 0,
+        "output": 16991
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1.5 in, $7.5 out per 1M) on the average turn's tokens by kind; 865 turns with token counts from 72 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1.5 in, $7.5 out per 1M) on the average turn's tokens by kind; 1,612 turns with token counts from 60 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Gemini 4 Hydrogen",
     "effort": "High",
-    "turnCost": 0.9066193499999999,
+    "turnCost": 1.1685766499999999,
     "turnSource": "https://t3.codes",
     "fcTask": 2.580183,
     "pass": 36.327525,
@@ -707,24 +707,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-hydrogen-high",
     "sampleNote": "",
     "aaScore": 51,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 115,
-      "turns": 1417,
+      "users": 99,
+      "turns": 2828,
       "perTurn": {
-        "fresh": 379150,
-        "cached": 2691038,
-        "written": 56,
-        "output": 18131
+        "fresh": 492605,
+        "cached": 3404942,
+        "written": 64,
+        "output": 23227
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1.5 in, $7.5 out per 1M) on the average turn's tokens by kind; 1,417 turns with token counts from 115 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1.5 in, $7.5 out per 1M) on the average turn's tokens by kind; 2,828 turns with token counts from 99 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Gemini 4 Hydrogen",
     "effort": "Xhigh",
-    "turnCost": 1.2486443249999999,
+    "turnCost": 1.44142905,
     "turnSource": "https://t3.codes",
     "fcTask": 4.465162,
     "pass": 38.959192,
@@ -733,24 +733,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
     "sampleNote": "",
     "aaScore": 54,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 27,
-      "turns": 1588,
+      "users": 29,
+      "turns": 1004,
       "perTurn": {
-        "fresh": 509491,
-        "cached": 3293471,
+        "fresh": 608430,
+        "cached": 3166154,
         "written": 0,
-        "output": 31653
+        "output": 38843
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1.5 in, $7.5 out per 1M) on the average turn's tokens by kind; 1,588 turns with token counts from 27 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1.5 in, $7.5 out per 1M) on the average turn's tokens by kind; 1,004 turns with token counts from 29 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Gemini 4 Carbon",
     "effort": "Low",
-    "turnCost": 0.5304095999999999,
+    "turnCost": 0.6153251999999999,
     "turnSource": "https://t3.codes",
     "fcTask": 13.185084,
     "pass": 29.61899,
@@ -759,24 +759,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-carbon-low",
     "sampleNote": "",
     "aaScore": 54,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 14,
-      "turns": 198,
+      "users": 17,
+      "turns": 75,
       "perTurn": {
-        "fresh": 90910,
-        "cached": 537348,
+        "fresh": 109535,
+        "cached": 495926,
         "written": 0,
-        "output": 2965
+        "output": 3900
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 198 turns with token counts from 14 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 75 turns with token counts from 17 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Gemini 4 Carbon",
     "effort": "Medium",
-    "turnCost": 1.6774176,
+    "turnCost": 1.9282344,
     "turnSource": "https://t3.codes",
     "fcTask": 10.0728,
     "pass": 39.452323,
@@ -785,24 +785,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-carbon-medium",
     "sampleNote": "",
     "aaScore": 58,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 50,
-      "turns": 512,
+      "users": 60,
+      "turns": 627,
       "perTurn": {
-        "fresh": 238321,
-        "cached": 2243728,
-        "written": 677,
-        "output": 13634
+        "fresh": 244060,
+        "cached": 3030272,
+        "written": 0,
+        "output": 17297
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 512 turns with token counts from 50 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 627 turns with token counts from 60 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Gemini 4 Carbon",
     "effort": "High",
-    "turnCost": 2.4142647999999998,
+    "turnCost": 2.501704,
     "turnSource": "https://t3.codes",
     "fcTask": 12.018229,
     "pass": 40.560606,
@@ -811,24 +811,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-carbon",
     "sampleNote": "",
     "aaScore": 60,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 165,
-      "turns": 3577,
+      "users": 183,
+      "turns": 3698,
       "perTurn": {
-        "fresh": 377512,
-        "cached": 2929804,
-        "written": 164,
-        "output": 15880
+        "fresh": 375757,
+        "cached": 3208180,
+        "written": 820,
+        "output": 17688
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 3,577 turns with token counts from 165 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 3,698 turns with token counts from 183 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Gemini 4 Argon",
     "effort": "Medium",
-    "turnCost": 0.6339891999999999,
+    "turnCost": 0.7175381999999999,
     "turnSource": "https://t3.codes",
     "fcTask": 15.393463,
     "pass": 25.018485,
@@ -837,24 +837,24 @@
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-argon-medium",
     "sampleNote": "",
     "aaScore": 48,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 51,
-      "turns": 263,
+      "users": 31,
+      "turns": 222,
       "perTurn": {
-        "fresh": 99004,
-        "cached": 621266,
+        "fresh": 99968,
+        "cached": 931931,
         "written": 0,
-        "output": 5686
+        "output": 6564
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 263 turns with token counts from 51 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 222 turns with token counts from 31 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Gemini 4 Argon",
     "effort": "High",
-    "turnCost": 3.1733087999999996,
+    "turnCost": 2.819396,
     "turnSource": "https://t3.codes",
     "fcTask": 12.757017,
     "pass": 25.707626,
@@ -863,18 +863,18 @@
     "aaSource": "https://artificialanalysis.ai/models/gemini-4-argon",
     "sampleNote": "",
     "aaScore": 51,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 100,
-      "turns": 680,
+      "users": 86,
+      "turns": 431,
       "perTurn": {
-        "fresh": 554629,
-        "cached": 3229364,
-        "written": 0,
-        "output": 15446
+        "fresh": 476215,
+        "cached": 3079480,
+        "written": 330,
+        "output": 14866
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 680 turns with token counts from 100 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 431 turns with token counts from 86 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -894,7 +894,7 @@
   {
     "model": "GLM-5.3-Flash",
     "effort": "Max",
-    "turnCost": 0.12596313999999997,
+    "turnCost": 0.12566988,
     "turnSource": "https://t3.codes",
     "fcTask": 0.445215,
     "pass": 17.201086,
@@ -903,18 +903,18 @@
     "aaSource": "https://artificialanalysis.ai/models/glm-5-3-flash",
     "sampleNote": "",
     "aaScore": 28,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 7,
-      "turns": 93,
+      "users": 6,
+      "turns": 86,
       "perTurn": {
-        "fresh": 148011,
-        "cached": 3230183,
+        "fresh": 138157,
+        "cached": 3270311,
         "written": 0,
-        "output": 13712
+        "output": 13674
       },
-      "window": "2026-11-14 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.15 in, $0.5 out per 1M) on the average turn's tokens by kind; 93 turns with token counts from 7 T3 Code users, 2026-11-14 to 2026-12-13"
+      "window": "2026-11-20 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.15 in, $0.5 out per 1M) on the average turn's tokens by kind; 86 turns with token counts from 6 T3 Code users, 2026-11-20 to 2026-12-19"
     }
   },
   {
@@ -1012,7 +1012,7 @@
   {
     "model": "Claude Opus 5.5",
     "effort": "High",
-    "turnCost": 1.0517493999999998,
+    "turnCost": 1.0784956,
     "turnSource": "https://t3.codes",
     "fcTask": 2.488476,
     "pass": 35.927854,
@@ -1021,24 +1021,24 @@
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5-high",
     "sampleNote": "",
     "aaScore": 51.785491,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 103306,
-      "turns": 20555312,
+      "users": 110327,
+      "turns": 18347399,
       "perTurn": {
-        "fresh": 1274,
-        "cached": 3036527,
-        "written": 54847,
-        "output": 10998
+        "fresh": 1983,
+        "cached": 2975418,
+        "written": 60530,
+        "output": 11668
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 20,555,312 turns with token counts from 103,306 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 18,347,399 turns with token counts from 110,327 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Claude Opus 5.5",
     "effort": "Max",
-    "turnCost": 2.9350756000000002,
+    "turnCost": 3.1932042000000003,
     "turnSource": "https://t3.codes",
     "fcTask": 13.455158,
     "pass": 46.898914,
@@ -1047,24 +1047,24 @@
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5",
     "sampleNote": "",
     "aaScore": 59.124972,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 8647,
-      "turns": 544630,
+      "users": 10119,
+      "turns": 538369,
       "perTurn": {
-        "fresh": 8618,
-        "cached": 7740558,
-        "written": 140388,
-        "output": 39547
+        "fresh": 11618,
+        "cached": 8112901,
+        "written": 156993,
+        "output": 44809
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 544,630 turns with token counts from 8,647 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 538,369 turns with token counts from 10,119 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Claude Fable 5.2",
     "effort": "High",
-    "turnCost": 1.6761336,
+    "turnCost": 1.713627,
     "turnSource": "https://t3.codes",
     "fcTask": 9.635322,
     "pass": 49.127576,
@@ -1073,24 +1073,24 @@
     "aaSource": "https://artificialanalysis.ai/models/claude-fable-5-2-high",
     "sampleNote": "",
     "aaScore": 61.8723835945334,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 36875,
-      "turns": 2797841,
+      "users": 39806,
+      "turns": 2586309,
       "perTurn": {
-        "fresh": 1569,
-        "cached": 2675388,
-        "written": 67053,
-        "output": 14802
+        "fresh": 955,
+        "cached": 2603335,
+        "written": 72300,
+        "output": 15173
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 2,797,841 turns with token counts from 36,875 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 2,586,309 turns with token counts from 39,806 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Claude Fable 5.2",
     "effort": "Xhigh",
-    "turnCost": 2.7422828,
+    "turnCost": 2.7855478,
     "turnSource": "https://t3.codes",
     "fcTask": 21.413902,
     "pass": 47.581086,
@@ -1099,18 +1099,18 @@
     "aaSource": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
     "sampleNote": "",
     "aaScore": 62.2167392403357,
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 12032,
-      "turns": 596671,
+      "users": 13607,
+      "turns": 563753,
       "perTurn": {
-        "fresh": 4356,
-        "cached": 4370814,
-        "written": 98844,
-        "output": 26063
+        "fresh": 2680,
+        "cached": 4205299,
+        "written": 106666,
+        "output": 26743
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 596,671 turns with token counts from 12,032 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 563,753 turns with token counts from 13,607 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -1129,7 +1129,7 @@
   {
     "model": "Claude Haiku 5.5",
     "effort": "Low",
-    "turnCost": 0.008470900000000002,
+    "turnCost": 0.010667030000000001,
     "turnSource": "https://t3.codes",
     "fcTask": 0.038868,
     "pass": 8.036667,
@@ -1138,24 +1138,24 @@
     "aaScore": 18.618006,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5-low",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 6444,
-      "turns": 226183,
+      "users": 7037,
+      "turns": 209135,
       "perTurn": {
-        "fresh": 473,
-        "cached": 380890,
-        "written": 32002,
-        "output": 2829
+        "fresh": 1300,
+        "cached": 481943,
+        "written": 42851,
+        "output": 2865
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 226,183 turns with token counts from 6,444 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 209,135 turns with token counts from 7,037 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Claude Haiku 5.5",
     "effort": "Medium",
-    "turnCost": 0.021235730000000005,
+    "turnCost": 0.02288347,
     "turnSource": "https://t3.codes",
     "fcTask": 0.076207,
     "pass": 16.091995,
@@ -1164,24 +1164,24 @@
     "aaScore": 24.601325,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5-medium",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 4353,
-      "turns": 105706,
+      "users": 4944,
+      "turns": 136047,
       "perTurn": {
-        "fresh": 2476,
-        "cached": 1099743,
-        "written": 51542,
-        "output": 9673
+        "fresh": 1417,
+        "cached": 1208027,
+        "written": 56070,
+        "output": 10109
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 105,706 turns with token counts from 4,353 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 136,047 turns with token counts from 4,944 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Claude Haiku 5.5",
     "effort": "High",
-    "turnCost": 0.04023206,
+    "turnCost": 0.04021992,
     "turnSource": "https://t3.codes",
     "fcTask": 0.14045,
     "pass": 23.200051,
@@ -1190,24 +1190,24 @@
     "aaScore": 29.975326,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5-high",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 3267,
-      "turns": 114437,
+      "users": 3303,
+      "turns": 103519,
       "perTurn": {
-        "fresh": 2983,
-        "cached": 2249116,
-        "written": 73151,
-        "output": 20255
+        "fresh": 5984,
+        "cached": 2178482,
+        "written": 75092,
+        "output": 20655
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 114,437 turns with token counts from 3,267 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 103,519 turns with token counts from 3,303 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Claude Haiku 5.5",
     "effort": "Xhigh",
-    "turnCost": 0.05292154,
+    "turnCost": 0.052139529999999996,
     "turnSource": "https://t3.codes",
     "fcTask": 0.256335,
     "pass": 29.933409,
@@ -1216,24 +1216,24 @@
     "aaScore": 34.588271,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 751,
-      "turns": 33265,
+      "users": 731,
+      "turns": 31877,
       "perTurn": {
-        "fresh": 1422,
-        "cached": 2668264,
-        "written": 94982,
-        "output": 33197
+        "fresh": 1018,
+        "cached": 2517913,
+        "written": 101066,
+        "output": 33504
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 33,265 turns with token counts from 751 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 31,877 turns with token counts from 731 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Claude Haiku 5.5",
     "effort": "Max",
-    "turnCost": 0.10703211,
+    "turnCost": 0.11152217,
     "turnSource": "https://t3.codes",
     "fcTask": 2.118042296585397,
     "pass": 34.932551,
@@ -1242,24 +1242,24 @@
     "aaScore": 36.535049,
     "aaSource": "https://artificialanalysis.ai/models/claude-haiku-5-5",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 317,
-      "turns": 10658,
+      "users": 265,
+      "turns": 5580,
       "perTurn": {
-        "fresh": 15947,
-        "cached": 3972921,
-        "written": 191737,
-        "output": 93069
+        "fresh": 41321,
+        "cached": 4594767,
+        "written": 182799,
+        "output": 86325
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 10,658 turns with token counts from 317 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 5,580 turns with token counts from 265 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6 Luna",
     "effort": "Low",
-    "turnCost": 0.0148964,
+    "turnCost": 0.010916760000000003,
     "turnSource": "https://t3.codes",
     "fcTask": 0.00733,
     "pass": 2.195455,
@@ -1268,24 +1268,24 @@
     "aaScore": 9.666108,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-luna-low",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 3712,
-      "turns": 67486,
+      "users": 4818,
+      "turns": 99583,
       "perTurn": {
-        "fresh": 39758,
-        "cached": 928290,
-        "written": 1377,
-        "output": 3000
+        "fresh": 25710,
+        "cached": 704406,
+        "written": 1282,
+        "output": 2347
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 67,486 turns with token counts from 3,712 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 99,583 turns with token counts from 4,818 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6 Luna",
     "effort": "Medium",
-    "turnCost": 0.0265923,
+    "turnCost": 0.023475830000000003,
     "turnSource": "https://t3.codes",
     "fcTask": 0.052814,
     "pass": 12.769318,
@@ -1294,24 +1294,24 @@
     "aaScore": 18.454216,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-luna-medium",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 4545,
-      "turns": 105663,
+      "users": 5252,
+      "turns": 115084,
       "perTurn": {
-        "fresh": 50392,
-        "cached": 1795950,
-        "written": 2831,
-        "output": 6621
+        "fresh": 42050,
+        "cached": 1600893,
+        "written": 2869,
+        "output": 5950
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 105,663 turns with token counts from 4,545 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 115,084 turns with token counts from 5,252 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6 Luna",
     "effort": "High",
-    "turnCost": 0.04561663,
+    "turnCost": 0.037128270000000005,
     "turnSource": "https://t3.codes",
     "fcTask": 0.084438,
     "pass": 18.601515,
@@ -1320,24 +1320,24 @@
     "aaScore": 21.479522,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-luna-high",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 5290,
-      "turns": 118952,
+      "users": 5710,
+      "turns": 131431,
       "perTurn": {
-        "fresh": 83181,
-        "cached": 3050083,
-        "written": 4027,
-        "output": 12790
+        "fresh": 62069,
+        "cached": 2513917,
+        "written": 4207,
+        "output": 10723
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 118,952 turns with token counts from 5,290 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 131,431 turns with token counts from 5,710 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6 Luna",
     "effort": "Xhigh",
-    "turnCost": 0.08354903,
+    "turnCost": 0.07186952,
     "turnSource": "https://t3.codes",
     "fcTask": 0.11032,
     "pass": 18.423889,
@@ -1346,18 +1346,18 @@
     "aaScore": 23.450873,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-luna-xhigh",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 1625,
-      "turns": 46515,
+      "users": 1719,
+      "turns": 37737,
       "perTurn": {
-        "fresh": 163901,
-        "cached": 5178803,
-        "written": 3364,
-        "output": 30069
+        "fresh": 120846,
+        "cached": 4535902,
+        "written": 5859,
+        "output": 27680
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 46,515 turns with token counts from 1,625 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 37,737 turns with token counts from 1,719 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -1433,7 +1433,7 @@
   {
     "model": "GPT-6.1 Terra",
     "effort": "Low",
-    "turnCost": 0.0953248,
+    "turnCost": 0.07460180000000001,
     "turnSource": "https://t3.codes",
     "fcTask": 0.106656,
     "pass": 24.485227,
@@ -1442,24 +1442,24 @@
     "aaScore": 29.416928,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-1-terra-low",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 1652,
-      "turns": 30291,
+      "users": 2092,
+      "turns": 46414,
       "perTurn": {
-        "fresh": 26852,
-        "cached": 1191936,
-        "written": 511,
-        "output": 1673
+        "fresh": 20909,
+        "cached": 922976,
+        "written": 184,
+        "output": 1472
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1 in, $5 out per 1M) on the average turn's tokens by kind; 30,291 turns with token counts from 1,652 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1 in, $5 out per 1M) on the average turn's tokens by kind; 46,414 turns with token counts from 2,092 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GPT-6.1 Terra",
     "effort": "Xhigh",
-    "turnCost": 0.24604630000000002,
+    "turnCost": 0.23144285,
     "turnSource": "https://t3.codes",
     "fcTask": 0.57021,
     "pass": 36.85952,
@@ -1468,18 +1468,18 @@
     "aaScore": 45.250052,
     "aaSource": "https://artificialanalysis.ai/models/gpt-6-1-terra-xhigh",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 963,
-      "turns": 33632,
+      "users": 835,
+      "turns": 26244,
       "perTurn": {
-        "fresh": 58257,
-        "cached": 3149406,
-        "written": 479,
-        "output": 5968
+        "fresh": 54715,
+        "cached": 2876097,
+        "written": 1723,
+        "output": 6240
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1 in, $5 out per 1M) on the average turn's tokens by kind; 33,632 turns with token counts from 963 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1 in, $5 out per 1M) on the average turn's tokens by kind; 26,244 turns with token counts from 835 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -1526,7 +1526,7 @@
   {
     "model": "GLM-5.3-Flash",
     "effort": "High",
-    "turnCost": 0.061347849999999995,
+    "turnCost": 0.06757283,
     "turnSource": "https://t3.codes",
     "fcTask": null,
     "pass": null,
@@ -1535,18 +1535,18 @@
     "aaScore": null,
     "aaSource": null,
     "sampleNote": "Observed T3 turns only. No exact matching result in the two Artificial Analysis benchmarks.",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
       "users": 10,
-      "turns": 112,
+      "turns": 100,
       "perTurn": {
-        "fresh": 45858,
-        "cached": 1623475,
-        "written": 3036,
-        "output": 10619
+        "fresh": 45817,
+        "cached": 1821026,
+        "written": 3400,
+        "output": 11119
       },
-      "window": "2026-11-14 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.15 in, $0.5 out per 1M) on the average turn's tokens by kind; 112 turns with token counts from 10 T3 Code users, 2026-11-14 to 2026-12-13"
+      "window": "2026-11-20 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.15 in, $0.5 out per 1M) on the average turn's tokens by kind; 100 turns with token counts from 10 T3 Code users, 2026-11-20 to 2026-12-19"
     }
   },
   {
@@ -1566,20 +1566,33 @@
   {
     "model": "Kimi K3",
     "effort": "Low",
-    "turnCost": null,
-    "turnSource": null,
+    "turnCost": 0.5383542,
+    "turnSource": "https://t3.codes",
     "fcTask": 1.517106,
     "pass": 10.9,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": 2.368774,
     "aaScore": 17.419199,
     "aaSource": "https://artificialanalysis.ai/models/kimi-k3-low",
-    "sampleNote": ""
+    "sampleNote": "",
+    "turnObservedAt": "2026-12-20",
+    "turnSample": {
+      "users": 7,
+      "turns": 34,
+      "perTurn": {
+        "fresh": 29437,
+        "cached": 532864,
+        "written": 76608,
+        "output": 4024
+      },
+      "window": "2026-11-20 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 34 turns with token counts from 7 T3 Code users, 2026-11-20 to 2026-12-19"
+    }
   },
   {
     "model": "Kimi K3",
     "effort": "High",
-    "turnCost": 1.9161213000000001,
+    "turnCost": 0.7940396999999999,
     "turnSource": "https://t3.codes",
     "fcTask": null,
     "pass": null,
@@ -1588,24 +1601,24 @@
     "aaScore": null,
     "aaSource": null,
     "sampleNote": "Observed T3 turns only. No exact matching result in the two Artificial Analysis benchmarks.",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 7,
-      "turns": 85,
+      "users": 5,
+      "turns": 94,
       "perTurn": {
-        "fresh": 154461,
-        "cached": 3982061,
+        "fresh": 86774,
+        "cached": 1375859,
         "written": 0,
-        "output": 17208
+        "output": 8064
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 85 turns with token counts from 7 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 94 turns with token counts from 5 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Kimi K3",
     "effort": "Max",
-    "turnCost": 3.7698216,
+    "turnCost": 4.1812719,
     "turnSource": "https://t3.codes",
     "fcTask": null,
     "pass": null,
@@ -1614,18 +1627,18 @@
     "aaScore": null,
     "aaSource": null,
     "sampleNote": "Observed T3 turns only. No exact matching result in the two Artificial Analysis benchmarks.",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 19,
-      "turns": 84,
+      "users": 17,
+      "turns": 75,
       "perTurn": {
-        "fresh": 163303,
-        "cached": 10217962,
-        "written": 738,
-        "output": 14154
+        "fresh": 177529,
+        "cached": 11406223,
+        "written": 826,
+        "output": 14956
       },
-      "window": "2026-11-14 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 84 turns with token counts from 19 T3 Code users, 2026-11-14 to 2026-12-13"
+      "window": "2026-11-20 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 75 turns with token counts from 17 T3 Code users, 2026-11-20 to 2026-12-19"
     }
   },
   {
@@ -1776,7 +1789,7 @@
   {
     "model": "MiMo V2.6 Pro",
     "effort": "Default",
-    "turnCost": 0.05205669720000001,
+    "turnCost": 0.0539308632,
     "turnSource": "https://t3.codes",
     "fcTask": 0.25659,
     "pass": 23.970126,
@@ -1785,18 +1798,18 @@
     "aaScore": 29.940288,
     "aaSource": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
       "users": 5,
-      "turns": 177,
+      "turns": 192,
       "perTurn": {
-        "fresh": 62590,
-        "cached": 3200702,
+        "fresh": 64092,
+        "cached": 3325937,
         "written": 0,
-        "output": 15296
+        "output": 16181
       },
-      "window": "2026-11-14 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.435 in, $0.87 out per 1M) on the average turn's tokens by kind; 177 turns with token counts from 5 T3 Code users, 2026-11-14 to 2026-12-13"
+      "window": "2026-11-20 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.435 in, $0.87 out per 1M) on the average turn's tokens by kind; 192 turns with token counts from 5 T3 Code users, 2026-11-20 to 2026-12-19"
     }
   },
   {
@@ -1855,7 +1868,7 @@
   {
     "model": "Claude Opus 5.5",
     "effort": "Low",
-    "turnCost": 0.4061436,
+    "turnCost": 0.38475480000000006,
     "turnSource": "https://t3.codes",
     "fcTask": 0.627124,
     "pass": 15.837828,
@@ -1864,24 +1877,24 @@
     "aaScore": 34.752785,
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5-low",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 9053,
-      "turns": 313941,
+      "users": 10308,
+      "turns": 399590,
       "perTurn": {
-        "fresh": 2164,
-        "cached": 1058658,
-        "written": 28469,
-        "output": 3594
+        "fresh": 877,
+        "cached": 991414,
+        "written": 28171,
+        "output": 3514
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 313,941 turns with token counts from 9,053 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 399,590 turns with token counts from 10,308 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Claude Opus 5.5",
     "effort": "Medium",
-    "turnCost": 0.7237198,
+    "turnCost": 0.7345498,
     "turnSource": "https://t3.codes",
     "fcTask": 1.709389,
     "pass": 33.079318,
@@ -1890,24 +1903,24 @@
     "aaScore": 48.258608,
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5-medium",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 63024,
-      "turns": 7432085,
+      "users": 69768,
+      "turns": 7314277,
       "perTurn": {
-        "fresh": 1060,
-        "cached": 2064819,
-        "written": 40859,
-        "output": 7154
+        "fresh": 1104,
+        "cached": 2001909,
+        "written": 44898,
+        "output": 7508
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 7,432,085 turns with token counts from 63,024 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 7,314,277 turns with token counts from 69,768 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Claude Opus 5.5",
     "effort": "Xhigh",
-    "turnCost": 1.6298402000000003,
+    "turnCost": 1.663461,
     "turnSource": "https://t3.codes",
     "fcTask": 6.493906,
     "pass": 44.226111,
@@ -1916,18 +1929,18 @@
     "aaScore": 57.515411,
     "aaSource": "https://artificialanalysis.ai/models/claude-opus-5-5-xhigh",
     "sampleNote": "",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 33250,
-      "turns": 4349652,
+      "users": 36421,
+      "turns": 3975868,
       "perTurn": {
-        "fresh": 2302,
-        "cached": 4710941,
-        "written": 76951,
-        "output": 18532
+        "fresh": 1836,
+        "cached": 4616225,
+        "written": 83778,
+        "output": 19888
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 4,349,652 turns with token counts from 33,250 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 3,975,868 turns with token counts from 36,421 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -1958,20 +1971,20 @@
     "pass": 41.2984090909091,
     "fcTask": 2.686448941081556,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-    "turnCost": 0.8372234000000001,
+    "turnCost": 0.8741232,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 15323,
-      "turns": 1046623,
+      "users": 16364,
+      "turns": 981979,
       "perTurn": {
-        "fresh": 264,
-        "cached": 1391957,
-        "written": 37780,
-        "output": 6362
+        "fresh": 557,
+        "cached": 1364736,
+        "written": 41595,
+        "output": 6599
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 1,046,623 turns with token counts from 15,323 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 981,979 turns with token counts from 16,364 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -1984,40 +1997,40 @@
     "pass": 38.4397474747475,
     "fcTask": 2.116580424756317,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-    "turnCost": 0.7025828000000001,
+    "turnCost": 0.7976181999999999,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 1763,
-      "turns": 55981,
+      "users": 1884,
+      "turns": 53522,
       "perTurn": {
-        "fresh": 568,
-        "cached": 1124714,
-        "written": 32237,
-        "output": 5380
+        "fresh": 1317,
+        "cached": 1208091,
+        "written": 38368,
+        "output": 5963
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 55,981 turns with token counts from 1,763 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 53,522 turns with token counts from 1,884 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Claude Fable 5.2",
     "effort": "Max",
     "sampleNote": "",
-    "turnCost": 6.5198964,
+    "turnCost": 6.791856,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 3993,
-      "turns": 87271,
+      "users": 5034,
+      "turns": 93941,
       "perTurn": {
-        "fresh": 36280,
-        "cached": 9300322,
-        "written": 216584,
-        "output": 65923
+        "fresh": 17424,
+        "cached": 9359040,
+        "written": 241347,
+        "output": 71247
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 87,271 turns with token counts from 3,993 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 93,941 turns with token counts from 5,034 T3 Code users, 2026-12-13 to 2026-12-19"
     },
     "aaScore": 64.7656159586463,
     "aaTask": 26.53855780398091,
@@ -2030,20 +2043,20 @@
     "model": "Gemini 4 Neon",
     "effort": "Max",
     "sampleNote": "",
-    "turnCost": 1.36440885,
+    "turnCost": 4.04183745,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 9,
-      "turns": 937,
+      "users": 13,
+      "turns": 528,
       "perTurn": {
-        "fresh": 223653,
-        "cached": 2640299,
+        "fresh": 1084152,
+        "cached": 2986643,
         "written": 0,
-        "output": 19827
+        "output": 22759
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 937 turns with token counts from 9 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 528 turns with token counts from 13 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -2158,20 +2171,20 @@
     "pass": 41.9350252525253,
     "fcTask": 11.557516178959974,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-    "turnCost": 2.448126,
+    "turnCost": 2.0706372,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 624,
-      "turns": 15007,
+      "users": 618,
+      "turns": 13128,
       "perTurn": {
-        "fresh": 312462,
-        "cached": 8684100,
-        "written": 184546,
-        "output": 58570
+        "fresh": 144870,
+        "cached": 8350432,
+        "written": 183582,
+        "output": 57869
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 15,007 turns with token counts from 624 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 13,128 turns with token counts from 618 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -2193,20 +2206,20 @@
     "pass": 35.649469696969696,
     "fcTask": 2.7144495443964427,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-    "turnCost": 1.0046895,
+    "turnCost": 1.015536,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 2697,
-      "turns": 105123,
+      "users": 2527,
+      "turns": 84662,
       "perTurn": {
-        "fresh": 5040,
-        "cached": 5096895,
-        "written": 103495,
-        "output": 27793
+        "fresh": 8085,
+        "cached": 5002820,
+        "written": 107117,
+        "output": 28485
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 105,123 turns with token counts from 2,697 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 84,662 turns with token counts from 2,527 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -2228,20 +2241,20 @@
     "pass": 27.875303030303,
     "fcTask": 5.042070372584852,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-    "turnCost": 2.887782,
+    "turnCost": 2.6478544000000004,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 48,
-      "turns": 234,
+      "users": 59,
+      "turns": 345,
       "perTurn": {
-        "fresh": 302913,
-        "cached": 6046750,
+        "fresh": 228025,
+        "cached": 6737272,
         "written": 0,
-        "output": 23339
+        "output": 19415
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 234 turns with token counts from 48 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 345 turns with token counts from 59 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -2278,20 +2291,20 @@
     "pass": 25.5275757575758,
     "fcTask": 0.7604061971175975,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-    "turnCost": 0.6421994,
+    "turnCost": 0.6667787,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 23086,
-      "turns": 1205382,
+      "users": 24530,
+      "turns": 1087062,
       "perTurn": {
-        "fresh": 1909,
-        "cached": 3230654,
-        "written": 79068,
-        "output": 15718
+        "fresh": 1282,
+        "cached": 3284227,
+        "written": 83326,
+        "output": 16914
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 1,205,382 turns with token counts from 23,086 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 1,087,062 turns with token counts from 24,530 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -2303,20 +2316,20 @@
     "pass": 26.625227272727297,
     "fcTask": 3.0367894786727283,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-    "turnCost": 1.647499,
+    "turnCost": 1.454946,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 275,
-      "turns": 3343,
+      "users": 260,
+      "turns": 3307,
       "perTurn": {
-        "fresh": 195393,
-        "cached": 3208435,
+        "fresh": 155458,
+        "cached": 3121970,
         "written": 0,
-        "output": 11212
+        "output": 10436
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 3,343 turns with token counts from 275 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 3,307 turns with token counts from 260 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -2328,20 +2341,20 @@
     "pass": 23.1107070707071,
     "fcTask": 2.9163793231743935,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-    "turnCost": 1.6405431,
+    "turnCost": 1.8099458,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 52,
-      "turns": 2291,
+      "users": 45,
+      "turns": 3458,
       "perTurn": {
-        "fresh": 252903,
-        "cached": 8099619,
+        "fresh": 249700,
+        "cached": 8970062,
         "written": 0,
-        "output": 25758
+        "output": 35838
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 2,291 turns with token counts from 52 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 3,458 turns with token counts from 45 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -2353,20 +2366,20 @@
     "pass": 26.967601010101,
     "fcTask": 0.09612423523006063,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-    "turnCost": 0.05142181600000001,
+    "turnCost": 0.063880032,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 277,
-      "turns": 54093,
+      "users": 45,
+      "turns": 1585,
       "perTurn": {
-        "fresh": 178977,
-        "cached": 5754404,
+        "fresh": 146722,
+        "cached": 8824708,
         "written": 0,
-        "output": 21013
+        "output": 27818
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 54,093 turns with token counts from 277 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-11-20 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 1,585 turns with token counts from 45 T3 Code users, 2026-11-20 to 2026-12-19"
     }
   },
   {
@@ -2378,20 +2391,20 @@
     "pass": 21.974898989899,
     "fcTask": 0.07630167588969705,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-    "turnCost": 0.039572308,
+    "turnCost": 0.085148136,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 78,
-      "turns": 2483,
+      "users": 33,
+      "turns": 450,
       "perTurn": {
-        "fresh": 112541,
-        "cached": 5112927,
+        "fresh": 178868,
+        "cached": 12613209,
         "written": 0,
-        "output": 15733
+        "output": 33617
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 2,483 turns with token counts from 78 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-11-20 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 450 turns with token counts from 33 T3 Code users, 2026-11-20 to 2026-12-19"
     }
   },
   {
@@ -2403,20 +2416,20 @@
     "pass": 10.9708080808081,
     "fcTask": 0.3235497567070719,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-    "turnCost": 0.30186230000000003,
+    "turnCost": 0.29396180000000005,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 24048,
-      "turns": 1274537,
+      "users": 26615,
+      "turns": 1396880,
       "perTurn": {
-        "fresh": 1830,
-        "cached": 1445863,
-        "written": 44423,
-        "output": 6477
+        "fresh": 962,
+        "cached": 1388198,
+        "written": 44394,
+        "output": 6443
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 1,274,537 turns with token counts from 24,048 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 1,396,880 turns with token counts from 26,615 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -2438,20 +2451,20 @@
     "pass": 7.1257575757575795,
     "fcTask": 0.24950248399035893,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-    "turnCost": 0.1733295,
+    "turnCost": 0.20691620000000002,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 7691,
-      "turns": 173023,
+      "users": 9140,
+      "turns": 163168,
       "perTurn": {
-        "fresh": 873,
-        "cached": 715095,
-        "written": 34387,
-        "output": 3130
+        "fresh": 4189,
+        "cached": 809002,
+        "written": 40089,
+        "output": 3746
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 173,023 turns with token counts from 7,691 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 163,168 turns with token counts from 9,140 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -2484,39 +2497,39 @@
     "pass": 1.58234848484848,
     "fcTask": 0.12944562258154713,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
-    "turnCost": 0.016830099999999997,
+    "turnCost": 0.023338280000000003,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 33,
-      "turns": 524,
+      "users": 8,
+      "turns": 44,
       "perTurn": {
-        "fresh": 30624,
-        "cached": 1200650,
-        "written": 7902,
-        "output": 1942
+        "fresh": 78125,
+        "cached": 1039488,
+        "written": 33444,
+        "output": 3573
       },
-      "window": "2026-11-14 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 524 turns with token counts from 33 T3 Code users, 2026-11-14 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 44 turns with token counts from 8 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Claude Haiku 5.5",
     "effort": "None",
-    "turnCost": 0.0069739,
+    "turnCost": 0.006813040000000001,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
       "users": 22,
       "turns": 63,
       "perTurn": {
-        "fresh": 191,
-        "cached": 278510,
-        "written": 33917,
-        "output": 1556
+        "fresh": 193,
+        "cached": 306164,
+        "written": 27921,
+        "output": 1880
       },
-      "window": "2026-11-14 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 63 turns with token counts from 22 T3 Code users, 2026-11-14 to 2026-12-13"
+      "window": "2026-11-20 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 63 turns with token counts from 22 T3 Code users, 2026-11-20 to 2026-12-19"
     }
   },
   {
@@ -2541,39 +2554,39 @@
   {
     "model": "Gemini 4 Carbon",
     "effort": "Xhigh",
-    "turnCost": 2.1797514,
+    "turnCost": 1.783948,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 11,
-      "turns": 449,
+      "users": 14,
+      "turns": 494,
       "perTurn": {
-        "fresh": 440240,
-        "cached": 1372057,
+        "fresh": 353750,
+        "cached": 1177940,
         "written": 0,
-        "output": 7219
+        "output": 6668
       },
-      "window": "2026-11-14 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 449 turns with token counts from 11 T3 Code users, 2026-11-14 to 2026-12-13"
+      "window": "2026-11-20 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 494 turns with token counts from 14 T3 Code users, 2026-11-20 to 2026-12-19"
     }
   },
   {
     "model": "Gemini 4 Carbon",
     "effort": "Max",
-    "turnCost": 2.8616946000000003,
+    "turnCost": 3.9185514,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 15,
-      "turns": 159,
+      "users": 5,
+      "turns": 37,
       "perTurn": {
-        "fresh": 553727,
-        "cached": 2117533,
+        "fresh": 574506,
+        "cached": 4782837,
         "written": 0,
-        "output": 11164
+        "output": 33198
       },
-      "window": "2026-11-14 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 159 turns with token counts from 15 T3 Code users, 2026-11-14 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 37 turns with token counts from 5 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -2598,20 +2611,20 @@
   {
     "model": "Gemini 4 Argon",
     "effort": "Low",
-    "turnCost": 0.3214302,
+    "turnCost": 0.285477,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 16,
-      "turns": 89,
+      "users": 18,
+      "turns": 77,
       "perTurn": {
-        "fresh": 56679,
-        "cached": 229331,
-        "written": 2112,
-        "output": 2020
+        "fresh": 44639,
+        "cached": 277505,
+        "written": 0,
+        "output": 2571
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 89 turns with token counts from 16 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 77 turns with token counts from 18 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -2657,248 +2670,248 @@
   {
     "model": "Muse Spark 1.3",
     "effort": "Minimal",
-    "turnCost": 0.14975085000000002,
+    "turnCost": 0.15268845,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 15,
-      "turns": 137,
+      "users": 24,
+      "turns": 196,
       "perTurn": {
-        "fresh": 117171,
-        "cached": 18599,
+        "fresh": 105523,
+        "cached": 125588,
         "written": 0,
-        "output": 117
+        "output": 458
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 137 turns with token counts from 15 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 196 turns with token counts from 24 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Muse Spark 1.3",
     "effort": "Xhigh",
-    "turnCost": 0.40196485,
+    "turnCost": 1.0624625499999998,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 34,
-      "turns": 1355,
+      "users": 25,
+      "turns": 1043,
       "perTurn": {
-        "fresh": 57987,
-        "cached": 2005489,
+        "fresh": 124918,
+        "cached": 5509972,
         "written": 0,
-        "output": 6743
+        "output": 18781
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 1,355 turns with token counts from 34 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 1,043 turns with token counts from 25 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Muse Spark 1.3",
     "effort": "High",
-    "turnCost": 1.24761595,
+    "turnCost": 0.9502725,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 134,
-      "turns": 6075,
+      "users": 120,
+      "turns": 5059,
       "perTurn": {
-        "fresh": 157003,
-        "cached": 6521833,
+        "fresh": 136038,
+        "cached": 4750915,
         "written": 0,
-        "output": 17197
+        "output": 15903
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 6,075 turns with token counts from 134 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 5,059 turns with token counts from 120 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Muse Spark 1.3",
     "effort": "Medium",
-    "turnCost": 0.6355608,
+    "turnCost": 0.62779245,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 75,
-      "turns": 1647,
+      "users": 64,
+      "turns": 1438,
       "perTurn": {
-        "fresh": 115481,
-        "cached": 3040867,
+        "fresh": 93258,
+        "cached": 3169878,
         "written": 0,
-        "output": 8254
+        "output": 8409
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 1,647 turns with token counts from 75 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 1,438 turns with token counts from 64 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Muse Spark 1.3",
     "effort": "Low",
-    "turnCost": 0.26180145,
+    "turnCost": 0.38303329999999997,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 31,
-      "turns": 256,
+      "users": 37,
+      "turns": 322,
       "perTurn": {
-        "fresh": 83662,
-        "cached": 970243,
+        "fresh": 66470,
+        "cached": 1864347,
         "written": 0,
-        "output": 2750
+        "output": 4775
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 256 turns with token counts from 31 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $1.25 in, $4.25 out per 1M) on the average turn's tokens by kind; 322 turns with token counts from 37 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Muse Wonder",
     "effort": "Minimal",
-    "turnCost": 0.7377106,
+    "turnCost": 0.4221632,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 16,
-      "turns": 135,
+      "users": 14,
+      "turns": 54,
       "perTurn": {
-        "fresh": 127273,
-        "cached": 979093,
+        "fresh": 86923,
+        "cached": 267356,
         "written": 0,
-        "output": 1640
+        "output": 1050
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 135 turns with token counts from 16 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 54 turns with token counts from 14 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Muse Wonder",
     "effort": "Xhigh",
-    "turnCost": 2.0259902000000003,
+    "turnCost": 1.4246768,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 40,
-      "turns": 450,
+      "users": 43,
+      "turns": 213,
       "perTurn": {
-        "fresh": 214067,
-        "cached": 4642611,
+        "fresh": 173480,
+        "cached": 2536284,
         "written": 0,
-        "output": 12060
+        "output": 11175
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 450 turns with token counts from 40 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 213 turns with token counts from 43 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Muse Wonder",
     "effort": "Medium",
-    "turnCost": 1.3245376000000002,
+    "turnCost": 1.2657208,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 95,
-      "turns": 1315,
+      "users": 113,
+      "turns": 1940,
       "perTurn": {
-        "fresh": 149118,
-        "cached": 2966728,
+        "fresh": 117005,
+        "cached": 3434104,
         "written": 0,
-        "output": 6736
+        "output": 5544
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 1,315 turns with token counts from 95 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 1,940 turns with token counts from 113 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Muse Wonder",
     "effort": "Low",
-    "turnCost": 0.6688898000000001,
+    "turnCost": 0.47154480000000004,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 29,
-      "turns": 101,
+      "users": 28,
+      "turns": 356,
       "perTurn": {
-        "fresh": 108379,
-        "cached": 896869,
+        "fresh": 65071,
+        "cached": 787004,
         "written": 0,
-        "output": 2800
+        "output": 2693
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 101 turns with token counts from 29 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 356 turns with token counts from 28 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "GLM-5.3-Flash",
     "effort": "Default",
-    "turnCost": 0.06426275,
+    "turnCost": 0.09018597,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 42,
-      "turns": 2630,
+      "users": 32,
+      "turns": 1004,
       "perTurn": {
-        "fresh": 36518,
-        "cached": 1710885,
-        "written": 0,
-        "output": 14917
+        "fresh": 39127,
+        "cached": 2574454,
+        "written": 2,
+        "output": 14166
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.15 in, $0.5 out per 1M) on the average turn's tokens by kind; 2,630 turns with token counts from 42 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.15 in, $0.5 out per 1M) on the average turn's tokens by kind; 1,004 turns with token counts from 32 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Muse Ember",
     "effort": "Low",
-    "turnCost": 0.041633992,
+    "turnCost": 0.016794284,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 72,
-      "turns": 591,
+      "users": 8,
+      "turns": 41,
       "perTurn": {
-        "fresh": 177594,
-        "cached": 4516773,
+        "fresh": 104613,
+        "cached": 911371,
         "written": 0,
-        "output": 11615
+        "output": 5375
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 591 turns with token counts from 72 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 41 turns with token counts from 8 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Muse Ember",
     "effort": "Medium",
-    "turnCost": 0.020354168000000002,
+    "turnCost": 0.029344283999999998,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 110,
-      "turns": 3376,
+      "users": 7,
+      "turns": 195,
       "perTurn": {
-        "fresh": 79763,
-        "cached": 1998592,
+        "fresh": 135267,
+        "cached": 3038271,
         "written": 0,
-        "output": 8767
+        "output": 7329
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 3,376 turns with token counts from 110 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 195 turns with token counts from 7 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Muse Ember",
     "effort": "High",
-    "turnCost": 0.03532545200000001,
+    "turnCost": 0.135840708,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 201,
-      "turns": 13201,
+      "users": 9,
+      "turns": 788,
       "perTurn": {
-        "fresh": 101460,
-        "cached": 4254613,
+        "fresh": 480156,
+        "cached": 16563777,
         "written": 0,
-        "output": 16322
+        "output": 43140
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 13,201 turns with token counts from 201 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 788 turns with token counts from 9 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
@@ -2999,134 +3012,134 @@
   {
     "model": "GPT-6.3 Astra",
     "effort": "None",
-    "turnCost": 3.0897332000000004,
+    "turnCost": 2.4953536,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 11,
-      "turns": 41,
+      "users": 26,
+      "turns": 231,
       "perTurn": {
-        "fresh": 279924,
-        "cached": 1409953,
-        "written": 0,
-        "output": 7159
+        "fresh": 219742,
+        "cached": 1232804,
+        "written": 977,
+        "output": 5912
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 41 turns with token counts from 11 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $8 in, $40 out per 1M) on the average turn's tokens by kind; 231 turns with token counts from 26 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Gemini 4 Argon",
     "effort": "Xhigh",
-    "turnCost": 1.822573,
+    "turnCost": 1.988401,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 6,
-      "turns": 59,
+      "users": 5,
+      "turns": 55,
       "perTurn": {
-        "fresh": 296350,
-        "cached": 2480265,
+        "fresh": 340581,
+        "cached": 2315685,
         "written": 0,
-        "output": 7056
+        "output": 8147
       },
-      "window": "2026-11-14 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 59 turns with token counts from 6 T3 Code users, 2026-11-14 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 55 turns with token counts from 5 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Muse Ember",
     "effort": "Minimal",
-    "turnCost": 0.006923348,
+    "turnCost": 0.008995104000000002,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 27,
-      "turns": 1682,
+      "users": 14,
+      "turns": 56,
       "perTurn": {
-        "fresh": 42460,
-        "cached": 418712,
+        "fresh": 66967,
+        "cached": 344101,
         "written": 0,
-        "output": 2005
+        "output": 1844
       },
-      "window": "2026-12-07 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 1,682 turns with token counts from 27 T3 Code users, 2026-12-07 to 2026-12-13"
+      "window": "2026-11-20 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.1 in, $0.5 out per 1M) on the average turn's tokens by kind; 56 turns with token counts from 14 T3 Code users, 2026-11-20 to 2026-12-19"
     }
   },
   {
     "model": "GLM-5.3-Flash",
     "effort": "Low",
-    "turnCost": 0.018379149999999997,
+    "turnCost": 0.018821189999999998,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
       "users": 5,
-      "turns": 255,
+      "turns": 258,
       "perTurn": {
-        "fresh": 60827,
-        "cached": 213220,
+        "fresh": 61398,
+        "cached": 224833,
         "written": 0,
-        "output": 5717
+        "output": 5733
       },
-      "window": "2026-11-14 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.15 in, $0.5 out per 1M) on the average turn's tokens by kind; 255 turns with token counts from 5 T3 Code users, 2026-11-14 to 2026-12-13"
+      "window": "2026-11-20 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.15 in, $0.5 out per 1M) on the average turn's tokens by kind; 258 turns with token counts from 5 T3 Code users, 2026-11-20 to 2026-12-19"
     }
   },
   {
     "model": "Hy4 Flash",
     "effort": "Default",
-    "turnCost": 0.001988534,
+    "turnCost": 0.001991327,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 9,
-      "turns": 1067,
+      "users": 10,
+      "turns": 1069,
       "perTurn": {
-        "fresh": 10697,
-        "cached": 337659,
+        "fresh": 10768,
+        "cached": 337027,
         "written": 0,
-        "output": 807
+        "output": 806
       },
-      "window": "2026-11-14 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.07 in, $0.281 out per 1M) on the average turn's tokens by kind; 1,067 turns with token counts from 9 T3 Code users, 2026-11-14 to 2026-12-13"
+      "window": "2026-11-20 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.07 in, $0.281 out per 1M) on the average turn's tokens by kind; 1,069 turns with token counts from 10 T3 Code users, 2026-11-20 to 2026-12-19"
     }
   },
   {
     "model": "Gemini 4 Neon",
     "effort": "Default",
-    "turnCost": 0.86221515,
+    "turnCost": 0.56214465,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
-      "users": 7,
-      "turns": 628,
+      "users": 8,
+      "turns": 1203,
       "perTurn": {
-        "fresh": 142129,
-        "cached": 1309721,
+        "fresh": 88020,
+        "cached": 1035331,
         "written": 0,
-        "output": 15958
+        "output": 9519
       },
-      "window": "2026-11-14 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 628 turns with token counts from 7 T3 Code users, 2026-11-14 to 2026-12-13"
+      "window": "2026-12-13 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $3 in, $15 out per 1M) on the average turn's tokens by kind; 1,203 turns with token counts from 8 T3 Code users, 2026-12-13 to 2026-12-19"
     }
   },
   {
     "model": "Hy4",
     "effort": "High",
-    "turnCost": 0.48337664700000005,
+    "turnCost": 0.44662958900000005,
     "turnSource": "https://t3.codes",
-    "turnObservedAt": "2026-12-14",
+    "turnObservedAt": "2026-12-20",
     "turnSample": {
       "users": 11,
-      "turns": 119,
+      "turns": 171,
       "perTurn": {
-        "fresh": 127642,
-        "cached": 7974141,
+        "fresh": 117530,
+        "cached": 7341928,
         "written": 0,
-        "output": 16797
+        "output": 16093
       },
-      "window": "2026-11-14 to 2026-12-13",
-      "note": "API list price (Artificial Analysis: $0.834 in, $2.501 out per 1M) on the average turn's tokens by kind; 119 turns with token counts from 11 T3 Code users, 2026-11-14 to 2026-12-13"
+      "window": "2026-11-20 to 2026-12-19",
+      "note": "API list price (Artificial Analysis: $0.834 in, $2.501 out per 1M) on the average turn's tokens by kind; 171 turns with token counts from 11 T3 Code users, 2026-11-20 to 2026-12-19"
     }
   },
   {

@@ -303,10 +303,12 @@
       "plan": "Mistral Vibe Pro",
       "model": "Mistral Medium 3.5",
       "status": "source-limited",
-      "finding": "The $300 Vibe pool is an account report reproduced in Priors source code. Official Mistral pricing does not publish an absolute Vibe pool. Keep it distinct from the separate API grant; no automatic transfer to Large 4 or other models.",
+      "finding": "The $300 Vibe pool is an account report reproduced in Priors source code. Official Mistral pricing does not publish an absolute Vibe pool. Keep it distinct from the separate API grant; no automatic transfer to Large 4 or other models. Updated 20 Dec 2026: three independent reports (SSHCodes 29 Oct, @yuhasbeentaken 19 Nov, MindStudio 18 Dec) describe one $300 Vibe pool counted in API-equivalent dollars and drawn by several models. Now plotted as a provisional dollar budget at each model's API list rate; hidden when quota estimates are off.",
       "sources": [
         "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
-        "https://mistral.ai/pricing/"
+        "https://mistral.ai/pricing/",
+        "https://x.com/yuhasbeentaken/status/2123398659093995885",
+        "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage"
       ],
       "before": {
         "low": 300,
@@ -2547,7 +2549,7 @@
       "plan": "Google AI Pro",
       "model": "Gemini 4 Neon",
       "status": "unresolved",
-      "finding": "The older $158 is not independent evidence: BenchLeader derives from the same underlying token dataset, and the conversion trail is unresolved. Retain as an alternative, never mix it into the active Neon effort curve.",
+      "finding": "The older $158 is not independent evidence: BenchLeader derives from the same underlying token dataset, and the conversion trail is unresolved. Retain as an alternative, never mix it into the active Neon effort curve. Rechecked 20 Dec 2026: BenchLeader now shows about $352 a month for Google AI Pro on Gemini 4 Neon; the ledger row follows it and stays an excluded alternative.",
       "sources": [
         "https://www.benchleader.com/coding-plans",
         "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/gemini-token-mix-round1-2026-11-24.json"
@@ -2559,14 +2561,16 @@
         "historicalSnapshot": false
       },
       "after": {
-        "low": 158,
-        "high": 158,
+        "low": 352,
+        "high": 352,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
       "changedFields": [
         "basis",
-        "method"
+        "method",
+        "low",
+        "high"
       ]
     },
     {
@@ -5551,14 +5555,16 @@
       "changedFields": []
     },
     {
-      "id": "mistral-large4-access",
+      "id": "mistral-vibe-pro-large4",
       "plan": "Mistral Vibe Pro",
       "model": "Mistral Large 4",
-      "status": "unquantified",
-      "finding": "Official CLI configuration confirms Large 4 access/default. It does not establish this model’s absolute Vibe subscription allowance; do not copy the Medium 3.5 account-reported $300 across.",
+      "status": "source-limited",
+      "finding": "Official CLI configuration confirms Large 4 access/default. It does not establish this model’s absolute Vibe subscription allowance; do not copy the Medium 3.5 account-reported $300 across. Updated 20 Dec 2026: three independent reports (SSHCodes 29 Oct, @yuhasbeentaken 19 Nov, MindStudio 18 Dec) describe one $300 Vibe pool counted in API-equivalent dollars and drawn by several models. Now plotted as a provisional dollar budget at each model's API list rate; hidden when quota estimates are off. Vibe CLI defaults to Large 4, so it draws on that pool; no source states its debit rate.",
       "sources": [
         "https://docs.mistral.ai/vibe/code/cli/configuration",
-        "https://mistral.ai/pricing/"
+        "https://mistral.ai/pricing/",
+        "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage",
+        "https://x.com/yuhasbeentaken/status/2123398659093995885"
       ],
       "before": {
         "low": null,
@@ -5567,12 +5573,15 @@
         "historicalSnapshot": false
       },
       "after": {
-        "low": null,
-        "high": null,
+        "low": 300,
+        "high": 300,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
-      "changedFields": []
+      "changedFields": [
+        "low",
+        "high"
+      ]
     },
     {
       "id": "command-max-10x-flash",
@@ -7868,11 +7877,12 @@
       "plan": "Mistral Vibe Pro",
       "model": "Mistral 5 Flash",
       "status": "source-limited",
-      "finding": "Added 18 Dec 2026. MindStudio's 18 December Vibe CLI test of the Mistral 5 previews, run with pay-as-you-go off, drew on a $300 monthly allowance tracked in API-equivalent dollars. The $300 is unsourced there and matches the earlier account report for p11; Mistral publishes no pool size and no per-model debit rate. Preview list rates assumed; separate API grant excluded.",
+      "finding": "Added 18 Dec 2026. MindStudio's 18 December Vibe CLI test of the Mistral 5 previews, run with pay-as-you-go off, drew on a $300 monthly allowance tracked in API-equivalent dollars. The $300 is unsourced there and matches the earlier account report for p11; Mistral publishes no pool size and no per-model debit rate. Preview list rates assumed; separate API grant excluded. Updated 20 Dec 2026: three independent reports (SSHCodes 29 Oct, @yuhasbeentaken 19 Nov, MindStudio 18 Dec) describe one $300 Vibe pool counted in API-equivalent dollars and drawn by several models. Now plotted as a provisional dollar budget at each model's API list rate; hidden when quota estimates are off.",
       "sources": [
         "https://www.mindstudio.ai/blog/mistral-5-flash-nano-tested",
         "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage",
-        "https://mistral.ai/news/mistral-5/"
+        "https://mistral.ai/news/mistral-5/",
+        "https://x.com/yuhasbeentaken/status/2123398659093995885"
       ],
       "before": {
         "low": 300,
@@ -7893,11 +7903,12 @@
       "plan": "Mistral Vibe Pro",
       "model": "Mistral 5 Nano",
       "status": "source-limited",
-      "finding": "Added 18 Dec 2026. MindStudio's 18 December Vibe CLI test of the Mistral 5 previews, run with pay-as-you-go off, drew on a $300 monthly allowance tracked in API-equivalent dollars. The $300 is unsourced there and matches the earlier account report for p11; Mistral publishes no pool size and no per-model debit rate. Preview list rates assumed; separate API grant excluded.",
+      "finding": "Added 18 Dec 2026. MindStudio's 18 December Vibe CLI test of the Mistral 5 previews, run with pay-as-you-go off, drew on a $300 monthly allowance tracked in API-equivalent dollars. The $300 is unsourced there and matches the earlier account report for p11; Mistral publishes no pool size and no per-model debit rate. Preview list rates assumed; separate API grant excluded. Updated 20 Dec 2026: three independent reports (SSHCodes 29 Oct, @yuhasbeentaken 19 Nov, MindStudio 18 Dec) describe one $300 Vibe pool counted in API-equivalent dollars and drawn by several models. Now plotted as a provisional dollar budget at each model's API list rate; hidden when quota estimates are off.",
       "sources": [
         "https://www.mindstudio.ai/blog/mistral-5-flash-nano-tested",
         "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage",
-        "https://mistral.ai/news/mistral-5/"
+        "https://mistral.ai/news/mistral-5/",
+        "https://x.com/yuhasbeentaken/status/2123398659093995885"
       ],
       "before": {
         "low": 300,
@@ -8008,7 +8019,7 @@
     {
       "model": "GPT-6.3 Astra",
       "status": "source-limited",
-      "finding": "Provisional 13 Dec 2026: MyPriors live Preliminary ratios Plus 23× / Pro 46× (exact snapshot multiples 22.9679 / 45.9369). Still OpenAI’s stated 3× of GPT-6.2 Astra’s measured usage; not yet measured on 6.3. Business, Free and Go have no MyPriors 6.3 listing and no OpenAI-stated numeric tier multiple.",
+      "finding": "Refreshed 20 Dec 2026: SemiAnalysis measured ChatGPT Pro 20x at 52.4× the fee (high confidence, 14 Dec), as published by MyPriors; its page shows Pro 200 52×, Pro 100 52× and Pro 500 49× (both marked estimated, scaled from Pro 20x) and Plus 23× (preliminary, OpenAI’s stated 3× of GPT-6.2 Astra). T3 Code in Codex, 13–19 Dec, high confidence. The estimated and preliminary tiers are provisional. Business, Free and Go have no figure.",
       "sources": [
         "https://www.mypriors.com/api/snapshot",
         "https://www.mypriors.com/subsidies"
@@ -8025,7 +8036,7 @@
     {
       "model": "Fable 5.2",
       "status": "source-limited",
-      "finding": "Pinned snapshot supports 13.6× Fable-only allocation and the alternative mixed Fable/Opus pool. $705/week Fable plus $1,710.50/week Opus ×4 = $9,662 total, not $2,720 plus a full Opus allowance. The current official pricing comparison explicitly limits Fable to 50% of weekly usage on Max and Ultra; the API-dollar amounts come from the dated sample, not a published dollar quota. The live Priors model page headline of 27× is the shared-pool reading (1/0.0367281045), not this Fable-only allocation.",
+      "finding": "Refreshed 20 Dec 2026: MyPriors publishes SemiAnalysis’s 3 Dec reading, about 12.3× the fee on Fable’s half of the weekly limit, shown as 12× on Claude Max 5x and Ultra (high confidence, same per-token price on both). It replaces the 13.6× Fable-only reading from the 11 Nov single-account sample; Claude Max is no longer halved from Ultra. The mixed Fable/Opus scenario is now derived from these ratios: Ultra $600 + $1,475 a week ×4 = $8,300; Max $300 + $712.50 a week ×4 = $4,050. Official pricing still limits Fable to 50% of weekly usage on Max and Ultra.",
       "sources": [
         "https://github.com/adamholter/priors/blob/9941d88fd8e8fb1afdaa9f189f33d35fa97c91b7/scripts/scrape/sources/subscription-overrides.ts",
         "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan",
@@ -8035,7 +8046,7 @@
     {
       "model": "GPT-6.2 Sol",
       "status": "source-limited",
-      "finding": "Priors model page 6 Dec 2026: ChatGPT Plus 9.7× at $20, Pro 10x/20x/500 19× at $100/$200/$500. T3 Code in Codex, 28 Nov–4 Dec, high confidence. Token mix 98.0% cache read, 1.79% fresh input, 0.01% cache write, 0.23% output. One-app users; rounded ratios; Devin Max 3.3× omitted as third-party.",
+      "finding": "Refreshed 20 Dec 2026 from the Priors model page: ChatGPT Plus 9.3× (9.7× on 6 Dec), Pro 10x/20x/500 22× (19×), SemiAnalysis measurements dated 3 Dec, high confidence. T3 Code in Codex, 13–19 Dec, medium confidence. Token mix 97.8% cache read, 1.96% fresh input, 0.02% cache write, 0.25% output. Devin Max omitted as third-party.",
       "sources": [
         "https://www.mypriors.com/models/gpt-6.2-sol"
       ]
@@ -8043,7 +8054,7 @@
     {
       "model": "Opus 5.5",
       "status": "source-limited",
-      "finding": "Priors model page 6 Dec 2026: Claude Pro 64× at $20, Max 5x 77× at $100, Ultra 66× at $200, Team Premium 42× at $125. T3 Code in Claude Code, 28 Nov–4 Dec, high confidence. Token mix 98.0% cache read, 0.02% fresh input, 1.62% cache write, 0.31% output. Google AI rows not measured; Devin/Droid/Cursor omitted as third-party.",
+      "finding": "Refreshed 20 Dec 2026 from the Priors model page: Claude Pro 59× (64× on 6 Dec), Max 5x 57× (77×), Ultra 59× (66×), Team Premium 42× (unchanged, low confidence). SemiAnalysis measurements dated 3 Dec, high confidence. T3 Code in Claude Code, 13–19 Dec, high confidence. Token mix 97.6% cache read, 0.03% fresh input, 2.01% cache write, 0.39% output. Devin/Droid/Cursor omitted as third-party.",
       "sources": [
         "https://www.mypriors.com/models/claude-opus-5.5"
       ]
@@ -8051,7 +8062,7 @@
     {
       "model": "Gemini 4 Neon",
       "status": "source-limited",
-      "finding": "Priors model page 6 Dec 2026: Google AI Pro 21× at $19.99, preliminary, 2 users; Ultra 20× 48× at $199.99, preliminary, 1 user. T3 Code in antigravity, 28 Nov–4 Dec, high confidence. Token mix 94.7% cache read, 4.72% fresh input, 0.00% cache write, 0.60% output. Ultra 5× 24× omitted because Priors marks it extrapolated from the 20× plan. Schema has no preliminary field; status is in sample and limitations.",
+      "finding": "Refreshed 20 Dec 2026 from the Priors model page: Google AI Pro 26× (21× preliminary on 6 Dec), Ultra 5× 26× (now high confidence, added), Ultra 20× 52× (48× preliminary). SemiAnalysis measurements dated 3 Dec. T3 Code in antigravity, 13–19 Dec, high confidence. Token mix 94.7% cache read, 4.66% fresh input, 0.00% cache write, 0.66% output.",
       "sources": [
         "https://www.mypriors.com/models/gemini-4-neon"
       ]
@@ -8059,7 +8070,7 @@
     {
       "model": "GPT-6.1 Terra",
       "status": "source-limited",
-      "finding": "Priors model page 6 Dec 2026: ChatGPT Plus 11× at $20, Pro 10x 21× at $100, Pro 20x 23× at $200, Pro 500 21× at $500, all marked assumed. Token mix is measured from T3 Code in Codex, 28 Nov–4 Dec, medium confidence: 98.0% cache read, 1.78% fresh input, 0.02% cache write, 0.15% output. Assumed status is recorded in sample and limitations; ratios are the published assumed figures, not recomputed.",
+      "finding": "Refreshed 20 Dec 2026 from the Priors model page: ChatGPT Plus 9.3×, Pro 10x/20x/500 22×, all still marked assumed (11×, 21×, 23×, 21× on 6 Dec); MyPriors’ only Terra plan measurement is Devin Max. Token mix from T3 Code in Codex, 13–19 Dec, medium confidence: 98.1% cache read, 1.70% fresh input, 0.02% cache write, 0.18% output. Assumed status is recorded in sample and limitations.",
       "sources": [
         "https://www.mypriors.com/models/gpt-6.1-terra"
       ]
@@ -8067,7 +8078,7 @@
     {
       "model": "Sonnet 5.5",
       "status": "source-limited",
-      "finding": "Refreshed 14 Dec 2026 from the Priors model page: Claude Pro 40× at $20 (64× on 6 Dec), Max 5x 77× at $100, Ultra 66× at $200. T3 Code in Claude Code, 7–13 Dec, medium confidence. Token mix 96.9% cache read, 0.13% fresh input, 2.52% cache write, 0.46% output. The live snapshot dates the plan measurements 6–8 Dec and marks Pro medium, Max 5x/Ultra low confidence. Ratios are Sonnet's own. Team Premium is not published on this page. Command Code / Devin / Droid omitted as third-party.",
+      "finding": "Refreshed 20 Dec 2026 from the Priors model page: Claude Pro 42× (40× on 14 Dec), Max 5x 42× (77×), Ultra 43× (66×). SemiAnalysis measurements dated 3 Dec, high confidence, replacing low-confidence 6–8 Dec readings. T3 Code in Claude Code, 13–19 Dec, medium confidence. Token mix 96.7% cache read, 0.10% fresh input, 2.66% cache write, 0.49% output.",
       "sources": [
         "https://www.mypriors.com/models/claude-sonnet-5.5",
         "https://www.mypriors.com/api/snapshot"
@@ -8076,7 +8087,7 @@
     {
       "model": "Haiku 5.5",
       "status": "source-limited",
-      "finding": "Priors model page 14 Dec 2026: Claude Pro 46× at $20, Max 5x 55× at $100, Ultra 47× at $200. T3 Code in Claude Code, 7–13 Dec, medium confidence for the mix: 94.6% cache read, 0.11% fresh input, 4.36% cache write, 0.90% output. The live snapshot dates the plan measurements 29 Sep–3 Oct and marks all three low confidence. Devin, Command Code and OpenCode rows omitted as third-party.",
+      "finding": "Refreshed 20 Dec 2026 from the Priors model page: Claude Pro 47× (46× on 14 Dec), Max 5x 38× (55×), both SemiAnalysis 3 Dec measurements, high confidence; Ultra 38× is marked estimated (Max’s figure; SemiAnalysis leaves Ultra blank) and is provisional. T3 Code in Claude Code, 13–19 Dec, medium confidence: 94.3% cache read, 0.16% fresh input, 4.68% cache write, 0.85% output.",
       "sources": [
         "https://www.mypriors.com/models/claude-haiku-5.5",
         "https://www.mypriors.com/api/snapshot"
@@ -8085,7 +8096,7 @@
     {
       "model": "GPT-6 Luna",
       "status": "source-limited",
-      "finding": "Priors model page 14 Dec 2026: ChatGPT Plus 6.8× at $20, Pro 10x/20x/500 14× at $100/$200/$500. T3 Code in Codex, 7–13 Dec, medium confidence for the mix: 96.5% cache read, 2.97% fresh input, 0.10% cache write, 0.47% output. The live snapshot dates the plan measurements 27–28 Sep (Plus high, Pro medium confidence), before OpenAI's November billing changes. Droid, Command Code and OpenCode rows omitted as third-party.",
+      "finding": "Rechecked 20 Dec 2026: Priors model page unchanged at ChatGPT Plus 6.8×, Pro 10x/20x/500 14×. Token mix refreshed to T3 Code in Codex, 13–19 Dec, medium confidence: 96.7% cache read, 2.72% fresh input, 0.12% cache write, 0.48% output. Plan measurements still dated 27–28 Sep.",
       "sources": [
         "https://www.mypriors.com/models/gpt-6-luna",
         "https://www.mypriors.com/api/snapshot"
@@ -8094,7 +8105,7 @@
     {
       "model": "Kimi K3",
       "status": "source-limited",
-      "finding": "Priors model page 14 Dec 2026: Kimi Plus 4.5× at $19, Pro 11× at $39, Max 8.5× at $99, Ultra 8.4× at $199. Assumed standard mix (97.0% cache read, 2.50% fresh input, 0.50% output); no measured T3 Code usage. The live snapshot dates the plan measurements 27 Oct (Real API Pricing, medium confidence). K3 only; not transferable to K3.1 Pro. Legacy Kimi tiers, Droid, Ollama, Command Code and OpenCode rows omitted.",
+      "finding": "Refreshed 20 Dec 2026 from the Priors model page: Kimi Plus 2.5×, Pro 5.4×, Max 6.5×, Ultra 6.7× (4.5×, 11×, 8.5×, 8.4× on 14 Dec), high confidence, plan measurements dated 29 Sep. Priors’ assumed mix now counts the non-cached share as cache writes (97.0% cache read, 2.50% cache write, 0.50% output); no measured T3 Code usage.",
       "sources": [
         "https://www.mypriors.com/models/kimi-k3",
         "https://www.mypriors.com/api/snapshot"
@@ -8103,11 +8114,35 @@
     {
       "model": "Grok 4.7",
       "status": "source-limited",
-      "finding": "Added 17 Dec 2026: MyPriors’ 7 Dec reading of the Grok plans (Plus 24.4×, Premium 26.1×, Super 17.4×, Ultra 17.3×). Premium is one subscriber’s full weekly pool over four weeks, medium confidence; the other three tiers are low confidence and sit below the 15× and 50× tier multiples xAI publishes. DevForth’s measured Premium limit (about $222 per 7 days, confirmed 7 Dec 2026) and its tier-scaled values are kept as a second reading on each plan, so Super and Ultra are wide ranges. The ledger’s legacy SuperGrok rows are unchanged.",
+      "finding": "Added 17 Dec 2026: MyPriors’ 7 Dec reading of the Grok plans (Plus 24.4×, Premium 26.1×, Super 17.4×, Ultra 17.3×). Premium is one subscriber’s full weekly pool over four weeks, medium confidence; the other three tiers are low confidence and sit below the 15× and 50× tier multiples xAI publishes. DevForth’s measured Premium limit (about $222 per 7 days, confirmed 7 Dec 2026) and its tier-scaled values are kept as a second reading on each plan, so Super and Ultra are wide ranges. The ledger’s legacy SuperGrok rows are unchanged. Rechecked 20 Dec 2026: unchanged.",
       "sources": [
         "https://www.mypriors.com/api/snapshot",
         "https://devforth.io/agents-for-code/",
         "https://grok.com/pricing"
+      ]
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "status": "source-limited",
+      "finding": "Added 20 Dec 2026 from the Priors model page: Google AI Pro 26×, Ultra 5× 26×, Ultra 20× 52×, SemiAnalysis measurements dated 3 Dec, high confidence. T3 Code in antigravity, 13–19 Dec, medium confidence: 93.7% cache read, 5.60% fresh input, 0.00% cache write, 0.70% output. Devin rows omitted as third-party.",
+      "sources": [
+        "https://www.mypriors.com/models/gemini-4-hydrogen"
+      ]
+    },
+    {
+      "model": "Gemini 4 Carbon",
+      "status": "source-limited",
+      "finding": "Added 20 Dec 2026 from the Priors model page: Google AI Pro 8.7×, Ultra 5× 8.7×, Ultra 20× 17×, SemiAnalysis measurements dated 3 Dec, high confidence. T3 Code in antigravity, 13–19 Dec, medium confidence: 93.6% cache read, 5.62% fresh input, 0.00% cache write, 0.78% output. Devin Max omitted as third-party.",
+      "sources": [
+        "https://www.mypriors.com/models/gemini-4-carbon"
+      ]
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "status": "source-limited",
+      "finding": "Added 20 Dec 2026 from the Priors kimi-k3.1 page (the snapshot record names it Kimi K3.1 Pro): Kimi Plus 2.4×, Pro 5.3×, Max 6.6×, Ultra 6.5×, SemiAnalysis measurements dated 3 Dec, high confidence. Assumed standard mix (97.0% cache read, 2.50% fresh input, 0.50% output); no measured T3 Code usage. OpenCode Go promotional caps omitted as reseller terms.",
+      "sources": [
+        "https://www.mypriors.com/models/kimi-k3.1"
       ]
     }
   ]

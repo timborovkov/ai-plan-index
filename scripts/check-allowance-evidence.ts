@@ -51,47 +51,50 @@ assert(
 const data = await loadIndex();
 const fable = data.subscriptionProjections.find((r) => r.model === "Fable 5.2");
 assert(fable);
-assert.equal(fable.apiValueRatio, 13.6);
-assert.equal(fable.low, 2720);
+assert.equal(fable.apiValueRatio, 12);
+assert.equal(fable.low, 2400);
 assert.equal(fable.reading, "own");
 assert(!fable.evidence.eligible);
-// Claude Max has no Fable measurement: it is Ultra's reading at half the fee,
-// flagged as an estimate, and never replaces the measured row.
+// Claude Max now has its own published Fable reading. Both plans carry the
+// same per-token price in the source, so Max is exactly half of Ultra.
 const fableMax = data.subscriptionProjections.find(
   (r) => r.model === "Fable 5.2" && r.plan === "Claude Max",
 );
 assert(fableMax);
 assert.equal(fable.plan, "Claude Ultra");
 assert(!fable.provisional);
-assert(fableMax.provisional);
+assert(!fableMax.provisional);
 assert.equal(fableMax.low, fable.low / 2);
-assert.match(fableMax.basis, /Not measured on Claude Max/);
 assert.equal(
   fableMax.mixedUsage?.components[0].weeklyApiValue,
   (fable.mixedUsage?.components[0].weeklyApiValue ?? 0) / 2,
 );
-const source: {
-  observations: {
-    variantId: string;
-    details: { readings: { id: string; ratio: number }[] };
-  }[];
+// Each plan's Fable half is its own ratio × fee over four weeks.
+for (const row of [fable, fableMax]) {
+  const mix = row.mixedUsage;
+  assert(mix);
+  assert.equal(
+    mix.components[0].weeklyApiValue * mix.weeksPerMonth,
+    row.apiValueRatio * row.price,
+  );
+}
+const refresh: {
+  changes: { model: string; plan: string; after: number }[];
 } = JSON.parse(
   await readFile(
     new URL(
-      "../data/imports/allowance-audit-source-2026-12-06.json",
+      "../data/imports/priors-2026-12-20-subscription-refresh.json",
       import.meta.url,
     ),
     "utf8",
   ),
 );
-const own = source.observations
-  .find((r) => r.variantId === "claude-fable-5.2@max")
-  ?.details.readings.find((r) => r.id === "own");
-assert(own);
 assert.equal(
-  Number((1 / own.ratio).toFixed(1)),
+  refresh.changes.find(
+    (r) => r.model === "Fable 5.2" && r.plan === "Claude Ultra",
+  )?.after,
   fable.apiValueRatio,
-  "use Fable-only reading, not shared-pool ratio",
+  "use the recorded Fable-only reading, not the shared-pool ratio",
 );
 const sol = data.capacity.find((r) => r.id === "sol");
 assert(sol);

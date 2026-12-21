@@ -98,7 +98,7 @@ try {
     );
     assert.match(
       await page.locator(".value-insight").innerText(),
-      /Claude Pro[\s\S]*2 score points[\s\S]*3\.9×[\s\S]*estimated turns per dollar versus Google AI Pro/,
+      /Claude Pro[\s\S]*2 score points[\s\S]*4\.3×[\s\S]*estimated turns per dollar versus Google AI Pro/,
     );
     assert.equal(
       await page.locator(".is-value-pick").count(),

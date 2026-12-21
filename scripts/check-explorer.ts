@@ -175,7 +175,7 @@ try {
       .selectOption("Xhigh");
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /\$1.1[\s\S]*Fable 5.2 · Xhigh/,
+      /\$1.3[\s\S]*Fable 5.2 · Xhigh/,
     );
     assert.equal(
       await page.evaluate(
@@ -187,11 +187,35 @@ try {
     );
     await page.locator("#showLevels").check();
     assert((await page.locator(".level-point").count()) > 5);
-    await page
-      .locator(
-        '.level-point[data-level-plan="ChatGPT Pro 200"][data-level-model="GPT-6.3 Astra"][data-level="Low"]',
-      )
-      .click();
+    // At some widths Gemini Helium Medium on Google AI Ultra 20× covers this
+    // point (34 pts each). Click it where the mouse can reach it; where it is
+    // covered, check that Helium is the cover and select it from the keyboard.
+    const astraLow = page.locator(
+      '.level-point[data-level-plan="ChatGPT Pro 200"][data-level-model="GPT-6.3 Astra"][data-level="Low"]',
+    );
+    const cover = await astraLow.evaluate((point) => {
+      const box = point.getBoundingClientRect();
+      const top = document.elementFromPoint(
+        box.left + box.width / 2,
+        box.top + box.height / 2,
+      );
+      const covering = top?.closest<HTMLElement>(".level-point");
+      return !top || point.contains(top)
+        ? null
+        : (covering?.dataset.levelModel ?? "") +
+            " " +
+            (covering?.dataset.level ?? "");
+    });
+    if (cover === null) await astraLow.click();
+    else {
+      assert.equal(
+        cover,
+        "Gemini Helium Medium",
+        "only the documented Helium point may cover GPT-6.3 Astra Low",
+      );
+      await astraLow.focus();
+      await page.keyboard.press("Enter");
+    }
     assert.match(
       await page.locator("#scoreReadout").innerText(),
       /34 pts[\s\S]*GPT-6.3 Astra · Low/,
@@ -369,12 +393,12 @@ try {
     );
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /47 pts[\s\S]*5,200/,
+      /47 pts[\s\S]*6,700–12,000/,
     );
     await page.locator("#scoreReadout .selected-calculation > summary").click();
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /Modeled, not a measured subscription benchmark[\s\S]*19× API value/,
+      /Modeled, not a measured subscription benchmark[\s\S]*22× API value/,
     );
     await page.locator("#scoreOptions > summary").click();
     await page.locator("#allowEffortEstimates").uncheck();

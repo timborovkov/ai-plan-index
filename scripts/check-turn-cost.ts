@@ -175,7 +175,7 @@ try {
     );
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /2,295,626 turns \/ 42,183 users · 2026-12-07 to 2026-12-13/,
+      /8,723,533 turns \/ 91,491 users · 2026-12-13 to 2026-12-19/,
       "comparison details cite the measured T3 sample",
     );
     assert.doesNotMatch(
@@ -328,7 +328,7 @@ try {
       "known allowance fits on mobile",
     );
     assert.deepEqual(errors, []);
-    for (const plan of ["ChatGPT Plus", "ChatGPT Pro 200"]) {
+    for (const plan of ["ChatGPT Plus", "ChatGPT Pro 100"]) {
       await page.goto(
         "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turnCost&allowEffortEstimates=0&plans=" +
           encodeURIComponent(plan) +
@@ -372,6 +372,18 @@ try {
         plottedScorePoints.some((p) => p.model === "GPT-6.2 Sol"),
       ),
       "sourced Sol value-ratio remains with estimates off",
+    );
+    await page.goto(
+      "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turnCost&allowEffortEstimates=0&plans=ChatGPT+Pro+200&runs=" +
+        encodeURIComponent(
+          JSON.stringify([["ChatGPT Pro 200", "GPT-6.3 Astra", "High"]]),
+        ),
+    );
+    assert(
+      await page.evaluate(() =>
+        plottedScorePoints.some((p) => p.model === "GPT-6.3 Astra"),
+      ),
+      "measured GPT-6.3 Astra Pro 200 ratio remains with estimates off",
     );
     assert.deepEqual(errors, []);
     await page.close();

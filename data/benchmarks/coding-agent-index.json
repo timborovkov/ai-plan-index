@@ -841,6 +841,70 @@
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
+    "model": "Gemini Helium",
+    "effort": "Xhigh",
+    "harness": "Antigravity CLI",
+    "settings": "",
+    "score": 50,
+    "components": {
+      "frontier": 40,
+      "terminal": 60,
+      "atlas": 51
+    },
+    "costPerTask": 1.72,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
+    "checked": "2026-12-20",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Gemini Helium",
+    "effort": "High",
+    "harness": "Antigravity CLI",
+    "settings": "",
+    "score": 47,
+    "components": {
+      "frontier": 35,
+      "terminal": 60,
+      "atlas": 46
+    },
+    "costPerTask": 1.27,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
+    "checked": "2026-12-20",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Gemini Helium",
+    "effort": "Medium",
+    "harness": "Antigravity CLI",
+    "settings": "",
+    "score": 34,
+    "components": {
+      "frontier": 24,
+      "terminal": 47,
+      "atlas": 31
+    },
+    "costPerTask": 0.63,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
+    "checked": "2026-12-20",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Gemini Helium",
+    "effort": "Low",
+    "harness": "Antigravity CLI",
+    "settings": "",
+    "score": 14,
+    "components": {
+      "frontier": 9,
+      "terminal": 14,
+      "atlas": 19
+    },
+    "costPerTask": 0.22,
+    "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
+    "checked": "2026-12-20",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
     "model": "Grok 4.7",
     "effort": "Xhigh",
     "harness": "Grok Build",

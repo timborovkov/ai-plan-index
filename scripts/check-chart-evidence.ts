@@ -281,9 +281,9 @@ try {
       {
         // The range runs from the lower to the higher of the MyPriors ratio
         // and DevForth's measured plan limit.
-        ultra: { ratio: 66, low: 11462, high: 13200, hasTurns: true },
-        pro: { ratio: 64, low: 1146, high: 1280, hasTurns: true },
-        max: { ratio: 77, low: 5731, high: 7700, hasTurns: true },
+        ultra: { ratio: 59, low: 11462, high: 11800, hasTurns: true },
+        pro: { ratio: 59, low: 1146, high: 1180, hasTurns: true },
+        max: { ratio: 57, low: 5700, high: 5731, hasTurns: true },
         team: { ratio: 42, low: 5250, high: 6279, hasTurns: true },
       },
       "Claude Opus Medium turns use MyPriors ratios, not tokenusage",
@@ -314,7 +314,7 @@ try {
     await page.keyboard.press("Enter");
     assert.match(
       await page.locator("#scoreHighlights").innerText(),
-      /9,600 API value\/month · mypriors.com/,
+      /\$3,500–\$10,000 API value\/month · mypriors.com/,
     );
     await page
       .locator(
@@ -324,7 +324,7 @@ try {
     await page.keyboard.press("Enter");
     assert.match(
       await page.locator("#scoreHighlights").innerText(),
-      /9,600 API value\/month · mypriors.com/,
+      /\$3,500–\$10,000 API value\/month · mypriors.com/,
     );
     assert.match(
       await page.locator("#scoreFigureTitle").innerText(),

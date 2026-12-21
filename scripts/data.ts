@@ -489,8 +489,9 @@ export async function loadIndex() {
         entry.plan + ": invalid subscription value ratio",
       );
       // A tier-scaled entry overrides the estimate's provenance, and has to
-      // say that it is not a measurement.
-      const overrides = entry.basis || entry.sample || entry.mixedUsage;
+      // say that it is not a measurement. A plan's own mixed-usage split only
+      // rearranges that plan's measured ratios, so it does not count.
+      const overrides = entry.basis || entry.sample;
       requireData(
         !overrides ||
           (entry.provisional &&

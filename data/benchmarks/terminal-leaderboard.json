@@ -96,6 +96,16 @@
     "historicalSnapshot": true
   },
   {
+    "model": "Gemini Helium",
+    "effort": "xhigh",
+    "harness": "Antigravity CLI",
+    "solved": 200,
+    "trials": 330,
+    "cost": 742.02,
+    "displayModel": "Gemini Helium · Xhigh",
+    "displayHarness": "Antigravity harness"
+  },
+  {
     "model": "GPT-6 Astra",
     "effort": "max",
     "harness": "Codex",
@@ -515,7 +525,7 @@
     "harness": "Muse Code",
     "solved": 49,
     "trials": 330,
-    "cost": 0
+    "cost": 2007.28
   },
   {
     "model": "Inkling Small 2",
