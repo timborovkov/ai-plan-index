@@ -1358,7 +1358,10 @@ try {
         emerging.searchParams.append("plans", name);
       emerging.searchParams.set(
         "runs",
-        JSON.stringify([["Muse Code Power", "Muse Wonder Full", "Max"]]),
+        JSON.stringify([
+          ["Muse Code Power", "Muse Wonder Full", "Max"],
+          ["Synthetic Go", "Kimi K3.1 Pro", "Max"],
+        ]),
       );
       await page.goto(emerging.href);
       await page.locator(".measured-results").waitFor();

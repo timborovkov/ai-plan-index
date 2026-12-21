@@ -289,6 +289,38 @@
     "costPerTrial": 3.84748488150682
   },
   {
+    "model": "Gemini Helium",
+    "effort": "High",
+    "fraction": 0.580808080808081,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 2.444981110509091
+  },
+  {
+    "model": "Gemini Helium",
+    "effort": "Medium",
+    "fraction": 0.393939393939394,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 1.3024010202534093
+  },
+  {
+    "model": "Gemini Helium",
+    "effort": "Low",
+    "fraction": 0.095959595959596,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 0.24082642943409094
+  },
+  {
+    "model": "Gemini Helium",
+    "effort": "Minimal",
+    "fraction": 0.0707070707070707,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 0.16350083863295456
+  },
+  {
     "model": "Gemini 4 Hydrogen",
     "effort": "High",
     "fraction": 0.560606060606061,
@@ -466,6 +498,14 @@
     "harness": "mini-SWE-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
     "costPerTrial": 1.257477209543897
+  },
+  {
+    "model": "DeepSeek V4.1 Flash 1214",
+    "effort": "High",
+    "fraction": 0.525252525252525,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 1.2217853149539595
   },
   {
     "model": "Gemini 4 Hydrogen",
@@ -916,5 +956,29 @@
     "costPerTrial": 0.8996948992724239,
     "harness": "mini-SWE-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+    "model": "DeepSeek V4 Pro 0813",
+    "effort": "High",
+    "fraction": 0.0606060606060606,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 1.5767060073032277
+  },
+  {
+    "model": "DeepSeek V4 Pro 0813",
+    "effort": "Non-reasoning",
+    "fraction": 0.0151515151515152,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 2.5806999632314884
+  },
+  {
+    "model": "Kimi K2.7 Code",
+    "effort": "Default",
+    "fraction": 0.0101010101010101,
+    "harness": "mini-SWE-agent",
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "costPerTrial": 3.0520150096413983
   }
 ]

@@ -48,6 +48,22 @@
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
+    "model": "Claude Opus 5.5",
+    "effort": "Medium",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 47,
+    "components": {
+      "frontier": 26,
+      "terminal": 54,
+      "atlas": 61
+    },
+    "costPerTask": 1.88,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
     "model": "Claude Sonnet 5.5",
     "effort": "Max",
     "harness": "Claude Code",
@@ -61,6 +77,22 @@
     "costPerTask": 11.4,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-claude-code",
     "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Sonnet 5.5",
+    "effort": "Medium",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 29,
+    "components": {
+      "frontier": 12,
+      "terminal": 34,
+      "atlas": 43
+    },
+    "costPerTask": 0.63,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -553,6 +585,22 @@
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
+    "model": "Kimi K3.1 Pro",
+    "effort": "High",
+    "harness": "Kimi Code CLI",
+    "settings": "",
+    "score": 39,
+    "components": {
+      "frontier": 17,
+      "terminal": 43,
+      "atlas": 57
+    },
+    "costPerTask": 2.5,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
     "model": "GLM-5.3-Flash",
     "effort": "Max",
     "harness": "Kimi Code CLI",
@@ -662,6 +710,38 @@
     "costPerTask": 1.02,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-muse-code",
     "checked": "2026-12-05",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Mistral 5 Flash",
+    "effort": "Max",
+    "harness": "Mistral Vibe",
+    "settings": "",
+    "score": 43,
+    "components": {
+      "frontier": 25,
+      "terminal": 47,
+      "atlas": 58
+    },
+    "costPerTask": 0.67,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Mistral 5 Nano",
+    "effort": "Max",
+    "harness": "Mistral Vibe",
+    "settings": "",
+    "score": 31,
+    "components": {
+      "frontier": 19,
+      "terminal": 26,
+      "atlas": 48
+    },
+    "costPerTask": 0.35,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -1031,6 +1111,22 @@
     "costPerTask": 0.43,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/deepseek-harness-vs-grok-build",
     "checked": "2026-12-16",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "DeepSeek V4.1 Flash 1214",
+    "effort": "High",
+    "harness": "DeepSeek Harness",
+    "settings": "",
+    "score": 47,
+    "components": {
+      "frontier": 25,
+      "terminal": 55,
+      "atlas": 59
+    },
+    "costPerTask": 0.36,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-21",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {

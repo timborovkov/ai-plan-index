@@ -156,7 +156,7 @@ try {
         blockers: pointEvidenceBlockers(p),
       })),
     );
-    assert.equal(points.length, 12);
+    assert.equal(points.length, 16);
     for (const model of [
       "Gemini Helium",
       "Gemini 4 Hydrogen",
@@ -165,7 +165,7 @@ try {
       const targets = points.filter((p) => p.model === model);
       assert.equal(
         targets.length,
-        { "Gemini Helium": 1, "Gemini 4 Hydrogen": 4, "Gemini 4 Carbon": 3 }[
+        { "Gemini Helium": 5, "Gemini 4 Hydrogen": 4, "Gemini 4 Carbon": 3 }[
           model
         ],
       );

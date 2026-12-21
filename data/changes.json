@@ -1,6 +1,21 @@
 [
   {
     "date": "2026-12-21",
+    "subject": "Intelligence Index v5.1",
+    "change": "Task costs for every published effort, not just the top one"
+  },
+  {
+    "date": "2026-12-21",
+    "subject": "Coding Agent Index",
+    "change": "Mistral 5 Flash and Nano, DeepSeek 1214 High and four more runs"
+  },
+  {
+    "date": "2026-12-21",
+    "subject": "Gemini Helium and DeepSeek",
+    "change": "FrontierCode and Terminal-Bench runs at more efforts"
+  },
+  {
+    "date": "2026-12-21",
     "subject": "New plan tiers",
     "change": "Ten added, including Amp Megawatt 100 and six team plans"
   },

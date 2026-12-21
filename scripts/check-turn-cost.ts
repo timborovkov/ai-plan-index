@@ -250,7 +250,12 @@ try {
       fullPage: true,
     });
     await page.goto(
-      "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turns&plans=OpenCode+Go+Plus",
+      // Pin the Kimi run: with nothing paired, the default level would follow
+      // whichever model has a run nearest the common effort.
+      "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turns&plans=OpenCode+Go+Plus&runs=" +
+        encodeURIComponent(
+          JSON.stringify([["OpenCode Go Plus", "Kimi K3.1 Pro", "Max"]]),
+        ),
     );
     const openCode = page.locator('[data-editor-plan="OpenCode Go Plus"]');
     assert.match(await openCode.innerText(), /T3 turns unavailable/);

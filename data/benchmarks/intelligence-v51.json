@@ -11,7 +11,7 @@
     "model": "Claude Fable 5.2",
     "effort": "Xhigh",
     "score": 58.985009,
-    "costPerTask": null,
+    "costPerTask": 18.259961,
     "source": "https://artificialanalysis.ai/models/claude-fable-5-2-xhigh",
     "configuration": "Claude Fable 5.2 (Xhigh, Default Fallback)"
   },
@@ -19,7 +19,7 @@
     "model": "Claude Fable 5.2",
     "effort": "High",
     "score": 58.053397,
-    "costPerTask": null,
+    "costPerTask": 11.003059,
     "source": "https://artificialanalysis.ai/models/claude-fable-5-2-high",
     "configuration": "Claude Fable 5.2 (High, Default Fallback)"
   },
@@ -27,7 +27,7 @@
     "model": "Claude Fable 5.2",
     "effort": "Medium",
     "score": 53.53764,
-    "costPerTask": null,
+    "costPerTask": 4.611611,
     "source": "https://artificialanalysis.ai/models/claude-fable-5-2-medium",
     "configuration": "Claude Fable 5.2 (Medium, Default Fallback)"
   },
@@ -35,7 +35,7 @@
     "model": "Claude Fable 5.2",
     "effort": "Low",
     "score": 50.642165,
-    "costPerTask": null,
+    "costPerTask": 3.740069,
     "source": "https://artificialanalysis.ai/models/claude-fable-5-2-low",
     "configuration": "Claude Fable 5.2 (Low, Default Fallback)"
   },
@@ -51,7 +51,7 @@
     "model": "Claude Haiku 5.5",
     "effort": "Xhigh",
     "score": 31.206459,
-    "costPerTask": null,
+    "costPerTask": 1.328869,
     "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-xhigh",
     "configuration": "Claude Haiku 5.5 (Xhigh)"
   },
@@ -59,7 +59,7 @@
     "model": "Claude Haiku 5.5",
     "effort": "High",
     "score": 26.263438,
-    "costPerTask": null,
+    "costPerTask": 0.836454,
     "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-high",
     "configuration": "Claude Haiku 5.5 (High)"
   },
@@ -67,7 +67,7 @@
     "model": "Claude Haiku 5.5",
     "effort": "Medium",
     "score": 22.104969,
-    "costPerTask": null,
+    "costPerTask": 0.46257,
     "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-medium",
     "configuration": "Claude Haiku 5.5 (Medium)"
   },
@@ -75,7 +75,7 @@
     "model": "Claude Haiku 5.5",
     "effort": "Low",
     "score": 17.169562,
-    "costPerTask": null,
+    "costPerTask": 0.184424,
     "source": "https://artificialanalysis.ai/models/claude-haiku-5-5-low",
     "configuration": "Claude Haiku 5.5 (Low)"
   },
@@ -91,7 +91,7 @@
     "model": "Claude Opus 5.5",
     "effort": "Xhigh",
     "score": 53.572904,
-    "costPerTask": null,
+    "costPerTask": 7.398022,
     "source": "https://artificialanalysis.ai/models/claude-opus-5-5-xhigh",
     "configuration": "Claude Opus 5.5 (Xhigh, Default Fallback)"
   },
@@ -99,7 +99,7 @@
     "model": "Claude Opus 5.5",
     "effort": "High",
     "score": 47.641997,
-    "costPerTask": null,
+    "costPerTask": 4.166622,
     "source": "https://artificialanalysis.ai/models/claude-opus-5-5-high",
     "configuration": "Claude Opus 5.5 (High, Default Fallback)"
   },
@@ -107,7 +107,7 @@
     "model": "Claude Opus 5.5",
     "effort": "Medium",
     "score": 44.707579,
-    "costPerTask": null,
+    "costPerTask": 2.911699,
     "source": "https://artificialanalysis.ai/models/claude-opus-5-5-medium",
     "configuration": "Claude Opus 5.5 (Medium, Default Fallback)"
   },
@@ -115,7 +115,7 @@
     "model": "Claude Opus 5.5",
     "effort": "Low",
     "score": 31.766515,
-    "costPerTask": null,
+    "costPerTask": 1.164315,
     "source": "https://artificialanalysis.ai/models/claude-opus-5-5-low",
     "configuration": "Claude Opus 5.5 (Low, Default Fallback)"
   },
@@ -131,7 +131,7 @@
     "model": "Claude Sonnet 5.5",
     "effort": "Xhigh",
     "score": 46.395217,
-    "costPerTask": null,
+    "costPerTask": 4.963604,
     "source": "https://artificialanalysis.ai/models/claude-sonnet-5-5-xhigh",
     "configuration": "Claude Sonnet 5.5 (Xhigh, Default Fallback)"
   },
@@ -139,7 +139,7 @@
     "model": "Claude Sonnet 5.5",
     "effort": "High",
     "score": 37.666888,
-    "costPerTask": null,
+    "costPerTask": 1.979595,
     "source": "https://artificialanalysis.ai/models/claude-sonnet-5-5-high",
     "configuration": "Claude Sonnet 5.5 (High, Default Fallback)"
   },
@@ -147,7 +147,7 @@
     "model": "Claude Sonnet 5.5",
     "effort": "Medium",
     "score": 27.870125,
-    "costPerTask": null,
+    "costPerTask": 0.941224,
     "source": "https://artificialanalysis.ai/models/claude-sonnet-5-5-medium",
     "configuration": "Claude Sonnet 5.5 (Medium, Default Fallback)"
   },
@@ -155,7 +155,7 @@
     "model": "Claude Sonnet 5.5",
     "effort": "Low",
     "score": 23.091545,
-    "costPerTask": null,
+    "costPerTask": 0.628405,
     "source": "https://artificialanalysis.ai/models/claude-sonnet-5-5-low",
     "configuration": "Claude Sonnet 5.5 (Low, Default Fallback)"
   },
@@ -171,7 +171,7 @@
     "model": "DeepSeek V4.1 Flash 1214",
     "effort": "High",
     "score": 35.58955,
-    "costPerTask": null,
+    "costPerTask": 0.959438,
     "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1214-high",
     "configuration": "DeepSeek V4.1 Flash 1214 (High)"
   },
@@ -196,7 +196,7 @@
     "model": "GLM 5.4",
     "effort": "Low",
     "score": 26.548213,
-    "costPerTask": null,
+    "costPerTask": 3.465783,
     "source": "https://artificialanalysis.ai/models/glm-5-4-low",
     "configuration": "GLM-5.4 (Low)"
   },
@@ -212,7 +212,7 @@
     "model": "GPT-6 Luna",
     "effort": "Xhigh",
     "score": 20.57059,
-    "costPerTask": null,
+    "costPerTask": 0.160023,
     "source": "https://artificialanalysis.ai/models/gpt-6-luna-xhigh",
     "configuration": "GPT-6 Luna (Xhigh)"
   },
@@ -220,7 +220,7 @@
     "model": "GPT-6 Luna",
     "effort": "High",
     "score": 18.771494,
-    "costPerTask": null,
+    "costPerTask": 0.105925,
     "source": "https://artificialanalysis.ai/models/gpt-6-luna-high",
     "configuration": "GPT-6 Luna (High)"
   },
@@ -228,7 +228,7 @@
     "model": "GPT-6 Luna",
     "effort": "Medium",
     "score": 16.2769,
-    "costPerTask": null,
+    "costPerTask": 0.052368,
     "source": "https://artificialanalysis.ai/models/gpt-6-luna-medium",
     "configuration": "GPT-6 Luna (Medium)"
   },
@@ -236,7 +236,7 @@
     "model": "GPT-6 Luna",
     "effort": "Low",
     "score": 8.924925,
-    "costPerTask": null,
+    "costPerTask": 0.004834,
     "source": "https://artificialanalysis.ai/models/gpt-6-luna-low",
     "configuration": "GPT-6 Luna (Low)"
   },
@@ -244,7 +244,7 @@
     "model": "GPT-6 Luna",
     "effort": "None",
     "score": 8.996416,
-    "costPerTask": null,
+    "costPerTask": 0.160265,
     "source": "https://artificialanalysis.ai/models/gpt-6-luna-non-reasoning",
     "configuration": "GPT-6 Luna (Non-reasoning)"
   },
@@ -260,7 +260,7 @@
     "model": "GPT-6.1 Terra",
     "effort": "Xhigh",
     "score": 41.06866,
-    "costPerTask": null,
+    "costPerTask": 0.459187,
     "source": "https://artificialanalysis.ai/models/gpt-6-1-terra-xhigh",
     "configuration": "GPT-6.1 Terra (Xhigh)"
   },
@@ -268,7 +268,7 @@
     "model": "GPT-6.1 Terra",
     "effort": "High",
     "score": 37.931279,
-    "costPerTask": null,
+    "costPerTask": 0.312065,
     "source": "https://artificialanalysis.ai/models/gpt-6-1-terra-high",
     "configuration": "GPT-6.1 Terra (High)"
   },
@@ -276,7 +276,7 @@
     "model": "GPT-6.1 Terra",
     "effort": "Medium",
     "score": 33.69831,
-    "costPerTask": null,
+    "costPerTask": 0.203669,
     "source": "https://artificialanalysis.ai/models/gpt-6-1-terra-medium",
     "configuration": "GPT-6.1 Terra (Medium)"
   },
@@ -284,7 +284,7 @@
     "model": "GPT-6.1 Terra",
     "effort": "Low",
     "score": 25.024218,
-    "costPerTask": null,
+    "costPerTask": 0.078271,
     "source": "https://artificialanalysis.ai/models/gpt-6-1-terra-low",
     "configuration": "GPT-6.1 Terra (Low)"
   },
@@ -292,7 +292,7 @@
     "model": "GPT-6.1 Terra",
     "effort": "None",
     "score": 28.208935,
-    "costPerTask": null,
+    "costPerTask": 0.269397,
     "source": "https://artificialanalysis.ai/models/gpt-6-1-terra-non-reasoning",
     "configuration": "GPT-6.1 Terra (Non-reasoning)"
   },
@@ -308,7 +308,7 @@
     "model": "GPT-6.2 Sol",
     "effort": "Xhigh",
     "score": 51.794142,
-    "costPerTask": null,
+    "costPerTask": 0.732619,
     "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-xhigh",
     "configuration": "GPT-6.2 Sol (Xhigh)"
   },
@@ -316,7 +316,7 @@
     "model": "GPT-6.2 Sol",
     "effort": "High",
     "score": 51.059478,
-    "costPerTask": null,
+    "costPerTask": 0.648327,
     "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-high",
     "configuration": "GPT-6.2 Sol (High)"
   },
@@ -324,7 +324,7 @@
     "model": "GPT-6.2 Sol",
     "effort": "Medium",
     "score": 47.894212,
-    "costPerTask": null,
+    "costPerTask": 0.473636,
     "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-medium",
     "configuration": "GPT-6.2 Sol (Medium)"
   },
@@ -332,7 +332,7 @@
     "model": "GPT-6.2 Sol",
     "effort": "Low",
     "score": 35.912564,
-    "costPerTask": null,
+    "costPerTask": 0.220118,
     "source": "https://artificialanalysis.ai/models/gpt-6-2-sol-low",
     "configuration": "GPT-6.2 Sol (Low)"
   },
@@ -348,7 +348,7 @@
     "model": "GPT-6.3 Astra",
     "effort": "Xhigh",
     "score": 58.929403,
-    "costPerTask": null,
+    "costPerTask": 3.366667,
     "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-xhigh",
     "configuration": "GPT-6.3 Astra (Xhigh)"
   },
@@ -356,7 +356,7 @@
     "model": "GPT-6.3 Astra",
     "effort": "High",
     "score": 57.63996,
-    "costPerTask": null,
+    "costPerTask": 2.391623,
     "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-high",
     "configuration": "GPT-6.3 Astra (High)"
   },
@@ -364,7 +364,7 @@
     "model": "GPT-6.3 Astra",
     "effort": "Medium",
     "score": 53.678772,
-    "costPerTask": null,
+    "costPerTask": 1.204637,
     "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-medium",
     "configuration": "GPT-6.3 Astra (Medium)"
   },
@@ -372,7 +372,7 @@
     "model": "GPT-6.3 Astra",
     "effort": "Low",
     "score": 38.628253,
-    "costPerTask": null,
+    "costPerTask": 0.407715,
     "source": "https://artificialanalysis.ai/models/gpt-6-3-astra-low",
     "configuration": "GPT-6.3 Astra (Low)"
   },
@@ -388,7 +388,7 @@
     "model": "Gemini 4 Carbon",
     "effort": "Medium",
     "score": 53.394654,
-    "costPerTask": null,
+    "costPerTask": 7.526251,
     "source": "https://artificialanalysis.ai/models/gemini-4-carbon-medium",
     "configuration": "Gemini 4 Carbon (Medium)"
   },
@@ -396,7 +396,7 @@
     "model": "Gemini 4 Carbon",
     "effort": "Low",
     "score": 50.217172,
-    "costPerTask": null,
+    "costPerTask": 8.010828,
     "source": "https://artificialanalysis.ai/models/gemini-4-carbon-low",
     "configuration": "Gemini 4 Carbon (Low)"
   },
@@ -413,7 +413,7 @@
     "model": "Gemini 4 Hydrogen",
     "effort": "High",
     "score": 46.77283,
-    "costPerTask": null,
+    "costPerTask": 2.165377,
     "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen-high",
     "configuration": "Gemini 4 Hydrogen (High)"
   },
@@ -421,7 +421,7 @@
     "model": "Gemini 4 Hydrogen",
     "effort": "Medium",
     "score": 35.980428,
-    "costPerTask": null,
+    "costPerTask": 0.902517,
     "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen-medium",
     "configuration": "Gemini 4 Hydrogen (Medium)"
   },
@@ -429,7 +429,7 @@
     "model": "Gemini 4 Hydrogen",
     "effort": "Low",
     "score": 22.030292,
-    "costPerTask": null,
+    "costPerTask": 0.410495,
     "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen-low",
     "configuration": "Gemini 4 Hydrogen (Low)"
   },
@@ -445,7 +445,7 @@
     "model": "Gemini 4 Neon",
     "effort": "High",
     "score": 56.831846,
-    "costPerTask": null,
+    "costPerTask": 4.388681,
     "source": "https://artificialanalysis.ai/models/gemini-4-neon-high",
     "configuration": "Gemini 4 Neon (High)"
   },
@@ -453,7 +453,7 @@
     "model": "Gemini 4 Neon",
     "effort": "Medium",
     "score": 50.507851,
-    "costPerTask": null,
+    "costPerTask": 2.179296,
     "source": "https://artificialanalysis.ai/models/gemini-4-neon-medium",
     "configuration": "Gemini 4 Neon (Medium)"
   },
@@ -461,7 +461,7 @@
     "model": "Gemini 4 Neon",
     "effort": "Low",
     "score": 38.796478,
-    "costPerTask": null,
+    "costPerTask": 1.016435,
     "source": "https://artificialanalysis.ai/models/gemini-4-neon-low",
     "configuration": "Gemini 4 Neon (Low)"
   },
@@ -477,7 +477,7 @@
     "model": "Gemini Helium",
     "effort": "High",
     "score": 49.811029,
-    "costPerTask": null,
+    "costPerTask": 2.280243,
     "source": "https://artificialanalysis.ai/models/gemini-helium-high",
     "configuration": "Gemini Helium (High)"
   },
@@ -485,7 +485,7 @@
     "model": "Gemini Helium",
     "effort": "Medium",
     "score": 39.924535,
-    "costPerTask": null,
+    "costPerTask": 0.909032,
     "source": "https://artificialanalysis.ai/models/gemini-helium-medium",
     "configuration": "Gemini Helium (Medium)"
   },
@@ -493,7 +493,7 @@
     "model": "Gemini Helium",
     "effort": "Low",
     "score": 25.109152,
-    "costPerTask": null,
+    "costPerTask": 0.209306,
     "source": "https://artificialanalysis.ai/models/gemini-helium-low",
     "configuration": "Gemini Helium (Low)"
   },
@@ -501,7 +501,7 @@
     "model": "Gemini Helium",
     "effort": "Minimal",
     "score": 20.878649,
-    "costPerTask": null,
+    "costPerTask": 0.149923,
     "source": "https://artificialanalysis.ai/models/gemini-helium-minimal",
     "configuration": "Gemini Helium (Minimal)"
   },
@@ -517,7 +517,7 @@
     "model": "Grok 4.7",
     "effort": "High",
     "score": 33.307066,
-    "costPerTask": null,
+    "costPerTask": 11.311905,
     "source": "https://artificialanalysis.ai/models/grok-4-7-high",
     "configuration": "Grok 4.7 (High)"
   },
@@ -525,7 +525,7 @@
     "model": "Grok 4.7",
     "effort": "Low",
     "score": 27.813348,
-    "costPerTask": null,
+    "costPerTask": 4.276149,
     "source": "https://artificialanalysis.ai/models/grok-4-7-low",
     "configuration": "Grok 4.7 (Low)"
   },
@@ -558,7 +558,7 @@
     "model": "MiniMax M4",
     "effort": "Low",
     "score": 36.881847,
-    "costPerTask": null,
+    "costPerTask": 1.492854,
     "source": "https://artificialanalysis.ai/models/minimax-m4-low",
     "configuration": "MiniMax-M4 (Low)"
   },
@@ -600,7 +600,7 @@
     "model": "Muse Wonder",
     "effort": "High",
     "score": 36.136258,
-    "costPerTask": null,
+    "costPerTask": 5.209641,
     "source": "https://artificialanalysis.ai/models/muse-wonder-high",
     "configuration": "Muse Wonder (High)"
   },
