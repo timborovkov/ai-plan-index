@@ -845,7 +845,7 @@ const changeDay = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
   timeZone: "UTC",
 });
-function changeLine(note: IndexData["changes"][number]) {
+function changeLine(note: IndexData["changes"][number], brief = false) {
   const text =
     '<time datetime="' +
     esc(note.date) +
@@ -853,8 +853,8 @@ function changeLine(note: IndexData["changes"][number]) {
     esc(changeDay.format(new Date(note.date))) +
     "</time> <b>" +
     esc(note.subject) +
-    "</b> " +
-    esc(note.change);
+    "</b>" +
+    (brief ? "" : " " + esc(note.change));
   return note.plan
     ? '<a href="#plans" data-model-plan="' +
         esc(note.plan) +
@@ -872,11 +872,16 @@ function renderChanges() {
   $("recentChanges").hidden = !recent.length;
   $("recentChanges").innerHTML =
     '<span class="recent-changes-label">Recent changes</span>' +
-    recent.slice(0, 3).map(changeLine).join("") +
+    recent
+      .slice(0, 3)
+      .map((note) => changeLine(note, true))
+      .join("") +
     '<a class="recent-changes-all" href="#sources">All changes</a>';
   $("changeLog").hidden = !data.changes.length;
   $("changeLogList").innerHTML =
-    "<li>" + data.changes.map(changeLine).join("</li><li>") + "</li>";
+    "<li>" +
+    data.changes.map((note) => changeLine(note)).join("</li><li>") +
+    "</li>";
 }
 
 $("findHostedBudget").addEventListener("click", () => {

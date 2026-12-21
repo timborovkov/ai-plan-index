@@ -29,8 +29,8 @@ try {
       *{box-sizing:border-box}body{margin:0;padding:54px 64px;background:#ffd84d;color:#17140a;font:24px Geist}
       header{display:flex;align-items:center;gap:12px;border-bottom:3px solid #17140a;padding-bottom:22px;font:600 28px Bricolage;font-stretch:90%;letter-spacing:-.02em}
       header svg{width:30px;height:30px;fill:#17140a}header svg circle{fill:#ffd84d}
-      header::after{content:"";margin-left:auto;width:22px;height:22px;border-radius:50%;background:#f3f5f8;box-shadow:inset 0 2px 3px #0003}
-      h1{font:700 92px/.96 Bricolage;font-stretch:80%;letter-spacing:-.04em;max-width:1000px;margin:50px 0 22px;text-wrap:balance}
+      header::after{content:"";margin-left:auto;width:22px;height:22px;border-radius:50%;background:#ffffff;box-shadow:inset 0 2px 3px #0003}
+      h1{font:800 92px/.96 Bricolage;font-stretch:80%;letter-spacing:-.012em;max-width:1000px;margin:50px 0 22px;text-wrap:balance}
       p{max-width:860px;color:#3d3613;font-size:28px;line-height:1.38;margin:0}footer{position:absolute;bottom:42px;left:64px;font-size:22px;font-weight:500}
     </style><header><svg viewBox="0 0 24 24"><path d="M3 4.5h10.2L21 12l-7.8 7.5H3z"/><circle cx="8" cy="12" r="1.9"/></svg>Tim’s AI Plan Index</header><h1>${title}</h1><p>${description}</p>
     <footer>By Tim Borovkov · plans.timb.dev</footer>`);

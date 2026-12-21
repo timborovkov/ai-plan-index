@@ -282,7 +282,6 @@ const decidePriorities: Record<
     title: string;
     hint: string;
     why: string;
-    plain: string;
   }
 > = {
   balanced: {
@@ -291,8 +290,6 @@ const decidePriorities: Record<
     title: "If you want a balance",
     hint: "Near-top capability with the most work per month.",
     why: "It covers the most work per month among plans scoring at least 85% of the best score you can afford.",
-    plain:
-      "Stays within 15% of the best score your budget reaches, then takes whatever covers the most work.",
   },
   capable: {
     floor: 0.95,
@@ -300,8 +297,6 @@ const decidePriorities: Record<
     title: "If you want the most capable model",
     hint: "Choose this when the hardest problems matter more than volume.",
     why: "It covers the most work per month among plans scoring within 5% of the best score you can afford.",
-    plain:
-      "Stays within 5% of the best score your budget reaches. Top models at high reasoning levels use up a plan quickly.",
   },
   volume: {
     floor: 0.75,
@@ -309,8 +304,6 @@ const decidePriorities: Record<
     title: "If you want the most work done",
     hint: "Choose this for a high volume of routine tasks.",
     why: "It covers the most work per month among plans scoring at least 75% of the best score you can afford.",
-    plain:
-      "Accepts a model within 25% of the best score, then takes whatever covers the most work.",
   },
 };
 function decidePriority() {
@@ -758,14 +751,10 @@ function renderDecidePick(
         ", within 15%.</b>"
       : "") +
     (pick.row
-      ? " Usage: " +
-        decideEvidenceLabel(pick).replace(
-          /^(<a[^>]*>)?(\w)/,
-          (_, a = "", c) => a + c.toLowerCase(),
-        ) +
-        "."
-      : "") +
-    "</p>" +
+      ? '</p><details class="shelf-evidence"><summary>How the usage is estimated</summary><p>' +
+        decideEvidenceLabel(pick) +
+        ".</p></details>"
+      : "</p>") +
     '<div class="shelf-actions">' +
     link(
       pick.plan.src,
@@ -1302,7 +1291,7 @@ function renderDecideOpen(
     " points " +
     (points >= 0 ? "higher" : "lower") +
     "</b>.</p>" +
-    "<p>The reason is subsidy. Frontier labs sell subscription usage far below their own API prices" +
+    "<details><summary>Why</summary><p>The reason is subsidy. Frontier labs sell subscription usage far below their own API prices" +
     (closedPick.multiple
       ? ": this plan includes about " +
         esc(decideMultipleText(closedPick.multiple)) +
@@ -1324,7 +1313,7 @@ function renderDecideOpen(
     (decideWorkUnit() === "turns"
       ? "API cost of an average T3 Code turn on that model"
       : "measured API cost of a benchmark task") +
-    " at the provider’s list prices.</p>";
+    " at the provider’s list prices.</p></details>";
 }
 
 let decideShowAll = false;
@@ -1398,7 +1387,6 @@ function renderDecide() {
       : [],
   );
   renderDecideTradeoffs(options, pick, evaluation, priority);
-  $("decidePriorityHint").textContent = decidePriorities[priority].plain;
   const turns = decideWorkUnit() === "turns";
   $("decideUnitTerm").textContent = "Cost per " + decideNoun().one;
   $("decideUnitLead").textContent = turns
@@ -1474,18 +1462,17 @@ function renderDecide() {
     (evaluation === "overall"
       ? "an overall score"
       : "a " + decideEvaluationNames[evaluation] + " score") +
-    ". Each plan is shown at three levels of capability on the same scale: the work a month covers there, and the model and reasoning level that gets it. Open a row for every model on the plan." +
+    ". Open a row for every model on the plan." +
     (evaluation === "terminal"
       ? " Only runs in the shared mini-swe-agent harness count here, so every model is scored the same way."
       : "");
   $("decideUnknown").innerHTML = unscored.length
-    ? "No score on this benchmark yet: " +
-      unscored
-        .slice(0, 14)
-        .map((plan) => esc(plan.name))
-        .join(", ") +
-      (unscored.length > 14 ? " and " + (unscored.length - 14) + " more" : "") +
-      "."
+    ? "<details><summary>" +
+      unscored.length +
+      (unscored.length === 1 ? " plan has" : " plans have") +
+      " no score on this benchmark yet</summary><p>" +
+      unscored.map((plan) => esc(plan.name)).join(", ") +
+      ".</p></details>"
     : "";
   renderDecideOpen(budget, evaluation, pick, options);
 }

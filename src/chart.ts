@@ -865,14 +865,13 @@ function selectedPointComparison() {
   const selected = [...(scoreHighlights?.keys() ?? [])].map((key) =>
     plottedScorePoints.find((p) => scorePointKey(p) === key),
   );
+  if (!selected.length) return "";
   if (selected.length !== 2)
     return (
       '<p class="selection-hint">' +
       (selected.length > 2
         ? "Keep two points selected to compare them."
-        : "Select " +
-          (selected.length ? "one more point" : "two points") +
-          " to compare them.") +
+        : "Select one more point to compare them.") +
       "</p>"
     );
   const [a, b] = selected;
@@ -1763,7 +1762,7 @@ function scoreModelControls(
     ">Monthly fee</option></select></label>" +
     '<div class="score-key">' +
     cards +
-    '</div><button type="button" class="rank-add text-button">Add or remove plans <span aria-hidden="true">+</span></button><small class="score-control-note">Choose a model and reasoning level for each plan.</small></section>'
+    '</div><button type="button" class="rank-add text-button">Add or remove plans <span aria-hidden="true">+</span></button></section>'
   );
 }
 function layoutScoreDetails() {
@@ -4599,12 +4598,8 @@ function renderScoreFigure(
     esc(axisLabel) +
     "</div>" +
     mobileLegend +
-    (alternatives.length
-      ? '<p class="levels-caption">' +
-        (["attemptCost", "fee"].includes(metric)
-          ? "Lines connect reasoning levels of the same model and testing setup."
-          : "Lines connect levels using the same allowance source. Dashed lines reuse an allowance across levels.") +
-        "</p>"
+    (alternatives.length && !["attemptCost", "fee"].includes(metric)
+      ? '<p class="levels-caption">Dashed lines reuse an allowance across levels.</p>'
       : "") +
     "</div>" +
     (subscriptionCost ? scoreOnlyRail(incomplete) : "") +

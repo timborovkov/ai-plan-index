@@ -276,6 +276,11 @@ function refreshMobileTable(bodyId: string) {
     row.setAttribute("role", "row");
     for (const cell of row.cells) {
       cell.setAttribute("role", "cell");
+      // A dash means no data: phone cards drop those cells instead of listing them.
+      cell.classList.toggle(
+        "is-blank",
+        cell.cellIndex > 0 && cell.textContent?.trim() === "—",
+      );
       const column = state.columns[cell.cellIndex];
       if (column && cell.colSpan === 1 && !cell.classList.contains("empty")) {
         cell.dataset.label = column.label;
@@ -520,10 +525,7 @@ function catalogCloud(plan: Plan) {
         ? "Cloud agents: verify access"
         : "";
   return label
-    ? '<small class="catalog-cloud">' +
-        esc(label) +
-        (plan.cloudNote ? " · " + esc(plan.cloudNote) : "") +
-        "</small>"
+    ? esc(label) + (plan.cloudNote ? " · " + esc(plan.cloudNote) : "")
     : "";
 }
 function catalogFact(title: string, body: string) {
@@ -579,6 +581,11 @@ function catalogDetail(
     "><summary" +
     restrictionHint +
     '>Sources and terms</summary><div class="catalog-strip"><dl>' +
+    catalogFact(
+      "Category",
+      esc(plan.audience || plan.cat) +
+        (plan.personalAgent ? " · " + esc(plan.personalAgent) : ""),
+    ) +
     catalogFact("Models", esc(plan.models)) +
     catalogFact(
       "Usage terms",
@@ -621,8 +628,8 @@ function renderTierChart() {
       String(button.dataset.tierMeasure === tierMeasure),
     );
   $("tierChartNote").textContent = byMultiple
-    ? "Included monthly usage at API prices, divided by the fee. Taller means more usage for each dollar."
-    : "What a month of included usage would cost at API prices. All three price points share one scale.";
+    ? "Included monthly usage at API prices, divided by the fee."
+    : "A month of included usage at API prices.";
   const groups = (
     [
       ["Around $20 a month", data.comparisons.starter],
@@ -776,6 +783,7 @@ function renderGuideCatalog() {
               "</span>"
             : "";
         const multiple = feeMultiple(plan, allowance);
+        const cloud = catalogCloud(plan);
         return (
           "<tr" +
           (isComparedPlan(plan.name) ? ' class="is-compared"' : "") +
@@ -784,11 +792,8 @@ function renderGuideCatalog() {
           '"><b class="record-primary catalog-plan-name">' +
           providerMark(plan.name) +
           planNameLink(plan.name) +
-          "</b><small>" +
-          esc(plan.audience || plan.cat) +
-          (plan.personalAgent ? " · " + esc(plan.personalAgent) : "") +
-          "</small>" +
-          catalogCloud(plan) +
+          "</b>" +
+          (cloud ? '<small class="catalog-cloud">' + cloud + "</small>" : "") +
           "</td>" +
           '<td class="num" data-sort-value="' +
           esc(plan.metered ? "" : (plan.price ?? "")) +
