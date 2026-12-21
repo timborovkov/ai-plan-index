@@ -2077,6 +2077,13 @@ try {
             ((!row.fixedAllowance &&
               item.effort !== row.sampleEffort &&
               !mixedTransfer &&
+              // Credit allowances modeled from a token mix apply at every
+              // effort, but only as a disclosed quota estimate.
+              !(
+                row.turnProjectionBasis === "token-mix" &&
+                !row.sampleEffort &&
+                $("allowEffortEstimates").checked
+              ) &&
               !(
                 "anchorId" in row &&
                 "projectionBasis" in row &&
