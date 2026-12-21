@@ -215,7 +215,9 @@ function renderBudgetRow(item: ReturnType<typeof budgetScenario<CapacityRow>>) {
         ? " · shared-quota estimate"
         : r.sampleEfforts?.length
           ? " · mixed " + r.sampleEfforts.join(" / ") + " quota estimate"
-          : " · allowance effort unreported"
+          : r.turnProjectionBasis === "token-mix" && tasks
+            ? " · token-mix estimate across efforts"
+            : " · allowance effort unreported"
       : "";
   const rate =
     money(r.price) +

@@ -3160,7 +3160,16 @@ function usageEstimateGap(item: ScoreScenario | undefined, metric: string) {
     return "The subscription allowance is not quantified for this model; monthly usage cannot be estimated.";
   if (row.taskCostComparable === false)
     return "The allowance and task measurements use incompatible API rates.";
-  if (!allowanceMatches(row, effort) && row.turnProjectionBasis !== "token-mix")
+  const tokenMixUsage =
+    row.turnProjectionBasis === "token-mix" &&
+    ["turns", "turnCost", "value"].includes(metric);
+  if (!allowanceMatches(row, effort) && tokenMixEstimate(row) && !tokenMixUsage)
+    return (
+      "This allowance is modeled from published credits with an assumed token mix and has no reasoning level. Enable “Include quota estimates” in usage assumptions to apply it at " +
+      esc(effort) +
+      "."
+    );
+  if (!allowanceMatches(row, effort) && !tokenMixUsage)
     return (
       "Allowance measured at " +
       esc(
@@ -3264,7 +3273,7 @@ function subscriptionProjectionMethod(row: ComparableAllowance) {
       " · " +
       esc(row.method || "") +
       "</p>" +
-      "<p>Turn off “Include quota estimates” in usage assumptions to hide estimated allowances.</p>"
+      "<p>Turn off “Include quota estimates” in usage assumptions to hide these allowances on benchmark-task axes. Monthly T3 turns, cost per turn and API value always use the token-mix model.</p>"
     );
   if (row.projectionBasis !== "subscription-value-ratio") return "";
   return (

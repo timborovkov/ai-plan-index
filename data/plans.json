@@ -469,18 +469,17 @@
   {
     "name": "Factory Teams",
     "cat": "Coding tools",
-    "price": 40,
-    "billingUnit": "seat",
+    "price": 100,
     "src": "https://factory.com/pricing",
     "currency": "USD",
     "credit": null,
     "cloud": "Hosted",
     "dictation": "—",
     "models": "Multi-provider model selection; bring your own inference supported",
-    "usage": "Pro usage for each member. $40 per member plus $60 per team each month.",
+    "usage": "Pro usage for each member. $60 per team plus $40 per member each month, so $100 for one member; each additional member adds $40, up to 10.",
     "extras": "Up to 10 seats with centralized billing. Cloud and local background agents; app, CLI and SDK.",
     "feature": "https://docs.factory.com/environments/run-droids",
-    "audience": "Team seat"
+    "audience": "Team workspace"
   },
   {
     "name": "Factory Max",
