@@ -2353,7 +2353,10 @@ select.control[data-menu-open] { background-image: url("data:image/svg+xml,%3Csv
 .plan-filters .plan-budget { flex: 1 1 100%; order: -1; display: grid; gap: .3rem; color: var(--muted); font-size: var(--text-caption); }
 .plan-budgets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .plan-budgets button {
-  display: inline-flex; align-items: baseline; gap: 7px; min-block-size: 38px; padding: 6px 14px;
+  /* A grid keeps the label and count on one baseline and still centres that
+     line in the chip; flex baseline alignment pins it to the top edge. */
+  display: inline-grid; grid-auto-flow: column; align-items: baseline; align-content: center; justify-content: center;
+  column-gap: 7px; min-block-size: 38px; padding: 6px 14px;
   border: 1px solid var(--control-border); border-radius: 999px; background: var(--surface); color: var(--ink);
   font: var(--weight-medium) var(--text-ui)/1.2 var(--ui); font-variant-numeric: tabular-nums; white-space: nowrap;
   transition: background-color .12s, border-color .12s;
