@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-21",
+    "subject": "Z.ai Coding Team",
+    "change": "GLM-5.3 Flash allowances added for Standard and Premium seats"
+  },
+  {
+    "date": "2026-12-21",
     "subject": "Z.ai Coding plans",
     "change": "Credit allowances plotted at every effort as token-mix estimates"
   },
