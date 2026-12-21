@@ -188,6 +188,9 @@ for (const [section, [title, description]] of Object.entries(routes)) {
   );
   for (const home of section === "decide" ? [false, true] : [false]) {
     const base = home ? "./" : "../";
+    // Icons and llms.txt can be fetched after the app rewrites the address
+    // (for example / to /decide/), so they resolve from the site root.
+    const rootPath = publicRoot.pathname;
     const directory = home ? dist : new URL(section + "/", dist);
     await mkdir(directory, { recursive: true });
     const image = new URL("social/" + section + ".png", publicRoot).href;
@@ -199,14 +202,14 @@ for (const [section, [title, description]] of Object.entries(routes)) {
       canonical +
       '">' +
       '<link rel="icon" href="' +
-      base +
+      rootPath +
       'favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="icon" href="' +
-      base +
+      rootPath +
       'favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="' +
-      base +
+      rootPath +
       'apple-touch-icon.png">' +
       '<link rel="describedby" href="' +
-      base +
+      rootPath +
       'llms.txt" type="text/plain"><script defer src="' +
       base +
       'analytics.js"></script>' +
