@@ -282,7 +282,6 @@ const decidePriorities: Record<
     title: string;
     hint: string;
     why: string;
-    plain: string;
   }
 > = {
   balanced: {
@@ -291,8 +290,6 @@ const decidePriorities: Record<
     title: "If you want a balance",
     hint: "Near-top capability with the most work per month.",
     why: "It covers the most work per month among plans scoring at least 85% of the best score you can afford.",
-    plain:
-      "Stays within 15% of the best score your budget reaches, then takes whatever covers the most work.",
   },
   capable: {
     floor: 0.95,
@@ -300,8 +297,6 @@ const decidePriorities: Record<
     title: "If you want the most capable model",
     hint: "Choose this when the hardest problems matter more than volume.",
     why: "It covers the most work per month among plans scoring within 5% of the best score you can afford.",
-    plain:
-      "Stays within 5% of the best score your budget reaches. Top models at high reasoning levels use up a plan quickly.",
   },
   volume: {
     floor: 0.75,
@@ -309,8 +304,6 @@ const decidePriorities: Record<
     title: "If you want the most work done",
     hint: "Choose this for a high volume of routine tasks.",
     why: "It covers the most work per month among plans scoring at least 75% of the best score you can afford.",
-    plain:
-      "Accepts a model within 25% of the best score, then takes whatever covers the most work.",
   },
 };
 function decidePriority() {

@@ -276,6 +276,11 @@ function refreshMobileTable(bodyId: string) {
     row.setAttribute("role", "row");
     for (const cell of row.cells) {
       cell.setAttribute("role", "cell");
+      // A dash means no data: phone cards drop those cells instead of listing them.
+      cell.classList.toggle(
+        "is-blank",
+        cell.cellIndex > 0 && cell.textContent?.trim() === "—",
+      );
       const column = state.columns[cell.cellIndex];
       if (column && cell.colSpan === 1 && !cell.classList.contains("empty")) {
         cell.dataset.label = column.label;
