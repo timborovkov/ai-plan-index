@@ -12,7 +12,7 @@ const guideTheme = (() => {
     const dark =
       preference === "system" ? system.matches : preference === "dark";
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    $("themeColor").content = dark ? "#0c121b" : "#f3f5f8";
+    $("themeColor").content = dark ? "#121109" : "#ffffff";
   }
 
   apply();
