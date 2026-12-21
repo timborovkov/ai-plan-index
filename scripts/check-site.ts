@@ -1358,7 +1358,10 @@ try {
         emerging.searchParams.append("plans", name);
       emerging.searchParams.set(
         "runs",
-        JSON.stringify([["Muse Code Power", "Muse Wonder Full", "Max"]]),
+        JSON.stringify([
+          ["Muse Code Power", "Muse Wonder Full", "Max"],
+          ["Synthetic Go", "Kimi K3.1 Pro", "Max"],
+        ]),
       );
       await page.goto(emerging.href);
       await page.locator(".measured-results").waitFor();
@@ -2074,6 +2077,13 @@ try {
             ((!row.fixedAllowance &&
               item.effort !== row.sampleEffort &&
               !mixedTransfer &&
+              // Credit allowances modeled from a token mix apply at every
+              // effort, but only as a disclosed quota estimate.
+              !(
+                row.turnProjectionBasis === "token-mix" &&
+                !row.sampleEffort &&
+                $("allowEffortEstimates").checked
+              ) &&
               !(
                 "anchorId" in row &&
                 "projectionBasis" in row &&

@@ -644,6 +644,58 @@
     "sampleNote": "Released 18 December 2026. FrontierCode-AA 2.0 score and cost per task (run total over 132 tasks) from Artificial Analysis's evaluation page, checked 19 December. Its Intelligence Index is v5.1 only (see the v5.1 benchmark), so no v5.0.2 score is recorded. Not yet in the MyPriors snapshot or T3 telemetry."
   },
   {
+    "model": "Gemini Helium",
+    "effort": "High",
+    "turnCost": null,
+    "turnSource": null,
+    "fcTask": 2.904218450953978,
+    "pass": 37.055758,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "aaTask": null,
+    "aaScore": null,
+    "aaSource": null,
+    "sampleNote": "FrontierCode-AA 2.0 score and cost per task (run total over 132 tasks) from Artificial Analysis's evaluation data, checked 21 December 2026. No Intelligence Index v5.0.2 score is published for this configuration."
+  },
+  {
+    "model": "Gemini Helium",
+    "effort": "Medium",
+    "turnCost": null,
+    "turnSource": null,
+    "fcTask": 1.3194838359960235,
+    "pass": 23.768662,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "aaTask": null,
+    "aaScore": null,
+    "aaSource": null,
+    "sampleNote": "FrontierCode-AA 2.0 score and cost per task (run total over 132 tasks) from Artificial Analysis's evaluation data, checked 21 December 2026. No Intelligence Index v5.0.2 score is published for this configuration."
+  },
+  {
+    "model": "Gemini Helium",
+    "effort": "Low",
+    "turnCost": null,
+    "turnSource": null,
+    "fcTask": 0.24338433302670467,
+    "pass": 9.560303,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "aaTask": null,
+    "aaScore": null,
+    "aaSource": null,
+    "sampleNote": "FrontierCode-AA 2.0 score and cost per task (run total over 132 tasks) from Artificial Analysis's evaluation data, checked 21 December 2026. No Intelligence Index v5.0.2 score is published for this configuration."
+  },
+  {
+    "model": "Gemini Helium",
+    "effort": "Minimal",
+    "turnCost": null,
+    "turnSource": null,
+    "fcTask": 0.18193855493409086,
+    "pass": 6.056515,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "aaTask": null,
+    "aaScore": null,
+    "aaSource": null,
+    "sampleNote": "FrontierCode-AA 2.0 score and cost per task (run total over 132 tasks) from Artificial Analysis's evaluation data, checked 21 December 2026. No Intelligence Index v5.0.2 score is published for this configuration."
+  },
+  {
     "model": "Gemini 4 Hydrogen",
     "effort": "Low",
     "turnCost": 0.169868025,
@@ -943,6 +995,19 @@
     "aaSource": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
     "sampleNote": "Exact 1214 release. Checked 2026-12-16; FrontierCode-AA 2.0 score and cost per task (run total over 132 tasks) refreshed from Artificial Analysis's evaluation page on 2026-12-19. Intelligence Index v5.0.2 (Max) is 41 (40.64) at $0.86 per index task. T3 turn cost is not yet published for this release.",
     "aaScore": 41
+  },
+  {
+    "model": "DeepSeek V4.1 Flash 1214",
+    "effort": "High",
+    "turnCost": null,
+    "turnSource": null,
+    "fcTask": 0.5053414557797673,
+    "pass": 26.894167,
+    "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
+    "aaTask": null,
+    "aaScore": null,
+    "aaSource": null,
+    "sampleNote": "FrontierCode-AA 2.0 score and cost per task (run total over 132 tasks) from Artificial Analysis's evaluation data, checked 21 December 2026. No Intelligence Index v5.0.2 score is published for this configuration."
   },
   {
     "model": "DeepSeek V4.1 Flash 1017",

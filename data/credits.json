@@ -95,6 +95,17 @@
     "methodSource": "https://kiro.dev/docs/models/available-models/"
   },
   {
+    "plan": "Kiro Teams",
+    "value": 20,
+    "kind": "Kiro top-up replacement cost",
+    "source": "https://kiro.dev/pricing/",
+    "method": "Each seat adds 500 credits per month to the team pool. Buying the same number of Kiro credits costs $20 at Kiro’s $0.04 add-on rate. This dollar amount values Kiro top-ups only. The published terms do not yield API-equivalent dollars or benchmark task counts.",
+    "display": "500 credits per seat",
+    "units": 500,
+    "unitRate": 0.04,
+    "methodSource": "https://kiro.dev/docs/models/available-models/"
+  },
+  {
     "plan": "Kiro Pro+",
     "value": 80,
     "kind": "Kiro top-up replacement cost",
@@ -175,6 +186,15 @@
     "source": "https://ampcode.com/docs/pricing",
     "method": "Megawatt 50 has 2.5× Megawatt’s published minimum of $20. Its agent meter uses provider prices for model tokens and can also charge for tools such as web search. The separate hosted compute allowance is equivalent to 1,875 small Orb hours.",
     "display": "At least $50",
+    "methodSource": "https://ampcode.com/docs/orbs/sizes-and-costs"
+  },
+  {
+    "plan": "Amp Megawatt 100",
+    "value": 100,
+    "kind": "Minimum agent usage balance",
+    "source": "https://ampcode.com/docs/pricing",
+    "method": "Megawatt 100 has 5× Megawatt’s published minimum of $20. Its agent meter uses provider prices for model tokens and can also charge for tools such as web search. The separate hosted compute allowance is equivalent to 3,750 small Orb hours.",
+    "display": "At least $100",
     "methodSource": "https://ampcode.com/docs/orbs/sizes-and-costs"
   },
   {

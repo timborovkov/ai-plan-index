@@ -110,6 +110,7 @@ function allowanceMatches(
         | "sampleEffort"
         | "reading"
         | "provisional"
+        | "turnProjectionBasis"
       >
     | null
     | undefined,
@@ -117,6 +118,15 @@ function allowanceMatches(
 ) {
   if (!includeModeledRow(row)) return false;
   if (row?.projectionBasis === "shared-pool")
+    return $("allowEffortEstimates").checked;
+  // Credit allowances modeled from a fixed token mix carry no reasoning level;
+  // apply them to every effort only as a disclosed estimate.
+  if (
+    row?.turnProjectionBasis === "token-mix" &&
+    !row.sampleEffort &&
+    !row.fixedAllowance &&
+    !row.projectionBasis
+  )
     return $("allowEffortEstimates").checked;
   if (row?.reading === "own" && /fallback/i.test(effort || "")) return false;
   return Boolean(
@@ -133,6 +143,11 @@ function planAllowanceRows(name: string) {
   );
 }
 function allowanceGap(row: ComparableAllowance, effort: string | undefined) {
+  if (tokenMixEstimate(row))
+    return (
+      "Allowance modeled from a token mix · include quota estimates to apply it at " +
+      effort
+    );
   if (row.sampleEfforts?.length)
     return (
       "Quota sample mixes " +
@@ -1648,7 +1663,8 @@ function scoreModelControls(
               : ""
           : "") +
         (amounts &&
-        allowance?.projectionBasis &&
+        (allowance?.projectionBasis ||
+          allowance?.turnProjectionBasis === "token-mix") &&
         !["subscriptionCost", "turnCost", "fee", "attemptCost"].includes(metric)
           ? " · est."
           : "") +
@@ -1956,7 +1972,10 @@ function allowanceEffortLabel(row: ComparableAllowance) {
       row.transferEffort +
       " · same-model assumption"
     );
-  if (row.projectionBasis === "subscription-value-ratio")
+  if (
+    row.projectionBasis === "subscription-value-ratio" ||
+    tokenMixEstimate(row)
+  )
     return "Modeled across efforts · token-mix assumption";
   if (row.sampleEfforts?.length)
     return "Mixed " + row.sampleEfforts?.join(" / ") + " quota sample";
@@ -2165,6 +2184,15 @@ function layoutScoreOverlays() {
 new ResizeObserver(layoutScoreOverlays).observe(scoreFigure);
 document.fonts.ready.then(layoutScoreOverlays);
 
+// A credit allowance modeled from an assumed token mix, applied at every effort.
+function tokenMixEstimate(
+  row:
+    | Pick<ComparableAllowance, "turnProjectionBasis" | "sampleEffort">
+    | null
+    | undefined,
+) {
+  return row?.turnProjectionBasis === "token-mix" && !row.sampleEffort;
+}
 function allowanceEvidence(row: ComparableAllowance | undefined) {
   if (row?.projectionBasis === "shared-pool") return "Shared-pool estimate";
   if (row?.projectionBasis === "effort-transfer")
@@ -2293,6 +2321,8 @@ type RecommendationPoint = PointRange & {
   row?: {
     evidence?: { blockers: string[] };
     projectionBasis?: ComparableAllowance["projectionBasis"];
+    turnProjectionBasis?: ComparableAllowance["turnProjectionBasis"];
+    sampleEffort?: ComparableAllowance["sampleEffort"];
   };
 };
 function pointEvidenceBlockers(point: Pick<RecommendationPoint, "row">) {
@@ -2305,6 +2335,8 @@ function pointEvidenceBlockers(point: Pick<RecommendationPoint, "row">) {
     blockers.push("Allowance extrapolated across reasoning levels");
   if (point.row?.projectionBasis === "subscription-value-ratio")
     blockers.push("Value ratio transferred to this benchmark");
+  if (tokenMixEstimate(point.row))
+    blockers.push("Allowance modeled from an assumed token mix");
   return [...new Set(blockers)];
 }
 function reviewedValueRecommendation<Point extends RecommendationPoint>(
@@ -3128,7 +3160,16 @@ function usageEstimateGap(item: ScoreScenario | undefined, metric: string) {
     return "The subscription allowance is not quantified for this model; monthly usage cannot be estimated.";
   if (row.taskCostComparable === false)
     return "The allowance and task measurements use incompatible API rates.";
-  if (!allowanceMatches(row, effort) && row.turnProjectionBasis !== "token-mix")
+  const tokenMixUsage =
+    row.turnProjectionBasis === "token-mix" &&
+    ["turns", "turnCost", "value"].includes(metric);
+  if (!allowanceMatches(row, effort) && tokenMixEstimate(row) && !tokenMixUsage)
+    return (
+      "This allowance is modeled from published credits with an assumed token mix and has no reasoning level. Enable “Include quota estimates” in usage assumptions to apply it at " +
+      esc(effort) +
+      "."
+    );
+  if (!allowanceMatches(row, effort) && !tokenMixUsage)
     return (
       "Allowance measured at " +
       esc(
@@ -3223,6 +3264,17 @@ function subscriptionProjectionMethod(row: ComparableAllowance) {
       "<p>Turn off “Include quota estimates” in usage assumptions to require matched allowance evidence.</p>"
     );
 
+  if (tokenMixEstimate(row) && !row.projectionBasis)
+    return (
+      "<p><b>Modeled across reasoning levels, not measured at this level.</b> " +
+      "The provider publishes credits, not a dollar allowance. We convert them with an assumed token mix and apply the result at every reasoning level. Real reasoning output and cache hit rates change how far the credits go.</p>" +
+      "<p>" +
+      link(row.methodSource || row.source, "Token-mix method") +
+      " · " +
+      esc(row.method || "") +
+      "</p>" +
+      "<p>Turn off “Include quota estimates” in usage assumptions to hide these allowances on benchmark-task axes. Monthly T3 turns, cost per turn and API value always use the token-mix model.</p>"
+    );
   if (row.projectionBasis !== "subscription-value-ratio") return "";
   return (
     "<p><b>Modeled, not a measured subscription benchmark.</b> " +
@@ -3926,7 +3978,8 @@ function renderScoreFigure(
         (subscriptionCost
           ? " per " +
             subscriptionCostUnit(metric) +
-            (row?.projectionBasis === "subscription-value-ratio"
+            (row?.projectionBasis === "subscription-value-ratio" ||
+            tokenMixEstimate(row)
               ? " · modeled"
               : "")
           : " " +
@@ -4414,7 +4467,8 @@ function renderScoreFigure(
                 (segment.some(
                   (p) =>
                     p.row?.projectionBasis === "effort-transfer" ||
-                    p.row?.projectionBasis === "shared-pool",
+                    p.row?.projectionBasis === "shared-pool" ||
+                    tokenMixEstimate(p.row),
                 ) && !["attemptCost", "fee"].includes(metric)
                   ? ' stroke-dasharray="4 4"'
                   : "") +
