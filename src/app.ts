@@ -3,6 +3,23 @@ const data: IndexData = loadIndexData();
 for (const placeholder of document.querySelectorAll("[data-skeleton]"))
   placeholder.remove();
 
+// A hidden section renders when it is next shown, so a change of state or a
+// page load costs one render of the visible section rather than all of them.
+const pendingSectionRenders = new Map<() => void, HTMLElement>();
+function deferWhileHidden(pane: string, render: () => void) {
+  const element = document.getElementById(pane);
+  if (!element?.hidden) return false;
+  pendingSectionRenders.set(render, element);
+  return true;
+}
+function renderShownSections() {
+  for (const [render, element] of pendingSectionRenders) {
+    if (element.hidden) continue;
+    pendingSectionRenders.delete(render);
+    render();
+  }
+}
+
 const modelDb = new Map(data.models.map((r) => [r.id, r]));
 const distinct = <T>(xs: Iterable<T>) => [...new Set(xs)];
 // Model identities are immutable within a loaded data snapshot.
@@ -355,6 +372,7 @@ function updateSortAria(attr: string, sort: Sort<string>) {
   }
 }
 function renderCapacity() {
+  if (deferWhileHidden("allowances", renderCapacity)) return;
   renderGuideCapacity();
 }
 function renderCredits() {
@@ -547,6 +565,7 @@ function renderModelOverview() {
   refreshMobileTable("overviewBody");
 }
 function renderModels() {
+  if (deferWhileHidden("rates", renderModels)) return;
   const route = $("modelRoute").value;
   const query = $("modelSearch").value;
   const filtered = data.models.filter(
@@ -627,6 +646,7 @@ function renderModels() {
   refreshMobileTable("modelBody");
 }
 function renderBenchmarkCosts() {
+  if (deferWhileHidden("rates", renderBenchmarkCosts)) return;
   const filtered = data.benchmarkCosts.filter((r) =>
     includes($("benchmarkSearch").value, r.model, r.effort),
   );
@@ -678,6 +698,7 @@ function renderBenchmarkCosts() {
   refreshMobileTable("benchmarkBody");
 }
 function renderCloud() {
+  if (deferWhileHidden("cloud", renderCloud)) return;
   const rows = data.cloud.filter(([title, plans, host, workflow, billing]) =>
     includes($("cloudSearch").value, title, plans, host, workflow, billing),
   );
@@ -686,6 +707,7 @@ function renderCloud() {
   );
 }
 function renderPlans() {
+  if (deferWhileHidden("plans", renderPlans)) return;
   renderGuideCatalog();
 }
 
@@ -750,6 +772,7 @@ function safeNumber(el: HTMLInputElement, max = Infinity) {
   return Math.max(0, Math.min(max, Number(el.value) || 0));
 }
 function renderMix() {
+  if (deferWhileHidden("workload", renderMix)) return;
   const cached = safeNumber($("cacheMix"), 100) / 100;
   const budget =
     $("budgetMix").value.trim() === "" ? null : safeNumber($("budgetMix"));
@@ -1020,6 +1043,7 @@ for (const [name, harness, score, source] of data.benchRows) {
 }
 refreshMobileTable("benchBody");
 function renderRepositoryRuns() {
+  if (deferWhileHidden("rates", renderRepositoryRuns)) return;
   const id = $("repositoryBenchmark").value === "ramp" ? "ramp" : "deepswe";
   const method =
     id === "ramp"

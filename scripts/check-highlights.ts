@@ -23,13 +23,15 @@ try {
     await page.route("http://highlights.invalid/**", (route) =>
       route.fulfill({ contentType: "text/html", body: html }),
     );
-    await page.goto("http://highlights.invalid/compare/?benchmark=terminal");
+    await page.goto(
+      "http://highlights.invalid/compare/?showLevels=1&benchmark=terminal",
+    );
     const points = page.locator(".score-area button[data-point-key]");
     const astra = (effort: string) =>
       page
         .locator(".score-area button[data-point-key]")
         .filter({ hasText: "GPT-6.3 Astra " + effort });
-    assert.equal(await points.count(), 61);
+    assert.equal(await points.count(), 37);
     assert.equal(
       await page.locator(".score-dot.active").count(),
       0,
@@ -241,7 +243,9 @@ try {
       .click();
     assert.equal(await astra("Medium").getAttribute("aria-pressed"), "true");
     // Crowded dots stay clickable even when another point's hit area overlaps.
-    await page.goto("http://highlights.invalid/compare/?benchmark=codingIndex");
+    await page.goto(
+      "http://highlights.invalid/compare/?showLevels=1&benchmark=codingIndex",
+    );
     const fable = page.locator('.score-label[data-score-plan="Claude Ultra"]');
     const center = await fable.locator("..").evaluate((el) => {
       const r = el.getBoundingClientRect();
@@ -277,7 +281,9 @@ try {
       "click resolves to the nearest mark",
     );
     // Regression: a pinned label used to steal clicks from a nearby Google dot.
-    await page.goto("http://highlights.invalid/compare/?benchmark=terminal");
+    await page.goto(
+      "http://highlights.invalid/compare/?showLevels=1&benchmark=terminal",
+    );
     const opusLow = page
       .locator(".point-toggle")
       .filter({ hasText: "Opus 5.5 Low" });
@@ -629,7 +635,9 @@ try {
         ["plans", "Claude Ultra"],
         ["plans", "Google AI Ultra 20×"],
       ]);
-      await page.goto("http://highlights.invalid/compare/?" + feePlans);
+      await page.goto(
+        "http://highlights.invalid/compare/?showLevels=1&" + feePlans,
+      );
       await page.locator("#plotValue").selectOption("fee");
       await page.locator("#plotScale").selectOption("linear");
       await page
@@ -660,7 +668,7 @@ try {
     }
     // Defaults and legacy links still resolve the exact named run.
     await page.goto(
-      "http://highlights.invalid/compare/?benchmark=frontier&point=ChatGPT+Pro+200&runs=" +
+      "http://highlights.invalid/compare/?showLevels=1&benchmark=frontier&point=ChatGPT+Pro+200&runs=" +
         encodeURIComponent(
           JSON.stringify([["ChatGPT Pro 200", "GPT-6.2 Sol", "Low"]]),
         ),

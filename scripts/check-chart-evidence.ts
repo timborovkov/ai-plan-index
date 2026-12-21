@@ -53,7 +53,7 @@ try {
       r.fulfill({ contentType: "text/html", body: html }),
     );
     await page.goto(
-      "http://evidence.invalid/compare/?benchmark=terminal&focus=",
+      "http://evidence.invalid/compare/?showLevels=1&benchmark=terminal&focus=",
     );
     assert.deepEqual(
       await page.evaluate(() =>
@@ -158,14 +158,31 @@ try {
       /editorial|unquantified|contender|review due|Sample date unknown|configuration/,
     );
     await page.locator(".value-evidence-note summary").click();
-    // Max-effort Luna and Haiku runs exist only in their vendors' own agents.
-    assert.deepEqual(
-      await page.evaluate(() =>
+    const harnesses = () =>
+      page.evaluate(() =>
         plottedScorePoints
           .filter((p) => p.context?.toLowerCase() !== "mini-swe-agent")
           .map((p) => [p.model, p.effort, p.context].join(" | "))
           .sort(),
-      ),
+      );
+    assert.deepEqual(
+      await harnesses(),
+      [],
+      "the flagship lines all ran in the shared Terminal agent",
+    );
+    // Max-effort Luna and Haiku runs exist only in their vendors' own agents;
+    // small model lines plot once a plan's run selects them.
+    await page.goto(
+      "http://evidence.invalid/compare/?showLevels=1&benchmark=terminal&focus=&runs=" +
+        encodeURIComponent(
+          JSON.stringify([
+            ["ChatGPT Pro 200", "GPT-6 Luna", "Max"],
+            ["Claude Ultra", "Haiku 5.5", "Max"],
+          ]),
+        ),
+    );
+    assert.deepEqual(
+      await harnesses(),
       ["GPT-6 Luna | Max | Codex", "Haiku 5.5 | Max | Claude Code"],
       "only the two vendor-harness runs leave the shared Terminal agent",
     );
@@ -173,6 +190,9 @@ try {
       (await page.locator(".plot-method").textContent()) ?? "",
       /These runs used different agents/,
       "mixed agents are disclosed on the chart",
+    );
+    await page.goto(
+      "http://evidence.invalid/compare/?showLevels=1&benchmark=terminal&focus=",
     );
     assert(
       await page.evaluate(

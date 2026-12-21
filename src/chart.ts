@@ -3349,18 +3349,30 @@ function scoreOnlyRail(incomplete: UnavailableScore[]) {
     "</aside>"
   );
 }
+// Older and smaller model lines answer no plan-choice question, so the extra
+// level points leave them out unless a plan's own selected run uses one.
+const secondaryChartModels =
+  /\b(?:GPT-[\d.]+ (?:Terra|Luna)|Haiku [\d.]+|Gemini 4 (?:Carbon|Hydrogen))\b/i;
 function comparisonVariants(
   plans: PublishedPlan[],
   evaluation: string,
   metric: string,
   includeCoverage = true,
+  everyLevel = false,
 ) {
-  if (!$("showLevels").checked) return { points: [], coverage: "" };
+  if (!everyLevel && !$("showLevels").checked)
+    return { points: [], coverage: "" };
   const points: ScorePoint[] = [],
     coverage: string[] = [];
   for (const plan of plans) {
     const choice = effectiveScoreChoice(plan);
     for (const model of comparisonModels(plan)) {
+      if (
+        !everyLevel &&
+        secondaryChartModels.test(model) &&
+        frontierKey(model, "") !== frontierKey(choice.model, "")
+      )
+        continue;
       const levels = [];
       for (const effort of modelEfforts(plan, model)) {
         const { rows } = scoreCandidates(plan, { model, effort });
@@ -3514,7 +3526,7 @@ function benchmarkPointCount(
   metric: string,
 ) {
   return (
-    comparisonVariants(plans, evaluation, metric, false).points.length +
+    comparisonVariants(plans, evaluation, metric, false, true).points.length +
     comparisonCoverage(plans, evaluation, metric)
   );
 }

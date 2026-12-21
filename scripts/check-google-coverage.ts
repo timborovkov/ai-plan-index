@@ -142,27 +142,52 @@ try {
     await page.route("http://google-audit.invalid/**", (r) =>
       r.fulfill({ contentType: "text/html", body: html }),
     );
-    await page.goto(
-      "http://google-audit.invalid/compare/?benchmark=frontier&plans=Google+AI+Ultra+20%C3%97",
+    const ultraURL =
+      "http://google-audit.invalid/compare/?showLevels=1&benchmark=frontier&plans=Google+AI+Ultra+20%C3%97";
+    const plotted = () =>
+      page.evaluate(() =>
+        plottedScorePoints.map((p) => ({
+          model: p.model,
+          effort: p.effort,
+          low: p.low,
+          api: p.apiTaskCost,
+          allowance: p.usedAllowance![0],
+          projection: p.row.projectionBasis,
+          blockers: pointEvidenceBlockers(p),
+        })),
+      );
+    // Carbon and Hydrogen plot their levels only once a plan's run selects them.
+    const pinned = async (model: string) => {
+      await page.goto(
+        ultraURL +
+          "&runs=" +
+          encodeURIComponent(
+            JSON.stringify([["Google AI Ultra 20×", model, ""]]),
+          ),
+      );
+      return plotted();
+    };
+    const hydrogen = await pinned("Gemini 4 Hydrogen");
+    const carbonPoints = await pinned("Gemini 4 Carbon");
+    await page.goto(ultraURL);
+    const points = await plotted();
+    assert.equal(points.length, 9);
+    assert(
+      !points.some((p) => /Carbon|Hydrogen/.test(p.model)),
+      "legacy Gemini lines stay off unless selected",
     );
-    const points = await page.evaluate(() =>
-      plottedScorePoints.map((p) => ({
-        model: p.model,
-        effort: p.effort,
-        low: p.low,
-        api: p.apiTaskCost,
-        allowance: p.usedAllowance![0],
-        projection: p.row.projectionBasis,
-        blockers: pointEvidenceBlockers(p),
-      })),
-    );
-    assert.equal(points.length, 16);
     for (const model of [
       "Gemini Helium",
       "Gemini 4 Hydrogen",
       "Gemini 4 Carbon",
     ]) {
-      const targets = points.filter((p) => p.model === model);
+      const source =
+        model === "Gemini 4 Hydrogen"
+          ? hydrogen
+          : model === "Gemini 4 Carbon"
+            ? carbonPoints
+            : points;
+      const targets = source.filter((p) => p.model === model);
       assert.equal(
         targets.length,
         { "Gemini Helium": 5, "Gemini 4 Hydrogen": 4, "Gemini 4 Carbon": 3 }[
@@ -198,8 +223,8 @@ try {
           assert(p.blockers.includes("Allowance transferred across models"));
       }
     }
-    const carbon = page.locator(
-      '.point-toggle[data-level-model="Gemini 4 Carbon"][data-level="High"]',
+    const neon = page.locator(
+      '.point-toggle[data-level-model="Gemini 4 Neon"]',
     );
     // Helium is the one Gemini model still costed from Neon's shared pool.
     const helium = page.locator(
@@ -255,11 +280,7 @@ try {
       "disabling estimates does not erase model access",
     );
     await page.locator("#plotValue").selectOption("attemptCost");
-    assert.equal(
-      await carbon.count(),
-      1,
-      "measured API costs remain available",
-    );
+    assert((await neon.count()) > 0, "measured API costs remain available");
     const ultraApiModels = await page.evaluate(() => [
       ...new Set(plottedScorePoints.map((p) => p.model)),
     ]);
@@ -291,7 +312,13 @@ try {
     await page.goto(
       "http://google-audit.invalid/compare/?benchmark=frontier&plans=Google+AI+Pro",
     );
-    assert.equal(await carbon.count(), 1);
+    assert(
+      await page.evaluate(() =>
+        comparisonModels(planByName.get("Google AI Pro")!).includes(
+          "Gemini 4 Carbon",
+        ),
+      ),
+    );
     assert(
       await page.evaluate(
         () =>

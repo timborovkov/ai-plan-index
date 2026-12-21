@@ -324,7 +324,10 @@ function decideTop(options: DecideOption[]) {
     ...(priced.length ? priced : options).map((o) => o.score),
   );
 }
-const decideWork = (o: DecideOption) => o.tasks?.[0] ?? -1;
+// Plans rank on the middle of their work range, on a log scale, so a wide
+// range is not judged by its pessimistic end alone.
+const decideWork = (o: DecideOption) =>
+  o.tasks ? Math.sqrt(o.tasks[0] * o.tasks[1]) : -1;
 // Cross-benchmark guard: a configuration that looks strong on the chosen
 // benchmark but falls below this share of the best affordable score on another
 // coding benchmark is a single-benchmark outlier, and is not named as a pick.
@@ -612,7 +615,7 @@ function decideEvidenceLabel(option: DecideOption) {
   const main = link(row.source, kind) || esc(kind);
   const cross = row.crossCheck;
   if (!cross || !row.apiValueRatio) return main;
-  // Two independent readings of the same plan: show both, rank on the lower.
+  // Two independent readings of the same plan: show both, rank between them.
   const first = (row.price ?? 0) * row.apiValueRatio;
   return (
     main +
@@ -624,7 +627,7 @@ function decideEvidenceLabel(option: DecideOption) {
     money(cross.monthlyValue) +
     " of usage a month" +
     (cross.basis === "derived" ? " (scaled from another tier)" : "") +
-    "; the lower one is used"
+    "; ranked on the middle of the two"
   );
 }
 
@@ -1349,6 +1352,7 @@ function decideState() {
   };
 }
 function renderDecide() {
+  if (deferWhileHidden("decide", renderDecide)) return;
   const { budget, evaluation, priority, plans, options, top, pick } =
     decideState();
   const sort = $("decideSort").value;

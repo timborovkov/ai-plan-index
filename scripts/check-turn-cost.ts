@@ -22,7 +22,7 @@ try {
       route.fulfill({ contentType: "text/html", body: html }),
     );
     await page.goto(
-      "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turnCost",
+      "http://turn-cost.invalid/compare/?showLevels=1&benchmark=intelligence&x=turnCost",
     );
     assert.equal(await page.locator("#plotValue").inputValue(), "turnCost");
     assert.match(
@@ -252,7 +252,7 @@ try {
     await page.goto(
       // Pin the Kimi run: with nothing paired, the default level would follow
       // whichever model has a run nearest the common effort.
-      "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turns&plans=OpenCode+Go+Plus&runs=" +
+      "http://turn-cost.invalid/compare/?showLevels=1&benchmark=intelligence&x=turns&plans=OpenCode+Go+Plus&runs=" +
         encodeURIComponent(
           JSON.stringify([["OpenCode Go Plus", "Kimi K3.1 Pro", "Max"]]),
         ),
@@ -274,10 +274,12 @@ try {
       0,
       "a published cap does not invent a missing T3 conversion",
     );
-    assert(
-      (await page
+    assert.equal(
+      await page
         .locator('.point-toggle[data-level-model="GPT-6 Luna"]')
-        .count()) > 0,
+        .count(),
+      0,
+      "small model lines stay off unless a plan's run selects them",
     );
     assert(
       (await page
@@ -313,7 +315,7 @@ try {
       "calculating the horizontal value does not invent a score",
     );
     await page.goto(
-      "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turnCost&plans=Claude+Pro",
+      "http://turn-cost.invalid/compare/?showLevels=1&benchmark=intelligence&x=turnCost&plans=Claude+Pro",
     );
     for (const level of ["Low", "Medium", "High", "Xhigh", "Max"]) {
       assert.equal(
@@ -335,7 +337,7 @@ try {
     assert.deepEqual(errors, []);
     for (const plan of ["ChatGPT Plus", "ChatGPT Pro 100"]) {
       await page.goto(
-        "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turnCost&allowEffortEstimates=0&plans=" +
+        "http://turn-cost.invalid/compare/?showLevels=1&benchmark=intelligence&x=turnCost&allowEffortEstimates=0&plans=" +
           encodeURIComponent(plan) +
           "&runs=" +
           encodeURIComponent(JSON.stringify([[plan, "GPT-6.3 Astra", "High"]])),
@@ -367,7 +369,7 @@ try {
       assert.doesNotMatch(await page.locator("body").innerText(), /\bNaN\b/);
     }
     await page.goto(
-      "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turnCost&allowEffortEstimates=0&plans=ChatGPT+Pro+200&runs=" +
+      "http://turn-cost.invalid/compare/?showLevels=1&benchmark=intelligence&x=turnCost&allowEffortEstimates=0&plans=ChatGPT+Pro+200&runs=" +
         encodeURIComponent(
           JSON.stringify([["ChatGPT Pro 200", "GPT-6.2 Sol", "High"]]),
         ),
@@ -379,7 +381,7 @@ try {
       "sourced Sol value-ratio remains with estimates off",
     );
     await page.goto(
-      "http://turn-cost.invalid/compare/?benchmark=intelligence&x=turnCost&allowEffortEstimates=0&plans=ChatGPT+Pro+200&runs=" +
+      "http://turn-cost.invalid/compare/?showLevels=1&benchmark=intelligence&x=turnCost&allowEffortEstimates=0&plans=ChatGPT+Pro+200&runs=" +
         encodeURIComponent(
           JSON.stringify([["ChatGPT Pro 200", "GPT-6.3 Astra", "High"]]),
         ),

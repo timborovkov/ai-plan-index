@@ -26,7 +26,7 @@ try {
       r.fulfill({ contentType: "text/html", body: html }),
     );
     const url = new URL(
-      "http://value.invalid/compare/?benchmark=atlas&x=turns&point=Claude+Pro",
+      "http://value.invalid/compare/?showLevels=1&benchmark=atlas&x=turns&point=Claude+Pro",
     );
     ["Claude Pro", "ChatGPT Plus", "Google AI Pro"].forEach((name) => {
       url.searchParams.append("plans", name);

@@ -323,6 +323,7 @@ function monthlyFeeLimit() {
     : safeNumber($("budgetMax"));
 }
 function renderBudgetExplorer() {
+  if (deferWhileHidden("plans", renderBudgetExplorer)) return;
   const maxFee = monthlyFeeLimit();
   const query = $("planSearch").value;
   const metric = $("budgetMetric").value;

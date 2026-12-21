@@ -134,12 +134,16 @@ try {
                 name: state.pick.plan.name,
                 price: state.pick.plan.price,
                 score: state.pick.score,
-                work: state.pick.tasks?.[0] ?? null,
+                work: state.pick.tasks
+                  ? Math.sqrt(state.pick.tasks[0] * state.pick.tasks[1])
+                  : null,
                 seat: state.pick.plan.billingUnit === "seat",
               },
               bestWork: Math.max(
                 -1,
-                ...eligible.map((o) => o.tasks?.[0] ?? -1),
+                ...eligible.map((o) =>
+                  o.tasks ? Math.sqrt(o.tasks[0] * o.tasks[1]) : -1,
+                ),
               ),
               eligible: eligible.length,
               overBudget: state.options.filter(
@@ -275,10 +279,11 @@ try {
                 problems.push(name + " " + level + ": invented usage");
               continue;
             }
-            const best = pool.sort(
-              (a, b) => (b.tasks?.[0] ?? 0) - (a.tasks?.[0] ?? 0),
-            )[0];
-            const work = best.tasks?.[0] ?? 0;
+            // Plans rank on the geometric midpoint of their work range.
+            const mid = (o: (typeof pool)[number]) =>
+              o.tasks ? Math.sqrt(o.tasks[0] * o.tasks[1]) : 0;
+            const best = pool.sort((a, b) => mid(b) - mid(a))[0];
+            const work = mid(best);
             if (!text.includes(best.model + " · " + best.effort))
               problems.push(name + " " + level + ": not the most work");
             // A lower bar can never cover less work.

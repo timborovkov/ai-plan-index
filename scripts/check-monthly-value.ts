@@ -19,7 +19,9 @@ try {
     await page.route("http://value.invalid/**", (r) =>
       r.fulfill({ contentType: "text/html", body: html }),
     );
-    await page.goto("http://value.invalid/compare/?x=value&benchmark=frontier");
+    await page.goto(
+      "http://value.invalid/compare/?showLevels=1&x=value&benchmark=frontier",
+    );
     assert.equal(await page.locator(".monthly-value-row").count(), 4);
     assert.equal(
       await page.locator(".score-dot,.level-trails,.score-models").count(),

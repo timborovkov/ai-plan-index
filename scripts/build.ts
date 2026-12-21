@@ -76,7 +76,13 @@ const json = JSON.stringify(data);
 const digest = createHash("sha256").update(json).digest("hex").slice(0, 12);
 const transpiler = new Bun.Transpiler({ loader: "ts", target: "browser" });
 const reactViews = await react.outputs[0].text();
-const source = "const providerMarks = " + marks + ";\n" + app;
+const source =
+  "const providerMarks = " +
+  marks +
+  ";\nconst routeTitles = " +
+  JSON.stringify(routes) +
+  ";\n" +
+  app;
 const transpileApp = (expression: string) =>
   reactViews +
   "\n" +
