@@ -28,8 +28,16 @@ try {
     assert.equal(await page.locator("#plotBenchmark").inputValue(), "frontier");
     assert.equal(
       await page.locator(".point-toggle").count(),
-      61,
-      "default uses the broadest cost coverage",
+      4,
+      "by default each plan plots its selected run only",
+    );
+    assert.equal(await page.locator("#showLevels").isChecked(), false);
+    await page.goto("http://explorer.invalid/compare/?showLevels=1");
+    assert.equal(await page.locator("#plotBenchmark").inputValue(), "frontier");
+    assert.equal(
+      await page.locator(".point-toggle").count(),
+      37,
+      "all levels of the flagship model lines",
     );
     const openaiDots = await page.evaluate(() => {
       const plan = planByName.get("ChatGPT Pro 200")!;
@@ -66,7 +74,7 @@ try {
     assert.equal(openaiDots.sol61, 0);
     assert.equal(openaiDots.astra63, 5);
     assert.equal(openaiDots.sol, 5);
-    assert.equal(openaiDots.terra, 6);
+    assert.equal(openaiDots.terra, 0, "small model lines stay off the chart");
     assert.deepEqual(openaiDots.duplicateKeys, []);
     assert(
       !openaiDots.coverage.includes("GPT-6.2 Astra"),
@@ -104,15 +112,15 @@ try {
       await page
         .locator('.level-point[data-level-plan="Google AI Ultra 20×"]')
         .count(),
-      15,
-      "Google has sixteen model/level results including the selected point",
+      8,
+      "Google has nine flagship model/level results including the selected point; Carbon and Hydrogen stay off",
     );
     assert.equal(
       await page
         .locator('.level-point[data-level-plan="Claude Ultra"]')
         .count(),
-      19,
-      "Claude has twenty single-model combinations including five Haiku levels; the mixed fallback cost is unallocated",
+      14,
+      "Claude has fifteen single-model combinations without Haiku; the mixed fallback cost is unallocated",
     );
     assert.equal(
       await page.locator(".level-point[title]").count(),
@@ -123,7 +131,7 @@ try {
     assert.equal(await page.locator(".rank-plan").count(), 4);
     assert(
       await page.locator("#showLevels").isChecked(),
-      "all available levels appear by default",
+      "the shared link keeps all levels on",
     );
     assert((await page.locator(".level-point").count()) > 5);
     await page.mouse.move(0, 0);
@@ -254,7 +262,7 @@ try {
     );
     // The reported turns route must show every supported model/level, on every axis.
     await page.goto(
-      "http://explorer.invalid/compare/?x=turns&point=Google+AI+Ultra+20%C3%97",
+      "http://explorer.invalid/compare/?showLevels=1&x=turns&point=Google+AI+Ultra+20%C3%97",
     );
     assert.equal(
       await page.locator("#plotBenchmark").inputValue(),
@@ -381,7 +389,7 @@ try {
     assert.equal(await page.locator(".level-point").count(), 0);
     assert.equal(await page.locator(".score-dot:not(.variant-dot)").count(), 4);
     await page.goto(
-      "http://explorer.invalid/compare/?benchmark=codingIndex&x=turns&plans=ChatGPT+Pro+200&point=ChatGPT+Pro+200&runs=" +
+      "http://explorer.invalid/compare/?showLevels=1&benchmark=codingIndex&x=turns&plans=ChatGPT+Pro+200&point=ChatGPT+Pro+200&runs=" +
         encodeURIComponent(
           JSON.stringify([["ChatGPT Pro 200", "GPT-6.2 Sol", "High"]]),
         ),

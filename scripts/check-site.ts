@@ -1325,8 +1325,10 @@ try {
       );
       // Mistral Vibe Pro plots from the reported $300 Vibe budget (provisional).
       await page.goto(
-        new URL("compare/?benchmark=codingIndex&plans=Mistral+Vibe+Pro", url)
-          .href,
+        new URL(
+          "compare/?showLevels=1&benchmark=codingIndex&plans=Mistral+Vibe+Pro",
+          url,
+        ).href,
       );
       await page.locator(".score-area").waitFor();
       assert(

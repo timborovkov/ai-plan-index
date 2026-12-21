@@ -292,7 +292,7 @@ select.control { max-inline-size: 100%; }
 table { inline-size: 100%; border-spacing: 0; font-size: var(--text-ui); line-height: 1.5; }
 thead th { background: var(--soft); color: var(--muted); font-size: var(--text-caption); }
 th, td { padding: 10px 9px; border-block-end: 1px solid var(--rule); vertical-align: top; text-align: start; }
-tbody tr:hover td, tbody tr:focus-within td { background: var(--hover); }
+tbody tr:hover td, tbody tr:has(:focus-visible) td { background: var(--row-hover); }
 td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 th button { border: none; padding: 0; background: transparent; font-size: inherit; font-weight: inherit; text-align: start; }
 th button:hover { color: var(--accent-strong); text-decoration: underline; }
@@ -1955,7 +1955,7 @@ td.num small { margin-inline-start: auto; text-align: end; }
 #overviewBody td.num small { margin-inline-start: auto; }
 td.num, .catalog-value, .mix-output, .usage-price { font-variant-numeric: tabular-nums; }
 tbody tr:last-child > * { border-block-end: 0; }
-tbody tr:hover td, tbody tr:focus-within td { background: var(--hover); }
+tbody tr:hover td, tbody tr:has(:focus-visible) td { background: var(--row-hover); }
 /* Notes under a cell value always start on their own line. */
 .tablebox td small { display: block; margin-block-start: 3px; }
 th.num { white-space: nowrap; }
@@ -2046,13 +2046,13 @@ dialog::backdrop { background: #0b0b0c99; }
 .brand::before { content: none; }
 .brand-mark { inline-size: 22px; block-size: 22px; flex: none; fill: var(--tag); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
 .brand-mark circle { fill: var(--page); }
-.section-tabs { gap: 2px; align-self: center; }
+.section-tabs { gap: 6px; align-self: center; }
 .section-tabs a { align-self: center; min-block-size: 38px; padding-inline: 13px; border-radius: 999px; color: var(--muted); }
 .section-tabs a:hover, .section-menu > summary:hover { color: var(--ink); background: var(--soft); }
 .section-tabs a[aria-current] { background: var(--ink); color: var(--page); }
 .section-tabs a[aria-current]::after { content: none; }
 .section-menu > summary { min-block-size: 38px; padding-inline: 13px; border-radius: 999px; }
-.section-menu { margin-inline-start: -8px; }
+.section-menu { margin-inline-start: 0; }
 .section-menu[data-current=true] > summary { color: var(--ink); }
 .section-menu nav { padding: 6px; border: 1px solid var(--rule); box-shadow: var(--shadow-md); }
 .section-menu nav :is(a, button) { border-radius: 8px; }
@@ -2124,7 +2124,7 @@ select.control[data-menu-open] { background-image: url("data:image/svg+xml,%3Csv
 /* ── Decide: budget in, one labelled pick out ─────────────────────────────── */
 .decide { padding-block: clamp(20px, 4vw, 44px) 0; }
 .decide-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
-.decide-ask h1 { max-inline-size: 13ch; font: 700 clamp(2.5rem, 5.6vw, 4.5rem)/.96 var(--headline); font-stretch: 82%; letter-spacing: -.04em; }
+.decide-ask h1 { max-inline-size: 21ch; font: 700 clamp(2.25rem, 4.3vw, 4.25rem)/.96 var(--headline); font-stretch: 82%; letter-spacing: -.04em; text-wrap: balance; }
 .decide-lede { max-inline-size: 46ch; margin-block-start: 20px; color: var(--muted); font-size: 1.0625rem; line-height: 1.5; }
 .budget-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-block-start: 30px; }
 .budget-picker-label { flex-basis: 100%; font: var(--weight-emphasis) 1.25rem/1.2 var(--headline); font-stretch: 90%; letter-spacing: -.02em; }
@@ -2295,7 +2295,7 @@ select.control[data-menu-open] { background-image: url("data:image/svg+xml,%3Csv
 
 @media (max-width: 1020px) {
   .decide-hero, .decide-open-grid { grid-template-columns: minmax(0, 1fr); }
-  .decide-ask h1 { max-inline-size: 16ch; }
+  .decide-ask h1 { max-inline-size: 21ch; font-size: clamp(2.25rem, 7vw, 4.25rem); }
 }
 @media (max-width: 860px) {
   .decide-row-head { display: none; }
@@ -2345,7 +2345,7 @@ select.control[data-menu-open] { background-image: url("data:image/svg+xml,%3Csv
   .section-menu { margin-inline-start: 0; }
 }
 @media (max-width: 360px) {
-  .section-tabs { gap: 0; }
+  .section-tabs { gap: 2px; }
   .section-tabs a, .section-menu > summary { padding-inline: 6px; }
 }
 
@@ -2405,10 +2405,10 @@ select.control[data-menu-open] { background-image: url("data:image/svg+xml,%3Csv
   }
   .catalog-table tbody tr { border-block-end: 1px solid var(--rule); }
   .catalog-table tbody tr:last-child { border-block-end: 0; }
-  .catalog-table tbody tr:is(:hover, :focus-within) { background: var(--hover); }
+  .catalog-table tbody tr:is(:hover, :has(:focus-visible)) { background: var(--row-hover); }
   .catalog-table tbody tr.is-compared { background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent-strong); }
   .catalog-table tbody tr.is-compared > :first-child { box-shadow: none; }
-  .catalog-table tbody td:is(td, .name, .catalog-terms), .catalog-table tbody tr:is(:hover, :focus-within) td { inline-size: auto; padding: 14px 12px; border: 0; background: transparent; }
+  .catalog-table tbody td:is(td, .name, .catalog-terms), .catalog-table tbody tr:is(:hover, :has(:focus-visible)) td { inline-size: auto; padding: 14px 12px; border: 0; background: transparent; }
   .catalog-table th { padding-inline: 12px; border-block-end: 0; }
   .catalog-table :is(th:nth-child(1), td.name) { grid-area: plan; }
   .catalog-table :is(th:nth-child(2), td.num) { grid-area: fee; }
@@ -2536,3 +2536,9 @@ select.control[data-menu-open] { background-image: url("data:image/svg+xml,%3Csv
 .board-table th:first-child, .board-table td:first-child { inline-size: 3.5ch; padding-inline-end: 4px; }
 .board-table td.board-score { inline-size: 32%; }
 .board-table td.board-score small { display: block; color: var(--muted); font-weight: var(--weight-regular); }
+
+/* Rows hint at hover without a block of colour; compared rows keep their tint. */
+:root { --row-hover: color-mix(in srgb, var(--hover) 45%, transparent); }
+tbody tr.is-compared:hover td { background: var(--accent-soft); }
+/* Scrollable tables take keyboard focus; ring them inside their own border. */
+.tablebox:focus-visible { outline-offset: -2px; }

@@ -110,6 +110,7 @@ function showGuideRoute(hash = "", navigate = false) {
       else anchor.removeAttribute("aria-current");
     }
   }
+  renderShownSections();
   placeGuideChart();
   if (chartRoute) {
     showComparisonFigure("values");
@@ -155,8 +156,18 @@ const siteRoot = new URL(
   document.documentElement.dataset.root || "./",
   location.href,
 );
-const currentSection = document.documentElement.dataset.section || "decide";
 let serializeGuide: (() => URLSearchParams) | undefined;
+let applyGuideState: ((params: URLSearchParams) => void) | undefined;
+// The page that loaded names its own section; addresses pushed later add one.
+const initialSection = document.documentElement.dataset.section || "decide";
+// The section named by the address, or the loaded page's own section.
+function currentSection() {
+  const path = location.pathname.startsWith(siteRoot.pathname)
+    ? location.pathname.slice(siteRoot.pathname.length)
+    : "";
+  const section = path.split("/")[0];
+  return Object.hasOwn(routeTitles, section) ? section : initialSection;
+}
 
 function routeURL(route: string, params: URLSearchParams) {
   const modelPanel = guideModelPanels.has(route);
@@ -190,12 +201,13 @@ function legacyRateView(params: URLSearchParams) {
 function activeRoute() {
   if (offline) return location.hash.slice(1) || "decide";
   if (location.hash === "#usage-chart") return "usage-chart";
+  const section = currentSection();
   if (
-    currentSection === "plans" &&
+    section === "plans" &&
     new URLSearchParams(location.search).get("view") === "workloads"
   )
     return "workloadRankings";
-  if (currentSection !== "models") return currentSection;
+  if (section !== "models") return section;
   const params = new URLSearchParams(location.search);
   const view = params.get("view");
   return (
@@ -210,6 +222,8 @@ function syncGuideURL() {
     const url = routeURL(activeRoute(), params);
     if (location.href !== url.href) history.replaceState(null, "", url);
   }
+  // Many links share a route and its overrides; build each address once.
+  const targets = new Map<string, string>();
   for (const anchor of document.querySelectorAll<HTMLAnchorElement>(
     'a[data-route],a[href^="#"]',
   )) {
@@ -222,39 +236,107 @@ function syncGuideURL() {
     )
       continue;
     anchor.dataset.route = route;
-    const target = routeURL(route, params);
-    if (anchor.dataset.budgetRates) {
-      target.searchParams.set("modelSearch", anchor.dataset.budgetRates);
-      for (const key of ["exactModel", "modelRoute"])
-        target.searchParams.delete(key);
+    const key = [
+      route,
+      anchor.id === "findHostedBudget",
+      anchor.dataset.budgetRates,
+      anchor.dataset.modelPlan,
+      anchor.dataset.planAllowances,
+    ].join("\u0000");
+    let href = targets.get(key);
+    if (href === undefined) {
+      href = guideLinkTarget(anchor, route, params);
+      targets.set(key, href);
     }
-    if (anchor.dataset.modelPlan) {
-      target.searchParams.set("planSearch", anchor.dataset.modelPlan);
-      for (const key of ["planCategory", "planCloud", "planAgent", "budgetMax"])
-        target.searchParams.delete(key);
-    }
-    if (anchor.dataset.planAllowances) {
-      target.searchParams.set("capSearch", anchor.dataset.planAllowances);
-      target.searchParams.set("capCurrent", "0");
-      target.searchParams.set("allowancePlan", anchor.dataset.planAllowances);
-      for (const key of ["capCloud", "capType"])
-        target.searchParams.delete(key);
-    }
-    if (anchor.id === "findHostedBudget") {
-      for (const key of [
-        "planSearch",
-        "planCategory",
-        "planAgent",
-        "budgetProvider",
-        "budgetModel",
-        "budgetPublished",
-      ])
-        target.searchParams.delete(key);
-      target.searchParams.set("budgetMax", "");
-      target.searchParams.set("planCloud", "1");
-    }
-    if (anchor.href !== target.href) anchor.href = target.href;
+    if (anchor.getAttribute("href") !== href) anchor.setAttribute("href", href);
   }
+}
+function guideLinkTarget(
+  anchor: HTMLAnchorElement,
+  route: string,
+  params: URLSearchParams,
+) {
+  const target = routeURL(route, params);
+  if (anchor.dataset.budgetRates) {
+    target.searchParams.set("modelSearch", anchor.dataset.budgetRates);
+    for (const key of ["exactModel", "modelRoute"])
+      target.searchParams.delete(key);
+  }
+  if (anchor.dataset.modelPlan) {
+    target.searchParams.set("planSearch", anchor.dataset.modelPlan);
+    for (const key of ["planCategory", "planCloud", "planAgent", "budgetMax"])
+      target.searchParams.delete(key);
+  }
+  if (anchor.dataset.planAllowances) {
+    target.searchParams.set("capSearch", anchor.dataset.planAllowances);
+    target.searchParams.set("capCurrent", "0");
+    target.searchParams.set("allowancePlan", anchor.dataset.planAllowances);
+    for (const key of ["capCloud", "capType"]) target.searchParams.delete(key);
+  }
+  if (anchor.id === "findHostedBudget") {
+    for (const key of [
+      "planSearch",
+      "planCategory",
+      "planAgent",
+      "budgetProvider",
+      "budgetModel",
+      "budgetPublished",
+    ])
+      target.searchParams.delete(key);
+    target.searchParams.set("budgetMax", "");
+    target.searchParams.set("planCloud", "1");
+  }
+  return target.href;
+}
+// Query parameters that hold state rather than choose a subview.
+function stateKey(params: URLSearchParams) {
+  const copy = new URLSearchParams(params);
+  copy.delete("view");
+  copy.sort();
+  return copy.toString();
+}
+// Sections share one document, so moving between them only swaps the visible
+// pane. The data, the rendered sections and every selection stay in memory.
+function restoreGuideAddress() {
+  const params = new URLSearchParams(location.search);
+  if (serializeGuide && stateKey(params) !== stateKey(serializeGuide()))
+    applyGuideState?.(params);
+  showGuideRoute(activeRoute(), true);
+  describeGuideSection();
+}
+function navigateGuide(url: URL) {
+  if (url.href === location.href) {
+    showGuideRoute(activeRoute(), true);
+    return;
+  }
+  history.pushState(null, "", url);
+  restoreGuideAddress();
+  syncGuideURL();
+  const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
+  analytics.gtag?.("event", "page_view", {
+    page_location:
+      document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ??
+      location.href,
+    page_title: document.title,
+  });
+}
+// Keep the title, description and canonical address in step with the section.
+function describeGuideSection() {
+  const section = currentSection();
+  const [title, description] = routeTitles[section];
+  const fullTitle = title + " | Tim’s AI Plan Index";
+  document.title = fullTitle;
+  const canonical = new URL(section + "/", siteRoot.href).href;
+  for (const [selector, attribute, value] of [
+    ['link[rel="canonical"]', "href", canonical],
+    ['meta[property="og:url"]', "content", canonical],
+    ['meta[property="og:title"]', "content", fullTitle],
+    ['meta[name="twitter:title"]', "content", fullTitle],
+    ['meta[name="description"]', "content", description],
+    ['meta[property="og:description"]', "content", description],
+    ['meta[name="twitter:description"]', "content", description],
+  ])
+    document.querySelector(selector)?.setAttribute(attribute, value);
 }
 // In-page moves between sections keep the current selections in the address.
 function openGuideRoute(route: string) {
@@ -263,13 +345,15 @@ function openGuideRoute(route: string) {
     showGuideRoute(route, true);
     return;
   }
-  location.assign(
+  navigateGuide(
     routeURL(route, serializeGuide ? serializeGuide() : new URLSearchParams()),
   );
 }
 function startGuide() {
   const legacy = location.hash.slice(1);
-  serializeGuide = setupSharedState();
+  const shared = setupSharedState();
+  serializeGuide = shared.serialize;
+  applyGuideState = shared.apply;
   if (
     !offline &&
     (guidePanes.has(legacy) ||
@@ -324,16 +408,18 @@ function startGuide() {
       event.preventDefault();
       history.pushState(null, "", "#" + anchor.dataset.route);
       showGuideRoute(anchor.dataset.route, true);
-    } else if (
-      anchor.dataset.route === "usage-chart" &&
-      currentSection === "compare"
-    ) {
-      showGuideRoute("usage-chart", true);
+      return;
     }
+    if (!(anchor instanceof HTMLAnchorElement) || anchor.target) return;
+    const url = new URL(anchor.href);
+    if (url.origin !== location.origin) return;
+    event.preventDefault();
+    navigateGuide(url);
   });
   window.addEventListener("hashchange", () =>
     showGuideRoute(activeRoute(), true),
   );
+  if (!offline) window.addEventListener("popstate", restoreGuideAddress);
 }
 
 $("shareComparison").addEventListener("click", async () => {

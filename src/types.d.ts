@@ -14,6 +14,8 @@ type CodingAgentRun = import("../scripts/data-types.ts").CodingAgentRun;
 type ValueRange = [low: number, high: number];
 type Sort<Key> = [key: Key, direction: number];
 declare const providerMarks: Record<string, string>;
+// Section titles and descriptions from routes.json, keyed by section.
+declare const routeTitles: Record<string, [string, string]>;
 declare function loadIndexData(): IndexData;
 type ComparableAllowance = Partial<CapacityRow> & {
   workloadModel: string;

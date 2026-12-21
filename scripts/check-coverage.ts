@@ -22,7 +22,7 @@ try {
       route.fulfill({ body: html, contentType: "text/html" }),
     );
     const url = new URL(
-      "http://coverage.invalid/compare/?benchmark=frontier&x=attemptCost",
+      "http://coverage.invalid/compare/?showLevels=1&benchmark=frontier&x=attemptCost",
     );
     for (const plan of [
       "Claude Pro",

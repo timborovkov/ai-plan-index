@@ -153,6 +153,11 @@ try {
       "catalog fits mobile",
     );
     const results = await page.evaluate(() => {
+      // Hidden sections defer rendering until shown; search them all at once.
+      for (const pane of document.querySelectorAll<HTMLElement>(
+        ".workspace-pane",
+      ))
+        pane.hidden = false;
       $("planSearch").value = "opencode";
       renderBudgetExplorer();
       $("capSearch").value = "open-code";

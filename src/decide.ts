@@ -1349,6 +1349,7 @@ function decideState() {
   };
 }
 function renderDecide() {
+  if (deferWhileHidden("decide", renderDecide)) return;
   const { budget, evaluation, priority, plans, options, top, pick } =
     decideState();
   const sort = $("decideSort").value;

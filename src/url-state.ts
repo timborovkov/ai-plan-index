@@ -295,89 +295,95 @@ function setupSharedState() {
       );
     }
   }
-  const params = new URLSearchParams(location.search);
   const canonicalPlan = (name: string) =>
     Object.hasOwn(data.planAliases, name) ? data.planAliases[name] : name;
-  for (const key of [
-    "plans",
-    "planSearch",
-    "capSearch",
-    "compareSearch",
-    "budgetQuery",
-    "allowancePlan",
-  ]) {
-    if (!params.has(key)) continue;
-    const values = params.getAll(key);
-    params.delete(key);
-    for (const value of values)
-      params.append(
-        key,
-        key === "allowancePlan"
-          ? value.split("|").map(canonicalPlan).join("|")
-          : canonicalPlan(value),
-      );
-  }
-  if (params.get("budgetProvider") === "X / Cursor")
-    params.set("budgetProvider", "Grok");
-  const oldBudget =
-    ["budget", "deepseek"].includes(location.hash.slice(1)) ||
-    params.get("view") === "workloads";
-  for (const [oldKey, key] of [
-    ["budgetQuery", "planSearch"],
-    ["budgetHosted", "planCloud"],
-  ]) {
-    if (oldBudget && params.has(oldKey))
-      params.set(key, params.get(oldKey) ?? "");
-  }
-  // Older links used the five categories that came before the current four.
-  const oldCategory = params.get("planCategory");
-  if (oldCategory === "Coding + personal agent") params.set("planAgent", "1");
-  const renamedCategory: Record<string, string> = {
-    "General + coding": "AI company subscriptions",
-    "Coding + personal agent": "AI company subscriptions",
-    "Coding agents": "Coding tools",
-    "Coding models": "Model subscriptions",
-    "API routing": "Pay-per-token APIs",
-  };
-  if (oldCategory && Object.hasOwn(renamedCategory, oldCategory))
-    params.set("planCategory", renamedCategory[oldCategory]);
-  // Older comparison links used API value divided by the monthly fee.
-  if (params.get("x") === "multiple") params.set("x", "value");
-  if (params.get("budgetMetric") === "multiple")
-    params.set("budgetMetric", "value");
-  if (params.get("metric") === "ratio") params.set("metric", "base");
   const initialPlans = JSON.stringify(comparedPlans);
-  if (params.has("plans")) setComparedPlans(params.getAll("plans"));
-  for (const [key, f] of fields) {
-    const value = params.get(key);
-    if (value !== null) f.write(value);
+  // The first load restores only what the link names; later in-page
+  // navigation also resets every value the new address leaves out.
+  function apply(source: URLSearchParams, reset: boolean) {
+    const params = new URLSearchParams(source);
+    for (const key of [
+      "plans",
+      "planSearch",
+      "capSearch",
+      "compareSearch",
+      "budgetQuery",
+      "allowancePlan",
+    ]) {
+      if (!params.has(key)) continue;
+      const values = params.getAll(key);
+      params.delete(key);
+      for (const value of values)
+        params.append(
+          key,
+          key === "allowancePlan"
+            ? value.split("|").map(canonicalPlan).join("|")
+            : canonicalPlan(value),
+        );
+    }
+    if (params.get("budgetProvider") === "X / Cursor")
+      params.set("budgetProvider", "Grok");
+    const oldBudget =
+      ["budget", "deepseek"].includes(location.hash.slice(1)) ||
+      params.get("view") === "workloads";
+    for (const [oldKey, key] of [
+      ["budgetQuery", "planSearch"],
+      ["budgetHosted", "planCloud"],
+    ]) {
+      if (oldBudget && params.has(oldKey))
+        params.set(key, params.get(oldKey) ?? "");
+    }
+    // Older links used the five categories that came before the current four.
+    const oldCategory = params.get("planCategory");
+    if (oldCategory === "Coding + personal agent") params.set("planAgent", "1");
+    const renamedCategory: Record<string, string> = {
+      "General + coding": "AI company subscriptions",
+      "Coding + personal agent": "AI company subscriptions",
+      "Coding agents": "Coding tools",
+      "Coding models": "Model subscriptions",
+      "API routing": "Pay-per-token APIs",
+    };
+    if (oldCategory && Object.hasOwn(renamedCategory, oldCategory))
+      params.set("planCategory", renamedCategory[oldCategory]);
+    // Older comparison links used API value divided by the monthly fee.
+    if (params.get("x") === "multiple") params.set("x", "value");
+    if (params.get("budgetMetric") === "multiple")
+      params.set("budgetMetric", "value");
+    if (params.get("metric") === "ratio") params.set("metric", "base");
+    if (params.has("plans")) setComparedPlans(params.getAll("plans"));
+    else if (reset) setComparedPlans(JSON.parse(initialPlans));
+    for (const [key, f] of fields) {
+      const value = params.get(key) ?? (reset ? f.initial : null);
+      if (value !== null) f.write(value);
+    }
+    if (!params.has("highlights")) scoreHighlights = null;
+    if (!params.has("point")) scoreSelection = "";
+    if (!params.has("focus")) scoreFocus = "";
+    share = Number($("useShare").value) / 100;
+    usageIncludesResets = $("useTaskResets").checked;
+    if (!params.has("benchmark"))
+      $("plotBenchmark").value = broadestBenchmark(
+        comparedPlans.map((name) => planByName.get(name)).filter(present),
+        $("plotValue").value,
+      );
+    renderChart();
+    renderDecide();
+    renderBudgetExplorer();
+    renderCapacity();
+    renderModels();
+    renderPlans();
+    renderBenchmarkCosts();
+    renderRepositoryRuns();
+    renderCloud();
+    renderMix();
+    for (const state of mobileTableStates.values())
+      if (state.plain) updatePlainGuideTable(state);
+    if (params.has("picker")) {
+      if (!$("planCompareDialog").open) $("planCompareDialog").showModal();
+      renderComparePicker();
+    }
   }
-  if (!params.has("highlights")) scoreHighlights = null;
-  if (!params.has("point")) scoreSelection = "";
-  if (!params.has("focus")) scoreFocus = "";
-  share = Number($("useShare").value) / 100;
-  usageIncludesResets = $("useTaskResets").checked;
-  if (!params.has("benchmark"))
-    $("plotBenchmark").value = broadestBenchmark(
-      comparedPlans.map((name) => planByName.get(name)).filter(present),
-      $("plotValue").value,
-    );
-  renderChart();
-  renderDecide();
-  renderBudgetExplorer();
-  renderCapacity();
-  renderModels();
-  renderPlans();
-  renderBenchmarkCosts();
-  renderRepositoryRuns();
-  renderCloud();
-  renderMix();
-  for (const state of mobileTableStates.values())
-    if (state.plain) updatePlainGuideTable(state);
-  if (params.has("picker")) {
-    $("planCompareDialog").showModal();
-    renderComparePicker();
-  }
+  apply(new URLSearchParams(location.search), false);
   function serialize() {
     const result = new URLSearchParams();
     for (const [key, f] of fields) {
@@ -392,5 +398,5 @@ function setupSharedState() {
     if ($("planCompareDialog").open) result.set("picker", "1");
     return result;
   }
-  return serialize;
+  return { serialize, apply: (params: URLSearchParams) => apply(params, true) };
 }

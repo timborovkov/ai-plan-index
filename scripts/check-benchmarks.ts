@@ -165,13 +165,15 @@ try {
 
     // GDP.pdf in Compare must stand on measured costs, like FrontierCode.
     await page.evaluate(() => showGuideRoute("compare"));
+    await page.check("#showLevels");
     await page.selectOption("#plotBenchmark", "gdpPdf");
     for (const axis of ["attemptCost", "subscriptionCost"]) {
       await page.selectOption("#plotValue", axis);
       const gdp = await page.evaluate(() =>
         plottedScorePoints.map((p) => plotScore(p, "gdpPdf").cost),
       );
-      assert(gdp.length >= 40, "GDP.pdf plots most default runs on " + axis);
+      // Flagship model lines only: smaller and older lines stay off the chart.
+      assert(gdp.length >= 30, "GDP.pdf plots most default runs on " + axis);
       assert(gdp.every((cost) => typeof cost === "number" && cost > 0));
     }
     // The leaderboard's cheapest-plan cost uses Compare's calculation: never
@@ -196,7 +198,7 @@ try {
         };
       });
     });
-    assert(agreement.length >= 40);
+    assert(agreement.length >= 30);
     const bad = agreement.filter((a) => !(a.found && a.cheaper && a.same));
     assert.deepEqual(bad, []);
 
