@@ -2224,6 +2224,143 @@ function positionScoreLabels() {
     );
     dot.style.setProperty("--leader-angle", Math.atan2(dy, dx) + "rad");
   }
+  nameModels(area, occupied);
+}
+
+type LabelBox = { left: number; right: number; top: number; bottom: number };
+
+// Tiers priced in proportion to their usage land on (almost) the same mark.
+// Group one model and level across plans when the marks can't be told apart.
+function coincidentPoints(points: ScorePoint[]) {
+  const groups: ScorePoint[][] = [];
+  for (const point of points) {
+    const group = groups.find(
+      ([first]) =>
+        frontierKey(first.model, first.effort) ===
+          frontierKey(point.model, point.effort) &&
+        Math.abs((first.x ?? 0) - (point.x ?? 0)) < 0.3 &&
+        Math.abs((first.y ?? 0) - (point.y ?? 0)) < 0.3,
+    );
+    if (group) group.push(point);
+    else groups.push([point]);
+  }
+  return groups;
+}
+const groupPlans = (group: ScorePoint[]) => [
+  ...new Set(group.map((p) => p.plan.name)),
+];
+
+// Name each model once per plan, at its best result that has room. Sparse charts
+// also name the other reasoning levels. Hover, focus and selection still
+// identify every point.
+function nameModels(area: HTMLElement, occupied: LabelBox[]) {
+  area.querySelector(".model-names")?.remove();
+  const { clientWidth: width, clientHeight: height } = area;
+  const layer = document.createElement("div");
+  layer.className = "model-names";
+  layer.setAttribute("aria-hidden", "true");
+  area.append(layer);
+  const place = (point: ScorePoint, text: string, level: boolean) => {
+    const name = document.createElement("span");
+    name.className = level ? "model-name is-level" : "model-name";
+    name.textContent = text;
+    layer.append(name);
+    const { offsetWidth: w, offsetHeight: h } = name;
+    const x = ((point.x ?? 0) / 100) * width;
+    const y = (1 - (point.y ?? 0) / 100) * height;
+    const gap = 11;
+    const spot = [
+      [x + gap, y - h / 2],
+      [x - w - gap, y - h / 2],
+      [x - w / 2, y - h - gap + 2],
+      [x - w / 2, y + gap - 2],
+      [x + gap - 3, y - h - 3],
+      [x - w - gap + 3, y - h - 3],
+      [x + gap - 3, y + 3],
+      [x - w - gap + 3, y + 3],
+    ].find(
+      ([left, top]) =>
+        left >= 0 &&
+        left + w <= width &&
+        top >= 0 &&
+        top + h <= height &&
+        !occupied.some(
+          (box) =>
+            left + w + 2 > box.left &&
+            left < box.right + 2 &&
+            top + h > box.top &&
+            top < box.bottom,
+        ),
+    );
+    if (!spot) {
+      name.remove();
+      return false;
+    }
+    const [left, top] = spot;
+    occupied.push({ left, right: left + w, top, bottom: top + h });
+    name.style.left = left + "px";
+    name.style.top = top + "px";
+    return true;
+  };
+  const groups = coincidentPoints(plottedScorePoints).sort(
+    (a, b) => b[0].score - a[0].score,
+  );
+  const series = new Map<string, ScorePoint[][]>();
+  for (const group of groups) {
+    const key =
+      frontierKey(group[0].model, "") + "\0" + groupPlans(group).join("\0");
+    series.set(key, [...(series.get(key) ?? []), group]);
+  }
+  const selected = (group: ScorePoint[]) =>
+    group.some((p) => scoreHighlights?.has(scorePointKey(p)));
+  const levels: ScorePoint[] = [];
+  for (const members of series.values()) {
+    const free = members.filter((group) => !selected(group));
+    const named = free.find(([point]) =>
+      place(
+        point,
+        point.model.replace(/^Claude\s+/i, "") + " · " + point.effort,
+        false,
+      ),
+    );
+    if (named)
+      levels.push(...free.filter((g) => g !== named).map(([point]) => point));
+  }
+  if (groups.length <= 12)
+    for (const point of levels) place(point, point.effort, true);
+}
+
+// Split a shared mark between its plans' colors.
+function paintSharedMarks() {
+  for (const group of coincidentPoints(plottedScorePoints)) {
+    const inks = [...new Set(groupPlans(group).map(planInk))];
+    if (inks.length < 2) continue;
+    const slice = 100 / inks.length;
+    const fill =
+      "conic-gradient(" +
+      inks
+        .map((ink, i) => ink + " " + i * slice + "% " + (i + 1) * slice + "%")
+        .join(",") +
+      ")";
+    for (const point of group)
+      for (const pin of scoreFigure.querySelectorAll<HTMLElement>(
+        ".score-pin[data-point-key=" + CSS.escape(scorePointKey(point)) + "]",
+      ))
+        pin.style.background = fill;
+  }
+}
+function sharedMarksCaption(points: ScorePoint[]) {
+  const shared = new Set(
+    coincidentPoints(points)
+      .map(groupPlans)
+      .filter((plans) => plans.length > 1)
+      .map((plans) => plans.sort().join(" and ")),
+  );
+  return shared.size
+    ? '<p class="levels-caption shared-marks">Plans sharing dots: ' +
+        esc([...shared].join("; ")) +
+        ". Same model, nearly the same cost.</p>"
+    : "";
 }
 function layoutScoreOverlays() {
   positionScoreLabels();
@@ -4648,6 +4785,7 @@ function renderScoreFigure(
     esc(axisLabel) +
     "</div>" +
     mobileLegend +
+    sharedMarksCaption(scalePoints) +
     (alternatives.length && !["attemptCost", "fee"].includes(metric)
       ? '<p class="levels-caption">Dashed lines reuse an allowance across levels.</p>'
       : "") +
@@ -4675,6 +4813,7 @@ function renderScoreFigure(
       : "") +
     "</div>" +
     key;
+  paintSharedMarks();
   layoutScoreDetails();
   const focused =
     scalePoints.find(

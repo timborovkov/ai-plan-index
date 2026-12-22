@@ -1348,6 +1348,54 @@ try {
           .count()) > 0,
         "Mistral Large 4 plots on Mistral Vibe Pro",
       );
+      // Vibe Max scales that budget by Mistral's published 5× Pro usage.
+      await page.goto(
+        new URL(
+          "compare/?showLevels=1&benchmark=codingIndex&plans=Mistral+Vibe+Max",
+          url,
+        ).href,
+      );
+      await page.locator(".score-area").waitFor();
+      assert(
+        (await page
+          .locator(".score-area button[data-point-key]")
+          .filter({ hasText: "Mistral Large 4" })
+          .count()) > 0,
+        "Mistral Large 4 plots on Mistral Vibe Max",
+      );
+      // Pro and Max land on the same marks: each model is named once, the marks
+      // show both plan colors and a caption says which plans share them.
+      await page.goto(
+        new URL(
+          "compare/?showLevels=1&benchmark=terminal&plans=Mistral+Vibe+Pro&plans=Mistral+Vibe+Max",
+          url,
+        ).href,
+      );
+      await page.locator(".model-name").first().waitFor();
+      const modelNames = await page
+        .locator(".model-name:not(.is-level)")
+        .allInnerTexts();
+      assert(
+        modelNames.some((name) => name.startsWith("Mistral 5 Flash")),
+        "models are named on the chart without interaction",
+      );
+      assert.equal(
+        new Set(modelNames).size,
+        modelNames.length,
+        "plans sharing a mark share one model name",
+      );
+      assert.match(
+        await page.locator(".shared-marks").innerText(),
+        /Mistral Vibe Max and Mistral Vibe Pro/,
+      );
+      assert.match(
+        await page
+          .locator(".score-pin")
+          .first()
+          .evaluate((pin) => getComputedStyle(pin).backgroundImage),
+        /conic-gradient/,
+        "a shared mark shows both plan colors",
+      );
       await page.goto(
         new URL(
           "compare/?benchmark=codingIndex&plans=Mistral+Vibe+Pro&allowEffortEstimates=0",

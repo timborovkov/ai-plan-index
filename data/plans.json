@@ -776,9 +776,23 @@
     "cloud": "Hosted",
     "dictation": "—",
     "models": "Mistral models in Vibe chat or Vibe Code",
-    "usage": "Expanded Vibe usage.",
+    "usage": "Expanded Vibe usage, with a weekly limit. Separate monthly API allowance.",
     "extras": "Vibe Code Web uses Mistral Medium 3.5 for hosted repo sessions. The CLI model list is separate.",
     "feature": "https://docs.mistral.ai/vibe/code/web/limits-and-lifecycle"
+  },
+  {
+    "name": "Mistral Vibe Max",
+    "cat": "AI company subscriptions",
+    "price": 74.99,
+    "src": "https://mistral.ai/pricing/",
+    "currency": "USD",
+    "credit": null,
+    "cloud": "Hosted",
+    "dictation": "—",
+    "models": "Mistral models in Vibe chat or Vibe Code",
+    "usage": "5× Pro usage in Vibe and in the API, as two separate allowances. Vibe also has a weekly limit.",
+    "extras": "Everything in Pro, with faster responses and priority access at peak times. Rate limits match Pro. Price excludes taxes.",
+    "feature": "https://docs.mistral.ai/admin/billing-usage/subscriptions"
   },
   {
     "name": "Mistral Vibe Team",

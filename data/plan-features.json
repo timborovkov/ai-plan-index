@@ -1425,6 +1425,42 @@
       ]
     }
   },
+  "Mistral Vibe Max": {
+    "hosted": {
+      "label": "Vibe Code Web · managed sandbox",
+      "detail": "Run Vibe Code Web sessions against connected GitHub repositories. Session limits depend on plan and availability.",
+      "sources": [
+        [
+          "Vibe Code Web session limits",
+          "https://docs.mistral.ai/vibe/code/web/limits-and-lifecycle"
+        ],
+        [
+          "Mistral API and Vibe allowances",
+          "https://docs.mistral.ai/admin/billing-usage/subscriptions"
+        ]
+      ]
+    },
+    "portable": {
+      "label": "Third-party API allowance",
+      "detail": "Mistral API keys work in compatible third-party harnesses. Their usage draws from the plan’s API allowance. Vibe and Studio share a different allowance.",
+      "sources": [
+        [
+          "Mistral API and Vibe allowances",
+          "https://docs.mistral.ai/admin/billing-usage/subscriptions"
+        ]
+      ]
+    },
+    "api": {
+      "label": "Included API allowance",
+      "detail": "Mistral documents monthly API usage alongside Vibe and Studio usage. Optional pay-as-you-go draws from prepaid credits after the included allowance.",
+      "sources": [
+        [
+          "Mistral API and Vibe allowances",
+          "https://docs.mistral.ai/admin/billing-usage/subscriptions"
+        ]
+      ]
+    }
+  },
   "Zed Pro": {
     "hosted": {
       "label": "Hosted inference · your execution",
