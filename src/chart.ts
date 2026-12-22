@@ -340,7 +340,7 @@ function modelCodingStrength(model: string) {
 }
 // New releases that replaced an indexed model before the Coding Agent Index ran
 // them. An entry stops having any effect once its index run is imported.
-const awaitingCodingIndex = new Set(["Opus 5.6", "Sonnet 5.6"]);
+const awaitingCodingIndex = new Set<string>();
 // Ranks models on the Coding Agent Index. A release still waiting for its run
 // would always lose, so a set holding one is ranked on FrontierCode instead,
 // one of the index's three benchmarks.

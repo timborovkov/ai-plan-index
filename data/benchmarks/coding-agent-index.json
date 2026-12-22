@@ -32,6 +32,166 @@
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
+    "model": "Claude Opus 5.6",
+    "effort": "Max",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 60,
+    "components": {
+      "frontier": 53,
+      "terminal": 69,
+      "atlas": 58
+    },
+    "costPerTask": 10.92,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-22",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Opus 5.6",
+    "effort": "Xhigh",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 60,
+    "components": {
+      "frontier": 55,
+      "terminal": 67,
+      "atlas": 58
+    },
+    "costPerTask": 3.11,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-22",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Opus 5.6",
+    "effort": "High",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 59,
+    "components": {
+      "frontier": 54,
+      "terminal": 65,
+      "atlas": 58
+    },
+    "costPerTask": 2.06,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-22",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Opus 5.6",
+    "effort": "Medium",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 58,
+    "components": {
+      "frontier": 53,
+      "terminal": 63,
+      "atlas": 57
+    },
+    "costPerTask": 1.64,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-22",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Opus 5.6",
+    "effort": "Low",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 57,
+    "components": {
+      "frontier": 54,
+      "terminal": 59,
+      "atlas": 60
+    },
+    "costPerTask": 1.56,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-22",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Sonnet 5.6",
+    "effort": "Max",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 57,
+    "components": {
+      "frontier": 50,
+      "terminal": 68,
+      "atlas": 54
+    },
+    "costPerTask": 3.93,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-22",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Sonnet 5.6",
+    "effort": "Xhigh",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 57,
+    "components": {
+      "frontier": 51,
+      "terminal": 65,
+      "atlas": 56
+    },
+    "costPerTask": 1.68,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-22",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Sonnet 5.6",
+    "effort": "High",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 54,
+    "components": {
+      "frontier": 51,
+      "terminal": 58,
+      "atlas": 52
+    },
+    "costPerTask": 1.0,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-22",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Sonnet 5.6",
+    "effort": "Medium",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 50,
+    "components": {
+      "frontier": 43,
+      "terminal": 57,
+      "atlas": 51
+    },
+    "costPerTask": 0.66,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-22",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "Claude Sonnet 5.6",
+    "effort": "Low",
+    "harness": "Claude Code",
+    "settings": "Default fallback",
+    "score": 48,
+    "components": {
+      "frontier": 43,
+      "terminal": 54,
+      "atlas": 48
+    },
+    "costPerTask": 0.51,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-22",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
     "model": "Claude Opus 5.5",
     "effort": "Max",
     "harness": "Claude Code",
@@ -1391,6 +1551,38 @@
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "Devin CLI",
+    "settings": "",
+    "score": 18,
+    "components": {
+      "frontier": 21,
+      "terminal": 13,
+      "atlas": 20
+    },
+    "costPerTask": 0.2,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-22",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GPT-6 Luna",
+    "effort": "Max",
+    "harness": "Bob Shell",
+    "settings": "",
+    "score": 21,
+    "components": {
+      "frontier": 18,
+      "terminal": 11,
+      "atlas": 34
+    },
+    "costPerTask": 0.21,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-22",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
     "model": "GLM-5.3-Flash",
     "effort": "Max",
     "harness": "Pi",
@@ -1436,6 +1628,22 @@
     "costPerTask": 0.47,
     "source": "https://artificialanalysis.ai/agents/coding-agents",
     "checked": "2026-12-21",
+    "precision": "Published table: whole-point scores; cost rounded to cents"
+  },
+  {
+    "model": "GLM-5.3-Flash",
+    "effort": "Max",
+    "harness": "Bob Shell",
+    "settings": "",
+    "score": 37,
+    "components": {
+      "frontier": 16,
+      "terminal": 37,
+      "atlas": 58
+    },
+    "costPerTask": 0.67,
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "checked": "2026-12-22",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   }
 ]

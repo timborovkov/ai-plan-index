@@ -215,12 +215,16 @@ if (import.meta.main) {
   const [path, ...flags] = process.argv.slice(2);
   if (!path)
     throw new Error(
-      "Usage: bun run import:benchmarks <latest.json.gz> [--apply]",
+      "Usage: bun run import:benchmarks <latest.json.gz | snapshot.json> [--apply]",
     );
   const raw = await readFile(path);
-  const snapshot: Snapshot = JSON.parse(
+  const parsed: Snapshot | { snapshot: Snapshot } = JSON.parse(
     (path.endsWith(".gz") ? gunzipSync(raw) : raw).toString("utf8"),
   );
+  // The live API wraps the same snapshot in an envelope and is usually a few
+  // hours ahead of the published archive.
+  const live = "snapshot" in parsed;
+  const snapshot = live ? parsed.snapshot : parsed;
   const configUrl = new URL(
     "../data/imports/benchmark-feed-config.json",
     import.meta.url,
@@ -229,8 +233,9 @@ if (import.meta.main) {
   const { benchmarks, results, skipped } = buildFeed(snapshot, config);
   const feed = {
     snapshot: {
-      source:
-        "https://raw.githubusercontent.com/adamholter/priors/main/data/snapshots/latest.json.gz",
+      source: live
+        ? "https://www.mypriors.com/api/snapshot"
+        : "https://raw.githubusercontent.com/adamholter/priors/main/data/snapshots/latest.json.gz",
       date: snapshot.date,
       sha256: createHash("sha256").update(raw).digest("hex"),
     },

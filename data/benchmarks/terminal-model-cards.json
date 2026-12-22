@@ -45,7 +45,7 @@
     "fraction": 0.732323232323232,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": 9.973746097025224
+    "costPerTrial": 10.310316172922128
   },
   {
     "model": "Claude Opus 5.6",
@@ -53,7 +53,7 @@
     "fraction": 0.686868686868687,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": 3.1830645381708926
+    "costPerTrial": 3.3226330312148065
   },
   {
     "model": "Claude Opus 5.6",
@@ -61,7 +61,7 @@
     "fraction": 0.676767676767677,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": 1.9745766620999285
+    "costPerTrial": 2.06593319794531
   },
   {
     "model": "Claude Opus 5.6",
@@ -69,7 +69,7 @@
     "fraction": 0.661616161616162,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": 1.475710835289738
+    "costPerTrial": 1.5495109128838562
   },
   {
     "model": "Claude Opus 5.6",
@@ -77,7 +77,7 @@
     "fraction": 0.646464646464647,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": 1.3906254073507265
+    "costPerTrial": 1.4598551430132256
   },
   {
     "model": "Claude Opus 5.5",
@@ -713,7 +713,7 @@
     "fraction": 0.626262626262626,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": 6.824177813551994
+    "costPerTrial": 7.219341599960745
   },
   {
     "model": "Claude Sonnet 5.6",
@@ -721,7 +721,7 @@
     "fraction": 0.616161616161616,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": 2.5902957829348447
+    "costPerTrial": 2.805223678035486
   },
   {
     "model": "Claude Sonnet 5.6",
@@ -729,7 +729,7 @@
     "fraction": 0.570707070707071,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": 1.505049966766815
+    "costPerTrial": 1.6316497781773445
   },
   {
     "model": "Claude Sonnet 5.6",
@@ -737,7 +737,7 @@
     "fraction": 0.52020202020202,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": 0.9275993526788415
+    "costPerTrial": 1.0021895556520672
   },
   {
     "model": "Claude Sonnet 5.6",
@@ -745,7 +745,7 @@
     "fraction": 0.45959595959596,
     "harness": "mini-swe-agent",
     "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
-    "costPerTrial": 0.7092421938051047
+    "costPerTrial": 0.7328323684992606
   },
   {
     "model": "Claude Sonnet 5.5",

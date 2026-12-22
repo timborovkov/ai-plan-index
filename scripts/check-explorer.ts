@@ -136,13 +136,14 @@ try {
     );
     assert.match(
       await page.locator(".rank-plan").first().innerText(),
-      /Google AI Ultra 20×/,
-      "the index has not run Opus 5.6, so Claude cannot lead it",
+      /Claude Ultra\s+Opus 5\.6/,
+      "Opus 5.6 leads the index",
     );
     await page.locator("#scoreRank").selectOption("cost");
     assert.match(
       await page.locator(".rank-plan").first().innerText(),
-      /ChatGPT Pro 200/,
+      /Claude Ultra\s+Opus 5\.6/,
+      "Opus 5.6 High is also the cheapest per index task",
     );
     const claude = page.locator('.rank-plan[data-score-plan="Claude Ultra"]');
     await claude.focus();

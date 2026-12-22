@@ -131,7 +131,42 @@ const neonAudit: {
     "utf8",
   ),
 );
+// Ultra 5× and 20× were remeasured after Google changed the quota pool.
+const neonRefresh: {
+  sources: {
+    id: string;
+    source: string;
+    weeksPerMonth: number;
+    segments: { weeklyQuotaPoints: number; recordedApiWorth: number }[];
+  }[];
+} = JSON.parse(
+  await readFile(
+    new URL(
+      "../data/imports/neon-allowance-refresh-2026-12-22.json",
+      import.meta.url,
+    ),
+    "utf8",
+  ),
+);
+const refreshed = new Set(neonRefresh.sources.map((r) => r.id));
+assert.deepEqual([...refreshed], ["p62", "p63"]);
+for (const record of neonRefresh.sources) {
+  const row = data.capacity.find((r) => r.id === record.id);
+  assert(row?.low != null);
+  const total = (key: "weeklyQuotaPoints" | "recordedApiWorth") =>
+    record.segments.reduce((sum, segment) => sum + segment[key], 0);
+  const expected =
+    (total("recordedApiWorth") / (total("weeklyQuotaPoints") / 100)) *
+    record.weeksPerMonth;
+  assert(Math.abs(row.low - expected) < 1e-8);
+  assert.equal(row.high, row.low);
+  assert.equal(row.source, record.source);
+  assert.equal(row.sampleEffort, null);
+  assert.deepEqual(row.sampleEfforts, ["High", "Xhigh"]);
+  assert(!row.evidence.eligible);
+}
 for (const record of neonAudit.sources) {
+  if (refreshed.has(record.id)) continue;
   const row = data.capacity.find((r) => r.id === record.id);
   assert(row);
   const expected =
@@ -166,15 +201,19 @@ for (const record of neonAudit.sources) {
       "reprice recorded token counts, not normalized totals",
     );
 }
-const ultra = data.capacity.find((r) => r.id === "p63");
-assert(ultra?.low != null);
-assert(Math.abs(ultra.low - 7006.898215384615) < 1e-8);
+// The archived November sample still documents the rejected conversion.
+const novemberUltra = neonAudit.sources.find((r) => r.id === "p63");
+assert(novemberUltra);
+const novemberValue =
+  (novemberUltra.recordedApiWorth / (novemberUltra.weeklyQuotaPoints / 100)) *
+  novemberUltra.weeksPerMonth;
+assert(Math.abs(novemberValue - 7006.898215384615) < 1e-8);
 assert(
   Math.abs(14155 * 0.2955 - 4183) < 1,
   "reproduce the rejected 97%-mix conversion",
 );
 assert(
-  Math.abs(14155 * 0.495 - ultra.low) < 1,
+  Math.abs(14155 * 0.495 - novemberValue) < 1,
   "90%-mix conversion agrees with original API worth within stored-token rounding",
 );
 assert.equal(

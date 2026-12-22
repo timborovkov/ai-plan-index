@@ -380,7 +380,7 @@ try {
     });
     assert.match(
       await googleValue.innerText(),
-      /7,007/,
+      /9,142/,
       "monthly value uses the same corrected sample",
     );
     await page.locator("#plotValue").selectOption("subscriptionCost");

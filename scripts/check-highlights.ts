@@ -326,7 +326,7 @@ try {
       .filter({ hasText: "Opus 5.6 Low" });
     assert.match(
       await pinned.innerText(),
-      /Claude Ultra[\s\S]*64.6%[\s\S]*\$0.024/,
+      /Claude Ultra[\s\S]*64.6%[\s\S]*\$0.025/,
       "pinned rows expose score, cost and plan together",
     );
     assert.match(

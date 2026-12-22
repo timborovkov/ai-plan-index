@@ -1,0 +1,58 @@
+{
+  "source": "https://www.mypriors.com/api/snapshot",
+  "checked": "2026-12-22",
+  "snapshotDate": "2026-12-21",
+  "generatedAt": "2026-12-22T02:48:21.515Z",
+  "sha256": "29fc9ef54a13890d6d5cad8790915c4f2f93b4b099be997937b879e994603ea7",
+  "policy": "Ratio = API list price of the source token mix ÷ published subscription price per token, rounded as MyPriors shows other Gemini ratios. Only the exact Gemini Helium observation is used.",
+  "observation": {
+    "benchmarkId": "subscription-token-price",
+    "value": 0.0036578341013824888,
+    "sourceUrl": "https://x.com/SemiAnalysis_/status/2134000809830412641",
+    "note": "Google AI Ultra 20x, $199.99/month; high confidence; biggest subsidy of 3 plans; SemiAnalysis: 52.1 times the fee",
+    "details": {
+      "plan": "Google AI Ultra 20x",
+      "feeUsd": 199.99,
+      "confidence": "high",
+      "mix": {
+        "cache": 0.94,
+        "input": 0.055,
+        "output": 0.005
+      },
+      "dataDate": "2026-12-21",
+      "listPrice": {
+        "cached": 0.075,
+        "input": 1.5,
+        "output": 7.5
+      },
+      "plans": [
+        {
+          "plan": "Google AI Ultra 20x",
+          "feeUsd": 199.99,
+          "usdPerMtok": 0.0036578341013824888,
+          "confidence": "high"
+        },
+        {
+          "plan": "Google AI Ultra 5x",
+          "feeUsd": 99.99,
+          "usdPerMtok": 0.0073044478527607365,
+          "confidence": "high"
+        },
+        {
+          "plan": "Google AI Pro",
+          "feeUsd": 19.99,
+          "usdPerMtok": 0.007312859884836852,
+          "confidence": "high"
+        }
+      ]
+    },
+    "variantId": "gemini-4-helium@max",
+    "observedAt": "2026-12-21"
+  },
+  "ratios": {
+    "Google AI Pro": 26.05,
+    "Google AI Ultra 5×": 26.08,
+    "Google AI Ultra 20×": 52.08
+  },
+  "claude56": "The same snapshot still marks Opus 5.6 and Sonnet 5.6 plan ratios as carried over from 5.5, not measured; those estimates stay provisional."
+}
