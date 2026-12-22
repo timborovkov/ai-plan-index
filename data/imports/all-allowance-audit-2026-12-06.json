@@ -8616,6 +8616,138 @@
         "historicalSnapshot": false
       },
       "changedFields": []
+    },
+    {
+      "id": "mistral-vibe-max-medium-3-5",
+      "plan": "Mistral Vibe Max",
+      "model": "Mistral Medium 3.5",
+      "status": "source-limited",
+      "finding": "Added 22 Dec 2026. Mistral launched Max at $74.99 a month with 5× Pro’s usage in Vibe and in the API. Scaled from the reported $300 Vibe Pro budget (p11); Mistral publishes no dollar pool and no Max account has been measured. Separate API allowance excluded.",
+      "sources": [
+        "https://mistral.ai/pricing/",
+        "https://docs.mistral.ai/admin/billing-usage/subscriptions",
+        "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 300,
+        "factor": 5
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1500,
+        "high": 1500,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "mistral-vibe-max-5-flash",
+      "plan": "Mistral Vibe Max",
+      "model": "Mistral 5 Flash",
+      "status": "source-limited",
+      "finding": "Added 22 Dec 2026. Mistral launched Max at $74.99 a month with 5× Pro’s usage in Vibe and in the API. Scaled from the reported $300 Vibe Pro budget (p175); Mistral publishes no dollar pool and no Max account has been measured. Separate API allowance excluded.",
+      "sources": [
+        "https://mistral.ai/pricing/",
+        "https://docs.mistral.ai/admin/billing-usage/subscriptions",
+        "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 300,
+        "factor": 5
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1500,
+        "high": 1500,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "mistral-vibe-max-5-nano",
+      "plan": "Mistral Vibe Max",
+      "model": "Mistral 5 Nano",
+      "status": "source-limited",
+      "finding": "Added 22 Dec 2026. Mistral launched Max at $74.99 a month with 5× Pro’s usage in Vibe and in the API. Scaled from the reported $300 Vibe Pro budget (p176); Mistral publishes no dollar pool and no Max account has been measured. Separate API allowance excluded.",
+      "sources": [
+        "https://mistral.ai/pricing/",
+        "https://docs.mistral.ai/admin/billing-usage/subscriptions",
+        "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 300,
+        "factor": 5
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1500,
+        "high": 1500,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "mistral-vibe-max-large4",
+      "plan": "Mistral Vibe Max",
+      "model": "Mistral Large 4",
+      "status": "source-limited",
+      "finding": "Added 22 Dec 2026. Mistral launched Max at $74.99 a month with 5× Pro’s usage in Vibe and in the API. Scaled from the reported $300 Vibe Pro budget (mistral-vibe-pro-large4); Mistral publishes no dollar pool and no Max account has been measured. Separate API allowance excluded.",
+      "sources": [
+        "https://mistral.ai/pricing/",
+        "https://docs.mistral.ai/admin/billing-usage/subscriptions",
+        "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage"
+      ],
+      "calculation": {
+        "kind": "scaled",
+        "base": 300,
+        "factor": 5
+      },
+      "before": {
+        "low": null,
+        "high": null,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "after": {
+        "low": 1500,
+        "high": 1500,
+        "sampleEffort": null,
+        "historicalSnapshot": false
+      },
+      "changedFields": [
+        "low",
+        "high"
+      ]
     }
   ],
   "projections": [

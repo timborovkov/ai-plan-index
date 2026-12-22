@@ -1348,6 +1348,21 @@ try {
           .count()) > 0,
         "Mistral Large 4 plots on Mistral Vibe Pro",
       );
+      // Vibe Max scales that budget by Mistral's published 5× Pro usage.
+      await page.goto(
+        new URL(
+          "compare/?showLevels=1&benchmark=codingIndex&plans=Mistral+Vibe+Max",
+          url,
+        ).href,
+      );
+      await page.locator(".score-area").waitFor();
+      assert(
+        (await page
+          .locator(".score-area button[data-point-key]")
+          .filter({ hasText: "Mistral Large 4" })
+          .count()) > 0,
+        "Mistral Large 4 plots on Mistral Vibe Max",
+      );
       await page.goto(
         new URL(
           "compare/?benchmark=codingIndex&plans=Mistral+Vibe+Pro&allowEffortEstimates=0",

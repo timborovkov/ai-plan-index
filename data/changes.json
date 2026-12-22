@@ -1,6 +1,12 @@
 [
   {
     "date": "2026-12-22",
+    "subject": "Mistral Vibe Max",
+    "change": "New $74.99 plan with 5× Pro usage in Vibe and the API; usage estimate scaled from Vibe Pro, not measured",
+    "plan": "Mistral Vibe Max"
+  },
+  {
+    "date": "2026-12-22",
     "subject": "Claude Opus 5.6 and Sonnet 5.6",
     "change": "Coding Agent Index results added at every effort: Opus 5.6 scores 60 at Max, Sonnet 5.6 scores 57. Usage estimates are still carried over from 5.5"
   },

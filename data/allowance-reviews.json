@@ -793,7 +793,8 @@
       "The $300 pool size comes from three independent account reports, not from Mistral; MindStudio says it may not match every account.",
       "No source states the per-model debit rate; each model's API list price is assumed.",
       "Mistral's Pro API allowance is separate and excluded.",
-      "Preview pricing and preview access may change at general availability."
+      "Preview pricing and preview access may change at general availability.",
+      "Mistral documents a weekly Vibe limit but not its size; it may stop an account from using the full monthly budget."
     ],
     "uncertaintyFraction": null
   },
@@ -810,7 +811,8 @@
       "The $300 pool size comes from three independent account reports, not from Mistral; MindStudio says it may not match every account.",
       "No source states the per-model debit rate; each model's API list price is assumed.",
       "Mistral's Pro API allowance is separate and excluded.",
-      "Preview pricing and preview access may change at general availability."
+      "Preview pricing and preview access may change at general availability.",
+      "Mistral documents a weekly Vibe limit but not its size; it may stop an account from using the full monthly budget."
     ],
     "uncertaintyFraction": null
   },
@@ -828,7 +830,8 @@
       "The $300 pool size comes from three independent account reports, not from Mistral; MindStudio says it may not match every account.",
       "No source states the per-model debit rate; each model's API list price is assumed.",
       "Mistral's Pro API allowance is separate and excluded.",
-      "Preview pricing and preview access may change at general availability."
+      "Preview pricing and preview access may change at general availability.",
+      "Mistral documents a weekly Vibe limit but not its size; it may stop an account from using the full monthly budget."
     ],
     "uncertaintyFraction": null
   },
@@ -845,7 +848,85 @@
       "The sample date is the earliest account report of the $300 pool (29 October); no source has measured Mistral Large 4 against it. MindStudio's 18 December test of Mistral 5 Flash and Nano corroborates the pool size only.",
       "The $300 pool size comes from three independent account reports, not from Mistral; MindStudio says it may not match every account.",
       "No source states the per-model debit rate; each model's API list price is assumed.",
-      "Mistral's Pro API allowance is separate and excluded."
+      "Mistral's Pro API allowance is separate and excluded.",
+      "Mistral documents a weekly Vibe limit but not its size; it may stop an account from using the full monthly budget."
+    ],
+    "uncertaintyFraction": null
+  },
+  {
+    "id": "mistral-vibe-max-medium-3-5",
+    "reviewedOn": "2026-12-22",
+    "sampledOn": "2026-10-29",
+    "samplePlan": "Mistral Vibe Pro",
+    "status": "limited",
+    "source": "https://mypriors.com/subsidies",
+    "monthlyBasis": "One monthly Vibe allowance tracked in API-equivalent dollars",
+    "tokenMix": "Dollar budget: any token mix is debited at API rates.",
+    "issues": [
+      "Scaled from Vibe Pro using Mistral’s published 5× Pro usage; no Max account has been measured.",
+      "The sample date is the earliest account report of the $300 pool (29 October); no source has measured Mistral Medium 3.5 against it. MindStudio's 18 December test of Mistral 5 Flash and Nano corroborates the pool size only.",
+      "The $300 pool size comes from three independent account reports, not from Mistral; MindStudio says it may not match every account.",
+      "No source states the per-model debit rate; each model's API list price is assumed.",
+      "Mistral's API allowance is separate and excluded.",
+      "Preview pricing and preview access may change at general availability.",
+      "Mistral documents a weekly Vibe limit but not its size; it may stop an account from using the full monthly budget."
+    ],
+    "uncertaintyFraction": null
+  },
+  {
+    "id": "mistral-vibe-max-5-flash",
+    "reviewedOn": "2026-12-22",
+    "sampledOn": "2026-12-18",
+    "samplePlan": "Mistral Vibe Pro",
+    "status": "limited",
+    "source": "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage",
+    "monthlyBasis": "One monthly Vibe allowance tracked in API-equivalent dollars",
+    "tokenMix": "Dollar budget: any token mix is debited at API rates.",
+    "issues": [
+      "Scaled from Vibe Pro using Mistral’s published 5× Pro usage; no Max account has been measured.",
+      "The $300 pool size comes from three independent account reports, not from Mistral; MindStudio says it may not match every account.",
+      "No source states the per-model debit rate; each model's API list price is assumed.",
+      "Mistral's API allowance is separate and excluded.",
+      "Preview pricing and preview access may change at general availability.",
+      "Mistral documents a weekly Vibe limit but not its size; it may stop an account from using the full monthly budget."
+    ],
+    "uncertaintyFraction": null
+  },
+  {
+    "id": "mistral-vibe-max-5-nano",
+    "reviewedOn": "2026-12-22",
+    "sampledOn": "2026-12-18",
+    "samplePlan": "Mistral Vibe Pro",
+    "status": "limited",
+    "source": "https://www.mindstudio.ai/blog/vibe-pro-pricing-mistral-usage",
+    "monthlyBasis": "One monthly Vibe allowance tracked in API-equivalent dollars",
+    "tokenMix": "Dollar budget: any token mix is debited at API rates.",
+    "issues": [
+      "Scaled from Vibe Pro using Mistral’s published 5× Pro usage; no Max account has been measured.",
+      "The $300 pool size comes from three independent account reports, not from Mistral; MindStudio says it may not match every account.",
+      "No source states the per-model debit rate; each model's API list price is assumed.",
+      "Mistral's API allowance is separate and excluded.",
+      "Preview pricing and preview access may change at general availability.",
+      "Mistral documents a weekly Vibe limit but not its size; it may stop an account from using the full monthly budget."
+    ],
+    "uncertaintyFraction": null
+  },
+  {
+    "id": "mistral-vibe-max-large4",
+    "reviewedOn": "2026-12-22",
+    "sampledOn": "2026-10-29",
+    "samplePlan": "Mistral Vibe Pro",
+    "status": "limited",
+    "source": "https://mypriors.com/subsidies",
+    "monthlyBasis": "One monthly Vibe allowance tracked in API-equivalent dollars",
+    "tokenMix": "Dollar budget: any token mix is debited at API rates.",
+    "issues": [
+      "Scaled from Vibe Pro using Mistral’s published 5× Pro usage; no Max account has been measured.",
+      "The sample date is the earliest account report of the $300 pool (29 October); no source has measured Mistral Large 4 against it. MindStudio's 18 December test of Mistral 5 Flash and Nano corroborates the pool size only.",
+      "The $300 pool size comes from three independent account reports, not from Mistral; MindStudio says it may not match every account.",
+      "No source states the per-model debit rate; each model's API list price is assumed.",
+      "Mistral's API allowance is separate and excluded.",
+      "Mistral documents a weekly Vibe limit but not its size; it may stop an account from using the full monthly budget."
     ],
     "uncertaintyFraction": null
   }
