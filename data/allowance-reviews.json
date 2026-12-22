@@ -183,35 +183,35 @@
   },
   {
     "id": "p62",
-    "reviewedOn": "2026-12-06",
-    "sampledOn": "2026-11-25",
+    "reviewedOn": "2026-12-22",
+    "sampledOn": "2026-12-19",
     "samplePlan": "Google AI Ultra 5×",
     "status": "limited",
-    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round5-2026-11-25.json",
-    "monthlyBasis": "Recorded API worth / weekly quota fraction × 4 weeks",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/research/local-samples-round8-2026-12-20.json",
+    "monthlyBasis": "Pooled recorded API worth / weekly quota fraction × 4 weeks",
     "tokenMix": "Recorded fresh-input, cache-read and output counts; no normalized-token repricing.",
     "issues": [
-      "One account; quota and workload variation remain unquantified.",
-      "Mixed High/Xhigh quota sample; per-effort projections assume the same API-equivalent pool.",
+      "One maintainer's accounts; quota and workload variation remain unquantified.",
+      "Small Helium and Hydrogen share in the pooled usage; per-effort projections assume the same API-equivalent pool.",
       "Four weeks per month; calendar-month extrapolation would be about 8.7% higher."
     ],
-    "sourceDataOn": "2026-11-25"
+    "sourceDataOn": "2026-12-20"
   },
   {
     "id": "p63",
-    "reviewedOn": "2026-12-06",
-    "sampledOn": "2026-11-25",
+    "reviewedOn": "2026-12-22",
+    "sampledOn": "2026-12-19",
     "samplePlan": "Google AI Ultra 20×",
     "status": "limited",
-    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round4-2026-11-23.json",
-    "monthlyBasis": "Recorded API worth / weekly quota fraction × 4 weeks",
+    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/main/data/research/local-samples-round8-2026-12-20.json",
+    "monthlyBasis": "Pooled recorded API worth / weekly quota fraction × 4 weeks",
     "tokenMix": "Recorded fresh-input, cache-read and output counts; no normalized-token repricing.",
     "issues": [
-      "One account; quota and workload variation remain unquantified.",
-      "Mixed High/Xhigh quota sample; per-effort projections assume the same API-equivalent pool.",
+      "One maintainer's accounts; quota and workload variation remain unquantified.",
+      "Small Helium and Hydrogen share in the pooled usage; per-effort projections assume the same API-equivalent pool.",
       "Four weeks per month; calendar-month extrapolation would be about 8.7% higher."
     ],
-    "sourceDataOn": "2026-11-25"
+    "sourceDataOn": "2026-12-20"
   },
   {
     "id": "p64",

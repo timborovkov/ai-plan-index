@@ -2007,10 +2007,10 @@
       "id": "p62",
       "plan": "Google AI Ultra 5×",
       "model": "Gemini 4 Neon",
-      "status": "recomputed",
-      "finding": "Previously corrected directly from original API worth and weekly percentage points; mixed High/Xhigh, four weeks/month. Rechecked the saved pinned sample audit. No effort-specific quota is claimed.",
+      "status": "corrected",
+      "finding": "Replaced 22 Dec 2026 with completed weekly windows recorded after the 5 December quota change; the November sample measured the earlier pool.",
       "sources": [
-        "https://github.com/timborovkov/ai-plan-index/blob/main/data/imports/neon-allowance-audit-2026-12-06.json"
+        "https://github.com/timborovkov/ai-plan-index/blob/main/data/imports/neon-allowance-refresh-2026-12-22.json"
       ],
       "before": {
         "low": 2131.5084444444446,
@@ -2019,21 +2019,40 @@
         "historicalSnapshot": false
       },
       "after": {
-        "low": 2131.5084444444446,
-        "high": 2131.5084444444446,
+        "low": 2269.3184709710954,
+        "high": 2269.3184709710954,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
-      "changedFields": []
+      "changedFields": [
+        "low",
+        "high"
+      ],
+      "calculation": {
+        "kind": "weighted-quota",
+        "apiWorth": [
+          570.501138,
+          557.310277,
+          303.947252,
+          567.471034
+        ],
+        "weeklyPoints": [
+          100.0,
+          100.0,
+          52.392972,
+          100.0
+        ],
+        "weeksPerMonth": 4
+      }
     },
     {
       "id": "p63",
       "plan": "Google AI Ultra 20×",
       "model": "Gemini 4 Neon",
-      "status": "recomputed",
-      "finding": "Previously corrected directly from original API worth and weekly percentage points; mixed High/Xhigh, four weeks/month. Rechecked the saved pinned sample audit. No effort-specific quota is claimed.",
+      "status": "corrected",
+      "finding": "Replaced 22 Dec 2026 with completed weekly windows recorded after the 5 December quota change; the November sample measured the earlier pool.",
       "sources": [
-        "https://github.com/timborovkov/ai-plan-index/blob/main/data/imports/neon-allowance-audit-2026-12-06.json"
+        "https://github.com/timborovkov/ai-plan-index/blob/main/data/imports/neon-allowance-refresh-2026-12-22.json"
       ],
       "before": {
         "low": 7006.8982153846155,
@@ -2042,12 +2061,27 @@
         "historicalSnapshot": false
       },
       "after": {
-        "low": 7006.8982153846155,
-        "high": 7006.8982153846155,
+        "low": 9142.130068,
+        "high": 9142.130068,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
-      "changedFields": []
+      "changedFields": [
+        "low",
+        "high"
+      ],
+      "calculation": {
+        "kind": "weighted-quota",
+        "apiWorth": [
+          2244.707304,
+          2326.35773
+        ],
+        "weeklyPoints": [
+          100.0,
+          100.0
+        ],
+        "weeksPerMonth": 4
+      }
     },
     {
       "id": "p64",
@@ -8705,6 +8739,14 @@
         "https://www.mypriors.com/api/snapshot",
         "https://devforth.io/agents-for-code/",
         "https://grok.com/pricing"
+      ]
+    },
+    {
+      "model": "Gemini Helium",
+      "status": "source-limited",
+      "finding": "Added 22 Dec 2026 from MyPriors: Google AI Pro 26×, Ultra 5× 26×, Ultra 20× 52×, SemiAnalysis measurements, high confidence. Assumed mix: 94% cache read, 5.5% fresh input, 0.5% output.",
+      "sources": [
+        "https://www.mypriors.com/models/gemini-4-helium"
       ]
     },
     {

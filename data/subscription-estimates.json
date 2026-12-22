@@ -788,6 +788,33 @@
     ]
   },
   {
+    "model": "Gemini Helium",
+    "source": "https://www.mypriors.com/models/gemini-4-helium",
+    "terms": "https://gemini.google/us/subscriptions/?hl=en",
+    "checked": "2026-12-22",
+    "period": "Plan measurements published 21 Dec 2026; assumed token mix",
+    "sample": "SemiAnalysis plan measurements as published by MyPriors (snapshot generated 2026-12-22T02:48:21Z): 52.1 times the fee on Google AI Ultra 20x, high confidence on Pro, Ultra 5x and Ultra 20x.",
+    "tokenMix": "94% cache read, 5.5% fresh input, 0% cache write, 0.5% output. MyPriors' assumed Gemini mix; no T3 Code usage is published for Helium yet.",
+    "limitations": "Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. The rounded ratios have no published uncertainty interval. Gemini models share one Google AI quota; this charges the whole quota to Helium. Real API Pricing's 20 Dec quota readings separately found Helium debiting the shared pool at its list price on Ultra 5x and Ultra 20x.",
+    "plans": [
+      {
+        "plan": "Google AI Pro",
+        "monthlyFee": 19.99,
+        "apiValueRatio": 26
+      },
+      {
+        "plan": "Google AI Ultra 5×",
+        "monthlyFee": 99.99,
+        "apiValueRatio": 26
+      },
+      {
+        "plan": "Google AI Ultra 20×",
+        "monthlyFee": 199.99,
+        "apiValueRatio": 52
+      }
+    ]
+  },
+  {
     "model": "Gemini 4 Hydrogen",
     "source": "https://www.mypriors.com/models/gemini-4-hydrogen",
     "terms": "https://gemini.google/us/subscriptions/?hl=en",

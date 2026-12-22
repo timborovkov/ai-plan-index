@@ -194,16 +194,16 @@ try {
           model
         ],
       );
-      // Hydrogen and Carbon have their own measured MyPriors ratios; Helium
-      // has none, so it keeps the same-plan Neon shared-pool projection.
-      const ownRatio = { "Gemini 4 Hydrogen": 52, "Gemini 4 Carbon": 17 }[
-        model
-      ];
+      // Each model has its own measured MyPriors ratio, which takes precedence
+      // over the same-plan Neon shared-pool projection.
+      const ownRatio = {
+        "Gemini Helium": 52,
+        "Gemini 4 Hydrogen": 52,
+        "Gemini 4 Carbon": 17,
+      }[model];
+      assert(ownRatio);
       for (const p of targets) {
-        assert.equal(
-          p.projection,
-          ownRatio ? "subscription-value-ratio" : "shared-pool",
-        );
+        assert.equal(p.projection, "subscription-value-ratio");
         assert.equal(
           p.api,
           data.benchmarkCosts.find(
@@ -211,28 +211,22 @@ try {
           )!.fcTask,
           "benchmark cost belongs to the plotted model/level",
         );
-        assert.equal(
-          p.allowance,
-          ownRatio ? 199.99 * ownRatio : (683.172576 / 0.39) * 4,
-        );
+        assert.equal(p.allowance, 199.99 * ownRatio);
         assert(
           Math.abs(p.low - (199.99 * p.api!) / p.allowance) < 1e-9,
           "use this model/level API cost against its allowance",
         );
-        if (!ownRatio)
-          assert(p.blockers.includes("Allowance transferred across models"));
       }
     }
     const neon = page.locator(
       '.point-toggle[data-level-model="Gemini 4 Neon"]',
     );
-    // Helium is the one Gemini model still costed from Neon's shared pool.
     const helium = page.locator(
       '.point-toggle[data-level-model="Gemini Helium"][data-level="Xhigh"]',
     );
     await helium.focus();
     await page.keyboard.press("Enter");
-    assert.match(
+    assert.doesNotMatch(
       await page.locator("#scoreHighlights").innerText(),
       /Cost estimated from Gemini 4 Neon/,
     );
@@ -242,15 +236,15 @@ try {
       .click();
     assert.match(
       await page.locator("#scoreReadout").innerText(),
-      /Shared-quota estimate[\s\S]*equal quota consumption per API dollar/,
+      /charges the whole quota to Helium/,
     );
-    assert.equal(
-      await page
+    assert(
+      (await page
         .locator(
-          '#scoreReadout a[href="https://antigravity.google/docs/plans/"]',
+          '#scoreReadout a[href="https://www.mypriors.com/models/gemini-4-helium"]',
         )
-        .count(),
-      1,
+        .count()) > 0,
+      "Helium links its own measurement",
     );
     await page.screenshot({
       path: "outputs/google-chart-" + width + ".png",
@@ -260,16 +254,19 @@ try {
     assert.equal(await helium.getAttribute("aria-pressed"), "true");
     await page.locator("#scoreOptions > summary").click();
     await page.locator("#allowEffortEstimates").uncheck();
-    assert.equal(
-      await page
+    assert(
+      (await page
         .locator('.point-toggle[data-level-model="Gemini Helium"]')
-        .count(),
-      0,
-      "mixed samples and shared-model projections require estimates",
+        .count()) > 0,
+      "Helium's sourced value-ratio does not depend on quota estimates",
     );
     assert(
-      (await page.locator(".point-toggle").count()) > 0,
-      "Neon's sourced value-ratio is modeled across efforts",
+      await page.evaluate(() =>
+        plottedScorePoints.every(
+          (p) => p.row?.projectionBasis === "subscription-value-ratio",
+        ),
+      ),
+      "mixed samples and shared-model projections require estimates",
     );
     assert(
       await page.evaluate(() =>
@@ -397,10 +394,10 @@ try {
       4,
       "one alternative scenario per current Gemini model",
     );
-    await select.selectOption("shared:p60:Gemini Helium");
+    await select.selectOption("projection:Gemini Helium");
     assert.match(
       await page.locator(".monthly-value-measure strong").innerText(),
-      /342/,
+      /520/,
     );
     assert.equal(
       await page.locator(".monthly-value-segment").count(),
@@ -410,7 +407,7 @@ try {
     await page.locator(".monthly-value-evidence summary").first().click();
     assert.match(
       await page.locator(".monthly-value-evidence").innerText(),
-      /leaves less for the others/,
+      /share one Google AI quota; this charges the whole quota to Helium/,
     );
     assert(
       await page.evaluate(

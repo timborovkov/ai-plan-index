@@ -41,8 +41,8 @@ try {
       0,
       "limited quota estimates cannot earn a value-pick badge",
     );
-    // No SWE-Atlas run exists for Opus 5.6 yet, so this fixture adds one two
-    // points below Gemini 4 Neon's. Production data is unchanged.
+    // Opus 5.6 trails on SWE-Atlas, so this fixture swaps in the Opus 5.5 run,
+    // two points below Gemini 4 Neon's. Production data is unchanged.
     await page.evaluate(() => {
       const [run] = codingIndexRuns.get(frontierKey("Opus 5.5", "Max")) || [];
       if (!run) throw new Error("missing Opus 5.5 Max index run");

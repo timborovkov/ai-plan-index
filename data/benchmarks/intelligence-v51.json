@@ -83,7 +83,7 @@
     "model": "Claude Opus 5.6",
     "effort": "Max",
     "score": 64.822083,
-    "costPerTask": 11.371139,
+    "costPerTask": 11.557825,
     "source": "https://artificialanalysis.ai/models/claude-opus-5-6",
     "configuration": "Claude Opus 5.6 (Max, Default Fallback)"
   },
@@ -91,7 +91,7 @@
     "model": "Claude Opus 5.6",
     "effort": "Xhigh",
     "score": 61.985309,
-    "costPerTask": 3.350451,
+    "costPerTask": 3.477061,
     "source": "https://artificialanalysis.ai/models/claude-opus-5-6",
     "configuration": "Claude Opus 5.6 (Xhigh, Default Fallback)"
   },
@@ -99,7 +99,7 @@
     "model": "Claude Opus 5.6",
     "effort": "High",
     "score": 61.20179,
-    "costPerTask": 2.121883,
+    "costPerTask": 2.198453,
     "source": "https://artificialanalysis.ai/models/claude-opus-5-6",
     "configuration": "Claude Opus 5.6 (High, Default Fallback)"
   },
@@ -107,7 +107,7 @@
     "model": "Claude Opus 5.6",
     "effort": "Medium",
     "score": 58.912369,
-    "costPerTask": 1.577221,
+    "costPerTask": 1.622437,
     "source": "https://artificialanalysis.ai/models/claude-opus-5-6",
     "configuration": "Claude Opus 5.6 (Medium, Default Fallback)"
   },
@@ -115,7 +115,7 @@
     "model": "Claude Opus 5.6",
     "effort": "Low",
     "score": 58.70713,
-    "costPerTask": 1.416703,
+    "costPerTask": 1.443154,
     "source": "https://artificialanalysis.ai/models/claude-opus-5-6",
     "configuration": "Claude Opus 5.6 (Low, Default Fallback)"
   },
@@ -168,7 +168,7 @@
     "model": "Claude Sonnet 5.6",
     "effort": "Max",
     "score": 59.140001,
-    "costPerTask": 7.818412,
+    "costPerTask": 7.886195,
     "source": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
     "configuration": "Claude Sonnet 5.6 (Max, Default Fallback)"
   },
@@ -176,7 +176,7 @@
     "model": "Claude Sonnet 5.6",
     "effort": "Xhigh",
     "score": 57.398047,
-    "costPerTask": 2.795149,
+    "costPerTask": 2.829017,
     "source": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
     "configuration": "Claude Sonnet 5.6 (Xhigh, Default Fallback)"
   },
@@ -184,7 +184,7 @@
     "model": "Claude Sonnet 5.6",
     "effort": "High",
     "score": 54.249824,
-    "costPerTask": 1.404498,
+    "costPerTask": 1.424566,
     "source": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
     "configuration": "Claude Sonnet 5.6 (High, Default Fallback)"
   },
@@ -192,7 +192,7 @@
     "model": "Claude Sonnet 5.6",
     "effort": "Medium",
     "score": 49.065738,
-    "costPerTask": 0.730298,
+    "costPerTask": 0.740964,
     "source": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
     "configuration": "Claude Sonnet 5.6 (Medium, Default Fallback)"
   },
@@ -200,7 +200,7 @@
     "model": "Claude Sonnet 5.6",
     "effort": "Low",
     "score": 45.923521,
-    "costPerTask": 0.552713,
+    "costPerTask": 0.556181,
     "source": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
     "configuration": "Claude Sonnet 5.6 (Low, Default Fallback)"
   },

@@ -15,6 +15,11 @@
     "model": "Claude Opus 5.6"
   },
   {
+    "id": "claude-sonnet-5.6",
+    "sourceName": "Sonnet 5.6",
+    "model": "Claude Sonnet 5.6"
+  },
+  {
     "id": "claude-opus-5.5",
     "sourceName": "Opus 5.5",
     "model": "Claude Opus 5.5"
@@ -88,6 +93,11 @@
     "id": "gemini-4-hydrogen",
     "sourceName": "Gemini 4 Hydrogen",
     "model": "Gemini 4 Hydrogen"
+  },
+  {
+    "id": "gemini-4-helium",
+    "sourceName": "Gemini 4 Helium",
+    "model": "Gemini Helium"
   },
   {
     "id": "gemini-4-neon",

@@ -422,8 +422,8 @@ try {
       );
       assert.equal(
         await page.locator(".score-dot:not(.variant-dot)").count(),
-        3,
-        "Opus 5.6 has no index run yet, so Claude Ultra has no headline dot",
+        4,
+        "every premium plan has a headline dot, Claude Ultra on Opus 5.6",
       );
       assert.match(
         await page
@@ -449,7 +449,7 @@ try {
           .innerText(),
         /High/,
       );
-      // Fable 5.2 has an index run, so choosing it brings Claude's dot back.
+      // Choosing another indexed model moves Claude's dot to it.
       const withFable = new URL(page.url());
       withFable.searchParams.set(
         "runs",
@@ -1867,6 +1867,7 @@ try {
           "Gemini 4 Carbon",
           "Gemini 4 Hydrogen",
           "Gemini 4 Neon",
+          "Gemini Helium",
           "Grok 4.7",
           "Haiku 5.5",
           "Kimi K3",
