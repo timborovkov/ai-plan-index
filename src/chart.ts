@@ -2251,10 +2251,14 @@ const groupPlans = (group: ScorePoint[]) => [
 ];
 
 // Name each model once per plan, at its best result that has room. Sparse charts
-// also name the other reasoning levels. Hover, focus and selection still
+// also name the other reasoning levels. Selected points carry their own labels,
+// so the rest go quiet until the selection is cleared; hover and focus still
 // identify every point.
 function nameModels(area: HTMLElement, occupied: LabelBox[]) {
   area.querySelector(".model-names")?.remove();
+  const selected = (point: ScorePoint) =>
+    scoreHighlights?.has(scorePointKey(point));
+  if (plottedScorePoints.some(selected)) return;
   const { clientWidth: width, clientHeight: height } = area;
   const layer = document.createElement("div");
   layer.className = "model-names";
@@ -2311,12 +2315,9 @@ function nameModels(area: HTMLElement, occupied: LabelBox[]) {
       frontierKey(group[0].model, "") + "\0" + groupPlans(group).join("\0");
     series.set(key, [...(series.get(key) ?? []), group]);
   }
-  const selected = (group: ScorePoint[]) =>
-    group.some((p) => scoreHighlights?.has(scorePointKey(p)));
   const levels: ScorePoint[] = [];
   for (const members of series.values()) {
-    const free = members.filter((group) => !selected(group));
-    const named = free.find(([point]) =>
+    const named = members.find(([point]) =>
       place(
         point,
         point.model.replace(/^Claude\s+/i, "") + " · " + point.effort,
@@ -2324,7 +2325,9 @@ function nameModels(area: HTMLElement, occupied: LabelBox[]) {
       ),
     );
     if (named)
-      levels.push(...free.filter((g) => g !== named).map(([point]) => point));
+      levels.push(
+        ...members.filter((g) => g !== named).map(([point]) => point),
+      );
   }
   if (groups.length <= 12)
     for (const point of levels) place(point, point.effort, true);

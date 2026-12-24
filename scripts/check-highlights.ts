@@ -44,6 +44,20 @@ try {
       0,
       "fresh comparison must not promote the first plan",
     );
+    const modelNames = page.locator(".model-name");
+    assert((await modelNames.count()) > 0, "a fresh chart names its models");
+    await astra("High").focus();
+    await page.keyboard.press("Enter");
+    assert.equal(
+      await modelNames.count(),
+      0,
+      "selecting a point hides the other model names",
+    );
+    await page.locator("#clearScoreHighlights").click();
+    assert(
+      (await modelNames.count()) > 0,
+      "clearing the selection brings the model names back",
+    );
     await astra("High").focus();
     await page.keyboard.press("Enter");
     // ChatGPT Pro 200 is measured for GPT-6.3 Astra, so it is not provisional.
