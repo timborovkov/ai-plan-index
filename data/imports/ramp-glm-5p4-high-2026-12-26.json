@@ -1,0 +1,25 @@
+{
+  "checked": "2026-12-26",
+  "source": "https://labs.ramp.com/swebench/v2/data/v21/results.csv.gz",
+  "leaderboard": "https://labs.ramp.com/swebench",
+  "csvSha256": "c437afa7dfbbf2792e19a8fc274d6dfedfe5fe56ee9d938615dcb5b5bc3d1471",
+  "modelId": "zai/glm-5p4-high",
+  "modelName": "GLM 5.4",
+  "effort": "High",
+  "harness": "zcode",
+  "category": "ramp",
+  "note": "Independent native-agent CSV row only. passed is resolved True minus resolved True AND reward_hacking True (253 resolved, 5 of those flagged, 248 passed). costPerAttempt is mean agent_cost_usd over all 500 trials, rounded to 8 decimals to match existing Ramp rows. All 20 existing rows matched the CSV under the same rule; Muse Ember 1.1 was left out pending a naming review.",
+  "trials": {
+    "minTimestamp": "2026-12-08T06:06:36Z",
+    "maxTimestamp": "2026-12-17T16:58:00Z"
+  },
+  "observation": {
+    "resolved": 253,
+    "rewardHackingResolved": 5,
+    "passed": 248,
+    "attempts": 500,
+    "costSumUsd": 396.60805,
+    "costPerAttemptExact": 0.7932161,
+    "costPerAttempt": 0.7932161
+  }
+}

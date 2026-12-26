@@ -350,8 +350,9 @@ for (const [regularId, promoId] of [
   assert(applyAllowanceReview(promo, null, "2026-12-25").inactiveAsOf);
 }
 const data = await loadIndex();
-assert.equal(data.capacity.find((r) => r.id === "p50")?.inactiveAsOf, true);
-assert.equal(data.capacity.find((r) => r.id === "p51")?.inactiveAsOf, false);
+// The Flash promotion through 24 December has expired; the regular row is current.
+assert.equal(data.capacity.find((r) => r.id === "p50")?.inactiveAsOf, false);
+assert.equal(data.capacity.find((r) => r.id === "p51")?.inactiveAsOf, true);
 console.log(
   `Audited all ${rows.size} allowances and ${projections.length} projections; replayed ${calculations} calculations, original sample corrections and promotion boundaries.`,
 );

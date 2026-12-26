@@ -1,5 +1,15 @@
 [
   {
+    "date": "2026-12-26",
+    "subject": "Benchmarks & indexes",
+    "change": "MyPriors feed refreshed to 25 December, adding Step 5 results and more Claude Opus 5.6 and Sonnet 5.6 runs"
+  },
+  {
+    "date": "2026-12-26",
+    "subject": "Ramp SWE-bench",
+    "change": "Added DeepSeek V4.1 Flash 1214 (299 / 500, $0.135 mean cost per attempt) and GLM 5.4 (248 / 500, $0.793) rows from the native-agent CSV read on 26 December"
+  },
+  {
     "date": "2026-12-22",
     "subject": "Mistral Vibe Max",
     "change": "New $74.99 plan with 5× Pro usage in Vibe and the API; usage estimate scaled from Vibe Pro, not measured",
