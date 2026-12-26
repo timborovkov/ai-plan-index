@@ -61,8 +61,8 @@ try {
           .filter((r) => r.workloadModel === "GLM-5.3 Flash")
           .map((r) => r.id),
       ),
-      ["p51"],
-      "only the current Flash promotion feeds comparisons",
+      ["p50"],
+      "only the current Flash allowance feeds comparisons",
     );
     assert(
       await page.evaluate(() => !budgetRows.some((r) => r.inactiveAsOf)),

@@ -51,6 +51,14 @@
     "historicalSnapshot": true
   },
   {
+    "model": "DeepSeek V4.1 Flash 1214",
+    "effort": "High",
+    "harness": "deepseek-harness",
+    "passed": 299,
+    "attempts": 500,
+    "costPerAttempt": 0.13501053
+  },
+  {
     "model": "Gemini 4 Carbon",
     "effort": "High",
     "harness": "antigravity",
@@ -73,6 +81,14 @@
     "passed": 377,
     "attempts": 500,
     "costPerAttempt": 4.38026934
+  },
+  {
+    "model": "GLM 5.4",
+    "effort": "High",
+    "harness": "zcode",
+    "passed": 248,
+    "attempts": 500,
+    "costPerAttempt": 0.7932161
   },
   {
     "model": "Muse Ember 1.0",

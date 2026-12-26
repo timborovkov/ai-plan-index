@@ -1,0 +1,25 @@
+{
+  "checked": "2026-12-26",
+  "source": "https://labs.ramp.com/swebench/v2/data/v21/results.csv.gz",
+  "leaderboard": "https://labs.ramp.com/swebench",
+  "csvSha256": "c437afa7dfbbf2792e19a8fc274d6dfedfe5fe56ee9d938615dcb5b5bc3d1471",
+  "modelId": "fireworks_ai/deepseek-v4.1-flash-1214-high",
+  "modelName": "DeepSeek V4.1 Flash 1214",
+  "effort": "High",
+  "harness": "deepseek-harness",
+  "category": "ramp",
+  "note": "Independent native-agent CSV row only. passed is resolved True minus resolved True AND reward_hacking True (329 resolved, 30 of those flagged, 299 passed). costPerAttempt is mean agent_cost_usd over all 500 trials, rounded to 8 decimals to match existing Ramp rows. 3 trials ended agent_status failed. All 20 existing rows matched the CSV under the same rule; Muse Ember 1.1 was left out pending a naming review.",
+  "trials": {
+    "minTimestamp": "2026-12-16T03:58:59Z",
+    "maxTimestamp": "2026-12-16T22:34:36Z"
+  },
+  "observation": {
+    "resolved": 329,
+    "rewardHackingResolved": 30,
+    "passed": 299,
+    "attempts": 500,
+    "costSumUsd": 67.505264,
+    "costPerAttemptExact": 0.135010528,
+    "costPerAttempt": 0.13501053
+  }
+}
