@@ -150,6 +150,11 @@ for (const estimate of projections)
   for (const entry of estimate.plans) {
     const cross = entry.crossCheck;
     if (!cross) continue;
+    assert.notEqual(
+      estimate.model,
+      "GPT-6.3 Astra",
+      "a 7 December reading cannot describe a model released on 11 December",
+    );
     const archived = secondReadings.plans[entry.plan];
     const label = entry.plan + "/" + estimate.model + " cross-check";
     assert(archived, label + ": no archived reading for this plan");

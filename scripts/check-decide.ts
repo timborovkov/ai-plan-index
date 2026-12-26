@@ -159,6 +159,15 @@ try {
               labelPlan: document
                 .querySelector<HTMLElement>("#decidePick .shelf-label")
                 ?.getAttribute("data-plan"),
+              trades: [
+                ...document.querySelectorAll<HTMLElement>(
+                  "#decideTradeoffs .trade",
+                ),
+              ].map((card) => ({
+                title: card.querySelector("h3")?.textContent,
+                plan: card.dataset.plan,
+                headline: card.querySelector(".trade-plan b")?.textContent,
+              })),
               pickRows: document.querySelectorAll(".decide-row.is-pick").length,
             };
           });
@@ -178,10 +187,56 @@ try {
             );
           assert.equal(result.labelPlan, result.pick.name, context);
           assert.match(result.label ?? "", /up to \$\d+ a month/, context);
+          assert.deepEqual(
+            result.trades.map((card) => card.title),
+            [
+              "If you want the most capable model",
+              "If you want the most work done",
+              "If you want another provider",
+              "If you want to spend less",
+            ],
+            context + ": the four trade-off cards",
+          );
+          for (const card of result.trades)
+            assert(
+              card.plan !== result.pick.name &&
+                card.headline !== result.pick.name,
+              context + ": pick compared with itself",
+            );
           assert.equal(result.pickRows, 1, context + ": pick marked once");
         }
       }
     }
+
+    // The cards name their measure, compare work at the ranking's midpoint and
+    // do not hide a rival run that a floor only just excludes.
+    await page.locator("#decideWork").selectOption("tasks");
+    await page.locator("#decideBenchmark").selectOption("overall");
+    await page.locator('[data-budget="200"]').click();
+    await page.locator('[data-priority="balanced"]').click();
+    assert.match(
+      await page.locator("#decideTradeNote").innerText(),
+      /overall score out of 100.*FrontierCode, Terminal-Bench/,
+    );
+    const rival = page.locator('.trade[data-plan="ChatGPT Pro 200"]');
+    assert.match(
+      await rival.innerText(),
+      /GPT-6\.3 Astra · High\s+[\d.]+ points lower overall[\s\S]*GPT-6\.3 Astra · Medium\s+[\d.]+ points lower overall\s+about the same work as Claude Ultra/,
+    );
+    const shown = await rival.locator(".trade-delta span").nth(1).innerText();
+    const expected = await page.evaluate(() => {
+      const { options, pick } = decideState();
+      const mid = (o?: Option) =>
+        o?.tasks ? Math.sqrt(o.tasks[0] * o.tasks[1]) : 0;
+      const run = options.find(
+        (o) =>
+          o.plan.name === "ChatGPT Pro 200" &&
+          o.model === "GPT-6.3 Astra" &&
+          o.effort === "High",
+      );
+      return Math.round((100 * mid(run)) / mid(pick));
+    });
+    assert.equal(shown, "about " + expected + "% of the work of Claude Ultra");
 
     // A custom amount works like a preset and is restored from a shared link.
     await page.locator("#decideWork").selectOption("tasks");
@@ -340,10 +395,10 @@ try {
       "the same model and level on both Claude tiers",
     );
     await max.locator(".decide-row-main").click();
-    // Opus 5.6 usage is carried over from Opus 5.5, and the row says so.
+    // Opus 5.6 usage is measured on this plan, so the row is not provisional.
     assert.match(
       await max.locator(".decide-detail").innerText(),
-      /Provisional estimate, not measured yet/,
+      /Modeled from measured accounts/,
     );
     await max.locator(".decide-row-main").click();
     await page.locator("#decideMore").click();

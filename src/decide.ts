@@ -279,30 +279,22 @@ const decidePriorities: Record<
   {
     floor: number;
     kicker: string;
-    title: string;
-    hint: string;
     why: string;
   }
 > = {
   balanced: {
     floor: 0.85,
     kicker: "Best balance",
-    title: "If you want a balance",
-    hint: "Near-top capability with the most work per month.",
     why: "It covers the most work per month among plans scoring at least 85% of the best score you can afford.",
   },
   capable: {
     floor: 0.95,
     kicker: "Most capable",
-    title: "If you want the most capable model",
-    hint: "Choose this when the hardest problems matter more than volume.",
     why: "It covers the most work per month among plans scoring within 5% of the best score you can afford.",
   },
   volume: {
     floor: 0.75,
     kicker: "Most work",
-    title: "If you want the most work done",
-    hint: "Choose this for a high volume of routine tasks.",
     why: "It covers the most work per month among plans scoring at least 75% of the best score you can afford.",
   },
 };
@@ -364,7 +356,11 @@ function decideClearsFloor(
 function decideEligible(option: DecideOption, top: number, priority: string) {
   return decideClearsFloor(option, top, priority) && !decideWeak.has(option);
 }
-function decideBest(options: DecideOption[], top: number, priority: string) {
+function decideBest(
+  options: DecideOption[],
+  top: number,
+  priority: string,
+): DecideOption | undefined {
   let eligible = options.filter((o) => decideEligible(o, top, priority));
   // When the guard leaves nothing, the floor alone decides.
   if (!eligible.length)
@@ -771,19 +767,19 @@ function decideDelta(
   evaluation: string,
 ) {
   const points = other.score - pick.score;
-  const unit = ["codingIndex", "intelligence51"].includes(evaluation)
-    ? " points"
-    : " points";
   const scoreText =
     Math.abs(points) < 0.05
       ? "the same score"
       : Math.abs(points).toFixed(1).replace(/\.0$/, "") +
-        unit +
-        (points > 0 ? " higher" : " lower");
+        " points " +
+        (points > 0 ? "higher" : "lower") +
+        (evaluation === "overall" ? " overall" : "");
   let workText = "usage unknown";
   let workTone = "";
   if (other.tasks && pick.tasks) {
-    const ratio = other.tasks[0] / pick.tasks[0];
+    // The same midpoint the ranking uses. Low ends alone would mark a plan
+    // down for having a wider estimate.
+    const ratio = decideWork(other) / decideWork(pick);
     workTone = ratio >= 1.05 ? "is-up" : ratio <= 0.95 ? "is-down" : "";
     workText =
       ratio >= 1.05
@@ -797,6 +793,10 @@ function decideDelta(
   }
   return { scoreText, workText, workTone, points };
 }
+const decideProvider = (o: DecideOption) =>
+  providerKey(o.plan.name) || o.plan.name.split(" ")[0];
+// Four fixed questions. When the picked plan is also the answer to one, the
+// card names the model and level to switch to, never the plan against itself.
 function renderDecideTradeoffs(
   options: DecideOption[],
   pick: DecideOption | undefined,
@@ -804,75 +804,153 @@ function renderDecideTradeoffs(
   priority: string,
 ) {
   const host = $("decideTradeoffs");
+  const note = $("decideTradeNote");
   if (!pick) {
     host.innerHTML = "";
+    note.textContent = "";
     return;
   }
+  note.textContent =
+    "Compared with " +
+    pick.plan.name +
+    " on " +
+    pick.model +
+    " · " +
+    pick.effort +
+    ". " +
+    (evaluation === "overall"
+      ? "Points are on the overall score out of 100, which averages FrontierCode, Terminal-Bench and the AA Intelligence Index v5.1."
+      : "Points are on " + decideEvaluationNames[evaluation] + ".") +
+    " Work is the estimated number of " +
+    decideNoun().long +
+    "s a month.";
   const top = decideTop(options);
-  const rows: [string, string, DecideOption][] = [];
-  const same = (a: DecideOption, b: DecideOption) =>
-    a.plan === b.plan && a.model === b.model && a.effort === b.effort;
-  for (const [key, entry] of Object.entries(decidePriorities)) {
-    if (key === priority) continue;
-    const option = decideBest(options, top, key);
-    if (
-      option &&
-      !same(option, pick) &&
-      !rows.some(([, , o]) => same(o, option))
-    )
-      rows.push([entry.title, entry.hint, option]);
-  }
+  const rivals = options.filter(
+    (o) => decideProvider(o) !== decideProvider(pick),
+  );
+  const rival = decideBest(rivals, top, priority);
+  // The priority's floor can hide a run just below it that does far more work.
+  const similar =
+    rival && decideWork(rival) < decideWork(pick) * 0.9
+      ? rivals
+          .filter(
+            (o) =>
+              o.plan === rival.plan &&
+              !decideWeak.has(o) &&
+              decideWork(o) >= decideWork(pick) * 0.9,
+          )
+          .sort((a, b) => b.score - a.score || decideWork(b) - decideWork(a))[0]
+      : undefined;
   const ceiling = pick.plan.price * 0.5;
+  const limit = moneyRounded(Math.floor(ceiling));
   const cheaper = options.filter((o) => o.plan.price <= ceiling);
-  const saver = cheaper.length
-    ? decideBest(cheaper, decideTop(cheaper), priority)
-    : undefined;
-  if (saver && !rows.some(([, , o]) => same(o, saver)))
-    rows.push([
-      "If you want to spend less",
-      "The same priority at " +
-        moneyRounded(Math.floor(ceiling)) +
-        " or under.",
-      saver,
-    ]);
-  if (!rows.length) {
-    host.innerHTML =
-      '<p class="decide-note">' +
-      esc(pick.plan.name) +
-      " is the most capable plan and also covers the most work at this budget, so there is nothing to trade off.</p>";
-    return;
-  }
-  host.innerHTML = rows
-    .map(([title, hint, option]) => {
-      const delta = decideDelta(option, pick, evaluation);
+  const cards: {
+    title: string;
+    hint: string;
+    none: string;
+    option?: DecideOption;
+    also?: DecideOption;
+  }[] = [
+    {
+      title: "If you want the most capable model",
+      hint: "Choose this when the hardest problems matter more than volume.",
+      none: "",
+      option: decideBest(options, top, "capable"),
+    },
+    {
+      title: "If you want the most work done",
+      hint: "Choose this for a high volume of routine tasks.",
+      none: "",
+      option: decideBest(options, top, "volume"),
+    },
+    {
+      title: "If you want another provider",
+      hint: "The best match for the same priority from anyone else.",
+      none: "No other provider has a scored plan within this budget.",
+      option: rival,
+      also: similar,
+    },
+    {
+      title: "If you want to spend less",
+      hint: "The same priority at " + limit + " or under.",
+      none: "No plan at half the price or less has a measured score.",
+      option: decideBest(cheaper, decideTop(cheaper), priority),
+    },
+  ];
+  // `against` names the plan the work is measured against, for cards that list
+  // two runs and could be read as comparing them with each other.
+  const chips = (option: DecideOption, against = "") => {
+    const delta = decideDelta(option, pick, evaluation);
+    return (
+      '<p class="trade-delta"><span class="' +
+      (delta.points > 0.05 ? "is-up" : delta.points < -0.05 ? "is-down" : "") +
+      '">' +
+      esc(delta.scoreText) +
+      '</span><span class="' +
+      delta.workTone +
+      '">' +
+      esc(
+        delta.workText +
+          (against &&
+            (delta.workText.endsWith("same work") ? " as " : " of ")) +
+          against,
+      ) +
+      "</span></p>"
+    );
+  };
+  const tradeRun = (option: DecideOption) =>
+    '<p class="trade-run">' + decideModelLabel(option) + "</p>";
+  host.innerHTML = cards
+    .map(({ title, hint, none, option, also }) => {
+      const head = '<article class="trade"';
+      const heading = "<h3>" + esc(title) + "</h3>";
+      if (!option)
+        return (
+          head +
+          ">" +
+          heading +
+          '<p class="trade-hint">' +
+          esc(none) +
+          "</p></article>"
+        );
+      const samePlan = option.plan === pick.plan;
+      const name = '<p class="trade-plan">' + providerMark(option.plan.name);
+      if (samePlan && decideRunKey(option) === decideRunKey(pick))
+        return (
+          head +
+          ' data-same="pick">' +
+          heading +
+          name +
+          "<b>Already your pick</b></p>" +
+          '<p class="trade-hint">' +
+          decideModelLabel(option) +
+          " on " +
+          esc(option.plan.name) +
+          " is the answer here too.</p></article>"
+        );
       return (
-        '<article class="trade" data-plan="' +
-        esc(option.plan.name) +
-        '"><h3>' +
-        esc(title) +
-        '</h3><p class="trade-plan">' +
-        providerMark(option.plan.name) +
+        head +
+        (samePlan
+          ? ' data-same="plan">'
+          : ' data-plan="' + esc(option.plan.name) + '">') +
+        heading +
+        name +
         "<b>" +
-        esc(option.plan.name) +
+        (samePlan ? decideModelLabel(option) : esc(option.plan.name)) +
         "</b><span>" +
-        esc(planPrice(option.plan)) +
-        '</span></p><p class="trade-delta"><span class="' +
-        (delta.points > 0.05
-          ? "is-up"
-          : delta.points < -0.05
-            ? "is-down"
-            : "") +
-        '">' +
-        esc(delta.scoreText) +
-        '</span><span class="' +
-        delta.workTone +
-        '">' +
-        esc(delta.workText) +
-        '</span></p><p class="trade-hint">' +
+        (samePlan ? "same plan" : esc(planPrice(option.plan))) +
+        "</span></p>" +
+        // Two runs on one plan: name each above its own numbers.
+        (also ? tradeRun(option) : "") +
+        chips(option, also && pick.plan.name) +
+        (also ? tradeRun(also) + chips(also, pick.plan.name) : "") +
+        '<p class="trade-hint">' +
+        (samePlan
+          ? "Stay on " + esc(option.plan.name) + " and change the setting. "
+          : "") +
         esc(hint) +
-        " " +
-        decideModelLabel(option) +
-        ".</p></article>"
+        (samePlan || also ? "" : " " + decideModelLabel(option) + ".") +
+        "</p></article>"
       );
     })
     .join("");

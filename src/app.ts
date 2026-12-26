@@ -264,9 +264,11 @@ const providerPatterns: readonly (readonly [RegExp, string])[] = [
   [/^Zed/i, "zed"],
   [/^Warp/i, "warp"],
 ];
+function providerKey(name: string) {
+  return providerPatterns.find(([pattern]) => pattern.test(name))?.[1] || "";
+}
 function providerMark(name: string) {
-  const provider =
-    providerPatterns.find(([pattern]) => pattern.test(name))?.[1] || "";
+  const provider = providerKey(name);
   const asset = providerMarks[provider];
   return asset
     ? '<img class="provider-mark provider-' +

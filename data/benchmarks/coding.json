@@ -1077,77 +1077,132 @@
   {
     "model": "Claude Opus 5.6",
     "effort": "Max",
-    "turnCost": 3.1932042000000003,
+    "turnCost": 5.565339,
     "turnSource": "https://t3.codes",
     "fcTask": 13.647614,
     "pass": 50.874217,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": null,
     "aaSource": null,
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1. turnCost is provisional.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1.",
     "aaScore": null,
-    "provisional": true,
-    "basis": "Provisional · Opus 5.5 T3 value at the same effort; per-token prices are identical. Replace when T3 publishes 5.6."
+    "turnObservedAt": "2026-12-26",
+    "turnSample": {
+      "users": 18370,
+      "turns": 1247161,
+      "perTurn": {
+        "fresh": 887,
+        "cached": 11860135,
+        "written": 368176,
+        "output": 85853
+      },
+      "window": "2026-12-19 to 2026-12-25",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 1,247,161 turns with token counts from 18,370 T3 Code users, 2026-12-19 to 2026-12-25"
+    }
   },
   {
     "model": "Claude Opus 5.6",
     "effort": "Xhigh",
-    "turnCost": 1.663461,
+    "turnCost": 1.7049058000000001,
     "turnSource": "https://t3.codes",
     "fcTask": 3.273457,
     "pass": 53.238333,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": null,
     "aaSource": null,
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1. turnCost is provisional.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1.",
     "aaScore": null,
-    "provisional": true,
-    "basis": "Provisional · Opus 5.5 T3 value at the same effort; per-token prices are identical. Replace when T3 publishes 5.6."
+    "turnObservedAt": "2026-12-26",
+    "turnSample": {
+      "users": 44543,
+      "turns": 8462449,
+      "perTurn": {
+        "fresh": 271,
+        "cached": 3894469,
+        "written": 118362,
+        "output": 22574
+      },
+      "window": "2026-12-19 to 2026-12-25",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 8,462,449 turns with token counts from 44,543 T3 Code users, 2026-12-19 to 2026-12-25"
+    }
   },
   {
     "model": "Claude Opus 5.6",
     "effort": "High",
-    "turnCost": 1.0784956,
+    "turnCost": 1.1659788,
     "turnSource": "https://t3.codes",
     "fcTask": 1.836562,
     "pass": 53.223763,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": null,
     "aaSource": null,
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1. turnCost is provisional.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1.",
     "aaScore": null,
-    "provisional": true,
-    "basis": "Provisional · Opus 5.5 T3 value at the same effort; per-token prices are identical. Replace when T3 publishes 5.6."
+    "turnObservedAt": "2026-12-26",
+    "turnSample": {
+      "users": 95076,
+      "turns": 22156501,
+      "perTurn": {
+        "fresh": 317,
+        "cached": 2553454,
+        "written": 91005,
+        "output": 14500
+      },
+      "window": "2026-12-19 to 2026-12-25",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 22,156,501 turns with token counts from 95,076 T3 Code users, 2026-12-19 to 2026-12-25"
+    }
   },
   {
     "model": "Claude Opus 5.6",
     "effort": "Medium",
-    "turnCost": 0.7345498,
+    "turnCost": 0.889382,
     "turnSource": "https://t3.codes",
     "fcTask": 1.386382,
     "pass": 52.925606,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": null,
     "aaSource": null,
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1. turnCost is provisional.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1.",
     "aaScore": null,
-    "provisional": true,
-    "basis": "Provisional · Opus 5.5 T3 value at the same effort; per-token prices are identical. Replace when T3 publishes 5.6."
+    "turnObservedAt": "2026-12-26",
+    "turnSample": {
+      "users": 55611,
+      "turns": 6515635,
+      "perTurn": {
+        "fresh": 324,
+        "cached": 1883190,
+        "written": 73747,
+        "output": 10823
+      },
+      "window": "2026-12-19 to 2026-12-25",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 6,515,635 turns with token counts from 55,611 T3 Code users, 2026-12-19 to 2026-12-25"
+    }
   },
   {
     "model": "Claude Opus 5.6",
     "effort": "Low",
-    "turnCost": 0.38475480000000006,
+    "turnCost": 0.7508848,
     "turnSource": "https://t3.codes",
     "fcTask": 1.271837,
     "pass": 54.347121,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": null,
     "aaSource": null,
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1. turnCost is provisional.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1.",
     "aaScore": null,
-    "provisional": true,
-    "basis": "Provisional · Opus 5.5 T3 value at the same effort; per-token prices are identical. Replace when T3 publishes 5.6."
+    "turnObservedAt": "2026-12-26",
+    "turnSample": {
+      "users": 13149,
+      "turns": 590581,
+      "perTurn": {
+        "fresh": 106,
+        "cached": 1514264,
+        "written": 66062,
+        "output": 9168
+      },
+      "window": "2026-12-19 to 2026-12-25",
+      "note": "API list price (Artificial Analysis: $4 in, $20 out per 1M) on the average turn's tokens by kind; 590,581 turns with token counts from 13,149 T3 Code users, 2026-12-19 to 2026-12-25"
+    }
   },
   {
     "model": "Claude Opus 5.5",
@@ -2310,77 +2365,132 @@
   {
     "model": "Claude Sonnet 5.6",
     "effort": "Max",
-    "turnCost": 2.0706372,
+    "turnCost": 2.4708672000000003,
     "turnSource": "https://t3.codes",
     "fcTask": 5.224424,
     "pass": 48.854116,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": null,
     "aaSource": null,
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1. turnCost is provisional.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1.",
     "aaScore": null,
-    "provisional": true,
-    "basis": "Provisional · Sonnet 5.5 T3 value at the same effort; per-token prices are identical. Replace when T3 publishes 5.6."
+    "turnObservedAt": "2026-12-26",
+    "turnSample": {
+      "users": 728,
+      "turns": 15574,
+      "perTurn": {
+        "fresh": 1922,
+        "cached": 12417592,
+        "written": 258607,
+        "output": 70805
+      },
+      "window": "2026-12-19 to 2026-12-25",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 15,574 turns with token counts from 728 T3 Code users, 2026-12-19 to 2026-12-25"
+    }
   },
   {
     "model": "Claude Sonnet 5.6",
     "effort": "Xhigh",
-    "turnCost": 1.015536,
+    "turnCost": 1.3544119,
     "turnSource": "https://t3.codes",
     "fcTask": 2.196347,
     "pass": 51.134773,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": null,
     "aaSource": null,
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1. turnCost is provisional.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1.",
     "aaScore": null,
-    "provisional": true,
-    "basis": "Provisional · Sonnet 5.5 T3 value at the same effort; per-token prices are identical. Replace when T3 publishes 5.6."
+    "turnObservedAt": "2026-12-26",
+    "turnSample": {
+      "users": 2812,
+      "turns": 101108,
+      "perTurn": {
+        "fresh": 1075,
+        "cached": 6829779,
+        "written": 146447,
+        "output": 37639
+      },
+      "window": "2026-12-19 to 2026-12-25",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 101,108 turns with token counts from 2,812 T3 Code users, 2026-12-19 to 2026-12-25"
+    }
   },
   {
     "model": "Claude Sonnet 5.6",
     "effort": "High",
-    "turnCost": 0.6667787,
+    "turnCost": 0.8519928,
     "turnSource": "https://t3.codes",
     "fcTask": 1.229184,
     "pass": 52.390025,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": null,
     "aaSource": null,
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1. turnCost is provisional.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1.",
     "aaScore": null,
-    "provisional": true,
-    "basis": "Provisional · Sonnet 5.5 T3 value at the same effort; per-token prices are identical. Replace when T3 publishes 5.6."
+    "turnObservedAt": "2026-12-26",
+    "turnSample": {
+      "users": 19832,
+      "turns": 1052133,
+      "perTurn": {
+        "fresh": 826,
+        "cached": 3995668,
+        "written": 111157,
+        "output": 22846
+      },
+      "window": "2026-12-19 to 2026-12-25",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 1,052,133 turns with token counts from 19,832 T3 Code users, 2026-12-19 to 2026-12-25"
+    }
   },
   {
     "model": "Claude Sonnet 5.6",
     "effort": "Medium",
-    "turnCost": 0.29396180000000005,
+    "turnCost": 0.451625,
     "turnSource": "https://t3.codes",
     "fcTask": 0.609525,
     "pass": 48.246843,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": null,
     "aaSource": null,
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1. turnCost is provisional.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1.",
     "aaScore": null,
-    "provisional": true,
-    "basis": "Provisional · Sonnet 5.5 T3 value at the same effort; per-token prices are identical. Replace when T3 publishes 5.6."
+    "turnObservedAt": "2026-12-26",
+    "turnSample": {
+      "users": 18715,
+      "turns": 1003917,
+      "perTurn": {
+        "fresh": 203,
+        "cached": 2017430,
+        "written": 71083,
+        "output": 10731
+      },
+      "window": "2026-12-19 to 2026-12-25",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 1,003,917 turns with token counts from 18,715 T3 Code users, 2026-12-19 to 2026-12-25"
+    }
   },
   {
     "model": "Claude Sonnet 5.6",
     "effort": "Low",
-    "turnCost": 0.20691620000000002,
+    "turnCost": 0.2619978,
     "turnSource": "https://t3.codes",
     "fcTask": 0.467636,
     "pass": 44.588232,
     "fcSource": "https://artificialanalysis.ai/evaluations/frontiercode-2-0",
     "aaTask": null,
     "aaSource": null,
-    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1. turnCost is provisional.",
+    "sampleNote": "fcTask is AA's weighted FrontierCode cost divided by 0.15. AA publishes no Intelligence Index v5.0.2 result for this model; see v5.1.",
     "aaScore": null,
-    "provisional": true,
-    "basis": "Provisional · Sonnet 5.5 T3 value at the same effort; per-token prices are identical. Replace when T3 publishes 5.6."
+    "turnObservedAt": "2026-12-26",
+    "turnSample": {
+      "users": 7802,
+      "turns": 193924,
+      "perTurn": {
+        "fresh": 56,
+        "cached": 1065198,
+        "written": 51478,
+        "output": 5241
+      },
+      "window": "2026-12-19 to 2026-12-25",
+      "note": "API list price (Artificial Analysis: $2 in, $10 out per 1M) on the average turn's tokens by kind; 193,924 turns with token counts from 7,802 T3 Code users, 2026-12-19 to 2026-12-25"
+    }
   },
   {
     "model": "Claude Sonnet 5.5",

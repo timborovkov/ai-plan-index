@@ -49,6 +49,11 @@ try {
       codingIndexRuns.set(frontierKey("Opus 5.6", "Max"), [
         { ...run, model: "Claude Opus 5.6" },
       ]);
+      // The matching 5.5 turn cost too: a 5.6 Max turn costs too much to lead.
+      const turns = budgetBenchmarks.get(frontierKey("Opus 5.5", "Max"));
+      const current = budgetBenchmarks.get(frontierKey("Opus 5.6", "Max"));
+      if (!turns || !current) throw new Error("missing Opus Max turn cost");
+      current.turnCost = turns.turnCost;
       renderChart();
     });
     assert.match(
@@ -66,7 +71,7 @@ try {
       await page.locator(".allowance-review").innerText(),
       new RegExp(
         indexUpdated +
-          "[\\s\\S]*Sample date: not recorded[\\s\\S]*Recorded level: not reported[\\s\\S]*Value ratio transferred",
+          "[\\s\\S]*Sample date: 2026-12-24[\\s\\S]*Recorded level: not reported[\\s\\S]*Value ratio transferred",
       ),
     );
     assert.equal(
