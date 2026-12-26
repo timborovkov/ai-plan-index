@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-26",
+    "subject": "Claude Opus 5.6 usage",
+    "change": "Measured plan usage replaces the 5.5 estimate: $1,163 a month on Pro, $5,841 on Max and $11,463 on Ultra, without the 2× holiday offer. T3 turn costs for Opus 5.6 and Sonnet 5.6 are now measured too"
+  },
+  {
+    "date": "2026-12-26",
     "subject": "GPT-6.3 Astra usage",
     "change": "Estimate now rests on the 14 December measurement alone ($10,400 a month on ChatGPT Pro 200, previously $7,887–$10,400). The lower figure was read on 7 December, before the model launched"
   },

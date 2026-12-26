@@ -2175,6 +2175,8 @@ select.control[data-menu-open] { background-image: var(--select-arrow-open); }
 .trade-delta span { padding: 4px 10px; border-radius: var(--radius-sm); background: var(--soft); font-size: var(--text-caption); font-weight: var(--weight-medium); }
 .trade-delta .is-up { background: color-mix(in srgb, var(--good) 16%, var(--surface)); color: var(--good); }
 .trade-delta .is-down { background: color-mix(in srgb, var(--bad) 14%, var(--surface)); color: var(--bad); }
+.trade-run { margin-block-start: 14px; font-size: var(--text-ui); font-weight: var(--weight-medium); }
+.trade-run + .trade-delta { margin-block-start: 6px; }
 .trade-hint { margin-block-start: 12px; color: var(--muted); font-size: var(--text-ui); }
 
 .decide-list-head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 16px 28px; }

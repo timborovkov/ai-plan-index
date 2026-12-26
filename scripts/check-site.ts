@@ -1236,8 +1236,8 @@ try {
         await model("Claude Ultra").locator("option:checked").innerText(),
         /Opus 5.6/,
       );
-      // Strict mode hides the provisional Opus 5.6 allowance, so nothing plots.
-      assert.equal(await page.locator(".score-label").count(), 0);
+      // Opus 5.6 is measured on Ultra, so strict mode keeps its point.
+      assert.equal(await page.locator(".score-label").count(), 1);
       assert(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,

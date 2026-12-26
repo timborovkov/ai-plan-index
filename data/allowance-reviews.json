@@ -123,18 +123,18 @@
   },
   {
     "id": "claude-pro-opus-5-6",
-    "reviewedOn": "2026-12-21",
-    "sampledOn": "2026-11-07",
+    "reviewedOn": "2026-12-26",
+    "sampledOn": "2026-12-24",
     "samplePlan": "Claude Pro",
     "status": "limited",
-    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round1-2026-11-09.json",
-    "monthlyBasis": "Four weekly pools; percentage-point-weighted samples",
-    "tokenMix": "Published component summaries; durations of cache writes retained",
+    "source": "https://x.com/SemiAnalysis_/status/2135903620822401129",
+    "monthlyBasis": "SemiAnalysis monthly API value at normal limits",
+    "tokenMix": "SemiAnalysis blend: 97% cache read, 2.5% cache write, 0.5% output",
     "issues": [
-      "Carried unchanged from Opus 5.5; no 5.6 quota sample exists yet.",
-      "Three quota samples weighted by consumed weekly percentage points; four weeks/month. Uses $587.52/183 points, $40.481924/13.333 points, and $41.1984/12.5 points. The last sample records 1h cache writes, priced at $8/M rather than the source’s $5/M normalization. The combined sample is not a Max-effort measurement. Component token/percentage rounding and mixed accounts remain uncertain."
-    ],
-    "sourceDataOn": "2026-11-07"
+      "Measured while usage was doubled; the 2× holiday offer is removed.",
+      "Reasoning effort is not reported.",
+      "No uncertainty bound is published."
+    ]
   },
   {
     "id": "p59",
@@ -289,16 +289,17 @@
   },
   {
     "id": "claude-max-opus-5-6",
-    "reviewedOn": "2026-12-21",
-    "sampledOn": "2026-10-03",
+    "reviewedOn": "2026-12-26",
+    "sampledOn": "2026-12-24",
     "samplePlan": "Claude Max",
     "status": "limited",
-    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/claude-max5x-opus55-round1-2026-10-03.json",
-    "monthlyBasis": "Four weeks",
-    "tokenMix": "Reported fresh/cache/output/1h-write components",
+    "source": "https://x.com/SemiAnalysis_/status/2135903620822401129",
+    "monthlyBasis": "SemiAnalysis monthly API value at normal limits",
+    "tokenMix": "SemiAnalysis blend: 97% cache read, 2.5% cache write, 0.5% output",
     "issues": [
-      "Carried unchanged from Opus 5.5; no 5.6 quota sample exists yet.",
-      "Reported 1.3B cache reads, 5.6M 1h cache writes, 23K fresh input and 3M output price to $364.892; divide by 19% weekly usage and multiply by four weeks. The former $7,224 repriced normalized Anthropic tokens with fresh-input rates. The source cannot confirm that all 19% belongs to this session; 1.3B is heavily rounded. This is not a guaranteed allowance or a statistical interval."
+      "Measured while usage was doubled; the 2× holiday offer is removed.",
+      "Reasoning effort is not reported.",
+      "No uncertainty bound is published."
     ]
   },
   {
@@ -494,6 +495,22 @@
     ]
   },
   {
+    "id": "projection:Opus 5.6",
+    "reviewedOn": "2026-12-26",
+    "sampledOn": "2026-12-24",
+    "samplePlan": "Claude Pro, Max and Ultra",
+    "status": "limited",
+    "source": "https://x.com/SemiAnalysis_/status/2135903620822401129",
+    "monthlyBasis": "SemiAnalysis API-value ratio at normal limits applied to full monthly fee",
+    "tokenMix": "See projection token mix and original source observation.",
+    "issues": [
+      "Measured on Claude Pro, Max and Ultra while usage was doubled; the 2× holiday offer is removed.",
+      "Ratio is transferred to another workload and reasoning level.",
+      "No uncertainty bound for the published ratio.",
+      "Claude Team Premium keeps the Opus 5.5 ratio."
+    ]
+  },
+  {
     "id": "projection:GPT-6.2 Astra",
     "reviewedOn": "2026-12-06",
     "sampledOn": "2026-11-27",
@@ -632,17 +649,17 @@
   },
   {
     "id": "claude-ultra-opus-5-6",
-    "reviewedOn": "2026-12-21",
-    "sampledOn": "2026-10-03",
-    "samplePlan": "Claude Max",
-    "status": "needs-review",
-    "source": "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/claude-max5x-opus55-round1-2026-10-03.json",
-    "monthlyBasis": "Four weekly allowances per month",
-    "tokenMix": "1.3B cache reads, 5.6M 1h cache writes, 23K fresh input, 3M output (source sample)",
+    "reviewedOn": "2026-12-26",
+    "sampledOn": "2026-12-24",
+    "samplePlan": "Claude Ultra",
+    "status": "limited",
+    "source": "https://x.com/SemiAnalysis_/status/2135903620822401129",
+    "monthlyBasis": "SemiAnalysis monthly API value at normal limits",
+    "tokenMix": "SemiAnalysis blend: 97% cache read, 2.5% cache write, 0.5% output",
     "issues": [
-      "Carried unchanged from Opus 5.5; no 5.6 quota sample exists yet.",
-      "Scaled from Claude Max using the published 5×/10× Pro weekly multipliers.",
-      "The historical Ultra account test implies about 1.72× Max, below the official 2×."
+      "Measured while usage was doubled; the 2× holiday offer is removed.",
+      "Reasoning effort is not reported.",
+      "No uncertainty bound is published."
     ]
   },
   {

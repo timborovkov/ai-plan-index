@@ -199,18 +199,18 @@
   },
   {
     "model": "Opus 5.6",
-    "source": "https://www.anthropic.com/news/claude-opus-5-6",
+    "source": "https://x.com/SemiAnalysis_/status/2135903620822401129",
     "terms": "https://claude.com/pricing",
-    "checked": "2026-12-21",
-    "period": "21 Dec 2026 provisional",
-    "sample": "Provisional: the Opus 5.5 ratios from SemiAnalysis measurements published by MyPriors (snapshot generated 2026-12-20T19:53:16Z), applied unchanged to Opus 5.6.",
-    "tokenMix": "Same assumed mix as Opus 5.5: 97.6% cache read, 0.03% fresh input, 2.01% cache write, 0.39% output. Not a 5.6 measurement.",
-    "limitations": "Provisional · Opus 5.5 measured ratio carried to Opus 5.6. Token prices are identical and Anthropic announced no permanent limit change. It assumes both models draw down the shared weekly pool at the same rate per API dollar. Excludes the up-to-2× holiday usage offer ending 3 January and separate API credits. Replace when a 5.6 measurement publishes.",
+    "checked": "2026-12-26",
+    "period": "Plan measurements published 24 Dec 2026; token mix 19–25 Dec 2026",
+    "sample": "SemiAnalysis measured Opus 5.6 on Claude Pro, Max 5x and Ultra, high confidence. Claude Ultra gives $22,926 a month at API prices while usage is doubled to 3 January 2027 and $11,463 after it. The figures here are the normal limits, without the doubling.",
+    "tokenMix": "96.1% cache read, 0.01% fresh input, 3.3% cache write, 0.58% output. Measured from T3 Code usage in Claude Code, 19–25 Dec 2026, high confidence (MyPriors snapshot generated 2026-12-26T14:01:38.368Z).",
+    "limitations": "Normal limits only: the 2× holiday usage offer (21 Dec 2026 to 3 Jan 2027) is left out. The Pro and Max figures are half of the doubled values MyPriors lists. Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. The ratios have no published uncertainty interval. Separate API credits are excluded. Claude Team Premium has no 5.6 measurement.",
     "plans": [
       {
         "plan": "Claude Pro",
         "monthlyFee": 20,
-        "apiValueRatio": 59,
+        "apiValueRatio": 58.1,
         "crossCheck": {
           "monthlyValue": 1146,
           "source": "https://devforth.io/agents-for-code/",
@@ -223,7 +223,7 @@
       {
         "plan": "Claude Max",
         "monthlyFee": 100,
-        "apiValueRatio": 57,
+        "apiValueRatio": 58.4,
         "crossCheck": {
           "monthlyValue": 5731,
           "source": "https://devforth.io/agents-for-code/",
@@ -236,7 +236,7 @@
       {
         "plan": "Claude Ultra",
         "monthlyFee": 200,
-        "apiValueRatio": 59,
+        "apiValueRatio": 57.3,
         "crossCheck": {
           "monthlyValue": 11462,
           "source": "https://devforth.io/agents-for-code/",
@@ -257,11 +257,13 @@
           "confirmed": "2026-12-07",
           "basis": "measured",
           "note": "All models: ~$1,444 per 7 days per seat, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
-        }
+        },
+        "provisional": true,
+        "basis": "Provisional · Opus 5.5 ratio carried to Opus 5.6. Not measured on this plan.",
+        "sample": "The Opus 5.5 ratio for this plan, published by MyPriors with low confidence (snapshot generated 2026-12-20T19:53:16Z), applied unchanged to Opus 5.6.",
+        "limitations": "An estimate, not a measurement. Nobody has published an Opus 5.6 reading on this plan; on Pro, Max and Ultra, 5.6 came within 3% of 5.5. Excludes the 2× holiday offer to 3 January 2027."
       }
-    ],
-    "provisional": true,
-    "basis": "Provisional · Opus 5.5 measured ratio carried to Opus 5.6. Token prices are identical and Anthropic announced no permanent limit change."
+    ]
   },
   {
     "model": "Opus 5.5",
@@ -439,11 +441,11 @@
     "model": "Sonnet 5.6",
     "source": "https://www.anthropic.com/news/claude-opus-5-6",
     "terms": "https://claude.com/pricing",
-    "checked": "2026-12-21",
+    "checked": "2026-12-26",
     "period": "21 Dec 2026 provisional",
     "sample": "Provisional: the Sonnet 5.5 ratios from SemiAnalysis measurements published by MyPriors (snapshot generated 2026-12-20T19:53:16Z), applied unchanged to Sonnet 5.6.",
     "tokenMix": "Same assumed mix as Sonnet 5.5: 96.7% cache read, 0.10% fresh input, 2.66% cache write, 0.49% output. Not a 5.6 measurement.",
-    "limitations": "Provisional · Sonnet 5.5 measured ratio carried to Sonnet 5.6. Token prices are identical and Anthropic announced no permanent limit change. It assumes both models draw down the shared weekly pool at the same rate per API dollar. Excludes the up-to-2× holiday usage offer ending 3 January and separate API credits. Replace when a 5.6 measurement publishes.",
+    "limitations": "Provisional · Sonnet 5.5 measured ratio carried to Sonnet 5.6. Token prices are identical and Anthropic announced no permanent limit change. It assumes both models draw down the shared weekly pool at the same rate per API dollar. Excludes the up-to-2× holiday usage offer ending 3 January and separate API credits. Replace when a 5.6 measurement publishes. As of 26 Dec 2026 nobody has published one; on Opus, where SemiAnalysis measured both versions, 5.6 came within 3% of 5.5 on every plan.",
     "plans": [
       {
         "plan": "Claude Pro",

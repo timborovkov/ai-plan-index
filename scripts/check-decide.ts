@@ -221,7 +221,7 @@ try {
     const rival = page.locator('.trade[data-plan="ChatGPT Pro 200"]');
     assert.match(
       await rival.innerText(),
-      /points lower overall[\s\S]*GPT-6\.3 Astra · Medium, [\d.]+ points lower overall, about the same work/,
+      /GPT-6\.3 Astra · High\s+[\d.]+ points lower overall[\s\S]*GPT-6\.3 Astra · Medium\s+[\d.]+ points lower overall\s+about the same work as Claude Ultra/,
     );
     const shown = await rival.locator(".trade-delta span").nth(1).innerText();
     const expected = await page.evaluate(() => {
@@ -236,7 +236,7 @@ try {
       );
       return Math.round((100 * mid(run)) / mid(pick));
     });
-    assert.equal(shown, "about " + expected + "% of the work");
+    assert.equal(shown, "about " + expected + "% of the work of Claude Ultra");
 
     // A custom amount works like a preset and is restored from a shared link.
     await page.locator("#decideWork").selectOption("tasks");
@@ -395,10 +395,10 @@ try {
       "the same model and level on both Claude tiers",
     );
     await max.locator(".decide-row-main").click();
-    // Opus 5.6 usage is carried over from Opus 5.5, and the row says so.
+    // Opus 5.6 usage is measured on this plan, so the row is not provisional.
     assert.match(
       await max.locator(".decide-detail").innerText(),
-      /Provisional estimate, not measured yet/,
+      /Modeled from measured accounts/,
     );
     await max.locator(".decide-row-main").click();
     await page.locator("#decideMore").click();

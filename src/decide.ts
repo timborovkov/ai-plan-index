@@ -877,18 +877,29 @@ function renderDecideTradeoffs(
       option: decideBest(cheaper, decideTop(cheaper), priority),
     },
   ];
-  const alsoLine = (option: DecideOption) => {
+  // `against` names the plan the work is measured against, for cards that list
+  // two runs and could be read as comparing them with each other.
+  const chips = (option: DecideOption, against = "") => {
     const delta = decideDelta(option, pick, evaluation);
     return (
-      '<p class="trade-hint trade-also">For more work on the same plan: <b>' +
-      decideModelLabel(option) +
-      "</b>, " +
+      '<p class="trade-delta"><span class="' +
+      (delta.points > 0.05 ? "is-up" : delta.points < -0.05 ? "is-down" : "") +
+      '">' +
       esc(delta.scoreText) +
-      ", " +
-      esc(delta.workText) +
-      ".</p>"
+      '</span><span class="' +
+      delta.workTone +
+      '">' +
+      esc(
+        delta.workText +
+          (against &&
+            (delta.workText.endsWith("same work") ? " as " : " of ")) +
+          against,
+      ) +
+      "</span></p>"
     );
   };
+  const tradeRun = (option: DecideOption) =>
+    '<p class="trade-run">' + decideModelLabel(option) + "</p>";
   host.innerHTML = cards
     .map(({ title, hint, none, option, also }) => {
       const head = '<article class="trade"';
@@ -917,7 +928,6 @@ function renderDecideTradeoffs(
           esc(option.plan.name) +
           " is the answer here too.</p></article>"
         );
-      const delta = decideDelta(option, pick, evaluation);
       return (
         head +
         (samePlan
@@ -929,27 +939,18 @@ function renderDecideTradeoffs(
         (samePlan ? decideModelLabel(option) : esc(option.plan.name)) +
         "</b><span>" +
         (samePlan ? "same plan" : esc(planPrice(option.plan))) +
-        '</span></p><p class="trade-delta"><span class="' +
-        (delta.points > 0.05
-          ? "is-up"
-          : delta.points < -0.05
-            ? "is-down"
-            : "") +
-        '">' +
-        esc(delta.scoreText) +
-        '</span><span class="' +
-        delta.workTone +
-        '">' +
-        esc(delta.workText) +
-        '</span></p><p class="trade-hint">' +
+        "</span></p>" +
+        // Two runs on one plan: name each above its own numbers.
+        (also ? tradeRun(option) : "") +
+        chips(option, also && pick.plan.name) +
+        (also ? tradeRun(also) + chips(also, pick.plan.name) : "") +
+        '<p class="trade-hint">' +
         (samePlan
           ? "Stay on " + esc(option.plan.name) + " and change the setting. "
           : "") +
         esc(hint) +
-        (samePlan ? "" : " " + decideModelLabel(option) + ".") +
-        "</p>" +
-        (also ? alsoLine(also) : "") +
-        "</article>"
+        (samePlan || also ? "" : " " + decideModelLabel(option) + ".") +
+        "</p></article>"
       );
     })
     .join("");

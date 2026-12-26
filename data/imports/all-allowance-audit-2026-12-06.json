@@ -1881,19 +1881,20 @@
       "plan": "Claude Pro",
       "model": "Opus 5.6",
       "status": "source-limited",
-      "finding": "Provisional 21 Dec 2026: the Opus 5.5 Claude Pro estimate carried unchanged to Opus 5.6. Not measured.",
+      "finding": "26 Dec 2026: the carried Opus 5.5 estimate is replaced by SemiAnalysis’s Opus 5.6 measurement on this plan, at normal limits without the 2× holiday offer.",
       "sources": [
-        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/local-samples-round1-2026-11-09.json"
+        "https://x.com/SemiAnalysis_/status/2135903620822401129",
+        "https://www.mypriors.com/subsidies"
       ],
       "before": {
-        "low": null,
-        "high": null,
-        "sampleEffort": "Max",
+        "low": 1281.7903760421007,
+        "high": 1281.7903760421007,
+        "sampleEffort": null,
         "historicalSnapshot": false
       },
       "after": {
-        "low": 1281.7903760421007,
-        "high": 1281.7903760421007,
+        "low": 1163,
+        "high": 1163,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
@@ -2387,19 +2388,20 @@
       "plan": "Claude Max",
       "model": "Opus 5.6",
       "status": "source-limited",
-      "finding": "Provisional 21 Dec 2026: the Opus 5.5 Claude Max estimate carried unchanged to Opus 5.6. Not measured.",
+      "finding": "26 Dec 2026: the carried Opus 5.5 estimate is replaced by SemiAnalysis’s Opus 5.6 measurement on this plan, at normal limits without the 2× holiday offer.",
       "sources": [
-        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/claude-max5x-opus55-round1-2026-10-03.json"
+        "https://x.com/SemiAnalysis_/status/2135903620822401129",
+        "https://www.mypriors.com/subsidies"
       ],
       "before": {
-        "low": null,
-        "high": null,
+        "low": 7681.936842105263,
+        "high": 7681.936842105263,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
       "after": {
-        "low": 7681.936842105263,
-        "high": 7681.936842105263,
+        "low": 5841,
+        "high": 5841,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
@@ -7607,20 +7609,20 @@
       "plan": "Claude Ultra",
       "model": "Opus 5.6",
       "status": "source-limited",
-      "finding": "Provisional 21 Dec 2026: the Opus 5.5 Claude Ultra estimate carried unchanged to Opus 5.6. Not measured.",
+      "finding": "26 Dec 2026: the carried Opus 5.5 estimate is replaced by SemiAnalysis’s Opus 5.6 measurement on this plan, at normal limits without the 2× holiday offer.",
       "sources": [
-        "https://claude.com/pricing",
-        "https://github.com/Fei-Craft/real-api-pricing/blob/64d484145f187563cdf0ac34552e58aa63917538/data/research/claude-max5x-opus55-round1-2026-10-03.json"
+        "https://x.com/SemiAnalysis_/status/2135903620822401129",
+        "https://www.mypriors.com/subsidies"
       ],
       "before": {
-        "low": null,
-        "high": null,
+        "low": 15363.87,
+        "high": 15363.87,
         "sampleEffort": null,
         "historicalSnapshot": false
       },
       "after": {
-        "low": 15363.87,
-        "high": 15363.87,
+        "low": 11463,
+        "high": 11463,
         "sampleEffort": null,
         "historicalSnapshot": false
       },

@@ -1,0 +1,252 @@
+{
+  "source": "https://www.mypriors.com/api/snapshot",
+  "fetchedAt": "2026-12-26",
+  "generatedAt": "2026-12-26T14:01:38.368Z",
+  "sha256": "5d55e1a9b921a79dc936f33b708c179f05d48104ab63191e1ba0e299c211689e",
+  "policy": "Measured Claude 5.6 usage. Plan ratios are SemiAnalysis readings at normal limits; the 2× holiday offer to 3 January 2027 is never counted. Sonnet 5.6 and Claude Team Premium have no plan measurement and stay provisional. T3 turn costs replace the carried 5.5 values on exact model and effort matches only; every other model keeps its 13–19 December sample.",
+  "semiAnalysis": {
+    "url": "https://x.com/SemiAnalysis_/status/2135903620822401129",
+    "published": "2026-12-24",
+    "claudeUltraMonthly": {
+      "holiday": 22926,
+      "normal": 11463
+    }
+  },
+  "planObservation": {
+    "benchmarkId": "subscription-token-price",
+    "value": 0.007173429207327514,
+    "sourceUrl": "https://x.com/SemiAnalysis_/status/2135903620822401129",
+    "note": "Claude Max 5x, $100/month; high confidence; best common plan, its lab's default",
+    "details": {
+      "plan": "Claude Max 5x",
+      "feeUsd": 100,
+      "confidence": "high",
+      "mix": {
+        "cache": 0.97,
+        "input": 0,
+        "cacheWrite": 0.025,
+        "output": 0.005
+      },
+      "dataDate": "2026-12-26",
+      "listPrice": {
+        "cached": 0.2,
+        "input": 4,
+        "output": 20
+      },
+      "plans": [
+        {
+          "plan": "Claude Max 5x",
+          "feeUsd": 100,
+          "usdPerMtok": 0.007173429207327514,
+          "confidence": "high"
+        },
+        {
+          "plan": "Claude Pro",
+          "feeUsd": 20,
+          "usdPerMtok": 0.007205503009458298,
+          "confidence": "high"
+        },
+        {
+          "plan": "Claude Ultra",
+          "feeUsd": 200,
+          "usdPerMtok": 0.00731047718747274,
+          "confidence": "high"
+        }
+      ]
+    },
+    "variantId": "claude-opus-5.6@max",
+    "observedAt": "2026-12-26"
+  },
+  "normalMonthlyValue": {
+    "Claude Pro": 1163,
+    "Claude Max": 5841,
+    "Claude Ultra": 11463
+  },
+  "apiValueRatio": {
+    "Claude Pro": 58.1,
+    "Claude Max": 58.4,
+    "Claude Ultra": 57.3
+  },
+  "t3TurnCosts": [
+    {
+      "model": "Claude Opus 5.6",
+      "effort": "Max",
+      "variantId": "claude-opus-5.6@max",
+      "beforeTurnCost": 3.1932042000000003,
+      "afterTurnCost": 5.565339,
+      "details": {
+        "users": 18370,
+        "turns": 1247161,
+        "perTurn": {
+          "fresh": 887,
+          "cached": 11860135,
+          "written": 368176,
+          "output": 85853
+        },
+        "window": "2026-12-19 to 2026-12-25"
+      }
+    },
+    {
+      "model": "Claude Opus 5.6",
+      "effort": "Xhigh",
+      "variantId": "claude-opus-5.6@xhigh",
+      "beforeTurnCost": 1.663461,
+      "afterTurnCost": 1.7049058000000001,
+      "details": {
+        "users": 44543,
+        "turns": 8462449,
+        "perTurn": {
+          "fresh": 271,
+          "cached": 3894469,
+          "written": 118362,
+          "output": 22574
+        },
+        "window": "2026-12-19 to 2026-12-25"
+      }
+    },
+    {
+      "model": "Claude Opus 5.6",
+      "effort": "High",
+      "variantId": "claude-opus-5.6@high",
+      "beforeTurnCost": 1.0784956,
+      "afterTurnCost": 1.1659788,
+      "details": {
+        "users": 95076,
+        "turns": 22156501,
+        "perTurn": {
+          "fresh": 317,
+          "cached": 2553454,
+          "written": 91005,
+          "output": 14500
+        },
+        "window": "2026-12-19 to 2026-12-25"
+      }
+    },
+    {
+      "model": "Claude Opus 5.6",
+      "effort": "Medium",
+      "variantId": "claude-opus-5.6@medium",
+      "beforeTurnCost": 0.7345498,
+      "afterTurnCost": 0.889382,
+      "details": {
+        "users": 55611,
+        "turns": 6515635,
+        "perTurn": {
+          "fresh": 324,
+          "cached": 1883190,
+          "written": 73747,
+          "output": 10823
+        },
+        "window": "2026-12-19 to 2026-12-25"
+      }
+    },
+    {
+      "model": "Claude Opus 5.6",
+      "effort": "Low",
+      "variantId": "claude-opus-5.6@low",
+      "beforeTurnCost": 0.38475480000000006,
+      "afterTurnCost": 0.7508848,
+      "details": {
+        "users": 13149,
+        "turns": 590581,
+        "perTurn": {
+          "fresh": 106,
+          "cached": 1514264,
+          "written": 66062,
+          "output": 9168
+        },
+        "window": "2026-12-19 to 2026-12-25"
+      }
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "effort": "Max",
+      "variantId": "claude-sonnet-5.6@max",
+      "beforeTurnCost": 2.0706372,
+      "afterTurnCost": 2.4708672000000003,
+      "details": {
+        "users": 728,
+        "turns": 15574,
+        "perTurn": {
+          "fresh": 1922,
+          "cached": 12417592,
+          "written": 258607,
+          "output": 70805
+        },
+        "window": "2026-12-19 to 2026-12-25"
+      }
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "effort": "Xhigh",
+      "variantId": "claude-sonnet-5.6@xhigh",
+      "beforeTurnCost": 1.015536,
+      "afterTurnCost": 1.3544119,
+      "details": {
+        "users": 2812,
+        "turns": 101108,
+        "perTurn": {
+          "fresh": 1075,
+          "cached": 6829779,
+          "written": 146447,
+          "output": 37639
+        },
+        "window": "2026-12-19 to 2026-12-25"
+      }
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "effort": "High",
+      "variantId": "claude-sonnet-5.6@high",
+      "beforeTurnCost": 0.6667787,
+      "afterTurnCost": 0.8519928,
+      "details": {
+        "users": 19832,
+        "turns": 1052133,
+        "perTurn": {
+          "fresh": 826,
+          "cached": 3995668,
+          "written": 111157,
+          "output": 22846
+        },
+        "window": "2026-12-19 to 2026-12-25"
+      }
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "effort": "Medium",
+      "variantId": "claude-sonnet-5.6@medium",
+      "beforeTurnCost": 0.29396180000000005,
+      "afterTurnCost": 0.451625,
+      "details": {
+        "users": 18715,
+        "turns": 1003917,
+        "perTurn": {
+          "fresh": 203,
+          "cached": 2017430,
+          "written": 71083,
+          "output": 10731
+        },
+        "window": "2026-12-19 to 2026-12-25"
+      }
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "effort": "Low",
+      "variantId": "claude-sonnet-5.6@low",
+      "beforeTurnCost": 0.20691620000000002,
+      "afterTurnCost": 0.2619978,
+      "details": {
+        "users": 7802,
+        "turns": 193924,
+        "perTurn": {
+          "fresh": 56,
+          "cached": 1065198,
+          "written": 51478,
+          "output": 5241
+        },
+        "window": "2026-12-19 to 2026-12-25"
+      }
+    }
+  ]
+}
