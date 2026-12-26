@@ -881,15 +881,15 @@
     "effort": "Max",
     "harness": "Mistral Vibe",
     "settings": "",
-    "score": 43,
+    "score": 47,
     "components": {
-      "frontier": 25,
-      "terminal": 47,
-      "atlas": 58
+      "frontier": 26,
+      "terminal": 53,
+      "atlas": 63
     },
-    "costPerTask": 0.67,
+    "costPerTask": 0.63,
     "source": "https://artificialanalysis.ai/agents/coding-agents",
-    "checked": "2026-12-21",
+    "checked": "2026-12-26",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -897,15 +897,15 @@
     "effort": "Max",
     "harness": "Mistral Vibe",
     "settings": "",
-    "score": 31,
+    "score": 42,
     "components": {
-      "frontier": 19,
-      "terminal": 26,
-      "atlas": 48
+      "frontier": 23,
+      "terminal": 40,
+      "atlas": 62
     },
-    "costPerTask": 0.35,
+    "costPerTask": 0.42,
     "source": "https://artificialanalysis.ai/agents/coding-agents",
-    "checked": "2026-12-21",
+    "checked": "2026-12-26",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -1015,9 +1015,9 @@
       "terminal": 13,
       "atlas": 40
     },
-    "costPerTask": 0.61,
+    "costPerTask": 0.62,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/mistral-vibe-vs-muse-code",
-    "checked": "2026-12-19",
+    "checked": "2026-12-26",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -1028,12 +1028,12 @@
     "score": 59,
     "components": {
       "frontier": 43,
-      "terminal": 65,
+      "terminal": 66,
       "atlas": 68
     },
     "costPerTask": 6.86,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
-    "checked": "2026-12-05",
+    "checked": "2026-12-26",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -1045,11 +1045,11 @@
     "components": {
       "frontier": 41,
       "terminal": 65,
-      "atlas": 59
+      "atlas": 60
     },
     "costPerTask": 4.1,
     "source": "https://artificialanalysis.ai/agents/coding-agents",
-    "checked": "2026-12-21",
+    "checked": "2026-12-26",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -1079,9 +1079,9 @@
       "terminal": 60,
       "atlas": 60
     },
-    "costPerTask": 4.45,
+    "costPerTask": 4.42,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
-    "checked": "2026-12-05",
+    "checked": "2026-12-26",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -1095,9 +1095,9 @@
       "terminal": 59,
       "atlas": 55
     },
-    "costPerTask": 2.24,
+    "costPerTask": 2.25,
     "source": "https://artificialanalysis.ai/agents/coding-agents",
-    "checked": "2026-12-21",
+    "checked": "2026-12-26",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -1111,9 +1111,9 @@
       "terminal": 57,
       "atlas": 55
     },
-    "costPerTask": 9.46,
+    "costPerTask": 9.47,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/antigravity-cli-vs-grok-build",
-    "checked": "2026-12-05",
+    "checked": "2026-12-26",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -1304,9 +1304,9 @@
       "terminal": 11,
       "atlas": 32
     },
-    "costPerTask": 0.35,
+    "costPerTask": 0.36,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/deepseek-harness-vs-grok-build",
-    "checked": "2026-12-05",
+    "checked": "2026-12-26",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -1320,9 +1320,9 @@
       "terminal": 38,
       "atlas": 55
     },
-    "costPerTask": 0.54,
+    "costPerTask": 0.55,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-zcode",
-    "checked": "2026-12-05",
+    "checked": "2026-12-26",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -1336,9 +1336,9 @@
       "terminal": 8,
       "atlas": 34
     },
-    "costPerTask": 0.97,
+    "costPerTask": 0.98,
     "source": "https://artificialanalysis.ai/agents/coding-agents/comparisons/codex-vs-zcode",
-    "checked": "2026-12-05",
+    "checked": "2026-12-26",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -1481,9 +1481,9 @@
       "terminal": 28,
       "atlas": 54
     },
-    "costPerTask": null,
+    "costPerTask": 2.25,
     "source": "https://artificialanalysis.ai/agents/coding-agents",
-    "checked": "2026-12-21",
+    "checked": "2026-12-26",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
@@ -1577,9 +1577,9 @@
       "terminal": 11,
       "atlas": 34
     },
-    "costPerTask": 0.21,
+    "costPerTask": 0.22,
     "source": "https://artificialanalysis.ai/agents/coding-agents",
-    "checked": "2026-12-22",
+    "checked": "2026-12-26",
     "precision": "Published table: whole-point scores; cost rounded to cents"
   },
   {
