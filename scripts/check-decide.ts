@@ -159,6 +159,11 @@ try {
               labelPlan: document
                 .querySelector<HTMLElement>("#decidePick .shelf-label")
                 ?.getAttribute("data-plan"),
+              trades: [
+                ...document.querySelectorAll<HTMLElement>(
+                  "#decideTradeoffs .trade",
+                ),
+              ].map((card) => card.dataset.plan),
               pickRows: document.querySelectorAll(".decide-row.is-pick").length,
             };
           });
@@ -178,6 +183,15 @@ try {
             );
           assert.equal(result.labelPlan, result.pick.name, context);
           assert.match(result.label ?? "", /up to \$\d+ a month/, context);
+          assert(
+            !result.trades.includes(result.pick.name),
+            context + ": pick compared with itself",
+          );
+          assert.equal(
+            new Set(result.trades).size,
+            result.trades.length,
+            context + ": the same alternative twice",
+          );
           assert.equal(result.pickRows, 1, context + ": pick marked once");
         }
       }

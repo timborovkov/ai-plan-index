@@ -364,7 +364,11 @@ function decideClearsFloor(
 function decideEligible(option: DecideOption, top: number, priority: string) {
   return decideClearsFloor(option, top, priority) && !decideWeak.has(option);
 }
-function decideBest(options: DecideOption[], top: number, priority: string) {
+function decideBest(
+  options: DecideOption[],
+  top: number,
+  priority: string,
+): DecideOption | undefined {
   let eligible = options.filter((o) => decideEligible(o, top, priority));
   // When the guard leaves nothing, the floor alone decides.
   if (!eligible.length)
@@ -797,6 +801,10 @@ function decideDelta(
   }
   return { scoreText, workText, workTone, points };
 }
+const decideProvider = (o: DecideOption) =>
+  providerKey(o.plan.name) || o.plan.name.split(" ")[0];
+// Alternatives are always other plans. Another model or level on the picked
+// plan is a setting, not a purchase, and the list below shows those levels.
 function renderDecideTradeoffs(
   options: DecideOption[],
   pick: DecideOption | undefined,
@@ -810,36 +818,38 @@ function renderDecideTradeoffs(
   }
   const top = decideTop(options);
   const rows: [string, string, DecideOption][] = [];
-  const same = (a: DecideOption, b: DecideOption) =>
-    a.plan === b.plan && a.model === b.model && a.effort === b.effort;
-  for (const [key, entry] of Object.entries(decidePriorities)) {
-    if (key === priority) continue;
-    const option = decideBest(options, top, key);
+  const add = (title: string, hint: string, option?: DecideOption) => {
     if (
       option &&
-      !same(option, pick) &&
-      !rows.some(([, , o]) => same(o, option))
+      option.plan !== pick.plan &&
+      !rows.some(([, , o]) => o.plan === option.plan)
     )
-      rows.push([entry.title, entry.hint, option]);
+      rows.push([title, hint, option]);
+  };
+  for (const [key, entry] of Object.entries(decidePriorities)) {
+    if (key === priority) continue;
+    add(entry.title, entry.hint, decideBest(options, top, key));
   }
+  const rivals = options.filter(
+    (o) => decideProvider(o) !== decideProvider(pick),
+  );
+  add(
+    "If you want another provider",
+    "The best match for the same priority from anyone else.",
+    decideBest(rivals, top, priority),
+  );
   const ceiling = pick.plan.price * 0.5;
   const cheaper = options.filter((o) => o.plan.price <= ceiling);
-  const saver = cheaper.length
-    ? decideBest(cheaper, decideTop(cheaper), priority)
-    : undefined;
-  if (saver && !rows.some(([, , o]) => same(o, saver)))
-    rows.push([
-      "If you want to spend less",
-      "The same priority at " +
-        moneyRounded(Math.floor(ceiling)) +
-        " or under.",
-      saver,
-    ]);
+  add(
+    "If you want to spend less",
+    "The same priority at " + moneyRounded(Math.floor(ceiling)) + " or under.",
+    decideBest(cheaper, decideTop(cheaper), priority),
+  );
   if (!rows.length) {
     host.innerHTML =
-      '<p class="decide-note">' +
+      '<p class="decide-note">No other provider has a scored plan within this budget to compare with ' +
       esc(pick.plan.name) +
-      " is the most capable plan and also covers the most work at this budget, so there is nothing to trade off.</p>";
+      ".</p>";
     return;
   }
   host.innerHTML = rows
