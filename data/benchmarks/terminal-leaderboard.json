@@ -8,6 +8,26 @@
     "cost": 1987.33
   },
   {
+    "model": "Opus 5.6",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 232,
+    "trials": 330,
+    "cost": 3719.35,
+    "displayModel": "Claude Opus 5.6 · Max",
+    "displayHarness": "Claude Code harness"
+  },
+  {
+    "model": "Sonnet 5.6",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 229,
+    "trials": 330,
+    "cost": 1671,
+    "displayModel": "Claude Sonnet 5.6 · Max",
+    "displayHarness": "Claude Code harness"
+  },
+  {
     "model": "GPT-6.3 Astra",
     "effort": "max",
     "harness": "Codex",
@@ -163,6 +183,16 @@
     "historicalSnapshot": true
   },
   {
+    "model": "DeepSeek V4.1 Flash 1214",
+    "effort": "max",
+    "harness": "Claude Code",
+    "solved": 188,
+    "trials": 330,
+    "cost": 68.69,
+    "displayModel": "DeepSeek V4.1 Flash 1214 · Max",
+    "displayHarness": "Claude Code harness"
+  },
+  {
     "model": "Gemini 4 Hydrogen",
     "effort": "high",
     "harness": "Antigravity CLI",
@@ -259,6 +289,14 @@
     "trials": 330,
     "cost": 4662.27,
     "historicalSnapshot": true
+  },
+  {
+    "model": "Muse Ember 1.1",
+    "effort": "xhigh",
+    "harness": "Muse Code",
+    "solved": 156,
+    "trials": 330,
+    "cost": 33.55
   },
   {
     "model": "Muse Wonder",
