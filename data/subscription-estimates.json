@@ -7,20 +7,12 @@
     "period": "Plan measurement dated 14 Dec 2026; token mix 13–19 Dec 2026",
     "sample": "SemiAnalysis measured ChatGPT Pro 20x at 52.4 times the fee, high confidence, as published by MyPriors (the MyPriors snapshot generated 2026-12-20T19:53:16Z): $10,474 of API value a month against $3,538 for GPT-6.2 Astra.",
     "tokenMix": "98.2% cache read, 1.54% fresh input, 0.01% cache write, 0.22% output. Measured from T3 Code usage in Codex, 13–19 Dec 2026, high confidence (MyPriors GPT-6.3 Astra model page)",
-    "limitations": "Measured on ChatGPT Pro 200 only; the other tiers are scaled. It assumes the whole weekly quota goes to coding; chat use shares it. Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Fast mode and separate API credits are excluded. ChatGPT Business, Free and Go have no figure.",
+    "limitations": "Measured on ChatGPT Pro 200 only; the other tiers are scaled. It assumes the whole weekly quota goes to coding; chat use shares it. Usage depends on context, caching, tools and reasoning. The source's token mix may differ from the benchmark. One app's users, not everyone's. The rounded ratios have no published uncertainty interval. Fast mode and separate API credits are excluded. ChatGPT Business, Free and Go have no figure. DevForth’s 7 Dec 2026 plan reading is not used as a second source: it predates this model, which replaced GPT-6.2 Astra on 11 Dec 2026 with about 3× the usage.",
     "plans": [
       {
         "plan": "ChatGPT Plus",
         "monthlyFee": 20,
         "apiValueRatio": 23,
-        "crossCheck": {
-          "monthlyValue": 394,
-          "source": "https://devforth.io/agents-for-code/",
-          "publisher": "DevForth",
-          "confirmed": "2026-12-07",
-          "basis": "measured",
-          "note": "Shared models: ~$91 per 7 days, measured on this plan. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
-        },
         "provisional": true,
         "basis": "Provisional · OpenAI’s stated 3× of GPT-6.2 Astra’s measured Plus usage. Not measured on Plus.",
         "sample": "MyPriors marks ChatGPT Plus preliminary: OpenAI gives GPT-6.3 Astra 3 times GPT-6.2 Astra’s usage on Plus, Pro and Business at the same API prices; SemiAnalysis measured about 3 times on Pro 20x.",
@@ -30,14 +22,6 @@
         "plan": "ChatGPT Pro 100",
         "monthlyFee": 100,
         "apiValueRatio": 52,
-        "crossCheck": {
-          "monthlyValue": 3944,
-          "source": "https://devforth.io/agents-for-code/",
-          "publisher": "DevForth",
-          "confirmed": "2026-12-07",
-          "basis": "derived",
-          "note": "Shared models: ~$907 per 7 days, derived as Plus ×10 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
-        },
         "provisional": true,
         "basis": "Provisional · 52×, scaled from the measured Pro 200 reading. Not measured on this tier.",
         "sample": "SemiAnalysis measured GPT-6.3 Astra on ChatGPT Pro 20x only. MyPriors marks this tier estimated: its GPT-6.2 Astra figure on this plan, raised by the same factor as on Pro 20x.",
@@ -46,28 +30,12 @@
       {
         "plan": "ChatGPT Pro 200",
         "monthlyFee": 200,
-        "apiValueRatio": 52,
-        "crossCheck": {
-          "monthlyValue": 7887,
-          "source": "https://devforth.io/agents-for-code/",
-          "publisher": "DevForth",
-          "confirmed": "2026-12-07",
-          "basis": "derived",
-          "note": "Shared models: ~$1,814 per 7 days, derived as Plus ×20 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
-        }
+        "apiValueRatio": 52
       },
       {
         "plan": "ChatGPT Pro 500",
         "monthlyFee": 500,
         "apiValueRatio": 49,
-        "crossCheck": {
-          "monthlyValue": 19719,
-          "source": "https://devforth.io/agents-for-code/",
-          "publisher": "DevForth",
-          "confirmed": "2026-12-07",
-          "basis": "derived",
-          "note": "Shared models: ~$4,535 per 7 days, derived as Plus ×50 per OpenAI’s tiers. Monthly value is the 7-day window × 365.2425 / 12 / 7. DevForth reads the agent’s own usage percentage and token counts and prices the tokens at list API rates; it is one plan-wide figure, not a per-model one."
-        },
         "provisional": true,
         "basis": "Provisional · 49×, scaled from the measured Pro 200 reading. Not measured on this tier.",
         "sample": "SemiAnalysis measured GPT-6.3 Astra on ChatGPT Pro 20x only. MyPriors marks this tier estimated: its GPT-6.2 Astra figure on this plan, raised by the same factor as on Pro 20x.",

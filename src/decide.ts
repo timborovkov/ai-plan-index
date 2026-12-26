@@ -767,19 +767,19 @@ function decideDelta(
   evaluation: string,
 ) {
   const points = other.score - pick.score;
-  const unit = ["codingIndex", "intelligence51"].includes(evaluation)
-    ? " points"
-    : " points";
   const scoreText =
     Math.abs(points) < 0.05
       ? "the same score"
       : Math.abs(points).toFixed(1).replace(/\.0$/, "") +
-        unit +
-        (points > 0 ? " higher" : " lower");
+        " points " +
+        (points > 0 ? "higher" : "lower") +
+        (evaluation === "overall" ? " overall" : "");
   let workText = "usage unknown";
   let workTone = "";
   if (other.tasks && pick.tasks) {
-    const ratio = other.tasks[0] / pick.tasks[0];
+    // The same midpoint the ranking uses. Low ends alone would mark a plan
+    // down for having a wider estimate.
+    const ratio = decideWork(other) / decideWork(pick);
     workTone = ratio >= 1.05 ? "is-up" : ratio <= 0.95 ? "is-down" : "";
     workText =
       ratio >= 1.05
@@ -804,14 +804,43 @@ function renderDecideTradeoffs(
   priority: string,
 ) {
   const host = $("decideTradeoffs");
+  const note = $("decideTradeNote");
   if (!pick) {
     host.innerHTML = "";
+    note.textContent = "";
     return;
   }
+  note.textContent =
+    "Compared with " +
+    pick.plan.name +
+    " on " +
+    pick.model +
+    " · " +
+    pick.effort +
+    ". " +
+    (evaluation === "overall"
+      ? "Points are on the overall score out of 100, which averages FrontierCode, Terminal-Bench and the AA Intelligence Index v5.1."
+      : "Points are on " + decideEvaluationNames[evaluation] + ".") +
+    " Work is the estimated number of " +
+    decideNoun().long +
+    "s a month.";
   const top = decideTop(options);
   const rivals = options.filter(
     (o) => decideProvider(o) !== decideProvider(pick),
   );
+  const rival = decideBest(rivals, top, priority);
+  // The priority's floor can hide a run just below it that does far more work.
+  const similar =
+    rival && decideWork(rival) < decideWork(pick) * 0.9
+      ? rivals
+          .filter(
+            (o) =>
+              o.plan === rival.plan &&
+              !decideWeak.has(o) &&
+              decideWork(o) >= decideWork(pick) * 0.9,
+          )
+          .sort((a, b) => b.score - a.score || decideWork(b) - decideWork(a))[0]
+      : undefined;
   const ceiling = pick.plan.price * 0.5;
   const limit = moneyRounded(Math.floor(ceiling));
   const cheaper = options.filter((o) => o.plan.price <= ceiling);
@@ -820,6 +849,7 @@ function renderDecideTradeoffs(
     hint: string;
     none: string;
     option?: DecideOption;
+    also?: DecideOption;
   }[] = [
     {
       title: "If you want the most capable model",
@@ -837,7 +867,8 @@ function renderDecideTradeoffs(
       title: "If you want another provider",
       hint: "The best match for the same priority from anyone else.",
       none: "No other provider has a scored plan within this budget.",
-      option: decideBest(rivals, top, priority),
+      option: rival,
+      also: similar,
     },
     {
       title: "If you want to spend less",
@@ -846,8 +877,20 @@ function renderDecideTradeoffs(
       option: decideBest(cheaper, decideTop(cheaper), priority),
     },
   ];
+  const alsoLine = (option: DecideOption) => {
+    const delta = decideDelta(option, pick, evaluation);
+    return (
+      '<p class="trade-hint trade-also">For more work on the same plan: <b>' +
+      decideModelLabel(option) +
+      "</b>, " +
+      esc(delta.scoreText) +
+      ", " +
+      esc(delta.workText) +
+      ".</p>"
+    );
+  };
   host.innerHTML = cards
-    .map(({ title, hint, none, option }) => {
+    .map(({ title, hint, none, option, also }) => {
       const head = '<article class="trade"';
       const heading = "<h3>" + esc(title) + "</h3>";
       if (!option)
@@ -904,7 +947,9 @@ function renderDecideTradeoffs(
           : "") +
         esc(hint) +
         (samePlan ? "" : " " + decideModelLabel(option) + ".") +
-        "</p></article>"
+        "</p>" +
+        (also ? alsoLine(also) : "") +
+        "</article>"
       );
     })
     .join("");

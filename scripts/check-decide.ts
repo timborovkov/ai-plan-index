@@ -208,6 +208,36 @@ try {
       }
     }
 
+    // The cards name their measure, compare work at the ranking's midpoint and
+    // do not hide a rival run that a floor only just excludes.
+    await page.locator("#decideWork").selectOption("tasks");
+    await page.locator("#decideBenchmark").selectOption("overall");
+    await page.locator('[data-budget="200"]').click();
+    await page.locator('[data-priority="balanced"]').click();
+    assert.match(
+      await page.locator("#decideTradeNote").innerText(),
+      /overall score out of 100.*FrontierCode, Terminal-Bench/,
+    );
+    const rival = page.locator('.trade[data-plan="ChatGPT Pro 200"]');
+    assert.match(
+      await rival.innerText(),
+      /points lower overall[\s\S]*GPT-6\.3 Astra · Medium, [\d.]+ points lower overall, about the same work/,
+    );
+    const shown = await rival.locator(".trade-delta span").nth(1).innerText();
+    const expected = await page.evaluate(() => {
+      const { options, pick } = decideState();
+      const mid = (o?: Option) =>
+        o?.tasks ? Math.sqrt(o.tasks[0] * o.tasks[1]) : 0;
+      const run = options.find(
+        (o) =>
+          o.plan.name === "ChatGPT Pro 200" &&
+          o.model === "GPT-6.3 Astra" &&
+          o.effort === "High",
+      );
+      return Math.round((100 * mid(run)) / mid(pick));
+    });
+    assert.equal(shown, "about " + expected + "% of the work");
+
     // A custom amount works like a preset and is restored from a shared link.
     await page.locator("#decideWork").selectOption("tasks");
     await page.locator("#decideBenchmark").selectOption("frontier");
