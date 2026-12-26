@@ -163,7 +163,11 @@ try {
                 ...document.querySelectorAll<HTMLElement>(
                   "#decideTradeoffs .trade",
                 ),
-              ].map((card) => card.dataset.plan),
+              ].map((card) => ({
+                title: card.querySelector("h3")?.textContent,
+                plan: card.dataset.plan,
+                headline: card.querySelector(".trade-plan b")?.textContent,
+              })),
               pickRows: document.querySelectorAll(".decide-row.is-pick").length,
             };
           });
@@ -183,15 +187,22 @@ try {
             );
           assert.equal(result.labelPlan, result.pick.name, context);
           assert.match(result.label ?? "", /up to \$\d+ a month/, context);
-          assert(
-            !result.trades.includes(result.pick.name),
-            context + ": pick compared with itself",
+          assert.deepEqual(
+            result.trades.map((card) => card.title),
+            [
+              "If you want the most capable model",
+              "If you want the most work done",
+              "If you want another provider",
+              "If you want to spend less",
+            ],
+            context + ": the four trade-off cards",
           );
-          assert.equal(
-            new Set(result.trades).size,
-            result.trades.length,
-            context + ": the same alternative twice",
-          );
+          for (const card of result.trades)
+            assert(
+              card.plan !== result.pick.name &&
+                card.headline !== result.pick.name,
+              context + ": pick compared with itself",
+            );
           assert.equal(result.pickRows, 1, context + ": pick marked once");
         }
       }

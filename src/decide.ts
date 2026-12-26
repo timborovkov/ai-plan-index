@@ -279,30 +279,22 @@ const decidePriorities: Record<
   {
     floor: number;
     kicker: string;
-    title: string;
-    hint: string;
     why: string;
   }
 > = {
   balanced: {
     floor: 0.85,
     kicker: "Best balance",
-    title: "If you want a balance",
-    hint: "Near-top capability with the most work per month.",
     why: "It covers the most work per month among plans scoring at least 85% of the best score you can afford.",
   },
   capable: {
     floor: 0.95,
     kicker: "Most capable",
-    title: "If you want the most capable model",
-    hint: "Choose this when the hardest problems matter more than volume.",
     why: "It covers the most work per month among plans scoring within 5% of the best score you can afford.",
   },
   volume: {
     floor: 0.75,
     kicker: "Most work",
-    title: "If you want the most work done",
-    hint: "Choose this for a high volume of routine tasks.",
     why: "It covers the most work per month among plans scoring at least 75% of the best score you can afford.",
   },
 };
@@ -803,8 +795,8 @@ function decideDelta(
 }
 const decideProvider = (o: DecideOption) =>
   providerKey(o.plan.name) || o.plan.name.split(" ")[0];
-// Alternatives are always other plans. Another model or level on the picked
-// plan is a setting, not a purchase, and the list below shows those levels.
+// Four fixed questions. When the picked plan is also the answer to one, the
+// card names the model and level to switch to, never the plan against itself.
 function renderDecideTradeoffs(
   options: DecideOption[],
   pick: DecideOption | undefined,
@@ -817,55 +809,83 @@ function renderDecideTradeoffs(
     return;
   }
   const top = decideTop(options);
-  const rows: [string, string, DecideOption][] = [];
-  const add = (title: string, hint: string, option?: DecideOption) => {
-    if (
-      option &&
-      option.plan !== pick.plan &&
-      !rows.some(([, , o]) => o.plan === option.plan)
-    )
-      rows.push([title, hint, option]);
-  };
-  for (const [key, entry] of Object.entries(decidePriorities)) {
-    if (key === priority) continue;
-    add(entry.title, entry.hint, decideBest(options, top, key));
-  }
   const rivals = options.filter(
     (o) => decideProvider(o) !== decideProvider(pick),
   );
-  add(
-    "If you want another provider",
-    "The best match for the same priority from anyone else.",
-    decideBest(rivals, top, priority),
-  );
   const ceiling = pick.plan.price * 0.5;
+  const limit = moneyRounded(Math.floor(ceiling));
   const cheaper = options.filter((o) => o.plan.price <= ceiling);
-  add(
-    "If you want to spend less",
-    "The same priority at " + moneyRounded(Math.floor(ceiling)) + " or under.",
-    decideBest(cheaper, decideTop(cheaper), priority),
-  );
-  if (!rows.length) {
-    host.innerHTML =
-      '<p class="decide-note">No other provider has a scored plan within this budget to compare with ' +
-      esc(pick.plan.name) +
-      ".</p>";
-    return;
-  }
-  host.innerHTML = rows
-    .map(([title, hint, option]) => {
+  const cards: {
+    title: string;
+    hint: string;
+    none: string;
+    option?: DecideOption;
+  }[] = [
+    {
+      title: "If you want the most capable model",
+      hint: "Choose this when the hardest problems matter more than volume.",
+      none: "",
+      option: decideBest(options, top, "capable"),
+    },
+    {
+      title: "If you want the most work done",
+      hint: "Choose this for a high volume of routine tasks.",
+      none: "",
+      option: decideBest(options, top, "volume"),
+    },
+    {
+      title: "If you want another provider",
+      hint: "The best match for the same priority from anyone else.",
+      none: "No other provider has a scored plan within this budget.",
+      option: decideBest(rivals, top, priority),
+    },
+    {
+      title: "If you want to spend less",
+      hint: "The same priority at " + limit + " or under.",
+      none: "No plan at half the price or less has a measured score.",
+      option: decideBest(cheaper, decideTop(cheaper), priority),
+    },
+  ];
+  host.innerHTML = cards
+    .map(({ title, hint, none, option }) => {
+      const head = '<article class="trade"';
+      const heading = "<h3>" + esc(title) + "</h3>";
+      if (!option)
+        return (
+          head +
+          ">" +
+          heading +
+          '<p class="trade-hint">' +
+          esc(none) +
+          "</p></article>"
+        );
+      const samePlan = option.plan === pick.plan;
+      const name = '<p class="trade-plan">' + providerMark(option.plan.name);
+      if (samePlan && decideRunKey(option) === decideRunKey(pick))
+        return (
+          head +
+          ' data-same="pick">' +
+          heading +
+          name +
+          "<b>Already your pick</b></p>" +
+          '<p class="trade-hint">' +
+          decideModelLabel(option) +
+          " on " +
+          esc(option.plan.name) +
+          " is the answer here too.</p></article>"
+        );
       const delta = decideDelta(option, pick, evaluation);
       return (
-        '<article class="trade" data-plan="' +
-        esc(option.plan.name) +
-        '"><h3>' +
-        esc(title) +
-        '</h3><p class="trade-plan">' +
-        providerMark(option.plan.name) +
+        head +
+        (samePlan
+          ? ' data-same="plan">'
+          : ' data-plan="' + esc(option.plan.name) + '">') +
+        heading +
+        name +
         "<b>" +
-        esc(option.plan.name) +
+        (samePlan ? decideModelLabel(option) : esc(option.plan.name)) +
         "</b><span>" +
-        esc(planPrice(option.plan)) +
+        (samePlan ? "same plan" : esc(planPrice(option.plan))) +
         '</span></p><p class="trade-delta"><span class="' +
         (delta.points > 0.05
           ? "is-up"
@@ -879,10 +899,12 @@ function renderDecideTradeoffs(
         '">' +
         esc(delta.workText) +
         '</span></p><p class="trade-hint">' +
+        (samePlan
+          ? "Stay on " + esc(option.plan.name) + " and change the setting. "
+          : "") +
         esc(hint) +
-        " " +
-        decideModelLabel(option) +
-        ".</p></article>"
+        (samePlan ? "" : " " + decideModelLabel(option) + ".") +
+        "</p></article>"
       );
     })
     .join("");
