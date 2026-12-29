@@ -64,6 +64,7 @@
     "musewonder": "meta/muse-wonder",
     "qwen37plus": "qwen/qwen3.7-plus",
     "museember10": "meta/muse-ember",
+    "museember11": "meta/muse-ember-1.1",
     "musewonder10": "meta/muse-wonder"
   },
   "presets": {
