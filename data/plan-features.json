@@ -3805,7 +3805,7 @@
   "Google AI Pro": {
     "hosted": {
       "label": "Antigravity Remote Agents · hosted",
-      "detail": "Google-hosted execution is included for Pro and Ultra subscribers using a personal Google Account. Access is rolling out gradually. Free, Google AI Plus and business accounts are excluded. The documentation lists no separate VM charge.",
+      "detail": "Included on personal Google accounts on Free, Plus, Pro and Ultra. Work accounts need an admin to enable Hosted remote agents; GitHub repositories are personal-only. Cloud Automations require Pro, Ultra or eligible team or Workspace pay-as-you-go plans. The documentation lists no separate VM charge.",
       "sources": [
         [
           "Antigravity Remote Agents",
@@ -3891,7 +3891,7 @@
   "Google AI Ultra 5×": {
     "hosted": {
       "label": "Antigravity Remote Agents · hosted",
-      "detail": "Google-hosted execution is included for Pro and Ultra subscribers using a personal Google Account. Access is rolling out gradually. Free, Google AI Plus and business accounts are excluded. The documentation lists no separate VM charge.",
+      "detail": "Included on personal Google accounts on Free, Plus, Pro and Ultra. Work accounts need an admin to enable Hosted remote agents; GitHub repositories are personal-only. Cloud Automations require Pro, Ultra or eligible team or Workspace pay-as-you-go plans. The documentation lists no separate VM charge.",
       "sources": [
         [
           "Antigravity Remote Agents",
@@ -3985,7 +3985,7 @@
   "Google AI Ultra 20×": {
     "hosted": {
       "label": "Antigravity Remote Agents · hosted",
-      "detail": "Google-hosted execution is included for Pro and Ultra subscribers using a personal Google Account. Access is rolling out gradually. Free, Google AI Plus and business accounts are excluded. The documentation lists no separate VM charge.",
+      "detail": "Included on personal Google accounts on Free, Plus, Pro and Ultra. Work accounts need an admin to enable Hosted remote agents; GitHub repositories are personal-only. Cloud Automations require Pro, Ultra or eligible team or Workspace pay-as-you-go plans. The documentation lists no separate VM charge.",
       "sources": [
         [
           "Antigravity Remote Agents",
