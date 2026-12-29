@@ -1,13 +1,23 @@
 [
   {
     "date": "2026-12-29",
-<<<<<<< HEAD
     "subject": "Provider terms check",
     "change": "Re-read the official Antigravity Remote Agents, Claude cloud and API credits, Devin pricing, and OpenAI Codex Cloud and API credits pages. Remote Agents now cover free and Plus personal accounts; Claude’s monthly API credits exclude interactive Claude Code on the web and in the IDE; Codex Cloud has no separate VM charge at launch; Devin Teams usage draws from shared on-demand credits"
-=======
+  },
+  {
+    "date": "2026-12-29",
     "subject": "Meta and Mistral API rates",
     "change": "Added Muse Ember 1.1 direct Model API rates ($0.07 input, $0.002 cache read, $0.35 output per million tokens; one rate at every context length) and the Mistral-hosted GLM-5.4 route ($1.40/$0.18/$4.40; cached read differs from Z.ai’s $0.26). Muse Ember 1.0’s two context tiers are retained. Meta’s page confirms Muse Spark 1.3 Contributor was removed from pay-as-you-go on 16 December; its last published rate now says it is retired and no longer listed by Meta"
->>>>>>> e1ec108 (Add Muse Ember 1.1 and Mistral-hosted GLM-5.4 API rates)
+  },
+  {
+    "date": "2026-12-29",
+    "subject": "AA Coding Agent Index",
+    "change": "Updated API cost per task for 17 matching configurations, including 14 GLM-5.3-Flash Max runs. Index and component scores are unchanged"
+  },
+  {
+    "date": "2026-12-29",
+    "subject": "Benchmarks & indexes",
+    "change": "Refreshed the MyPriors feed from the 28 December archive: 1,711 results across 47 benchmarks. Added Ramp SWE-bench v2.1 for Muse Ember 1.1 High on Muse Code (252/500, $0.06194719 per attempt)"
   },
   {
     "date": "2026-12-26",

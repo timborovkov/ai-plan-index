@@ -1,0 +1,188 @@
+{
+  "checked": "2026-12-29",
+  "codingAgentIndex": {
+    "source": "https://artificialanalysis.ai/agents/coding-agents",
+    "sha256": "39dd0bc4b1fcc5f1f2f15c4abd26655ce4c4789bb84f19fe0b06edfb332dd809",
+    "method": "Matched embedded fixed-model rows by model, effort and harness, requiring unchanged whole-point index and component scores. Mean USD per task rounded to cents. Beam 1.0 has no publisher effort suffix and is indexed as Default.",
+    "corrections": [
+      {
+        "model": "Gemini 4 Neon",
+        "effort": "Xhigh",
+        "harness": "Antigravity CLI",
+        "publisherRowId": "f547ba043e9627fd184c2e7e5fb35998",
+        "before": 6.86,
+        "after": 9.96
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "effort": "Max",
+        "harness": "ZCode",
+        "publisherRowId": "d04b23380964b9c6f01543ad9c6ae5cf",
+        "before": 0.55,
+        "after": 0.83
+      },
+      {
+        "model": "Gemini Helium",
+        "effort": "Low",
+        "harness": "Antigravity CLI",
+        "publisherRowId": "3ce0ef67d90f20b548ea364d86088124",
+        "before": 0.22,
+        "after": 0.3
+      },
+      {
+        "model": "Beam 1.0",
+        "effort": "Default",
+        "harness": "Mirror",
+        "publisherRowId": "e00a520b90336304cd56ead289bb59f2",
+        "before": 0.37,
+        "after": 0.29
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "effort": "Max",
+        "harness": "Kimi Code CLI",
+        "publisherRowId": "028d3cd51f559101d7c9850e48d97c20",
+        "before": 0.56,
+        "after": 0.83
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "effort": "Max",
+        "harness": "Claude Code",
+        "publisherRowId": "a4291647f76dc1a9477ff2298d9ed924",
+        "before": 0.58,
+        "after": 0.86
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "effort": "Max",
+        "harness": "Muse Code",
+        "publisherRowId": "0f1d2103f6d103bd8a53a5b62d0c7853",
+        "before": 0.8,
+        "after": 1.21
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "effort": "Max",
+        "harness": "Copilot CLI",
+        "publisherRowId": "1a01cc82b1cc49d878a39abd10332271",
+        "before": 0.47,
+        "after": 0.72
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "effort": "Max",
+        "harness": "Codex",
+        "publisherRowId": "537f87161342041f30c641448bc50d80",
+        "before": 0.59,
+        "after": 0.93
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "effort": "Max",
+        "harness": "Mistral Vibe",
+        "publisherRowId": "53505a729c3f149f67bdea5edc344694",
+        "before": 0.38,
+        "after": 0.57
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "effort": "Max",
+        "harness": "mini-SWE-agent",
+        "publisherRowId": "824e2e0e0a0c18bd6dd031ab569a8088",
+        "before": 0.65,
+        "after": 1.0
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "effort": "Max",
+        "harness": "OpenCode",
+        "publisherRowId": "f45d850dff25dbb0c4d04ff33c2dd83a",
+        "before": 0.6,
+        "after": 0.92
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "effort": "Max",
+        "harness": "Qwen Code",
+        "publisherRowId": "bee6601c0f98dfc96670b3f571896461",
+        "before": 0.54,
+        "after": 0.83
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "effort": "Max",
+        "harness": "Pi",
+        "publisherRowId": "8af1e279b720966f0d7d0edb8de49b56",
+        "before": 0.41,
+        "after": 0.63
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "effort": "Max",
+        "harness": "Grok Build",
+        "publisherRowId": "e95951bb3d47e678e458c095051a40b5",
+        "before": 0.59,
+        "after": 0.9
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "effort": "Max",
+        "harness": "Bob Shell",
+        "publisherRowId": "26110ea53437c999101c6064a2ac656b",
+        "before": 0.67,
+        "after": 1.02
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "effort": "Max",
+        "harness": "DeepSeek Harness",
+        "publisherRowId": "c22f4fc2ed19f3839b073eee07189cb1",
+        "before": 0.7,
+        "after": 1.08
+      }
+    ]
+  },
+  "myPriors": {
+    "source": "https://raw.githubusercontent.com/adamholter/priors/main/data/snapshots/latest.json.gz",
+    "date": "2026-12-28",
+    "sha256": "3534862d70667d4e4e3598291bb280f0a96fec133e937fe62e513a0f66603735",
+    "generatedAt": "2026-12-29T01:06:04.144Z",
+    "benchmarks": 47,
+    "results": 1711
+  },
+  "ramp": {
+    "source": "https://labs.ramp.com/swebench/v2/data/v21/results.csv.gz",
+    "sha256": "c437afa7dfbbf2792e19a8fc274d6dfedfe5fe56ee9d938615dcb5b5bc3d1471",
+    "modelId": "meta/muse-ember-1.1-high",
+    "model": "Muse Ember 1.1",
+    "effort": "High",
+    "harness": "muse-code",
+    "mapping": "The CSV explicitly encodes Ember version 1.1 and High effort, separately from meta/muse-ember-1.0-high. Muse Ember 1.1 is already indexed under that exact release name; this row retains Ramp’s own effort and harness.",
+    "attempts": 500,
+    "resolved": 289,
+    "resolvedFlagged": 37,
+    "passed": 252,
+    "meanCostUsd": 0.061947186,
+    "firstRun": "2026-12-09T01:17:15Z",
+    "lastRun": "2026-12-10T02:32:51Z"
+  },
+  "supplementalTerminalBench": {
+    "source": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+    "sha256": "12e723a6a8117fb05caed1fbb022a1416494303724262a02e679514ba718dba7",
+    "model": "Kimi K3.1 Pro",
+    "effort": "Max",
+    "harness": "mini-swe-agent",
+    "publisherModelId": "665c67ca-09eb-48f0-a7a3-0096e1d5de51",
+    "fraction": 0.691919191919192,
+    "decision": "Kept the legacy 68.2% supplemental row. The publisher now reports 69.2% at Max in mini-swe-agent. The legacy row does not identify effort or harness version, so the configurations cannot be established as identical."
+  },
+  "officialTerminalBench": {
+    "source": "https://www.tbench.ai/?efforts=all&version=4.1",
+    "decision": "All 76 indexed model/effort/harness results match solved, trials and cost; no changes."
+  },
+  "deepSWE": {
+    "source": "https://deepswe.datacurve.ai/",
+    "decision": "The older artifact has differing costs but does not establish that it supersedes the indexed measurements; no changes."
+  }
+}
