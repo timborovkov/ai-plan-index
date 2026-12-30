@@ -99,6 +99,14 @@
     "costPerAttempt": 0.11375868
   },
   {
+    "model": "Muse Ember 1.1",
+    "effort": "High",
+    "harness": "muse-code",
+    "passed": 252,
+    "attempts": 500,
+    "costPerAttempt": 0.06194719
+  },
+  {
     "model": "Muse Wonder 1.0",
     "effort": "High",
     "harness": "muse-code",
