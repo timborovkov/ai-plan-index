@@ -79,11 +79,11 @@
       "Devin Teams"
     ],
     "host": "Vendor-hosted agent for supported git providers",
-    "workflow": "Repository tasks and PRs; Devin Bots are listed on Max.",
+    "workflow": "Repository tasks and PRs; Devin Bots are included on Teams and Max.",
     "billing": "Pro ($20) includes full model availability and access to cloud agents, with extra usage purchasable at API pricing. Max ($200) raises quotas. Teams ($80) has no per-member allowance; usage draws from the team’s shared on-demand credits for up to 100 members. Free lists no cloud agents.",
     "terms": "https://devin.ai/pricing",
     "docs": "https://docs.devin.ai/get-started/devin-intro",
-    "checked": "2026-12-29"
+    "checked": "2026-12-30"
   },
   {
     "title": "Factory Cloud Droids",

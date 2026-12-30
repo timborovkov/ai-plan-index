@@ -4359,6 +4359,16 @@
     }
   },
   "Google Antigravity Free": {
+    "hosted": {
+      "label": "Remote Agents",
+      "detail": "Google lists Free personal accounts as supported for hosted Remote Agents.",
+      "sources": [
+        [
+          "Antigravity Remote Agents availability",
+          "https://antigravity.google/docs/remote-agents"
+        ]
+      ]
+    },
     "portable": {
       "label": "Antigravity clients and SDK",
       "detail": "Use the free weekly agent quota across the Antigravity app, CLI, extensions and SDK. Gemini API inference uses separate billing.",
@@ -5367,15 +5377,15 @@
   "Devin Teams": {
     "hosted": {
       "label": "Devin Cloud · shared quota",
-      "detail": "Run hosted Devin sessions, including handoffs from the terminal. Paid self-serve plans include model usage quota. Additional usage is billed in dollars based on underlying model cost.",
+      "detail": "Run hosted Devin sessions, including handoffs from the terminal. Teams usage draws from shared on-demand credits for up to 100 members; the $80 monthly subscription is added to those credits.",
       "sources": [
         [
           "Devin cloud and terminal",
           "https://docs.devin.ai/get-started/devin-intro"
         ],
         [
-          "Cognition self-serve plans",
-          "https://cognition.com/blog/new-self-serve-plans-for-devin"
+          "Devin pricing",
+          "https://devin.ai/pricing"
         ]
       ]
     },
@@ -5385,7 +5395,7 @@
       "sources": [
         [
           "Cognition self-serve plans",
-          "https://cognition.com/blog/new-self-serve-plans-for-devin"
+          "https://devin.ai/pricing"
         ],
         [
           "OpenAI plan usage in Devin",

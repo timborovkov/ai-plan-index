@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-30",
+    "subject": "Antigravity and Devin plan terms",
+    "change": "Aligned Antigravity Remote Agents account wording and marked the free personal plan hosted per Google’s availability table. Updated Devin Teams shared-credit wording and Bots availability from the official pricing page."
+  },
+  {
     "date": "2026-12-29",
     "subject": "Provider terms check",
     "change": "Re-read the official Antigravity Remote Agents, Claude cloud and API credits, Devin pricing, and OpenAI Codex Cloud and API credits pages. Remote Agents now cover free and Plus personal accounts; Claude’s monthly API credits exclude interactive Claude Code on the web and in the IDE; Codex Cloud has no separate VM charge at launch; Devin Teams usage draws from shared on-demand credits"
