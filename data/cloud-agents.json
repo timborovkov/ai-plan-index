@@ -18,11 +18,12 @@
       "ChatGPT Pro 200",
       "ChatGPT Pro 500"
     ],
-    "host": "OpenAI-managed repo environment",
-    "workflow": "Start from Codex; review diffs and open a GitHub PR.",
-    "billing": "Shares Work/Codex allowance. Some desktop automation or voice activity follows separate rules.",
+    "host": "OpenAI-managed computers with reusable cloud environments",
+    "workflow": "Create and publish an environment from desktop or web, then start and continue tasks from desktop, web or mobile while your computer sleeps.",
+    "billing": "Shares the plan’s Codex usage limits and applicable credits or billing. Standard cloud environments had no separate VM charge at launch; auto-review safety checks are free and don’t count toward plan limits.",
     "terms": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
-    "docs": "https://learn.chatgpt.com/docs/cloud"
+    "docs": "https://learn.chatgpt.com/docs/cloud",
+    "checked": "2026-12-29"
   },
   {
     "title": "Grok Build Cloud Agents",
@@ -50,9 +51,10 @@
     ],
     "host": "Anthropic-hosted GitHub repo sessions",
     "workflow": "Start from browser, desktop, mobile or terminal. Work in the background and open a PR.",
-    "billing": "Shares Claude plan usage. Separate Claude API credits cannot extend Code limits.",
+    "billing": "Counts toward the plan’s usage limits alongside other Claude and Claude Code use, with no separate charge for the cloud VM. Monthly Max, Ultra and Team API credits don’t apply to interactive Claude Code in the terminal, IDE, desktop or web.",
     "terms": "https://code.claude.com/docs/en/claude-code-on-the-web",
-    "docs": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans"
+    "docs": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans",
+    "checked": "2026-12-29"
   },
   {
     "title": "GitHub Copilot in the cloud",
@@ -77,10 +79,11 @@
       "Devin Teams"
     ],
     "host": "Vendor-hosted agent for supported git providers",
-    "workflow": "Repository tasks and PRs; Devin Bots are listed on Max.",
-    "billing": "Pro lists full model access, SWE-2, and additional usage priced at API rates.",
+    "workflow": "Repository tasks and PRs; Devin Bots are included on Teams and Max.",
+    "billing": "Pro ($20) includes full model availability and access to cloud agents, with extra usage purchasable at API pricing. Max ($200) raises quotas. Teams ($80) has no per-member allowance; usage draws from the team’s shared on-demand credits for up to 100 members. Free lists no cloud agents.",
     "terms": "https://devin.ai/pricing",
-    "docs": "https://docs.devin.ai/get-started/devin-intro"
+    "docs": "https://docs.devin.ai/get-started/devin-intro",
+    "checked": "2026-12-30"
   },
   {
     "title": "Factory Cloud Droids",
@@ -103,11 +106,12 @@
       "Google AI Ultra 5×",
       "Google AI Ultra 20×"
     ],
-    "host": "Google-managed remote environment · gradual rollout",
-    "workflow": "Attach repos to a remote project; sessions run while your machine is offline.",
-    "billing": "Included with Google AI Pro and Ultra for personal Google Accounts; gradual rollout. Not available for free, Google AI Plus or business accounts.",
+    "host": "Isolated, Google-managed cloud environment",
+    "workflow": "Start from the web, Antigravity App, mobile or the CLI with --remote-agent. Attach GitHub repositories (personal accounts), Drive files or uploads; sessions keep running after you close the browser. Cloud Automations cover Pro and Ultra, not Free or Plus.",
+    "billing": "Available to personal Google Accounts on Free, Google AI Plus, Google AI Pro and Google AI Ultra. Work accounts on Gemini Team plans or Google Workspace pay-as-you-go need an admin to enable Hosted remote agents; GitHub repos and OAuth plugins are personal-only; Gemini Enterprise is not supported.",
     "terms": "https://one.google.com/about/google-ai-plans/",
-    "docs": "https://antigravity.google/docs/remote-agents"
+    "docs": "https://antigravity.google/docs/remote-agents",
+    "checked": "2026-12-29"
   },
   {
     "title": "Kimi Code / Kimi Claw",

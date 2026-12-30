@@ -134,7 +134,10 @@ try {
       assert(googlePlans.includes(name), `${name} passes hosted filter`);
     assert(!googlePlans.includes("Verify access"));
     assert.match(googlePlans, /Hosted/);
-    assert.match(googlePlans, /Gradual rollout · personal accounts/);
+    assert.match(
+      googlePlans,
+      /Remote Agents included; eligible work accounts require admin enablement/,
+    );
     await page.locator("#planCloud").uncheck();
     await page.locator("#planSearch").fill("Open Code");
     assert.match(

@@ -3805,7 +3805,7 @@
   "Google AI Pro": {
     "hosted": {
       "label": "Antigravity Remote Agents · hosted",
-      "detail": "Google-hosted execution is included for Pro and Ultra subscribers using a personal Google Account. Access is rolling out gradually. Free, Google AI Plus and business accounts are excluded. The documentation lists no separate VM charge.",
+      "detail": "Included on personal Google accounts on Free, Plus, Pro and Ultra. Work accounts need an admin to enable Hosted remote agents; GitHub repositories are personal-only. Cloud Automations require Pro, Ultra or eligible team or Workspace pay-as-you-go plans. The documentation lists no separate VM charge.",
       "sources": [
         [
           "Antigravity Remote Agents",
@@ -3891,7 +3891,7 @@
   "Google AI Ultra 5×": {
     "hosted": {
       "label": "Antigravity Remote Agents · hosted",
-      "detail": "Google-hosted execution is included for Pro and Ultra subscribers using a personal Google Account. Access is rolling out gradually. Free, Google AI Plus and business accounts are excluded. The documentation lists no separate VM charge.",
+      "detail": "Included on personal Google accounts on Free, Plus, Pro and Ultra. Work accounts need an admin to enable Hosted remote agents; GitHub repositories are personal-only. Cloud Automations require Pro, Ultra or eligible team or Workspace pay-as-you-go plans. The documentation lists no separate VM charge.",
       "sources": [
         [
           "Antigravity Remote Agents",
@@ -3985,7 +3985,7 @@
   "Google AI Ultra 20×": {
     "hosted": {
       "label": "Antigravity Remote Agents · hosted",
-      "detail": "Google-hosted execution is included for Pro and Ultra subscribers using a personal Google Account. Access is rolling out gradually. Free, Google AI Plus and business accounts are excluded. The documentation lists no separate VM charge.",
+      "detail": "Included on personal Google accounts on Free, Plus, Pro and Ultra. Work accounts need an admin to enable Hosted remote agents; GitHub repositories are personal-only. Cloud Automations require Pro, Ultra or eligible team or Workspace pay-as-you-go plans. The documentation lists no separate VM charge.",
       "sources": [
         [
           "Antigravity Remote Agents",
@@ -4359,6 +4359,16 @@
     }
   },
   "Google Antigravity Free": {
+    "hosted": {
+      "label": "Remote Agents",
+      "detail": "Google lists Free personal accounts as supported for hosted Remote Agents.",
+      "sources": [
+        [
+          "Antigravity Remote Agents availability",
+          "https://antigravity.google/docs/remote-agents"
+        ]
+      ]
+    },
     "portable": {
       "label": "Antigravity clients and SDK",
       "detail": "Use the free weekly agent quota across the Antigravity app, CLI, extensions and SDK. Gemini API inference uses separate billing.",
@@ -5367,15 +5377,15 @@
   "Devin Teams": {
     "hosted": {
       "label": "Devin Cloud · shared quota",
-      "detail": "Run hosted Devin sessions, including handoffs from the terminal. Paid self-serve plans include model usage quota. Additional usage is billed in dollars based on underlying model cost.",
+      "detail": "Run hosted Devin sessions, including handoffs from the terminal. Teams usage draws from shared on-demand credits for up to 100 members; the $80 monthly subscription is added to those credits.",
       "sources": [
         [
           "Devin cloud and terminal",
           "https://docs.devin.ai/get-started/devin-intro"
         ],
         [
-          "Cognition self-serve plans",
-          "https://cognition.com/blog/new-self-serve-plans-for-devin"
+          "Devin pricing",
+          "https://devin.ai/pricing"
         ]
       ]
     },
@@ -5385,7 +5395,7 @@
       "sources": [
         [
           "Cognition self-serve plans",
-          "https://cognition.com/blog/new-self-serve-plans-for-devin"
+          "https://devin.ai/pricing"
         ],
         [
           "OpenAI plan usage in Devin",
